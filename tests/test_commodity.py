@@ -234,7 +234,116 @@ class CommodityTests(unittest.TestCase):
             contract = {'asset': 'crude_oil', 'symbol': 'CRUDEOIL19JAN27FUT', 'token': '580377', 'expiry': '2027-01-19'}
             synth_v3 = {'technical_direction': 'breakout_up', 'technical_strength': 0.68, 'alert_worthy': True, 'signals': ['15m breakout above 7100'], 'observation_time': '2026-12-16T20:30:00+05:30', 'timeframes': {'5m': {'atr_pct': 0.25}}}
             summary = dv.run_parallel_versions('crude_oil', contract, parsed_by_tf={}, closed_by_tf={}, synth_v3=synth_v3, oi_info={'ltp': 7169.0}, db_path=db_p)
-            self.assertEqual(set(summary.keys()), {'v1_early_forming', 'v2_closed_baseline', 'v3_contextual_production'})
+            self.assertEqual(
+                set(summary.keys()),
+                {
+                    'v1_early_forming',
+                    'v2_closed_baseline',
+                    'v3_contextual_production',
+                    'v4_market_structure_shadow',
+                    'baseline_trend_follow',
+                },
+            )
             self.assertTrue(summary['v3_contextual_production']['alert_worthy'])
             ev = dv.evaluate_prospective_outcomes(db_p)
             self.assertEqual(ev['by_version_asset']['v3_contextual_production']['crude_oil']['observations'], 1)
+
+    def _make_synth_bars(self, closes: list[float], *, spread: float = 0.4, step_min: int = 5) -> list[dict]:
+        t0 = datetime(2026, 12, 16, 10, 0, tzinfo=timezone.utc)
+        bars = []
+        for idx, c in enumerate(closes):
+            o = closes[idx - 1] if idx > 0 else c
+            hi = max(o, c) + spread
+            lo = min(o, c) - spread
+            dt = t0 + timedelta(minutes=step_min * idx)
+            bars.append({
+                'dt': dt,
+                'time': dt.isoformat(),
+                'open': round(o, 2),
+                'high': round(hi, 2),
+                'low': round(lo, 2),
+                'close': round(c, 2),
+                'volume': 1000.0 + (idx % 5) * 120.0,
+            })
+        return bars
+
+    def test_market_structure_causal_no_repainting_and_available_at(self):
+        import sys
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import market_structure as ms
+
+        # Multi-swing uptrend transitioning into reversal
+        path = (
+            [100.0 + i * 0.1 for i in range(10)]
+            + [102, 104, 106, 108, 106, 104, 103, 105, 108, 111, 114, 111, 109, 108, 111, 115, 118, 115, 112, 110, 112, 114, 115, 112, 108, 105, 103, 106, 108, 104, 100, 97]
+        )
+        bars = self._make_synth_bars(path, spread=0.35, step_min=5)
+
+        prev_locked = {}
+        for k in range(25, len(bars) + 1):
+            sub = bars[:k]
+            swings, _ = ms.extract_causal_swings(sub, tf_label='5m')
+            cutoff = (sub[-1]['dt'] + timedelta(minutes=5)).isoformat()
+            cur_map = {s['idx']: (s['kind'], s['price'], s['pivot_time'], s['available_at'], s['label']) for s in swings}
+            # Every locked swing (all swings followed by an alternating confirmed swing) must NEVER repaint
+            for pidx, sig in prev_locked.items():
+                self.assertIn(pidx, cur_map)
+                self.assertEqual(cur_map[pidx], sig)
+            for s in swings:
+                self.assertLess(s['confirm_idx'], len(sub))
+                self.assertLessEqual(s['available_at'], cutoff)
+            prev_locked = {
+                s['idx']: (s['kind'], s['price'], s['pivot_time'], s['available_at'], s['label'])
+                for s in swings[:-1]
+            }
+        self.assertGreaterEqual(len(prev_locked), 3)
+
+    def test_market_structure_uptrend_to_choch_and_descriptive_structures(self):
+        import sys, tempfile
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import market_structure as ms
+
+        # 1. Established uptrend (HH/HL) -> Double Top / CHoCH break below last HL
+        up_then_dt = (
+            [100.0 + i * 0.05 for i in range(15)]
+            + [102, 105, 108, 105, 103, 106, 110, 114, 110, 107, 111, 114.2, 111, 108, 105.5, 104.0]
+        )
+        bars_dt = self._make_synth_bars(up_then_dt, spread=0.3, step_min=15)
+        snap_up = ms.analyze_market_structure(bars_dt[:26], asset='gold', contract_symbol='GOLD05FEB27FUT', tf_label='15m')
+        self.assertEqual(snap_up['status'], 'ok')
+        self.assertTrue(snap_up['shadow_only'])
+        self.assertIsNone(snap_up['market_direction_probability'])
+
+        snap_end = ms.analyze_market_structure(
+            bars_dt, asset='gold', contract_symbol='GOLD05FEB27FUT', tf_label='15m', prior_state=snap_up['structural_state']
+        )
+        self.assertEqual(snap_end['status'], 'ok')
+        ev_names = {e['event'] for e in snap_end['events']}
+        desc_names = {d['structure'] for d in snap_end['descriptive_structures']}
+        self.assertTrue(
+            bool({'choch_bearish', 'bos_down'} & ev_names) or 'double_top' in desc_names,
+            f'Expected bearish structural break or double_top, got events={ev_names}, desc={desc_names}, state={snap_end["structural_state"]}',
+        )
+
+        # 2. Bull flag (strong bullish impulse followed by controlled ~35% pullback)
+        flag_path = (
+            [100.0 + (i % 2) * 0.2 for i in range(16)]
+            + [99.5, 100.0, 102.0, 104.5, 107.0, 109.5, 111.0, 109.5, 108.0, 107.0, 108.2, 109.4, 110.5]
+        )
+        bars_flag = self._make_synth_bars(flag_path, spread=0.25, step_min=15)
+        snap_flag = ms.analyze_market_structure(bars_flag, asset='silver', contract_symbol='SILVER05MAR27FUT', tf_label='15m')
+        self.assertEqual(snap_flag['status'], 'ok')
+        self.assertIn('bull_flag', {d['structure'] for d in snap_flag['descriptive_structures']})
+
+        # 3. Persistent storage writes cleanly without Windows SQLite lock leaks
+        with tempfile.TemporaryDirectory() as td:
+            db_p = Path(td) / 'ms.sqlite3'
+            res = ms.update_persistent_structure({'15m': bars_dt}, asset='gold', contract_symbol='GOLD05FEB27FUT', db_path=db_p)
+            self.assertIn('15m', res)
+            self.assertTrue(db_p.exists())

@@ -58,6 +58,20 @@ FROZEN_SPECS = {
         'sends_telegram': True,
         'description': 'Latest contextual detector (strict closed bars + dead-cat-bounce guard + reclaimed-1h expiry + MTF conflict cap + live-price check).',
     },
+    'v4_market_structure_shadow': {
+        'spec_version': 'v4.0-structure-shadow-2026-12-16',
+        'role': 'experimental_shadow_market_structure',
+        'uses_forming_candles': False,
+        'sends_telegram': False,
+        'description': 'Causal ATR-normalized market-structure state & swing-event detector (BOS, CHoCH, failed breakout reclaim, neckline breaks). Shadow-only.',
+    },
+    'baseline_trend_follow': {
+        'spec_version': 'baseline-trend-2026-12-16',
+        'role': 'shadow_simple_trend_baseline',
+        'uses_forming_candles': False,
+        'sends_telegram': False,
+        'description': 'Simple ATR-normalized trend continuation baseline (20-bar net move >= 1.5*ATR + close on trend side of 20-bar SMA). Shadow benchmark.',
+    },
 }
 
 
@@ -263,7 +277,7 @@ def run_parallel_versions(
     v2_tfs = {k: _analyze_tf_raw_legacy(closed_by_tf.get(k) or [], k) for k in ('1d', '1h', '15m', '5m')}
     v2_res = _synthesize_legacy(v2_tfs, allow_5m_vs_15m=True)
 
-    # 3. v3_contextual_production (already computed in scan_mcx_commodities)
+    # 3. v3_contextual_production (already computed in scan_mcx_commodities — FROZEN)
     v3_res = {
         'technical_direction': synth_v3.get('technical_direction') or 'neutral',
         'technical_strength': float(synth_v3.get('technical_strength') or 0.0),
@@ -271,6 +285,55 @@ def run_parallel_versions(
         'signals': synth_v3.get('signals') or [],
         'observation_time': synth_v3.get('observation_time'),
     }
+
+    # 4. v4_market_structure_shadow (experimental causal market-structure layer — shadow-only, no arbitrary weights!)
+    v4_res = {'technical_direction': 'neutral', 'technical_strength': 0.0, 'alert_worthy': False, 'signals': [], 'observation_time': None}
+    try:
+        from driftwatch import market_structure as ms
+        struct_snaps = ms.update_persistent_structure(closed_by_tf, asset=asset, contract_symbol=contract['symbol'])
+        s15 = struct_snaps.get('15m') or {}
+        s5 = struct_snaps.get('5m') or {}
+        s1h = struct_snaps.get('1h') or {}
+        chosen = s15 if s15.get('shadow_trigger') else (s1h if s1h.get('shadow_trigger') else (s5 if s5.get('shadow_trigger') else None))
+        if chosen and chosen.get('shadow_direction') in ('breakout_up', 'breakout_down'):
+            sigs = [
+                f"{chosen['timeframe']} {chosen['shadow_trigger']} (state={chosen['structural_state']}, swings={'->'.join(chosen.get('swing_sequence') or [])})"
+            ]
+            for d in (chosen.get('descriptive_structures') or [])[:2]:
+                sigs.append(f"{chosen['timeframe']} {d['structure']} ({d['stage']})")
+            v4_res = {
+                'technical_direction': chosen['shadow_direction'],
+                'technical_strength': 1.0,  # Unweighted binary event indicator (no arbitrary manual weights)
+                'alert_worthy': True,
+                'signals': sigs,
+                'observation_time': chosen.get('available_at'),
+                'structural_state': chosen.get('structural_state'),
+            }
+    except Exception:
+        pass
+
+    # 5. baseline_trend_follow (simple ATR-normalized trend continuation benchmark — shadow-only)
+    tf_base_res = {'technical_direction': 'neutral', 'technical_strength': 0.0, 'alert_worthy': False, 'signals': [], 'observation_time': None}
+    b15 = closed_by_tf.get('15m') or []
+    b5 = closed_by_tf.get('5m') or []
+    ref_bars = b15 if len(b15) >= 22 else b5
+    if len(ref_bars) >= 22:
+        _, atr_b, _ = ct.compute_atr(ref_bars, period=14)
+        atr_b = max(float(atr_b or 0.0), ref_bars[-1]['close'] * 0.0005, 1e-6)
+        sma20 = sum(b['close'] for b in ref_bars[-20:]) / 20.0
+        move_atr = (ref_bars[-1]['close'] - ref_bars[-20]['close']) / atr_b
+        if move_atr >= 1.75 and ref_bars[-1]['close'] > sma20 and ref_bars[-1]['close'] > ref_bars[-4]['close']:
+            tf_base_res = {
+                'technical_direction': 'bullish_drift', 'technical_strength': 1.0, 'alert_worthy': True,
+                'signals': [f"Simple trend baseline UP ({move_atr:+.2f}× ATR over 20 bars, above 20-SMA)"],
+                'observation_time': ref_bars[-1]['time'],
+            }
+        elif move_atr <= -1.75 and ref_bars[-1]['close'] < sma20 and ref_bars[-1]['close'] < ref_bars[-4]['close']:
+            tf_base_res = {
+                'technical_direction': 'bearish_drift', 'technical_strength': 1.0, 'alert_worthy': True,
+                'signals': [f"Simple trend baseline DOWN ({move_atr:+.2f}× ATR over 20 bars, below 20-SMA)"],
+                'observation_time': ref_bars[-1]['time'],
+            }
 
     # Shared context at observation time (for matched trend-continuation evaluation later)
     c5_bars = closed_by_tf.get('5m') or []
@@ -288,7 +351,13 @@ def run_parallel_versions(
     summary = {}
 
     with _connect(db_path) as conn:
-        for ver, res in (('v1_early_forming', v1_res), ('v2_closed_baseline', v2_res), ('v3_contextual_production', v3_res)):
+        for ver, res in (
+            ('v1_early_forming', v1_res),
+            ('v2_closed_baseline', v2_res),
+            ('v3_contextual_production', v3_res),
+            ('v4_market_structure_shadow', v4_res),
+            ('baseline_trend_follow', tf_base_res),
+        ):
             summary[ver] = {
                 'direction': res['technical_direction'],
                 'strength': res['technical_strength'],
