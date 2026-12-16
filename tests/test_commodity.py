@@ -199,3 +199,42 @@ class CommodityTests(unittest.TestCase):
         self.assertFalse(res['alert_worthy'])
         self.assertEqual(res['observation_time'], '2026-12-16T20:00:00+05:30')
         self.assertNotEqual(res['mtf_structure']['agreement'], 'intraday_aligned')
+
+    def test_crude_oil_promotes_next_liquid_contract_during_rollover_window(self):
+        import sys
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import commodity_technical as ct
+
+        master = [
+            {'exch_seg': 'MCX', 'instrumenttype': 'FUTCOM', 'name': 'CRUDEOIL', 'symbol': 'CRUDEOIL18DEC26FUT', 'token': '576264', 'expiry': '18DEC2026', 'tick_size': '100', 'lotsize': '100'},
+            {'exch_seg': 'MCX', 'instrumenttype': 'FUTCOM', 'name': 'CRUDEOIL', 'symbol': 'CRUDEOIL19JAN27FUT', 'token': '580377', 'expiry': '19JAN2027', 'tick_size': '100', 'lotsize': '100'},
+        ]
+        now = datetime(2026, 12, 16, 15, 0, tzinfo=timezone.utc)
+        sel = ct.select_active_contracts(master, now)
+        co = sel['crude_oil']
+        self.assertEqual(co['symbol'], 'CRUDEOIL19JAN27FUT')
+        self.assertEqual(co['contract_role'], 'next_liquid_during_rollover')
+        self.assertFalse(co['rollover_window'])
+        self.assertEqual(co['expiring_contract']['symbol'], 'CRUDEOIL18DEC26FUT')
+
+    def test_parallel_three_detector_versions_record_isolated_shadow_observations(self):
+        import sys, tempfile
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import detector_versions as dv
+
+        with tempfile.TemporaryDirectory() as td:
+            db_p = Path(td) / 'cmp.sqlite3'
+            dv.initialize(db_p)
+            contract = {'asset': 'crude_oil', 'symbol': 'CRUDEOIL19JAN27FUT', 'token': '580377', 'expiry': '2027-01-19'}
+            synth_v3 = {'technical_direction': 'breakout_up', 'technical_strength': 0.68, 'alert_worthy': True, 'signals': ['15m breakout above 7100'], 'observation_time': '2026-12-16T20:30:00+05:30', 'timeframes': {'5m': {'atr_pct': 0.25}}}
+            summary = dv.run_parallel_versions('crude_oil', contract, parsed_by_tf={}, closed_by_tf={}, synth_v3=synth_v3, oi_info={'ltp': 7169.0}, db_path=db_p)
+            self.assertEqual(set(summary.keys()), {'v1_early_forming', 'v2_closed_baseline', 'v3_contextual_production'})
+            self.assertTrue(summary['v3_contextual_production']['alert_worthy'])
+            ev = dv.evaluate_prospective_outcomes(db_p)
+            self.assertEqual(ev['by_version_asset']['v3_contextual_production']['crude_oil']['observations'], 1)

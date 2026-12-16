@@ -530,7 +530,7 @@ def fetch_fed(client):
             'source_url':FED_SCHEDULE,'source_sha256':store.fingerprint(raw)}
 
 
-def run_source(path, key, interval, load, *, force=False, retain_summary=False):
+def run_source(path, key, interval, load, *, force=False, retain_summary=False, error_interval=None):
     state=source_state(path,key)
     now=datetime.now(timezone.utc)
     if not force and state.get('next_poll_epoch',0)>now.timestamp():
@@ -545,7 +545,10 @@ def run_source(path, key, interval, load, *, force=False, retain_summary=False):
     except (OSError,ValueError,KeyError,IndexError,TypeError,zipfile.BadZipFile) as exc:
         state={'source_status':'unavailable','last_success_at':state.get('last_success_at'),
                'error':str(exc)[:220]}
-        interval=900 if callable(interval) else min(interval,900)
+        if callable(error_interval):
+            interval=error_interval(now)
+        else:
+            interval=900 if callable(interval) else min(interval,900)
     save_source_state(path,key,{**state,'last_attempt_at':now.isoformat(),
                                 'next_poll_epoch':datetime.now(timezone.utc).timestamp()+interval})
     return state['source_status']=='acquired'
@@ -565,7 +568,21 @@ def refresh_crude(path=commodity.DB, *, force=False):
         due=utc(result['next_release']['scheduled_at'])
         return commodity.poll_after_release(due,now,3600)-now.timestamp()
 
-    return run_source(path,'crude_oil',wait,load,force=force)
+    def on_error_wait(now):
+        prior=latest_context(path,'crude_oil') or {}
+        sched=(prior.get('next_release') or {}).get('scheduled_at')
+        if sched:
+            try:
+                due=utc(sched)
+                # Near a scheduled EIA release (-30m to +25m), retry politely every 60s (or at due+5s) instead of sleeping 15m across the release
+                if -1800 <= (due - now).total_seconds() <= 1800:
+                    target=max(now.timestamp()+45, min(now.timestamp()+90, due.timestamp()+5) if due>now else now.timestamp()+60)
+                    return max(30, target - now.timestamp())
+            except ValueError:
+                pass
+        return 900
+
+    return run_source(path,'crude_oil',wait,load,force=force,error_interval=on_error_wait)
 
 
 def refresh_context(path=commodity.DB, *, force=False, include_crude=True, on_alert_sources=None):

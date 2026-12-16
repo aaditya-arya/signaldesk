@@ -177,7 +177,15 @@ def _atomic_write_json(path: Path, payload: dict) -> None:
 
 
 def select_active_contracts(master: list[dict], now: datetime | None = None) -> dict[str, dict]:
-    """Select nearest unexpired MCX futures contract per commodity, plus next-month rollover metadata."""
+    """Select active liquid MCX futures contract per commodity with rollover-safe transition.
+
+    Rollover discipline:
+      - NEVER stitch or compare prices across two different contracts.
+      - When the front contract is within <= 3 calendar days of expiry AND a next-month contract exists,
+        independently promote the next-month liquid contract as the active monitored series (monitoring
+        its own pure price, volume, and S/R), while preserving expiring-contract metadata separately
+        so Crude Oil (or any commodity) is NEVER blinded near expiry!
+    """
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(IST).date()
     selected = {}
@@ -198,19 +206,35 @@ def select_active_contracts(master: list[dict], now: datetime | None = None) -> 
             continue
         front_exp, front_days, front_row = cands[0]
         next_info = None
-        if len(cands) > 1:
+        expiring_info = None
+        active_exp, active_days, active_row = front_exp, front_days, front_row
+        contract_role = 'front_month'
+        if front_days <= 3 and len(cands) > 1:
+            # Promote next liquid contract so the scanner continues cleanly on its own single-token OHLCV
+            expiring_info = {
+                'symbol': front_row['symbol'], 'token': str(front_row['token']),
+                'expiry': front_exp.isoformat(), 'days_to_expiry': front_days,
+            }
+            active_exp, active_days, active_row = cands[1]
+            contract_role = 'next_liquid_during_rollover'
+            if len(cands) > 2:
+                n_exp, n_days, n_row = cands[2]
+                next_info = {'symbol': n_row['symbol'], 'token': str(n_row['token']), 'expiry': n_exp.isoformat(), 'days_to_expiry': n_days}
+        elif len(cands) > 1:
             n_exp, n_days, n_row = cands[1]
             next_info = {'symbol': n_row['symbol'], 'token': str(n_row['token']), 'expiry': n_exp.isoformat(), 'days_to_expiry': n_days}
         selected[asset] = {
             'asset': asset,
             'root': root,
-            'symbol': front_row['symbol'],
-            'token': str(front_row['token']),
-            'expiry': front_exp.isoformat(),
-            'days_to_expiry': front_days,
-            'tick_size': float(front_row.get('tick_size') or 100) / 100.0,
-            'lot_size': int(float(front_row.get('lotsize') or 1)),
-            'rollover_window': front_days <= 3,
+            'symbol': active_row['symbol'],
+            'token': str(active_row['token']),
+            'expiry': active_exp.isoformat(),
+            'days_to_expiry': active_days,
+            'tick_size': float(active_row.get('tick_size') or 100) / 100.0,
+            'lot_size': int(float(active_row.get('lotsize') or 1)),
+            'rollover_window': False if contract_role == 'next_liquid_during_rollover' else (active_days <= 3),
+            'contract_role': contract_role,
+            'expiring_contract': expiring_info,
             'next_contract': next_info,
         }
     return selected
@@ -908,14 +932,14 @@ def load_active_contracts_cached(now: datetime | None = None) -> dict[str, dict]
     if cache_path.exists():
         try:
             cached = json.loads(cache_path.read_text(encoding='utf-8'))
-            if cached.get('date_ist') == today_ist and cached.get('contracts'):
+            if cached.get('date_ist') == today_ist and cached.get('schema_v') == 2 and cached.get('contracts'):
                 return cached['contracts']
         except Exception:
             pass
     from server.smartapi import load_master
     contracts = select_active_contracts(load_master(), now_dt)
     if contracts:
-        _atomic_write_json(cache_path, {'date_ist': today_ist, 'contracts': contracts})
+        _atomic_write_json(cache_path, {'date_ist': today_ist, 'schema_v': 2, 'contracts': contracts})
     return contracts
 
 
@@ -990,6 +1014,7 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
     for asset, contract in contracts.items():
         tf_results = {}
         closed_by_tf = {}
+        parsed_by_tf = {}
         forming_5m = None
         ordered_tfs = [t for t in ('1d', '1h', '5m', '15m') if t in timeframes]
         htf_parent = {'1h': '1d', '15m': '1h', '5m': '1h'}
@@ -1001,7 +1026,9 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
             if fast_5m_only and tf_label in ('1d', '1h') and cache_file.exists():
                 try:
                     cached_raw = json.loads(cache_file.read_text(encoding='utf-8')).get('bars') or []
-                    bars_closed, _ = split_closed_and_forming(parse_bars(cached_raw), tf_label, now)
+                    parsed_cached = parse_bars(cached_raw)
+                    parsed_by_tf[tf_label] = parsed_cached
+                    bars_closed, _ = split_closed_and_forming(parsed_cached, tf_label, now)
                     closed_by_tf[tf_label] = bars_closed
                     res = analyze_timeframe(bars_closed, contract_token=contract['token'],
                                             rollover_window=contract['rollover_window'],
@@ -1034,6 +1061,7 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
             try:
                 raw = _fetch_with_backoff(contract['token'], interval, start, end)
                 parsed = parse_bars(raw)
+                parsed_by_tf[tf_label] = parsed
                 bars_closed, forming_bar = split_closed_and_forming(parsed, tf_label, now)
                 if tf_label == '5m':
                     forming_5m = forming_bar
@@ -1083,7 +1111,28 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
                     )
         except Exception:
             pass
+        # Run all 3 frozen detector versions (v1 early forming, v2 closed baseline, v3 contextual production)
+        # in parallel shadow mode on shared market data (0 extra SmartAPI calls, 0 duplicate Telegram alerts)
+        try:
+            from driftwatch import detector_versions as dv
+            synth['parallel_versions'] = dv.run_parallel_versions(
+                asset, contract,
+                parsed_by_tf=parsed_by_tf,
+                closed_by_tf=closed_by_tf,
+                synth_v3=synth,
+                oi_info=oi_info,
+            )
+        except Exception:
+            pass
         results[asset] = synth
+
+    # Evaluate matured (>= 35m old) prospective 3-version observations on saved bars (0 extra SmartAPI calls)
+    comparison_eval = None
+    try:
+        from driftwatch import detector_versions as dv
+        comparison_eval = dv.evaluate_prospective_outcomes()
+    except Exception:
+        comparison_eval = None
 
     payload = {
         'as_of': datetime.now(timezone.utc).isoformat(),
@@ -1093,6 +1142,7 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
         'engine': 'driftwatch_2.0_commodity_technical',
         'independent_of_fundamentals': True,
         'paper_research_only': True,
+        'parallel_detector_comparison': comparison_eval,
         'assets': results,
         'errors': errors,
     }
