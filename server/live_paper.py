@@ -215,7 +215,25 @@ def factual_news(event,pack,settings):
 
 
 def level1_text(event,fact,assessment):
-    return importance.render(event,assessment,fact)
+    text = importance.render(event,assessment,fact)
+    # Optional, non-blocking DriftWatch 2.0 market-behaviour context (never blocks or invalidates fundamental alerts)
+    try:
+        from . import signal_correlation as sc
+        ident = event.get('security_identity') or {}
+        f_dir = sc._norm_fundamental_direction((assessment or {}).get('direction'), (assessment or {}).get('event_type'))
+        enr = sc.enrich_fundamental_alert(ident.get('isin') or ident.get('company_key'), ident.get('ticker'), f_dir)
+        if enr:
+            tag = '⚠️ Conflicting market behaviour' if enr['conflict_warning'] else '📈 Aligned market behaviour'
+            line = (
+                f"\n\n<b>{tag} (DriftWatch 2.0)</b>\n"
+                f"5d RVOL {enr['rvol_5d']}× · Latest {enr['latest_rvol']}× · "
+                f"Drift {enr['price_drift_pct']:+.1f}% · Tech strength {enr['technical_signal_strength']:.2f}"
+            )
+            if len((text + line).encode('utf-16-le')) // 2 <= 3850:
+                text = text + line
+    except Exception:
+        pass
+    return text
 
 
 def _semantic_alert_category(event_type):
@@ -465,6 +483,7 @@ class LivePaper:
             'personal_monitoring':(self.monitor_tick,20),
             'commodity_positions':(self.collect_commodity_positions,60),
             'outcome_prices':(self.collect_outcome_prices,120),
+            'driftwatch_engine':(self.run_driftwatch_engine,300),
         }
         from functools import partial
         self.worker_specs.update({f'commodity_news_{name}':(partial(self.collect_commodity_news,name),30)
@@ -564,6 +583,59 @@ class LivePaper:
                 and commodity_sources.source_state(commodity.DB,'news_'+name).get('next_poll_epoch',0)<=time.time()
                 and commodity_news.refresh_source(commodity.DB,name)):
             self.queue_commodity_alerts()
+
+    def run_driftwatch_engine(self):
+        """Independent DriftWatch 2.0 worker: separate queue/state/recovery; never blocks SignalDesk."""
+        import subprocess, sys
+        if operation.snapshot(self.path)['intent']['mode'] != 'RUNNING':
+            return
+        state = get(self.path, 'driftwatch_engine', {})
+        now_t = time.time()
+        dw_root = ROOT / '2.0'
+        if not (dw_root / 'driftwatch' / 'volume_surge.py').exists():
+            put(self.path, 'driftwatch_engine', {**state, 'status': 'not_installed', 'checked_at': store.stamp()})
+            return
+        # Refresh official NSE Bhavcopy volume-surge scan every 30 min (cached offline re-run <3s; 0 SmartAPI quota)
+        last_scan = float(state.get('last_scan_epoch') or 0.0)
+        scan_error = None
+        if now_t - last_scan >= 1800.0:
+            t0 = time.perf_counter()
+            try:
+                res = subprocess.run(
+                    [sys.executable, 'app.py', 'volume-scan', '--top', '100'],
+                    cwd=dw_root,
+                    capture_output=True,
+                    text=True,
+                    timeout=180,
+                )
+                if res.returncode == 0:
+                    last_scan = now_t
+                else:
+                    scan_error = (res.stderr or res.stdout or 'volume-scan failed')[-200:]
+            except Exception as exc:
+                scan_error = f'{type(exc).__name__}: {exc}'
+            state['last_scan_seconds'] = round(time.perf_counter() - t0, 2)
+        # Always sync non-blocking SignalDesk <-> DriftWatch 2.0 correlations & pre-outcome learner ledger
+        corr_summary = None
+        try:
+            from . import signal_correlation as sc
+            corr = sc.sync_correlations(live_db=self.path)
+            corr_summary = {
+                'synced_at': corr['synced_at'],
+                'active_cohort_counts': corr['active_cohort_counts'],
+                'ledger_total_signals': corr['ledger_total_signals'],
+                'ledger_cohort_counts': corr['ledger_cohort_counts'],
+            }
+        except Exception as exc:
+            scan_error = scan_error or f'correlation:{type(exc).__name__}'
+        put(self.path, 'driftwatch_engine', {
+            'status': 'degraded' if scan_error else 'running',
+            'checked_at': store.stamp(),
+            'last_scan_epoch': last_scan,
+            'last_scan_seconds': state.get('last_scan_seconds'),
+            'last_error': scan_error,
+            'correlation': corr_summary,
+        })
 
     def collect_commodity_positions(self):
         if controls(self.path)['collectors']:

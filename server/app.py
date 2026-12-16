@@ -716,6 +716,14 @@ def driftwatch_volume_surge_trigger():
             )
             if res.returncode != 0:
                 _DW_SCAN_STATE['last_error'] = (res.stderr or res.stdout or 'Scan failed')[-300:]
+            else:
+                try:
+                    from . import signal_correlation as sc
+                    sc.sync_correlations()
+                    _API_CACHE.pop('correlated_5', None)
+                    _API_CACHE.pop('correlated_14', None)
+                except Exception:
+                    pass
         except Exception as exc:
             _DW_SCAN_STATE['last_error'] = f'{type(exc).__name__}: {exc}'
         finally:
@@ -724,6 +732,37 @@ def driftwatch_volume_surge_trigger():
 
     threading.Thread(target=_run, name='driftwatch-volume-scan', daemon=True).start()
     return {'started': True, 'running': True, 'message': 'DriftWatch 2.0 >600 Cr volume-surge scan started'}
+
+
+@app.get('/api/intelligence/correlated')
+def intelligence_correlated(request: Request, window: str = '5'):
+    """Independent SignalDesk (fundamental) + DriftWatch 2.0 (technical) correlation view & learner cohorts."""
+    win = '14' if str(window) == '14' else '5'
+    def _build():
+        from . import signal_correlation as sc
+        from .live_paper import get as lp_get
+        corr = sc.sync_correlations(window=win)
+        service = request.app.state.live_paper
+        dw_state = lp_get(service.path, 'driftwatch_engine', {}) if service else {}
+        workers = {k: t.is_alive() for k, t in service.worker_threads.items()} if service else {}
+        return {
+            **corr,
+            'engines': {
+                'signaldesk': {
+                    'independent': True,
+                    'status': 'running' if workers.get('collectors') and workers.get('fast') else 'degraded',
+                    'workers_alive': sum(1 for k, v in workers.items() if k != 'driftwatch_engine' and v),
+                },
+                'driftwatch': {
+                    'independent': True,
+                    'status': dw_state.get('status') or ('running' if workers.get('driftwatch_engine') else 'ready'),
+                    'worker_alive': bool(workers.get('driftwatch_engine')),
+                    'last_error': dw_state.get('last_error'),
+                },
+            },
+            'non_blocking_guarantee': 'Neither engine waits for or invalidates the other. Scores are signal-strength measurements, not profit probabilities.',
+        }
+    return _ttl_cache(f'correlated_{win}', 20.0, _build)
 
 
 def monitoring_service(request: Request):
