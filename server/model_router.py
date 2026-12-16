@@ -6,6 +6,7 @@ SQLite serializes reservations/leases across research processes.
 import json
 import math
 import os
+import re
 import sqlite3
 import time
 from datetime import datetime, timedelta, timezone
@@ -116,7 +117,13 @@ def validate_output(output, schema, evidence):
             # Classification inputs may contain already cited excerpts instead of full packs.
             if source:
                 pages = {p['page']:p['text'] for p in source['pages']}
-                if item['page'] not in pages or normalize_quote(item['quote']) not in normalize_quote(pages[item['page']]):
+                page_txt = pages.get(item['page'], '')
+                q_norm = normalize_quote(item['quote'])
+                matched = item['page'] in pages and (
+                    q_norm in normalize_quote(page_txt)
+                    or q_norm in normalize_quote(re.sub(r'-\s*\n\s*', '-', page_txt))
+                )
+                if not matched:
                     raise EvidenceFailure('Citation is not an exact span in the supplied source/page', 'citation_validation_failed')
             elif packs:
                 raise EvidenceFailure('Citation refers to an unsupplied source', 'citation_validation_failed')

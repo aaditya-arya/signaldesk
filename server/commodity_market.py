@@ -66,7 +66,7 @@ def position_quotes(path, positions, *, now=None):
                 except ValueError:
                     pass
             matches.append({'contract':contract,'last_price':price,'feed_time':published,'acquired_at':stamp,
-                 'quote_status':'recent_timestamp' if published and timedelta(0)<=utc(stamp)-utc(published)<=timedelta(minutes=3)
+                 'quote_status':'recent_timestamp' if published and timedelta(seconds=-15)<=utc(stamp)-utc(published)<=timedelta(minutes=3)
                  else 'stale_or_timestamp_unverified','source':'Angel One SmartAPI FULL quote'})
         if not matches:
             raise ValueError('Broker returned no exact MCX quote for active contracts')
@@ -128,7 +128,7 @@ def refresh_benchmark_quotes(path=commodity.DB, *, now=None):
                 'asset':c['asset'],'symbol':c['symbol'],'expiry':c['expiry'],'token':c['token'],
                 'exchange':'MCX','benchmark':c['benchmark'],'last_price':ltp,'prev_close':prev_close or None,
                 'change_pct':pct,'feed_time':feed_at,'acquired_at':stamp,
-                'freshness':'fresh' if feed_at and timedelta(0)<=utc(stamp)-utc(feed_at)<=timedelta(minutes=5) else 'delayed_or_unverified',
+                'freshness':'fresh' if feed_at and timedelta(seconds=-15)<=utc(stamp)-utc(feed_at)<=timedelta(minutes=5) else 'delayed_or_unverified',
                 'source':'Angel One SmartAPI FULL quote',
             }
         if not quotes:
@@ -162,7 +162,11 @@ def contract_at(master, asset, start):
             candidates.append((expiry,row))
     if not candidates:
         raise ValueError('No current MCX instrument-master match for the event window')
-    expiry=min(day for day,_ in candidates)
+    expiries=sorted({day for day,_ in candidates})
+    expiry=expiries[0]
+    # Promote next liquid contract when nearest contract is inside the 3-day rollover window
+    if (expiry-local_day).days<=3 and len(expiries)>=2:
+        expiry=expiries[1]
     nearest=[row for day,row in candidates if day==expiry]
     if len(nearest)!=1:
         raise ValueError('MCX nearest eligible expiry is ambiguous')

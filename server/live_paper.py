@@ -980,12 +980,20 @@ class LivePaper:
                 if ol.get('direction')=='undetermined':
                     continue
                 shift_key=f"outlook_shift:{ol.get('previous_direction')}->{ol.get('direction')}:{now.date().isoformat()}"
+                added_keys=set(ol.get('added_driver_keys') or [])
+                added_drivers=[d for d in (ol.get('drivers') or []) if d.get('event_key') in added_keys]
+                primary_driver=added_drivers[0] if added_drivers else None
+                facts_text=' '.join(ol.get('changes_since_previous') or ['Fundamental balance shifted based on retained official drivers.'])
+                if primary_driver and primary_driver.get('fact') and primary_driver['fact'] not in facts_text:
+                    facts_text=f"{facts_text} {primary_driver['title']}: {primary_driver['fact']}"
+                why_text=(primary_driver.get('mechanism') if primary_driver and primary_driver.get('mechanism')
+                          else 'Combined balance of supporting and opposing fundamental drivers changed direction.')
                 shift_item={
                     'asset':asset,'key':shift_key,'as_of':ol.get('captured_at') or now.isoformat(),
                     'time_label':'Outlook updated (local synthesis)',
                     'title':f"Fundamental outlook shifted to {ol['direction'].replace('_',' ')}",
-                    'facts':' '.join(ol.get('changes_since_previous') or ['Fundamental balance shifted based on retained official drivers.']),
-                    'why':'Combined balance of supporting and opposing fundamental drivers changed direction.',
+                    'facts':facts_text,
+                    'why':why_text,
                     'gaps':' ; '.join((ol.get('unknowns') or [])[:2]) or 'Conditional fundamental synthesis; price reaction unvalidated.',
                     'direction':ol['direction'],'alert_category':'evolving_fundamental','importance':'developing',
                     'urgency':'developing','benchmark':ol.get('benchmark'),

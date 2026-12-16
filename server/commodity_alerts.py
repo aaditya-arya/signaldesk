@@ -159,8 +159,10 @@ def inventory_decisions(gas, oil):
         why = ('Commercial crude and both refined product inventories moved in a consistent direction.'
                if confirm else 'Refined product inventories moved against the headline crude signal.' if disagree
                else 'Crude stocks reflect the balance of US production, trade timing and refinery runs.')
+        gas_m = abs((balance.get('gasoline') or {}).get('change') or 0) / 1000
+        dist_m = abs((balance.get('distillates') or {}).get('change') or 0) / 1000
         is_breaking = bool((expectation and abs(delta) >= 4 and not disagree) or (confirm and abs(delta) >= 3))
-        is_evolving = bool(not is_breaking and abs(delta) >= 3.5)
+        is_evolving = bool(not is_breaking and (abs(delta) >= 2.5 or abs(actual) >= 1.5 or gas_m >= 2.0 or dist_m >= 2.0))
         review = decision(
             'crude_oil', 'inventory:' + oil['week_ending'], oil['scheduled_at'], 'EIA weekly petroleum balance', facts, why,
             'Gasoline, distillate, Cushing inventories, refinery runs, OPEC+ and geopolitics can alter net impact. Seasonal median is not market consensus.',

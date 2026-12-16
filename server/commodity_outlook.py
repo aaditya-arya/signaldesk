@@ -209,6 +209,12 @@ def build(items, context, *, now):
         material = [item for item in drivers if not item['context_only'] and item['family'] not in ('fomc_decision', 'upcoming_catalyst')]
         supporting = [{'event_key': d['event_key'], 'title': d['title'], 'fact': d['fact'], 'fresh': d['fresh'], 'source': (d['sources'] or [None])[0]}
                       for d in drivers if d['direction'] == 'potentially_positive']
+        seen_supp = {s['fact'] for s in supporting}
+        for d in drivers:
+            for note in d.get('supporting_notes') or []:
+                if note and note not in seen_supp and len(supporting) < 6:
+                    seen_supp.add(note)
+                    supporting.append({'event_key': d['event_key'], 'title': d['title'], 'fact': note, 'fresh': d['fresh'], 'source': (d['sources'] or [None])[0]})
         opposing = [{'event_key': d['event_key'], 'title': d['title'], 'fact': d['fact'], 'fresh': d['fresh'], 'source': (d['sources'] or [None])[0]}
                     for d in drivers if d['direction'] == 'potentially_negative']
         seen_opp = {o['fact'] for o in opposing}
@@ -316,9 +322,16 @@ def refresh(path=commodity.DB, *, now=None):
             dir_changed = bool(previous and previous.get('direction') != result['direction'])
             changes = []
             if dir_changed:
-                changes.append(f"Outlook shifted from {previous.get('direction')} to {result['direction']}.")
+                prev_lbl = str(previous.get('direction') or 'undetermined').replace('_', ' ')
+                cur_lbl = str(result['direction']).replace('_', ' ')
+                changes.append(f"Outlook shifted from {prev_lbl} to {cur_lbl}.")
             if added:
-                changes.append(f"Added {len(added)} new driver(s): {', '.join(added[:3])}.")
+                added_drivers = [d for d in result['drivers'] if d['event_key'] in added]
+                if added_drivers:
+                    for ad in added_drivers[:2]:
+                        changes.append(f"{ad['title']}: {ad['fact']}")
+                else:
+                    changes.append(f"Added {len(added)} new driver(s).")
             if retired:
                 changes.append(f"Retired {len(retired)} older driver(s).")
             material_change = bool(dir_changed or any(
