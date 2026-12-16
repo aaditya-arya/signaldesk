@@ -6,6 +6,7 @@ import { CoreSummary, LearningView, MemoryView, OperatingStatus, useSnapshot } f
 import { MonitoringLink, MonitoringView } from './Monitoring'
 import { LiveCommandCenter, TiltCard } from './LiveCommandCenter'
 import { CommoditiesView } from './CommoditiesView'
+import { DriftWatchView } from './DriftWatchView'
 
 const OperatingContext = createContext(null)
 
@@ -302,6 +303,7 @@ export function MarketWorkspace({ route, runtime = null, refreshTick = 0 }) {
           />
         )}
         {route === 'news' && <CleanNewsFeed key={newsFilter} initial={newsFilter} onOpen={setSelected} />}
+        {route === 'driftwatch' && <DriftWatchView refreshTick={refreshTick} />}
         {route === 'commodities' && <CommoditiesView refreshTick={refreshTick} />}
         {route === 'companies' && <Companies onOpen={setSelected} />}
         {route === 'intelligence' && data && <Intelligence data={data} onOpen={setSelected} />}

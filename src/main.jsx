@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  Activity, ArrowUpRight, BookOpen, Building2, ChevronDown, Flame, FlaskConical,
+  Activity, ArrowUpRight, BarChart3, BookOpen, Building2, ChevronDown, Flame, FlaskConical,
   ListFilter, Radio, RefreshCw, Sparkles,
 } from 'lucide-react'
 import { EventContext, EventDetail, EventFeed, Metrics, PaperTrace } from './Dashboard'
@@ -23,12 +23,13 @@ import './studio3d.css'
 const PRIMARY = [
   { route: 'live', label: 'Live', icon: Radio },
   { route: 'news', label: 'News', icon: ListFilter },
+  { route: 'driftwatch', label: 'DriftWatch 2.0', icon: BarChart3 },
   { route: 'commodities', label: 'Commodities', icon: Flame },
   { route: 'monitoring', label: 'Monitoring', icon: Activity },
-  { route: 'memory', label: 'Memory', icon: BookOpen },
 ]
 
 const SECONDARY = [
+  { route: 'memory', label: 'Historical Memory & Learning', icon: BookOpen },
   { route: 'companies', label: 'Companies', icon: Building2 },
   { route: 'engine', label: 'Engine & Controls', icon: Sparkles },
   { route: 'research', label: 'Historical Research', icon: FlaskConical },
@@ -41,7 +42,7 @@ const ALL_ROUTES = new Set([
   'intelligence', 'learning', 'imported', 'outcomes', 'simulator',
 ])
 
-const WORKSPACE_ROUTES = new Set(['live', 'news', 'commodities', 'monitoring', 'memory', 'learning', 'intelligence', 'companies'])
+const WORKSPACE_ROUTES = new Set(['live', 'news', 'driftwatch', 'commodities', 'monitoring', 'memory', 'learning', 'intelligence', 'companies'])
 const LEGACY_WORKSPACE_ROUTES = new Set(['imported', 'outcomes', 'simulator'])
 
 function getRoute() {

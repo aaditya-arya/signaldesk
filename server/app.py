@@ -664,6 +664,68 @@ def commodity_status():
     return _ttl_cache('commodities', 30.0, _build)
 
 
+_DW_SCAN_STATE = {'running': False, 'last_started': 0.0, 'last_error': None}
+_DW_SCAN_LOCK = threading.Lock()
+
+
+@app.get('/api/driftwatch/volume-surge')
+def driftwatch_volume_surge():
+    """Read-only bridge to DriftWatch 2.0's hard-wired >600 Cr 5d/14d abnormal volume-surge scanner."""
+    dw_root = ROOT / '2.0'
+    latest = dw_root / 'runtime' / 'volume-surge' / 'latest.json'
+    u_sum = dw_root / 'runtime' / 'universe-summary.json'
+    eng = dw_root / 'runtime' / 'engine' / 'latest.json'
+    data = json.loads(latest.read_text(encoding='utf-8')) if latest.exists() else None
+    universe_summary = json.loads(u_sum.read_text(encoding='utf-8')) if u_sum.exists() else None
+    engine_status = json.loads(eng.read_text(encoding='utf-8')) if eng.exists() else None
+    return {
+        'available': dw_root.exists(),
+        'scanning': _DW_SCAN_STATE['running'],
+        'last_error': _DW_SCAN_STATE['last_error'],
+        'paper_research_only': True,
+        'universe_summary': universe_summary,
+        'engine_status': engine_status,
+        'scan': data,
+    }
+
+
+@app.post('/api/driftwatch/volume-surge/scan')
+def driftwatch_volume_surge_trigger():
+    """Trigger a bounded, read-only NSE Bhavcopy volume-surge scan inside 2.0/ without touching broker orders."""
+    dw_root = ROOT / '2.0'
+    if not (dw_root / 'driftwatch' / 'volume_surge.py').exists():
+        raise HTTPException(status_code=404, detail='DriftWatch 2.0 volume_surge module not found')
+    with _DW_SCAN_LOCK:
+        if _DW_SCAN_STATE['running']:
+            return {'started': False, 'running': True, 'message': 'DriftWatch 2.0 volume scan already in progress'}
+        if _time.monotonic() - _DW_SCAN_STATE['last_started'] < 30.0:
+            return {'started': False, 'running': False, 'message': 'Recent scan completed less than 30s ago'}
+        _DW_SCAN_STATE['running'] = True
+        _DW_SCAN_STATE['last_started'] = _time.monotonic()
+        _DW_SCAN_STATE['last_error'] = None
+
+    def _run():
+        import subprocess, sys
+        try:
+            res = subprocess.run(
+                [sys.executable, 'app.py', 'volume-scan', '--top', '100'],
+                cwd=dw_root,
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+            if res.returncode != 0:
+                _DW_SCAN_STATE['last_error'] = (res.stderr or res.stdout or 'Scan failed')[-300:]
+        except Exception as exc:
+            _DW_SCAN_STATE['last_error'] = f'{type(exc).__name__}: {exc}'
+        finally:
+            with _DW_SCAN_LOCK:
+                _DW_SCAN_STATE['running'] = False
+
+    threading.Thread(target=_run, name='driftwatch-volume-scan', daemon=True).start()
+    return {'started': True, 'running': True, 'message': 'DriftWatch 2.0 >600 Cr volume-surge scan started'}
+
+
 def monitoring_service(request: Request):
     service = request.app.state.live_paper
     if service is None:

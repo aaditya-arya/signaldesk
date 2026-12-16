@@ -22,3 +22,7 @@ research/acceptance/recovered-originals/
 research/results/live-learning/distilled-classifier-dataset.jsonl
 research/results/prospective/*.json
 !research/results/prospective/current.json
+2.0/logs/
+2.0/YES/
+2.0/NO/
+2.0/reports/
