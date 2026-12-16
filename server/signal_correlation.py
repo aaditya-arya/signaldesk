@@ -525,6 +525,8 @@ def sync_commodity_correlations(
             "fundamental_direction": f_dir,
             "technical_direction": t_dir,
             "technical_strength": round(t_str, 3),
+            "signal_stage": td.get("stage") or ("confirmed_closed_candle" if t_active else "none"),
+            "closed_bars_only": bool(td.get("closed_bars_only", True)),
             "relationship": rel,
             "cohort": cohort,
             "conflict_warning": rel == "conflict",
@@ -534,7 +536,9 @@ def sync_commodity_correlations(
         items[asset] = record
 
         if cohort != "none":
-            lid = store.fingerprint(["comm_corr", asset, day_bucket, f_dir, t_dir, cohort])[:24]
+            # Use 2h bucket for intraday technical/combined signals so distinct evening setups are all preserved in the outcome ledger
+            bucket = f"{day_bucket}-b{datetime.now(timezone.utc).hour // 2}" if t_active else day_bucket
+            lid = store.fingerprint(["comm_corr", asset, bucket, f_dir, t_dir, cohort])[:24]
             with store.connect(corr_db) as db:
                 db.execute(
                     "INSERT OR IGNORE INTO commodity_signal_ledger VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -552,3 +556,70 @@ def sync_commodity_correlations(
         "ledger_total": total,
         "ledger_by_cohort": by_cohort,
     }
+
+
+def record_provisional_commodity_signal(
+    ew: dict,
+    *,
+    corr_db: Path = CORR_DB,
+    comm_db: Path | None = None,
+) -> dict:
+    """Freeze a Stage 1 provisional commodity early warning into commodity_signal_ledger BEFORE outcomes occur.
+
+    Ensures unsuccessful provisional crossings are recorded and evaluated identically to confirmed signals.
+    """
+    from . import commodity, commodity_outlook
+    initialize(corr_db)
+    with store.connect(corr_db) as db:
+        db.executescript("""
+            CREATE TABLE IF NOT EXISTS commodity_signal_ledger(
+                id TEXT PRIMARY KEY,
+                recorded_at TEXT NOT NULL,
+                asset TEXT NOT NULL,
+                contract_symbol TEXT,
+                entry_price REAL,
+                fundamental_direction TEXT,
+                technical_direction TEXT,
+                technical_strength REAL,
+                relationship TEXT NOT NULL,
+                cohort TEXT NOT NULL,
+                outcome_status TEXT NOT NULL DEFAULT 'pending_outcome',
+                payload TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS csl_asset ON commodity_signal_ledger(asset, recorded_at DESC);
+        """)
+    asset = ew["asset"]
+    sym = ew.get("symbol")
+    direction = ew.get("direction") or "provisional"
+    entry_price = ew.get("live_ltp")
+    cdb = comm_db or commodity.DB
+    f_dir = "undetermined"
+    try:
+        if cdb.exists():
+            ol = (commodity_outlook.history(cdb, limit=1).get(asset) or [None])[0] or {}
+            f_dir = ol.get("direction") or "undetermined"
+    except Exception:
+        pass
+    now_dt = datetime.now(timezone.utc)
+    now_iso = ew.get("detected_at") or now_dt.isoformat()
+    bucket_2h = f"{now_dt.date().isoformat()}-b{now_dt.hour // 2}"
+    lid = store.fingerprint(["comm_provisional", asset, sym or "", direction, str(ew.get("crossed_level")), bucket_2h])[:24]
+    rec = {
+        **ew,
+        "asset": asset,
+        "contract_symbol": sym,
+        "entry_price": entry_price,
+        "fundamental_direction": f_dir,
+        "technical_direction": direction,
+        "signal_stage": "early_warning_provisional",
+        "confirmed": False,
+        "candle_closed": False,
+        "cohort": "provisional_early_warning",
+    }
+    with store.connect(corr_db) as db:
+        cur = db.execute(
+            "INSERT OR IGNORE INTO commodity_signal_ledger VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            (lid, now_iso, asset, sym, entry_price, f_dir, direction, 0.35, "provisional_early_warning",
+             "provisional_early_warning", "pending_outcome", store.encode(rec)),
+        )
+    return {"id": lid, "inserted": bool(cur.rowcount), "fundamental_direction": f_dir, "bucket_2h": bucket_2h}

@@ -344,14 +344,14 @@ def observe_ledger_outcomes(comm_db=commodity.DB, *, corr_db=None, now=None, for
                 if ('fundamental',r['id']) not in done:
                     pending.append(('fundamental',r['id'],r['asset'],r['captured_at'],r['direction'],r['mcx_symbol']))
 
-    # 2. Independent technical / combined commodity signal ledger (signal-correlation.sqlite3)
+    # 2. Independent technical / combined / provisional commodity signal ledger (signal-correlation.sqlite3)
     cdb=corr_db or (comm_db.parent/'signal-correlation.sqlite3')
     if cdb.exists():
         with store.connect(cdb,readonly=True) as db:
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='commodity_signal_ledger'").fetchone():
-                for r in db.execute("SELECT id,asset,recorded_at,fundamental_direction,technical_direction,contract_symbol,cohort FROM commodity_signal_ledger WHERE outcome_status='pending_outcome' ORDER BY recorded_at DESC LIMIT 12"):
+                for r in db.execute("SELECT id,asset,recorded_at,fundamental_direction,technical_direction,contract_symbol,cohort FROM commodity_signal_ledger WHERE outcome_status='pending_outcome' ORDER BY recorded_at DESC LIMIT 24"):
                     if ('signal_corr',r['id']) not in done:
-                        d=r['technical_direction'] if r['cohort']=='technical_only' else r['fundamental_direction']
+                        d=r['technical_direction'] if r['cohort'] in ('technical_only','provisional_early_warning') else r['fundamental_direction']
                         pending.append(('signal_corr',r['id'],r['asset'],r['recorded_at'],d,r['contract_symbol']))
 
     # Only evaluate items >= 35 minutes old and <= 7 days old
@@ -404,6 +404,7 @@ def observe_ledger_outcomes(comm_db=commodity.DB, *, corr_db=None, now=None, for
                 if not pre or not post:
                     status='market_closed_no_bars'
                     r30=r120=mfe=mae=None
+                    dir_sign=0
                 else:
                     entry_cl=pre[-1][3]
                     b30=[b for b in post if (b[0]-ev_dt).total_seconds()<=35*60]
@@ -413,15 +414,27 @@ def observe_ledger_outcomes(comm_db=commodity.DB, *, corr_db=None, now=None, for
                     win=b120 if b120 else b30
                     up_max=max((b[1]/entry_cl-1)*100 for b in win)
                     dn_max=max((entry_cl-b[2])/entry_cl*100 for b in win)
-                    if direction in ('potentially_positive','bullish_drift','breakout_up'):
+                    bull_dirs=('potentially_positive','bullish_drift','breakout_up','provisional_breakout_up')
+                    bear_dirs=('potentially_negative','bearish_drift','breakout_down','provisional_breakdown_down')
+                    if direction in bull_dirs:
                         mfe,mae=round(max(0.0,up_max),4),round(max(0.0,dn_max),4)
-                    elif direction in ('potentially_negative','bearish_drift','breakout_down'):
+                        dir_sign=1
+                    elif direction in bear_dirs:
                         mfe,mae=round(max(0.0,dn_max),4),round(max(0.0,up_max),4)
+                        dir_sign=-1
                     else:
                         mfe,mae=round(max(up_max,dn_max),4),round(min(up_max,dn_max),4)
+                        dir_sign=0
                     status='observed_120m' if r120 is not None else 'observed_30m'
+                cost_pct={'natural_gas':0.08,'crude_oil':0.05,'gold':0.04,'silver':0.05}.get(asset,0.06)
+                s30=round(r30*dir_sign,4) if (r30 is not None and dir_sign) else None
+                s120=round(r120*dir_sign,4) if (r120 is not None and dir_sign) else None
+                net30=round(s30-cost_pct,4) if s30 is not None else None
+                net120=round(s120-cost_pct,4) if s120 is not None else None
                 rec={'contract':contract,'direction':direction,'entry_at':ts_str,'status':status,
-                     'return_30m_pct':r30,'return_120m_pct':r120,'mfe_120m_pct':mfe,'mae_120m_pct':mae,
+                     'return_30m_pct':r30,'return_120m_pct':r120,'signed_return_30m_pct':s30,'signed_return_120m_pct':s120,
+                     'estimated_roundtrip_cost_pct':cost_pct,'net_return_30m_after_cost_pct':net30,'net_return_120m_after_cost_pct':net120,
+                     'mfe_120m_pct':mfe,'mae_120m_pct':mae,
                      'rollover_proximity':bool(rollover_prox),'days_to_expiry':days_to_exp,
                      'overlapping_events':overlaps,'market_reaction_probability':None,'experimental':True}
                 with store.connect(comm_db) as db:

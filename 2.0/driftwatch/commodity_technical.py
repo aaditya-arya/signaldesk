@@ -27,7 +27,7 @@ REPO_ROOT = DW_ROOT.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 if str(DW_ROOT) not in sys.path:
-    sys.path.insert(0, str(DW_ROOT))
+    sys.path.append(str(DW_ROOT))
 
 IST = ZoneInfo('Asia/Kolkata')
 OUT_DIR = DW_ROOT / 'runtime' / 'commodities-tech'
@@ -45,6 +45,114 @@ TIMEFRAMES = {
     '1h': ('ONE_HOUR', 30),         # 30 days lookback
     '1d': ('ONE_DAY', 180),         # 180 days lookback
 }
+
+TF_MINUTES = {'5m': 5, '15m': 15, '1h': 60}
+
+# Conservative estimated MCX round-trip transaction costs (% of notional):
+# CTT (0.01% sell-side non-agri) + exchange/SEBI/stamp/brokerage + 1-2 tick slippage
+MCX_ROUNDTRIP_COST_PCT = {
+    'natural_gas': 0.08,
+    'crude_oil': 0.05,
+    'gold': 0.04,
+    'silver': 0.05,
+}
+
+
+def split_closed_and_forming(bars: list[dict], tf_label: str, now: datetime | None = None) -> tuple[list[dict], dict | None]:
+    """Strictly separate fully CLOSED candles from any currently FORMING candle (zero incomplete-bar leakage!)."""
+    if not bars:
+        return [], None
+    now_utc = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    now_ist = now_utc.astimezone(IST)
+    closed = []
+    forming = None
+    for b in bars:
+        dt = b['dt']
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=IST)
+        if tf_label == '1d':
+            # Daily MCX bar closes at 23:55 IST (or 23:30 IST in US DST); today's bar is NEVER closed mid-session!
+            b_day = dt.astimezone(IST).date()
+            if b_day < now_ist.date():
+                closed.append(b)
+            elif b_day == now_ist.date():
+                if (now_ist.hour, now_ist.minute) >= (23, 55):
+                    closed.append(b)
+                else:
+                    forming = b
+        else:
+            dur = timedelta(minutes=TF_MINUTES.get(tf_label, 5))
+            bar_end_utc = dt.astimezone(timezone.utc) + dur
+            if bar_end_utc <= now_utc:
+                closed.append(b)
+            else:
+                forming = b
+    return closed, forming
+
+
+def detect_provisional_early_warning(asset: str, contract: dict, tf_results: dict[str, dict], *,
+                                     live_ltp: float | None, feed_time: str | None = None,
+                                     forming_5m: dict | None = None) -> dict | None:
+    """Stage 1 Early Warning: detect live-price level crossing on a FORMING candle BEFORE 5m/15m close.
+
+    Strictly labeled provisional/unconfirmed — never claims a completed-candle breakout.
+    Uses ONLY strictly closed S/R levels from closed prior candles.
+    """
+    if not live_ltp or not math.isfinite(live_ltp) or live_ltp <= 0 or contract.get('rollover_window'):
+        return None
+    tf15 = tf_results.get('15m') or {}
+    tf1h = tf_results.get('1h') or {}
+    tf5 = tf_results.get('5m') or {}
+    if tf15.get('status') != 'ok' and tf5.get('status') != 'ok':
+        return None
+
+    atr = float(tf15.get('atr_14') or tf5.get('atr_14') or (live_ltp * 0.002))
+    tick = float(contract.get('tick_size') or 0.1)
+    buf = max(0.15 * atr, tick)
+    last_closed_5m = float(tf5.get('last_close') or tf15.get('last_close') or live_ltp)
+
+    # Check closed 15m and 1h S/R zones first (higher structural significance), then >=2-touch 5m zones
+    candidates = []
+    for label, tf in (('15m', tf15), ('1h', tf1h), ('5m', tf5)):
+        if tf.get('status') != 'ok':
+            continue
+        sr = tf.get('support_resistance') or {}
+        res = sr.get('nearest_resistance')
+        sup = sr.get('nearest_support')
+        if res and (label in ('15m', '1h') or res.get('touches', 0) >= 2):
+            lvl = float(res['level'])
+            # Fresh crossing: live LTP is cleanly above closed resistance while last closed 5m was at/below it
+            if live_ltp >= lvl + buf and last_closed_5m <= lvl + 0.25 * atr:
+                candidates.append(('provisional_breakout_up', label, lvl, res.get('touches', 1)))
+        if sup and (label in ('15m', '1h') or sup.get('touches', 0) >= 2):
+            lvl = float(sup['level'])
+            if live_ltp <= lvl - buf and last_closed_5m >= lvl - 0.25 * atr:
+                candidates.append(('provisional_breakdown_down', label, lvl, sup.get('touches', 1)))
+
+    if not candidates:
+        return None
+    direction, tf_src, level, touches = candidates[0]
+    forming_vol = float(forming_5m['volume']) if forming_5m else None
+    return {
+        'asset': asset,
+        'symbol': contract['symbol'],
+        'expiry': contract['expiry'],
+        'stage': 'early_warning_provisional',
+        'confirmed': False,
+        'candle_closed': False,
+        'direction': direction,
+        'level_source_tf': tf_src,
+        'crossed_level': round(level, 2),
+        'level_touches': touches,
+        'live_ltp': round(live_ltp, 2),
+        'last_closed_5m': round(last_closed_5m, 2),
+        'distance_beyond_atr': round(abs(live_ltp - level) / max(atr, 1e-9), 2),
+        'forming_5m_volume': forming_vol,
+        'feed_time': feed_time,
+        'detected_at': datetime.now(timezone.utc).isoformat(),
+        'market_direction_probability': None,
+        'note': f"Provisional early warning: live price ₹{live_ltp:,.2f} crossed closed {tf_src} {'resistance' if 'up' in direction else 'support'} ₹{level:,.2f} (candle still forming; awaiting close confirmation).",
+    }
 
 
 def _atomic_write_json(path: Path, payload: dict) -> None:
@@ -407,6 +515,24 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
                 bear_pts += 0.22
                 signals.append(f"{label} DriftWatch v4 DOWN drift ({v4['move_pct']:+.2f}%, R²={v4['r_squared']})")
 
+    # Fast closed-5m confirmation against closed 15m S/R: avoids waiting 10-15m for 15m close when
+    # a strong volume-confirmed 5m candle already closed cleanly through the closed 15m level!
+    if tf5.get('status') == 'ok' and tf15.get('status') == 'ok' and not contract.get('rollover_window'):
+        c5 = float(tf5.get('last_close') or 0)
+        rv5 = float(tf5.get('rvol_last') or 0)
+        atr15 = float(tf15.get('atr_14') or 0)
+        sr15 = tf15.get('support_resistance') or {}
+        res15 = sr15.get('nearest_resistance')
+        sup15 = sr15.get('nearest_support')
+        if res15 and c5 > float(res15['level']) + 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakout' in s for s in signals):
+            bull_pts += 0.42
+            strength += 0.56
+            signals.append(f"5m closed breakout above closed 15m resistance {res15['level']} (5m rvol={rv5:.2f}x)")
+        elif sup15 and c5 < float(sup15['level']) - 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakdown' in s for s in signals):
+            bear_pts += 0.42
+            strength += 0.56
+            signals.append(f"5m closed breakdown below closed 15m support {sup15['level']} (5m rvol={rv5:.2f}x)")
+
     strength = round(min(1.0, strength), 3)
     if bull_pts >= 0.30 and bull_pts > bear_pts * 1.4:
         direction = 'breakout_up' if any('breakout above' in s for s in signals) else 'bullish_drift'
@@ -475,8 +601,15 @@ def resample_bars(bars: list[dict], minutes: int = 15) -> list[dict]:
 
 
 def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1d'),
-                         spacing_seconds: float = 1.2, save_bars: bool = True) -> dict:
-    """Fetch contract-aware live MCX candles via shared SmartAPI master/session and analyze all 4 commodities."""
+                         spacing_seconds: float = 0.85, save_bars: bool = True,
+                         fast_5m_only: bool = False) -> dict:
+    """Fetch contract-aware live MCX candles via shared SmartAPI master/session and analyze all 4 commodities.
+
+    Strict closed-candle integrity:
+      - Incomplete forming candles on 5m, 15m, 1h, and 1d are ALWAYS stripped before confirmed S/R & breakout checks.
+      - Live SmartAPI FULL quotes + forming 5m bars drive Stage 1 provisional early warnings separately.
+      - fast_5m_only=True fetches ONLY 5m bars (4 calls, ~4-5s total) and reuses cached closed 1h/1d bars!
+    """
     from server.smartapi import SmartAPI, load_env, load_master
     t0 = time.perf_counter()
     load_env(REPO_ROOT / '.env')
@@ -485,7 +618,7 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
     contracts = select_active_contracts(master, now)
     client = SmartAPI()
 
-    # Fetch 1 batch FULL quote for Open Interest & live LTP across all 4 contracts
+    # Fetch 1 batch FULL quote for Open Interest, feed_time, & live LTP across all 4 contracts
     oi_by_token = {}
     try:
         tokens = [c['token'] for c in contracts.values()]
@@ -505,16 +638,19 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
             for row in q.get('fetched', []):
                 tok = str(row.get('symbolToken') or '')
                 oi_val = row.get('opnInterest')
-                if tok and oi_val is not None and math.isfinite(float(oi_val)) and float(oi_val) > 0:
-                    cur_oi = float(oi_val)
+                ltp_val = float(row.get('ltp') or 0) or None
+                feed_t = row.get('exchFeedTime')
+                if tok:
+                    cur_oi = float(oi_val) if (oi_val is not None and math.isfinite(float(oi_val)) and float(oi_val) > 0) else None
                     old_oi = prev_oi.get(tok)
                     oi_by_token[tok] = {
-                        'available': True,
+                        'available': cur_oi is not None,
                         'token': tok,
                         'value': cur_oi,
                         'previous': old_oi,
-                        'delta_pct': round((cur_oi - old_oi) / old_oi * 100.0, 2) if old_oi else None,
-                        'ltp': float(row.get('ltp') or 0) or None,
+                        'delta_pct': round((cur_oi - old_oi) / old_oi * 100.0, 2) if (cur_oi and old_oi) else None,
+                        'ltp': ltp_val,
+                        'feed_time': feed_t,
                     }
     except Exception:
         pass
@@ -529,7 +665,7 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
                 return client.candles('MCX', token, interval, start, end)
             except Exception as exc:
                 if 'access rate' in str(exc).lower() and attempt < 2:
-                    time.sleep(3.5 * (attempt + 1))
+                    time.sleep(2.5 * (attempt + 1))
                     continue
                 raise
 
@@ -537,49 +673,87 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
     errors = {}
     for asset, contract in contracts.items():
         tf_results = {}
-        bars_by_tf = {}
-        # Fetch higher timeframes first so lower timeframes receive causal multi-timeframe context
+        closed_by_tf = {}
+        forming_5m = None
         ordered_tfs = [t for t in ('1d', '1h', '5m', '15m') if t in timeframes]
         htf_parent = {'1h': '1d', '15m': '1h', '5m': '1h'}
         for tf_label in ordered_tfs:
-            htf_bars = bars_by_tf.get(htf_parent.get(tf_label, ''))
-            # Derive 15m deterministically from 5m when 5m succeeded (saves 25% of SmartAPI historical calls!)
-            if tf_label == '15m' and bars_by_tf.get('5m') and len(bars_by_tf['5m']) >= 60:
-                bars = resample_bars(bars_by_tf['5m'], minutes=15)
-                bars_by_tf['15m'] = bars
-                tf_results[tf_label] = analyze_timeframe(
-                    bars,
+            htf_bars = closed_by_tf.get(htf_parent.get(tf_label, ''))
+            cache_file = bars_dir / f"{asset}_{contract['symbol']}_{tf_label}.json"
+
+            # Fast 5m cycle reuses cached closed 1d/1h bars (saves 8 SmartAPI calls & ~30-60s!)
+            if fast_5m_only and tf_label in ('1d', '1h') and cache_file.exists():
+                try:
+                    cached_raw = json.loads(cache_file.read_text(encoding='utf-8')).get('bars') or []
+                    bars_closed, _ = split_closed_and_forming(parse_bars(cached_raw), tf_label, now)
+                    closed_by_tf[tf_label] = bars_closed
+                    res = analyze_timeframe(bars_closed, contract_token=contract['token'],
+                                            rollover_window=contract['rollover_window'],
+                                            tf_label=tf_label, higher_tf_bars=htf_bars)
+                    res['closed_bars_only'] = True
+                    tf_results[tf_label] = res
+                    continue
+                except Exception:
+                    pass
+
+            # Derive strictly CLOSED 15m bars deterministically from closed 5m bars (0 extra SmartAPI calls!)
+            if tf_label == '15m' and closed_by_tf.get('5m') and len(closed_by_tf['5m']) >= 60:
+                bars_15_all = resample_bars(closed_by_tf['5m'], minutes=15)
+                bars_15_closed, _ = split_closed_and_forming(bars_15_all, '15m', now)
+                closed_by_tf['15m'] = bars_15_closed
+                res = analyze_timeframe(
+                    bars_15_closed,
                     contract_token=contract['token'],
                     rollover_window=contract['rollover_window'],
                     tf_label=tf_label,
                     higher_tf_bars=htf_bars,
                 )
+                res['closed_bars_only'] = True
+                tf_results[tf_label] = res
                 continue
+
             interval, lookback_days = TIMEFRAMES[tf_label]
             end = now
             start = now - timedelta(days=lookback_days)
             try:
                 raw = _fetch_with_backoff(contract['token'], interval, start, end)
-                bars = parse_bars(raw)
-                bars_by_tf[tf_label] = bars
-                if save_bars and bars:
+                parsed = parse_bars(raw)
+                bars_closed, forming_bar = split_closed_and_forming(parsed, tf_label, now)
+                if tf_label == '5m':
+                    forming_5m = forming_bar
+                closed_by_tf[tf_label] = bars_closed
+                if save_bars and parsed:
                     _atomic_write_json(
-                        bars_dir / f"{asset}_{contract['symbol']}_{tf_label}.json",
+                        cache_file,
                         {'asset': asset, 'symbol': contract['symbol'], 'token': contract['token'],
                          'expiry': contract['expiry'], 'timeframe': tf_label,
-                         'bars': [[b['time'], b['open'], b['high'], b['low'], b['close'], b['volume']] for b in bars]},
+                         'bars': [[b['time'], b['open'], b['high'], b['low'], b['close'], b['volume']] for b in parsed]},
                     )
-                tf_results[tf_label] = analyze_timeframe(
-                    bars,
+                res = analyze_timeframe(
+                    bars_closed,
                     contract_token=contract['token'],
                     rollover_window=contract['rollover_window'],
                     tf_label=tf_label,
                     higher_tf_bars=htf_bars,
                 )
+                res['closed_bars_only'] = True
+                res['forming_bar_stripped'] = forming_bar is not None
+                tf_results[tf_label] = res
             except Exception as exc:
                 tf_results[tf_label] = {'timeframe': tf_label, 'status': 'error', 'error': str(exc)[:160]}
                 errors[f'{asset}:{tf_label}'] = str(exc)[:160]
             time.sleep(spacing_seconds)
+
+        oi_info = oi_by_token.get(contract['token'])
+        synth = synthesize_commodity_technical(asset, contract, tf_results, oi_info=oi_info)
+        synth['closed_bars_only'] = True
+        synth['stage'] = 'confirmed_closed_candle' if synth['alert_worthy'] else 'none'
+        synth['early_warning'] = detect_provisional_early_warning(
+            asset, contract, tf_results,
+            live_ltp=(oi_info or {}).get('ltp'),
+            feed_time=(oi_info or {}).get('feed_time'),
+            forming_5m=forming_5m,
+        )
         # Persist immutable contextual pattern observations (never retroactively editing prior bars)
         try:
             from driftwatch import pattern_outcomes as po
@@ -593,13 +767,13 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
                     )
         except Exception:
             pass
-        results[asset] = synthesize_commodity_technical(
-            asset, contract, tf_results, oi_info=oi_by_token.get(contract['token'])
-        )
+        results[asset] = synth
 
     payload = {
         'as_of': datetime.now(timezone.utc).isoformat(),
         'elapsed_seconds': round(time.perf_counter() - t0, 2),
+        'scan_mode': 'fast_5m_closed_only' if fast_5m_only else 'full_4tf_closed_only',
+        'closed_bars_guarantee': True,
         'engine': 'driftwatch_2.0_commodity_technical',
         'independent_of_fundamentals': True,
         'paper_research_only': True,
@@ -608,6 +782,41 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
     }
     _atomic_write_json(OUT_DIR / 'latest.json', payload)
     return payload
+
+
+def fast_quote_early_warning_pass() -> dict:
+    """Ultra-fast (<1s, 1 single SmartAPI batch call) Stage 1 provisional check against cached closed S/R."""
+    from server.smartapi import SmartAPI, load_env
+    latest_file = OUT_DIR / 'latest.json'
+    if not latest_file.exists():
+        return {'status': 'no_cached_levels', 'warnings': []}
+    cached = json.loads(latest_file.read_text(encoding='utf-8'))
+    assets = cached.get('assets') or {}
+    tok_map = {}
+    for asset, entry in assets.items():
+        c = entry.get('contract') or {}
+        if c.get('token'):
+            tok_map[str(c['token'])] = (asset, entry)
+    if not tok_map:
+        return {'status': 'no_contracts', 'warnings': []}
+    load_env(REPO_ROOT / '.env')
+    q = SmartAPI().quotes({'MCX': list(tok_map)})
+    warnings = []
+    for row in q.get('fetched', []):
+        tok = str(row.get('symbolToken') or '')
+        if tok not in tok_map:
+            continue
+        asset, entry = tok_map[tok]
+        ltp = float(row.get('ltp') or 0)
+        if not math.isfinite(ltp) or ltp <= 0:
+            continue
+        ew = detect_provisional_early_warning(
+            asset, entry['contract'], entry.get('timeframes') or {},
+            live_ltp=ltp, feed_time=row.get('exchFeedTime'),
+        )
+        if ew:
+            warnings.append(ew)
+    return {'status': 'ok', 'checked_at': datetime.now(timezone.utc).isoformat(), 'warnings': warnings}
 
 
 if __name__ == '__main__':
