@@ -702,7 +702,13 @@ class LivePaper:
                 finish(self.path,job,'completed','Original publication timestamp not established; source retained, no breaking-news alert.',payload={'timestamp_status':event['timestamp_verification_status']})
                 return
             event['acquisition_delay_seconds']=max(0,(utc(event['acquired_at'])-utc(event['published_at'])).total_seconds())
-            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8,enable_ocr=True)
+            # Only invoke CPU OCR on scanned PDFs when headline/description suggests a potentially material corporate catalyst (never on routine admin/newspaper filings)
+            ocr_worthy=bool(re.search(
+                r'order|contract|letter of award|\bloa\b|\bl-?1\b|lowest bidder|acquisit|merger|demerger|financial results|'
+                r'revenue|profit|penalty|insolvency|\bibc\b|default|plant|capacity|usfda|fda|cease|import alert|'
+                r'warning letter|joint venture|\bmou\b|transcript|earnings call|buyback|delisting|crore',
+                f"{event.get('title','')} {event.get('description','')}", re.I))
+            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8,enable_ocr=ocr_worthy,max_ocr_pages=1)
             settings=controls(self.path);fact=factual_news(event,pack,settings)
             document_relevance=screening.relevance({'title':event['title'],'description':' '.join(p['text'] for p in pack['pages'])})
             issuer=importance.identity(event,pack)

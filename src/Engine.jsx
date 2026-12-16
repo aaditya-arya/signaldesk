@@ -64,8 +64,8 @@ export function EngineDashboard() {
   const active = visible.find((item) => item.id === selected) || visible.find((item) => item.document_sha256) || visible[0]
   return <div className="engine-dashboard">
     <LivePaper onEnabled={setLiveEnabled} />
-    <details className="sd-legacy-workspace" open={!liveEnabled}>
-    <summary>{liveEnabled ? 'Earlier market data & acquisition records' : 'Market data & acquisition records'}</summary>
+    <details className="sd-legacy-workspace">
+    <summary>Earlier market data & acquisition records (archived)</summary>
     <div className="engine-dashboard sd-legacy-content">
     {liveEnabled && <section className="panel card-header"><h2>Earlier market-data workspace</h2><p>Retained data below comes from the separate acquisition engine. Its collector is stopped; live research status is shown above.</p></section>}
     {error && <p role="alert" className="inner-note negative">{error} · Retaining last successful status.</p>}

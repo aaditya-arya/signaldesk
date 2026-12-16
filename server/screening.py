@@ -211,22 +211,25 @@ def relevance(item):
         text,re.I))
     admin=bool(re.search(
         r'investor meet|analyst meet|registrar|share transfer agent|trading window|postal ballot|e.?voting|'
-        r'newspaper publication|duplicate share|loss of share|demateriali|compliance certificate|investor grievance|'
+        r'news\s*paper\s+(?:publication|advertisement)|duplicate share|loss of share|demateriali|compliance certificate|investor grievance|'
+        r're-?lodgement.{0,35}physical\s+shares|esg\s+rating|passive.{0,25}(?:fund|fof|etf)|'
         r'record date|key managerial|senior management|board meeting|intimation of.*hearing|'
         r'fixation of.*hearing|contents?\s+(?:of the financial results\s+)?remain\s+unchanged|'
         r'\besop\b|employee stock option|allotment of.{0,45}equity shares.{0,45}(?:esop|employee|option)|'
         r'grant of trademark|trademark registration|trademark.{0,25}granted|copyright registration|'
-        r'regulation\s+(?:29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\)|10\s*\(\s*6\s*\)|7\s*\(\s*2\s*\)|39\s*\(\s*3\s*\)|57\s*\(\s*1\s*\)|74\s*\(\s*5\s*\))|'
+        r'regulation\s+(?:29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\)|10\s*\(\s*[56]\s*\)|7\s*\(\s*2\s*\)|39\s*\(\s*3\s*\)|57\s*\(\s*1\s*\)|74\s*\(\s*5\s*\))|'
         r'confirmation of redemption/?payment of interest|certificate of interest payment|timely payment of interest|'
         r'payment of interest and principal|asset/?liability management statement|reconciliation of share capital|'
         r'statement of deviation|mutual fund.{0,40}\betf\b|liquid etf|sensex etf|nifty.{0,30}etf|\bnav\s+as\s+on\b|^nav$|\bidcw\b|'
         r'money market operations|change in registered office',
         text,re.I))
+    # Do not let the SEBI SAST Act title ("Substantial Acquisition of Shares & Takeovers") override Reg 29/10(5) admin filtering.
+    override_text=re.sub(r'substantial\s+acquisition\s+of\s+shares\s*(?:&|and)\s*takeovers?', '', text, flags=re.I)
     if admin and not re.search(
         r'financial results|transcript|earnings call|contract|order\s+(?:win|award|secured|received|worth)|acquisit|default|delay in payment|'
         r'unable to pay|insolvency|ibc|cease.{0,15}desist|import alert|warning letter|strategic investment|'
         r'licen[cs]e.{0,25}(?:cancel|revok)|buy[ -]?back|delisting',
-        text,re.I):
+        override_text,re.I):
         return 'filtered_administrative'
     return 'investigate' if economic else 'investigate_uncertain'
 

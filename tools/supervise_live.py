@@ -23,7 +23,7 @@ def state(value):
 
 def identity():
     try:
-        with urlopen('http://127.0.0.1:3000/api/system/status',timeout=5) as response:value=json.load(response)
+        with urlopen('http://127.0.0.1:3000/api/system/status',timeout=12) as response:value=json.load(response)
         return value if value.get('workspace_id')==WORKSPACE else {'foreign_service':True}
     except Exception:return None
 

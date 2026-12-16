@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  Activity, ArrowUpRight, BookOpen, Building2, ChevronDown, FlaskConical,
+  Activity, ArrowUpRight, BookOpen, Building2, ChevronDown, Flame, FlaskConical,
   ListFilter, Radio, RefreshCw, Sparkles,
 } from 'lucide-react'
 import { EventContext, EventDetail, EventFeed, Metrics, PaperTrace } from './Dashboard'
@@ -23,6 +23,7 @@ import './studio3d.css'
 const PRIMARY = [
   { route: 'live', label: 'Live', icon: Radio },
   { route: 'news', label: 'News', icon: ListFilter },
+  { route: 'commodities', label: 'Commodities', icon: Flame },
   { route: 'monitoring', label: 'Monitoring', icon: Activity },
   { route: 'memory', label: 'Memory', icon: BookOpen },
 ]
@@ -40,7 +41,8 @@ const ALL_ROUTES = new Set([
   'intelligence', 'learning', 'imported', 'outcomes', 'simulator',
 ])
 
-const WORKSPACE_ROUTES = new Set(['live', 'news', 'monitoring', 'memory', 'learning', 'intelligence', 'companies'])
+const WORKSPACE_ROUTES = new Set(['live', 'news', 'commodities', 'monitoring', 'memory', 'learning', 'intelligence', 'companies'])
+const LEGACY_WORKSPACE_ROUTES = new Set(['imported', 'outcomes', 'simulator'])
 
 function getRoute() {
   const raw = window.location.hash.slice(1).split('?')[0]
@@ -128,7 +130,10 @@ function App() {
   }
 
   useEffect(() => {
-    loadWorkspace()
+    if (LEGACY_WORKSPACE_ROUTES.has(active) && !workspace) loadWorkspace()
+  }, [active, workspace])
+
+  useEffect(() => {
     const handleRoute = () => {
       setActive(getRoute())
       window.scrollTo({ top: 0, behavior: 'smooth' })

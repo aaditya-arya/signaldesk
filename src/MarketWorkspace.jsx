@@ -5,6 +5,7 @@ import { getJson } from './format'
 import { CoreSummary, LearningView, MemoryView, OperatingStatus, useSnapshot } from './CoreViews'
 import { MonitoringLink, MonitoringView } from './Monitoring'
 import { LiveCommandCenter, TiltCard } from './LiveCommandCenter'
+import { CommoditiesView } from './CommoditiesView'
 
 const OperatingContext = createContext(null)
 
@@ -18,6 +19,7 @@ const color = status => /positive|material|hypothesis/.test(status) ? 'mint' : /
 function useLive(url, interval = 10000) {
   const [data, setData] = useState(null), [error, setError] = useState(''), [received, setReceived] = useState(null)
   useEffect(() => {
+    if (!url) return
     const controller = new AbortController(); let timer
     const load = async () => {
       try { const v = await getJson(url, { signal: controller.signal }); setData(v); setError(''); setReceived(new Date()) }
@@ -262,11 +264,10 @@ function CombinedMemory({ runtime }) {
   )
 }
 
-export function MarketWorkspace({ route, runtime: passedRuntime, refreshTick = 0 }) {
-  const { data, error } = useLive(`/api/product/pipeline${refreshTick ? `?t=${refreshTick}` : ''}`, 20000)
-  const { data: topNews } = useLive(`/api/product/news?filter=important&limit=6${refreshTick ? `&t=${refreshTick}` : ''}`, 25000)
-  const { data: fallbackRuntime } = useSnapshot(passedRuntime ? '' : '/api/live/status?compact=1', 20000)
-  const runtime = passedRuntime || fallbackRuntime
+export function MarketWorkspace({ route, runtime = null, refreshTick = 0 }) {
+  const needsPipeline = route === 'live' || route === 'intelligence'
+  const { data, error } = useLive(needsPipeline ? `/api/product/pipeline${refreshTick ? `?t=${refreshTick}` : ''}` : '', 20000)
+  const { data: topNews } = useLive(route === 'live' ? `/api/product/news?filter=important&limit=6${refreshTick ? `&t=${refreshTick}` : ''}` : '', 25000)
   const [selected, setSelected] = useState(null)
   const [newsFilter, setNewsFilter] = useState('important')
   useEffect(() => { setSelected(null) }, [route])
@@ -278,7 +279,7 @@ export function MarketWorkspace({ route, runtime: passedRuntime, refreshTick = 0
     window.location.hash = 'news'
   }, [])
 
-  if (!data && (route === 'live' || route === 'intelligence')) {
+  if (!data && needsPipeline) {
     return (
       <section className="s3d-card s3d-empty">
         <Activity size={28} />
@@ -301,6 +302,7 @@ export function MarketWorkspace({ route, runtime: passedRuntime, refreshTick = 0
           />
         )}
         {route === 'news' && <CleanNewsFeed key={newsFilter} initial={newsFilter} onOpen={setSelected} />}
+        {route === 'commodities' && <CommoditiesView refreshTick={refreshTick} />}
         {route === 'companies' && <Companies onOpen={setSelected} />}
         {route === 'intelligence' && data && <Intelligence data={data} onOpen={setSelected} />}
         {route === 'memory' && <CombinedMemory runtime={runtime} />}

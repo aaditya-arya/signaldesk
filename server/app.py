@@ -206,6 +206,10 @@ async def lifespan(app: FastAPI):
                     product_news(filter='important', q='', limit=6, offset=0, company=None)
                 except Exception:
                     pass
+                try:
+                    commodity_status()
+                except Exception:
+                    pass
             threading.Thread(target=_warm_dashboard_caches, name='dashboard-cache-warm', daemon=True).start()
     try:
         yield
@@ -648,14 +652,16 @@ def natural_gas_storage_status():
 
 @app.get('/api/commodities')
 def commodity_status():
-    from . import commodity, commodity_alerts, commodity_market, commodity_news, commodity_outlook, commodity_sources
-    from .commodity_benchmarks import BENCHMARKS, daily_reference
-    context=commodity_sources.context_status()
-    return {'natural_gas_storage':commodity.status(),'context':context,
-            'market':commodity_market.history(),'release_research':commodity_market.release_research(),
-            'importance':commodity_alerts.assess(),'benchmarks':BENCHMARKS,'daily_reference':daily_reference(context),
-            'continuous_news':commodity_news.recent(),'facilities':commodity_news.facility_registry(),
-            'outlook':commodity_outlook.history()}
+    def _build():
+        from . import commodity, commodity_alerts, commodity_market, commodity_news, commodity_outlook, commodity_sources
+        from .commodity_benchmarks import BENCHMARKS, daily_reference
+        context=commodity_sources.context_status()
+        return {'natural_gas_storage':commodity.status(),'context':context,
+                'market':commodity_market.history(),'release_research':commodity_market.release_research(),
+                'importance':commodity_alerts.assess(),'benchmarks':BENCHMARKS,'daily_reference':daily_reference(context),
+                'continuous_news':commodity_news.recent(),'facilities':commodity_news.facility_registry(),
+                'outlook':commodity_outlook.history()}
+    return _ttl_cache('commodities', 30.0, _build)
 
 
 def monitoring_service(request: Request):

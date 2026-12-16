@@ -113,7 +113,7 @@ def read_source(path, source_id):
     return value
 
 
-def source_pack(source, public_at, *, max_pages=10, max_chars=18000, focus=None, enable_ocr=False):
+def source_pack(source, public_at, *, max_pages=10, max_chars=18000, focus=None, enable_ocr=False, max_ocr_pages=1):
     """Generic page selection, with exact coverage; never claim full-report reading."""
     ocr_pages = []
     ocr_warnings = []
@@ -127,8 +127,8 @@ def source_pack(source, public_at, *, max_pages=10, max_chars=18000, focus=None,
             ocr_used_count = 0
             for idx, page in enumerate(pdf):
                 txt = page.get_text()
-                # Invoke lightweight CPU OCR ONLY when explicitly enabled for fresh intake AND normal text extraction fails.
-                if enable_ocr and len(txt.strip()) < 40 and ocr_used_count < 4 and local_ocr.available():
+                # Invoke lightweight CPU OCR ONLY when explicitly enabled for material fresh intake AND normal text extraction fails.
+                if enable_ocr and len(txt.strip()) < 40 and ocr_used_count < max_ocr_pages and local_ocr.available():
                     ocr_txt, ocr_meta = local_ocr.ocr_pdf_page(page)
                     if ocr_txt.strip():
                         txt = ocr_txt
