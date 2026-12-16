@@ -39,6 +39,7 @@ FRED_SERIES = {
     'DHHNGSP': ('Henry Hub spot natural gas', 'USD per MMBtu'),
     'DCOILWTICO': ('WTI Cushing spot crude', 'USD per barrel'),
     'DCOILBRENTEU': ('Europe Brent spot crude', 'USD per barrel'),
+    'PCOPPUSDM': ('Global copper price (industrial demand proxy)', 'USD per metric ton'),
 }
 COT_URL = 'https://publicreporting.cftc.gov/resource/72hh-3qpy.json'
 COT_CONTRACTS = {'088691':'gold','084691':'silver','067651':'crude_oil','023651':'natural_gas'}
@@ -132,8 +133,9 @@ def degree_days(content, issued):
 
 def weather_runs(path, model, cycle_hours):
     now = datetime.now(timezone.utc)
-    # Archived runs can lag the nominal issue time. Poll again when a run is missing.
-    bounded = now-timedelta(hours=6)
+    # Archived runs lag the nominal issue time (~6h for GFS, ~8h for ECMWF IFS). Poll again when missing.
+    lag_hours = 8 if model.startswith('ecmwf') else 6
+    bounded = now-timedelta(hours=lag_hours)
     newest = bounded.replace(hour=bounded.hour-bounded.hour%cycle_hours,minute=0,second=0,microsecond=0)
     expected = (newest,newest-timedelta(hours=cycle_hours))
     versioned_model=model+'@'+WEATHER_SAMPLE
@@ -610,6 +612,7 @@ def context_status(path=commodity.DB):
     positioning=(latest_context(path,'positioning') or {}).get('series',{})
     return {'weather':{model:latest_weather(path,model) for model in MODELS},'crude_oil':oil,
             'macro':macro,'positioning':positioning,
+            'mcx_benchmarks':latest_context(path,'mcx_benchmarks'),
             'received_at':{'macro':series_received_at(path,'fred',macro),
                            'positioning':series_received_at(path,'positioning',positioning)},
             'gas_flows':{name:latest_context(path,name) for name in GAS_MONTHLY},

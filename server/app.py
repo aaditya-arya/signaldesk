@@ -660,7 +660,7 @@ def commodity_status():
                 'market':commodity_market.history(),'release_research':commodity_market.release_research(),
                 'importance':commodity_alerts.assess(),'benchmarks':BENCHMARKS,'daily_reference':daily_reference(context),
                 'continuous_news':commodity_news.recent(),'facilities':commodity_news.facility_registry(),
-                'outlook':commodity_outlook.history()}
+                'outlook':commodity_outlook.history(),'outlook_ledger':commodity_outlook.ledger_summary()}
     return _ttl_cache('commodities', 30.0, _build)
 
 

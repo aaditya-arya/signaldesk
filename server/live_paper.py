@@ -575,6 +575,10 @@ class LivePaper:
         if not settings['collectors']:
             return
         commodity_sources.refresh_context(include_crude=False,on_alert_sources=self.queue_commodity_alerts)
+        try:
+            commodity_market.refresh_benchmark_quotes(commodity.DB)
+        except Exception:
+            pass  # Missing MCX price data must never block commodity fundamental intelligence.
         if settings['historical']:
             commodity_market.refresh()
 
@@ -648,17 +652,22 @@ class LivePaper:
         settings=controls(self.path)
         now=datetime.now(timezone.utc)
         items=commodity_alerts.assess(inventory_only=inventory_only,now=now)
+        outlooks=commodity_outlook.refresh(now=now)
+        mcx_quotes=((commodity_sources.latest_context(commodity.DB,'mcx_benchmarks') or {}).get('quotes') or {}) if commodity.DB.exists() else {}
         positions=commodity_market.active_positions(self.path,now) if self.private_telegram() else []
         if settings['telegram'] and settings['level2']:
             from html import escape
+            queued_assets=set()
             for item in items:
                 risk=[p for p in positions if p['commodity_contract']['asset']==item['asset'] and
                       (p['status'],item['direction']) in (('long','potentially_negative'),('short','potentially_positive'))]
+                cat=item.get('alert_category') or ('breaking_material' if item.get('importance')=='high' else 'context')
                 position_preliminary=bool(risk and item['family']=='fomc_decision' and item['importance']=='watch')
-                if not item['fresh'] or (item['importance']!='high' and not position_preliminary):
+                qualifies=cat in ('breaking_material','evolving_fundamental','upcoming_catalyst') or item['importance']=='high' or position_preliminary
+                if not item['fresh'] or not qualifies:
                     continue
                 event_id=store.fingerprint(['commodity',item['asset'],item['key']])
-                text=commodity_alerts.render(item)
+                text=commodity_alerts.render(item,outlook=outlooks.get(item['asset']),mcx_quote=mcx_quotes.get(item['asset']))
                 notice=None
                 if risk:
                     contracts=' · '.join(escape(p['ticker']) for p in risk[:4])
@@ -667,13 +676,46 @@ class LivePaper:
                     text='<b>Preliminary · Official decision</b>\n'+text
                     notice={'kind':'commodity_risk','keys':[p['company_key'] for p in risk],
                             'expires_epoch':utc(item['as_of']).timestamp()+12*3600}
-                enqueue_alert(self.path,event_id,2,text,source=item['links'][0],
+                source_url=(item.get('links') or [None])[0]
+                enqueue_alert(self.path,event_id,2,text,source=source_url,
                               importance_decision={'version':importance.VERSION,'decision':'deliver','direction':item['direction'],
-                                'preference':settings['alert_preference'],'reason':item['explanation']},
-                              commodity_notice={'as_of':item['as_of'],'asset':item['asset'],'key':item['key'],
+                                'preference':settings['alert_preference'],'reason':item['explanation'],'alert_category':cat},
+                              commodity_notice={'as_of':item.get('as_of'),'observation_date':item.get('observation_date'),
+                                                'asset':item['asset'],'key':item['key'],'alert_category':cat,
                                                 'urgency':item['urgency'],'position_keys':[p['company_key'] for p in risk]},
                               monitoring_notice=notice)
-        commodity_outlook.refresh(now=now)
+                queued_assets.add(item['asset'])
+            # Notify when a commodity's overall fundamental outlook shifts direction (deduplicated per shift)
+            for asset,ol in (outlooks or {}).items():
+                if asset in queued_assets or not ol.get('direction_changed'):
+                    continue
+                if ol.get('direction')=='undetermined':
+                    continue
+                shift_key=f"outlook_shift:{ol.get('previous_direction')}->{ol.get('direction')}:{now.date().isoformat()}"
+                shift_item={
+                    'asset':asset,'key':shift_key,'as_of':ol.get('captured_at') or now.isoformat(),
+                    'time_label':'Outlook updated (local synthesis)',
+                    'title':f"Fundamental outlook shifted to {ol['direction'].replace('_',' ')}",
+                    'facts':' '.join(ol.get('changes_since_previous') or ['Fundamental balance shifted based on retained official drivers.']),
+                    'why':'Combined balance of supporting and opposing fundamental drivers changed direction.',
+                    'gaps':' ; '.join((ol.get('unknowns') or [])[:2]) or 'Conditional fundamental synthesis; price reaction unvalidated.',
+                    'direction':ol['direction'],'alert_category':'evolving_fundamental','importance':'developing',
+                    'urgency':'developing','benchmark':ol.get('benchmark'),
+                    'links':[d['sources'][0] for d in (ol.get('drivers') or []) if d.get('sources')][:2],
+                }
+                event_id=store.fingerprint(['commodity',asset,shift_key])
+                text=commodity_alerts.render(shift_item,outlook=ol,mcx_quote=mcx_quotes.get(asset))
+                risk=[p for p in positions if p['commodity_contract']['asset']==asset and
+                      (p['status'],ol['direction']) in (('long','potentially_negative'),('short','potentially_positive'))]
+                if risk:
+                    contracts=' · '.join(escape(p['ticker']) for p in risk[:4])
+                    text=f'<b>Active position risk</b> · {contracts}\n'+text
+                enqueue_alert(self.path,event_id,2,text,source=(shift_item['links'] or [None])[0],
+                              importance_decision={'version':importance.VERSION,'decision':'deliver','direction':ol['direction'],
+                                'preference':settings['alert_preference'],'reason':'Material commodity outlook shift','alert_category':'evolving_fundamental'},
+                              commodity_notice={'as_of':shift_item['as_of'],'asset':asset,'key':shift_key,
+                                                'alert_category':'evolving_fundamental','urgency':'developing',
+                                                'position_keys':[p['company_key'] for p in risk]})
 
     def collect_source_guarded(self,provider):
         try:self.collect_source(provider)
@@ -994,9 +1036,12 @@ class LivePaper:
                 LEFT JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
                 WHERE a.state IN ('pending','retry') AND a.due<=?
                 ORDER BY position_risk DESC,
-                  (json_extract(a.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled')
-                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'inventory:%'
-                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'storage:%') IS TRUE DESC,
+                  (json_extract(a.payload,'$.commodity_notice') IS NOT NULL) DESC,
+                  CASE json_extract(a.payload,'$.commodity_notice.alert_category')
+                    WHEN 'breaking_material' THEN 0
+                    WHEN 'evolving_fundamental' THEN 1
+                    WHEN 'upcoming_catalyst' THEN 2
+                    ELSE 3 END,
                   a.level=0 DESC,a.created_at LIMIT 30""",(time.time(),)).fetchall()
             row=next((r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])),None)
             if not row:return
@@ -1038,8 +1083,17 @@ class LivePaper:
                 event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(row['event_id'],)).fetchone()
                 commodity_notice=payload.get('commodity_notice') or {}
                 published=commodity_notice.get('as_of') or (event[0] if event else None)
-                max_hours=min(settings['max_alert_age_hours'],12) if commodity_notice else settings['max_alert_age_hours']
-                if notice.get('kind') not in ('reminder','commodity_reminder') and (not published or (datetime.now(timezone.utc)-utc(published)).total_seconds()>max_hours*3600):
+                obs_date=commodity_notice.get('observation_date')
+                max_hours=min(settings['max_alert_age_hours'],18) if commodity_notice else settings['max_alert_age_hours']
+                date_only_fresh=False
+                if commodity_notice and not published and obs_date:
+                    try:
+                        from datetime import date as _date
+                        age_d=(datetime.now(commodity.EASTERN).date()-_date.fromisoformat(obs_date)).days
+                        date_only_fresh=(0<=age_d<=1)
+                    except ValueError:
+                        date_only_fresh=False
+                if notice.get('kind') not in ('reminder','commodity_reminder') and not date_only_fresh and (not published or (datetime.now(timezone.utc)-utc(published)).total_seconds()>max_hours*3600):
                     db.execute("UPDATE live_alerts SET state='held_age_review' WHERE id=?",(row['id'],));return
                 tracked=db.execute("SELECT 1 FROM monitor_positions WHERE status IN ('long','short') LIMIT 1").fetchone()
                 reserved=min(4,settings['daily_alert_limit']//5) if tracked else 0

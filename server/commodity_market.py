@@ -80,6 +80,74 @@ def position_quotes(path, positions, *, now=None):
             'next_poll_epoch':now.timestamp()+300})
 
 
+def refresh_benchmark_quotes(path=commodity.DB, *, now=None):
+    """Fetch 1 single SmartAPI batch quote for the 4 active nearest MCX benchmark contracts (09:00-23:55 IST).
+
+    Runs at most once every 15 minutes to stay well under Angel One rate limits.
+    Missing price data never prevents evidence-supported fundamental alerts.
+    """
+    now=now or datetime.now(timezone.utc)
+    local=now.astimezone(commodity.INDIA)
+    close=(23,30) if now.astimezone(commodity.EASTERN).dst() else (23,55)
+    if local.weekday()>=5 or not (9,0)<=(local.hour,local.minute)<=close:
+        return None
+    if sources.source_state(path,'mcx_benchmarks').get('next_poll_epoch',0)>now.timestamp():
+        return sources.latest_context(path,'mcx_benchmarks')
+
+    def load():
+        load_env(commodity.DB.parents[1]/'.env')
+        master=load_master()
+        contracts={}
+        for asset in ROOTS:
+            try:
+                c=contract_at(master,asset,now)
+                contracts[str(c['token'])]={**c,'asset':asset,'benchmark':BENCHMARKS[asset]['name']}
+            except ValueError:
+                continue
+        if not contracts:
+            raise ValueError('No nearest unexpired MCX contracts resolved from instrument master')
+        result=SmartAPI().quotes({'MCX':list(contracts)})
+        stamp=store.stamp()
+        quotes={}
+        for row in result.get('fetched',[]):
+            c=contracts.get(str(row.get('symbolToken')))
+            if not c or row.get('exchange')!='MCX' or row.get('tradingSymbol')!=c['symbol']:
+                continue
+            ltp=float(row.get('ltp') or 0)
+            if not math.isfinite(ltp) or ltp<=0:
+                continue
+            prev_close=float(row.get('close') or 0)
+            pct=round((ltp-prev_close)/prev_close*100,2) if prev_close>0 and math.isfinite(prev_close) else None
+            feed_at=None
+            if row.get('exchFeedTime'):
+                try:
+                    feed_at=datetime.strptime(row['exchFeedTime'],'%d-%b-%Y %H:%M:%S').replace(tzinfo=commodity.INDIA).isoformat()
+                except ValueError:
+                    pass
+            quotes[c['asset']]={
+                'asset':c['asset'],'symbol':c['symbol'],'expiry':c['expiry'],'token':c['token'],
+                'exchange':'MCX','benchmark':c['benchmark'],'last_price':ltp,'prev_close':prev_close or None,
+                'change_pct':pct,'feed_time':feed_at,'acquired_at':stamp,
+                'freshness':'fresh' if feed_at and timedelta(0)<=utc(stamp)-utc(feed_at)<=timedelta(minutes=5) else 'delayed_or_unverified',
+                'source':'Angel One SmartAPI FULL quote',
+            }
+        if not quotes:
+            raise ValueError('Broker returned no valid MCX benchmark quotes')
+        payload={'acquired_at':stamp,'quotes':quotes}
+        sources.capture(path,'mcx_benchmarks',payload)
+        return {'matched':len(quotes),'assets':sorted(quotes)}
+
+    try:
+        sources.run_source(path,'mcx_benchmarks',900,load,retain_summary=True)
+        return sources.latest_context(path,'mcx_benchmarks')
+    except (RuntimeError,ProviderError,ValueError) as exc:
+        sources.save_source_state(path,'mcx_benchmarks',{
+            'source_status':'unavailable','error':str(exc)[:180],'last_attempt_at':store.stamp(),
+            'next_poll_epoch':now.timestamp()+900,
+        })
+        return sources.latest_context(path,'mcx_benchmarks')
+
+
 def contract_at(master, asset, start):
     local_day=start.astimezone(commodity.INDIA).date()
     candidates=[]

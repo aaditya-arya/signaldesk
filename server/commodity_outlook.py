@@ -1,4 +1,4 @@
-"""Point-in-time snapshots of commodity fundamentals and unresolved developments."""
+"""Persistent point-in-time commodity analyst assessments & pre-outcome evaluation ledger."""
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -6,8 +6,8 @@ from . import commodity, commodity_alerts, commodity_sources as sources, researc
 from .commodity_benchmarks import BENCHMARKS
 from .public_research import utc
 
-HORIZONS={'immediate':timedelta(days=2),'short':timedelta(days=14),'medium':timedelta(days=120)}
-OPPOSITE={'potentially_positive','potentially_negative'}
+HORIZONS = {'immediate': timedelta(days=2), 'short': timedelta(days=14), 'medium': timedelta(days=120)}
+OPPOSITE = {'potentially_positive', 'potentially_negative'}
 
 
 def initialize(path):
@@ -18,11 +18,17 @@ def initialize(path):
             id INTEGER PRIMARY KEY, asset TEXT NOT NULL, captured_at TEXT NOT NULL,
             content_hash TEXT NOT NULL, payload TEXT NOT NULL);
           CREATE INDEX IF NOT EXISTS commodity_outlook_asset ON commodity_outlook_snapshots(asset,id DESC);
+          CREATE TABLE IF NOT EXISTS commodity_assessment_ledger(
+            id TEXT PRIMARY KEY, asset TEXT NOT NULL, captured_at TEXT NOT NULL,
+            direction TEXT NOT NULL, category TEXT NOT NULL,
+            mcx_symbol TEXT, entry_price REAL, outcome_status TEXT NOT NULL,
+            payload TEXT NOT NULL);
+          CREATE INDEX IF NOT EXISTS commodity_ledger_asset ON commodity_assessment_ledger(asset, captured_at DESC);
         ''')
 
 
 def timestamp(item):
-    if item['as_of']:
+    if item.get('as_of'):
         return utc(item['as_of'])
     if item.get('observation_date'):
         return datetime.fromisoformat(item['observation_date']).replace(tzinfo=timezone.utc)
@@ -30,97 +36,281 @@ def timestamp(item):
 
 
 def outlook_direction(drivers):
-    directions={item['direction'] for item in drivers if item['confidence']!='open_status_unconfirmed'}
-    if 'mixed' in directions or OPPOSITE<=directions:
+    directions = {item['direction'] for item in drivers if item['confidence'] != 'open_status_unconfirmed'}
+    if 'mixed' in directions or OPPOSITE <= directions:
         return 'mixed'
-    return next(iter(directions & OPPOSITE),'undetermined')
+    return next(iter(directions & OPPOSITE), 'undetermined')
 
 
 def macro_background(context):
-    for key, direction in (('dry_gas_production','potentially_negative'),('lng_exports','potentially_positive')):
-        row=context.get('gas_flows',{}).get(key) or {}
+    for key, direction in (('dry_gas_production', 'potentially_negative'), ('lng_exports', 'potentially_positive')):
+        row = context.get('gas_flows', {}).get(key) or {}
         if not row.get('change'):
             continue
-        rising=row['change']>0
-        yield {'asset':'natural_gas','key':key+':'+row['period'],'family':key,'as_of':None,
-               'observation_date':row['period']+'-01','title':row['name'],
-               'facts':f"{row['period']}: {row['value']:,.0f} {row['unit']}; {row['change']:+,.0f} versus {row['comparison_period']}.",
-               'why':'Monthly US supply or export-flow backdrop.',
-               'gaps':'Monthly observations lag daily operating conditions and do not establish a current disruption.',
-               'links':[row['source_url']],'direction':direction if rising else
-               ('potentially_positive' if direction=='potentially_negative' else 'potentially_negative'),
-               'importance':'context','horizon':'medium','evidence_confidence':'official_monthly_observation'}
+        rising = row['change'] > 0
+        yield {
+            'asset': 'natural_gas', 'key': key + ':' + row['period'], 'family': key, 'as_of': None,
+            'observation_date': row['period'] + '-01', 'title': row['name'],
+            'facts': f"{row['period']}: {row['value']:,.0f} {row['unit']}; {row['change']:+,.0f} versus {row['comparison_period']}.",
+            'why': 'Monthly US supply or export-flow backdrop.',
+            'gaps': 'Monthly observations lag daily operating conditions and do not establish a current disruption.',
+            'links': [row['source_url']], 'direction': direction if rising else (
+                'potentially_positive' if direction == 'potentially_negative' else 'potentially_negative'
+            ),
+            'importance': 'context', 'alert_category': 'context', 'horizon': 'medium',
+            'evidence_confidence': 'official_monthly_observation',
+        }
+    macro = context.get('macro') or {}
+    y10 = macro.get('DFII10') or {}
+    usd = macro.get('DTWEXBGS') or {}
+    cop = macro.get('PCOPPUSDM') or {}
+    if y10.get('value') is not None and y10.get('period'):
+        ch = y10.get('change')
+        d = 'potentially_negative' if (ch is not None and ch > 0.03) else ('potentially_positive' if (ch is not None and ch < -0.03) else 'uncertain')
+        for asset in ('gold', 'silver'):
+            yield {
+                'asset': asset, 'key': 'macro_yield:' + y10['period'], 'family': 'macro', 'as_of': None,
+                'observation_date': y10['period'], 'title': 'US 10Y Real Yield backdrop',
+                'facts': f"US 10Y TIPS real yield at {y10['value']:.2f}% ({y10['period']})" + (f"; {ch*100:+.0f} bps vs {y10.get('comparison_period')}." if ch is not None else '.'),
+                'why': 'Higher US real yields increase the opportunity cost of holding non-yielding bullion.',
+                'gaps': 'Macro backdrop only; market rate expectations and ETF/central-bank flows can offset.',
+                'links': [y10['source_url']], 'direction': d,
+                'importance': 'context', 'alert_category': 'context', 'horizon': 'medium',
+                'evidence_confidence': 'official_daily_observation',
+            }
+    if usd.get('value') is not None and usd.get('period'):
+        ch = usd.get('change')
+        d = 'potentially_negative' if (ch is not None and ch > 0.3) else ('potentially_positive' if (ch is not None and ch < -0.3) else 'uncertain')
+        for asset in ('gold', 'silver'):
+            yield {
+                'asset': asset, 'key': 'macro_usd:' + usd['period'], 'family': 'macro', 'as_of': None,
+                'observation_date': usd['period'], 'title': 'Broad US Dollar backdrop',
+                'facts': f"Broad USD index at {usd['value']:.2f} ({usd['period']})" + (f"; {ch:+.2f} vs {usd.get('comparison_period')}." if ch is not None else '.'),
+                'why': 'A firmer US dollar typically creates headwinds for USD-denominated precious metals.',
+                'gaps': 'USD direction must be weighed alongside real yields and geopolitical safe-haven demand.',
+                'links': [usd['source_url']], 'direction': d,
+                'importance': 'context', 'alert_category': 'context', 'horizon': 'medium',
+                'evidence_confidence': 'official_daily_observation',
+            }
+    if cop.get('value') is not None and cop.get('period'):
+        ch = cop.get('change')
+        d = 'potentially_positive' if (ch is not None and ch > 0) else ('potentially_negative' if (ch is not None and ch < 0) else 'uncertain')
+        yield {
+            'asset': 'silver', 'key': 'macro_copper:' + cop['period'], 'family': 'industrial_demand', 'as_of': None,
+            'observation_date': cop['period'] if len(cop['period']) == 10 else cop['period'] + '-01',
+            'title': 'Global Copper (Silver industrial proxy)',
+            'facts': f"Global copper at ${cop['value']:,.0f}/t ({cop['period']})" + (f"; {ch:+,.0f} vs {cop.get('comparison_period')}." if ch is not None else '.'),
+            'why': 'Silver carries substantial industrial/solar/electronics demand alongside its monetary drivers.',
+            'gaps': 'Monthly global copper lags real-time industrial PMIs.',
+            'links': [cop['source_url']], 'direction': d,
+            'importance': 'context', 'alert_category': 'context', 'horizon': 'medium',
+            'evidence_confidence': 'official_monthly_observation',
+        }
+
+
+def _commodity_unknowns(asset, drivers, context, mcx_quote):
+    unknowns = []
+    families = {d['family'] for d in drivers}
+    if not mcx_quote or not mcx_quote.get('last_price'):
+        unknowns.append('Live MCX futures price & basis unavailable.')
+    if asset == 'natural_gas':
+        if not any(d['family'] == 'storage' and d['confidence'] == 'official_actual_and_retained_consensus' for d in drivers):
+            unknowns.append('Pre-release EIA storage market consensus unavailable.')
+        models_present = set()
+        for d in drivers:
+            if d['family'] == 'weather':
+                if 'GFS' in d['fact']:
+                    models_present.add('GFS')
+                if 'ECMWF' in d['fact']:
+                    models_present.add('ECMWF')
+        if models_present == {'GFS'}:
+            unknowns.append('Matching ECMWF confirmation unavailable for current revision window.')
+        elif models_present == {'ECMWF'}:
+            unknowns.append('Matching GFS confirmation unavailable for current revision window.')
+        unknowns.append('Daily real-time dry-gas production & LNG feedgas flows not directly metered (EIA monthly lags).')
+    elif asset == 'crude_oil':
+        if not any(d['family'] == 'inventory' and d['confidence'] == 'official_actual_and_retained_consensus' for d in drivers):
+            unknowns.append('Pre-release EIA petroleum consensus unavailable (using seasonal median comparison).')
+        if (context.get('sources') or {}).get('opec', {}).get('error'):
+            unknowns.append('OPEC+ official release feed currently blocked/unavailable (HTTP 403).')
+        unknowns.append('Cushing hub sub-breakdown and live tanker tracking not yet wired.')
+    elif asset == 'gold':
+        if 'macro' not in families:
+            unknowns.append('Recent US real-yield / USD directional shift not yet confirmed.')
+        unknowns.append('ETF holdings flows and central-bank monthly reserve purchases not yet connected.')
+    elif asset == 'silver':
+        if not (context.get('macro') or {}).get('PCOPPUSDM'):
+            unknowns.append('Global industrial/copper demand proxy not yet refreshed.')
+        unknowns.append('Global manufacturing PMI and solar-module silver demand feeds not yet connected.')
+    return unknowns
 
 
 def build(items, context, *, now):
-    assets={asset:{} for asset in BENCHMARKS}
-    for item in sorted([*items,*macro_background(context)],key=lambda x: timestamp(x) or datetime.min.replace(tzinfo=timezone.utc),reverse=True):
-        stamp=timestamp(item)
-        if not stamp or stamp>now:
+    assets = {asset: {} for asset in BENCHMARKS}
+    mcx_all = (context.get('mcx_benchmarks') or {}).get('quotes') or {}
+    for item in sorted([*items, *macro_background(context)], key=lambda x: timestamp(x) or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
+        stamp = timestamp(item)
+        if not stamp or stamp > now:
             continue
-        horizon=item['horizon']
-        age=now-stamp
-        family=item['family']
-        facility=item.get('facility')
-        context_only=family=='positioning' or item['importance']=='context' and family!='storage'
-        if age>HORIZONS[horizon] and item.get('operating_state')!='disrupted':
+        horizon = item['horizon']
+        age = now - stamp
+        family = item['family']
+        facility = item.get('facility')
+        context_only = family == 'positioning' or (item.get('importance') == 'context' and family != 'storage')
+        if age > HORIZONS[horizon] and item.get('operating_state') != 'disrupted':
             continue
-        key=(family,facility or '',horizon,item.get('key','').split(':')[-2] if family=='weather' else '')
+        key = (family, facility or '', horizon, item.get('key', '').split(':')[-2] if family == 'weather' else '')
         if key in assets[item['asset']]:
             continue
-        confidence=item['evidence_confidence']
-        if age>HORIZONS[horizon]:
-            confidence='open_status_unconfirmed'
-        assets[item['asset']][key]={'event_key':item['key'],'family':family,'title':item['title'],'fact':item['facts'],
-            'source_time':item['as_of'],'source_date':item.get('observation_date'),'direction':item['direction'],
-            'horizon':horizon,'confidence':confidence,'importance':item['importance'],'urgency':item.get('urgency','routine'),
-            'mechanism':item['why'],'uncertainty':item['gaps'],'sources':item['links'],'facility':facility,
-            'duration':None,'operating_state':item.get('operating_state'),'context_only':context_only,
-            'international_lng_direction':item.get('international_lng_direction')}
-    result={}
-    for asset,by_factor in assets.items():
-        drivers=list(by_factor.values())
-        material=[item for item in drivers if not item['context_only'] and item['family']!='fomc_decision']
-        result[asset]={'asset':asset,'benchmark':BENCHMARKS[asset]['name'],
-            'direction':outlook_direction(material),
-            'by_horizon':{h:outlook_direction([item for item in material if item['horizon']==h]) for h in HORIZONS},
-            'drivers':drivers,
-            'unresolved':[item for item in drivers if item.get('operating_state')=='disrupted'],
-            'basis':'Conditional fundamental drivers. No market probability.'}
+        confidence = item['evidence_confidence']
+        if age > HORIZONS[horizon]:
+            confidence = 'open_status_unconfirmed'
+        assets[item['asset']][key] = {
+            'event_key': item['key'], 'family': family, 'title': item['title'], 'fact': item['facts'],
+            'source_time': item.get('as_of'), 'source_date': item.get('observation_date'), 'direction': item['direction'],
+            'horizon': horizon, 'confidence': confidence, 'importance': item['importance'],
+            'alert_category': item.get('alert_category', 'context'), 'urgency': item.get('urgency', 'routine'),
+            'fresh': bool(item.get('fresh')), 'mechanism': item['why'], 'uncertainty': item['gaps'],
+            'sources': item['links'], 'facility': facility, 'duration': None,
+            'operating_state': item.get('operating_state'), 'context_only': context_only,
+            'international_lng_direction': item.get('international_lng_direction'),
+            'supporting_notes': list(item.get('supporting_factors') or []),
+            'opposing_notes': list(item.get('opposing_factors') or []),
+        }
+
+    result = {}
+    for asset, by_factor in assets.items():
+        drivers = list(by_factor.values())
+        material = [item for item in drivers if not item['context_only'] and item['family'] not in ('fomc_decision', 'upcoming_catalyst')]
+        supporting = [{'event_key': d['event_key'], 'title': d['title'], 'fact': d['fact'], 'fresh': d['fresh'], 'source': (d['sources'] or [None])[0]}
+                      for d in drivers if d['direction'] == 'potentially_positive']
+        opposing = [{'event_key': d['event_key'], 'title': d['title'], 'fact': d['fact'], 'fresh': d['fresh'], 'source': (d['sources'] or [None])[0]}
+                    for d in drivers if d['direction'] == 'potentially_negative']
+        seen_opp = {o['fact'] for o in opposing}
+        for d in drivers:
+            for note in d.get('opposing_notes') or []:
+                if note and note not in seen_opp and len(opposing) < 6:
+                    seen_opp.add(note)
+                    opposing.append({'event_key': d['event_key'], 'title': d['title'], 'fact': note, 'fresh': d['fresh'], 'source': (d['sources'] or [None])[0]})
+        mcx_q = mcx_all.get(asset)
+        stamps = [d['source_time'] or d['source_date'] for d in drivers if d.get('source_time') or d.get('source_date')]
+        fresh_n = sum(1 for d in drivers if d.get('fresh'))
+        result[asset] = {
+            'asset': asset,
+            'benchmark': BENCHMARKS[asset]['name'],
+            'direction': outlook_direction(material),
+            'by_horizon': {h: outlook_direction([item for item in material if item['horizon'] == h]) for h in HORIZONS},
+            'supporting_factors': supporting,
+            'opposing_factors': opposing,
+            'unknowns': _commodity_unknowns(asset, drivers, context, mcx_q),
+            'evidence_freshness': {
+                'fresh_drivers': fresh_n,
+                'stale_drivers': len(drivers) - fresh_n,
+                'newest_source': max(stamps) if stamps else None,
+                'oldest_source': min(stamps) if stamps else None,
+            },
+            'mcx_context': mcx_q,
+            'drivers': drivers,
+            'unresolved': [item for item in drivers if item.get('operating_state') == 'disrupted'],
+            'basis': 'Conditional fundamental drivers. No market probability.',
+        }
     return result
 
 
 def refresh(path=commodity.DB, *, now=None):
-    now=now or datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     initialize(path)
-    context=sources.context_status(path)
-    current=build(commodity_alerts.assess(path,now=now),context,now=now)
+    context = sources.context_status(path)
+    current = build(commodity_alerts.assess(path, now=now), context, now=now)
     with store.connect(path) as db:
         db.execute('BEGIN IMMEDIATE')
-        for asset,result in current.items():
-            old=db.execute('SELECT content_hash,payload FROM commodity_outlook_snapshots WHERE asset=? ORDER BY id DESC LIMIT 1',
-                           (asset,)).fetchone()
-            digest=store.fingerprint(result)
-            if old and old['content_hash']==digest:
-                current[asset]=json.loads(old['payload'])
+        for asset, result in current.items():
+            old = db.execute(
+                'SELECT content_hash,payload FROM commodity_outlook_snapshots WHERE asset=? ORDER BY id DESC LIMIT 1',
+                (asset,),
+            ).fetchone()
+            # Hash substantive driver content (excluding volatile captured_at) so unchanged polls never fire fake changes!
+            digest = store.fingerprint({
+                'direction': result['direction'],
+                'drivers': [{k: d[k] for k in ('event_key', 'direction', 'importance', 'fact')} for d in result['drivers']],
+            })
+            if old and old['content_hash'] == digest:
+                saved = json.loads(old['payload'])
+                saved['mcx_context'] = result.get('mcx_context')
+                saved['material_outlook_change'] = False
+                current[asset] = saved
                 continue
-            previous=json.loads(old['payload']) if old else {}
-            new={driver['event_key'] for driver in result['drivers']}
-            before={driver['event_key'] for driver in previous.get('drivers',[])}
-            result.update(captured_at=now.isoformat(),previous_direction=previous.get('direction'),
-                          added_driver_keys=sorted(new-before),retired_driver_keys=sorted(before-new),
-                          direction_changed=bool(previous and previous['direction']!=result['direction']))
-            db.execute('INSERT INTO commodity_outlook_snapshots(asset,captured_at,content_hash,payload) VALUES(?,?,?,?)',
-                       (asset,result['captured_at'],digest,store.encode(result)))
+            previous = json.loads(old['payload']) if old else {}
+            new_keys = {driver['event_key'] for driver in result['drivers']}
+            old_keys = {driver['event_key'] for driver in previous.get('drivers', [])}
+            added = sorted(new_keys - old_keys)
+            retired = sorted(old_keys - new_keys)
+            dir_changed = bool(previous and previous.get('direction') != result['direction'])
+            changes = []
+            if dir_changed:
+                changes.append(f"Outlook shifted from {previous.get('direction')} to {result['direction']}.")
+            if added:
+                changes.append(f"Added {len(added)} new driver(s): {', '.join(added[:3])}.")
+            if retired:
+                changes.append(f"Retired {len(retired)} older driver(s).")
+            material_change = bool(dir_changed or any(
+                d['event_key'] in added and d.get('alert_category') in ('breaking_material', 'evolving_fundamental')
+                for d in result['drivers']
+            ))
+            result.update(
+                captured_at=now.isoformat(),
+                previous_direction=previous.get('direction'),
+                added_driver_keys=added,
+                retired_driver_keys=retired,
+                direction_changed=dir_changed,
+                changes_since_previous=changes,
+                material_outlook_change=material_change,
+            )
+            db.execute(
+                'INSERT INTO commodity_outlook_snapshots(asset,captured_at,content_hash,payload) VALUES(?,?,?,?)',
+                (asset, result['captured_at'], digest, store.encode(result)),
+            )
+            # Freeze pre-outcome assessment into immutable learner ledger whenever outlook changes materially or on first baseline
+            has_ledger = db.execute('SELECT 1 FROM commodity_assessment_ledger WHERE asset=? LIMIT 1', (asset,)).fetchone()
+            has_substantive = bool(result['direction'] != 'undetermined' or any(
+                d.get('alert_category') in ('breaking_material', 'evolving_fundamental') for d in result['drivers']
+            ))
+            if material_change or (not has_ledger and has_substantive):
+                lid = store.fingerprint([asset, digest, now.date().isoformat()])[:24]
+                mcx = result.get('mcx_context') or {}
+                db.execute(
+                    'INSERT OR IGNORE INTO commodity_assessment_ledger VALUES(?,?,?,?,?,?,?,?,?)',
+                    (
+                        lid, asset, result['captured_at'], result['direction'],
+                        'outlook_shift' if dir_changed else ('evolving_fundamental' if material_change else 'initial_baseline'),
+                        mcx.get('symbol'), mcx.get('last_price'), 'pending_outcome',
+                        store.encode(result),
+                    ),
+                )
     return current
 
 
 def history(path=commodity.DB, *, limit=5):
     if not path.exists():
         return {}
-    with store.connect(path,readonly=True) as db:
+    with store.connect(path, readonly=True) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='commodity_outlook_snapshots'").fetchone():
             return {}
-        return {asset:[json.loads(row[0]) for row in db.execute(
-            'SELECT payload FROM commodity_outlook_snapshots WHERE asset=? ORDER BY id DESC LIMIT ?',(asset,limit))]
-            for asset in BENCHMARKS}
+        return {
+            asset: [json.loads(row[0]) for row in db.execute(
+                'SELECT payload FROM commodity_outlook_snapshots WHERE asset=? ORDER BY id DESC LIMIT ?', (asset, limit)
+            )]
+            for asset in BENCHMARKS
+        }
+
+
+def ledger_summary(path=commodity.DB):
+    if not path.exists():
+        return {'total': 0, 'by_asset': {}, 'by_status': {}}
+    with store.connect(path, readonly=True) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='commodity_assessment_ledger'").fetchone():
+            return {'total': 0, 'by_asset': {}, 'by_status': {}}
+        total = db.execute('SELECT COUNT(*) FROM commodity_assessment_ledger').fetchone()[0]
+        by_asset = dict(db.execute('SELECT asset, COUNT(*) FROM commodity_assessment_ledger GROUP BY asset').fetchall())
+        by_status = dict(db.execute('SELECT outcome_status, COUNT(*) FROM commodity_assessment_ledger GROUP BY outcome_status').fetchall())
+    return {'total': total, 'by_asset': by_asset, 'by_status': by_status}
