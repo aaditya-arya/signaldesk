@@ -179,15 +179,19 @@ class LivePaperTests(unittest.TestCase):
                 db.execute('INSERT INTO research_generative_calls VALUES(?,?,?,?,?)',
                     (call,store.stamp(),'fixture',model,'{}'))
         names=importance.evaluator_names(self.service.research_path,analysis)
+        self.assertIn('Analysis: gemini-3.6-flash via Google (key 2)',names)
+        self.assertIn('Review: Groq openai/gpt-oss-120b',names)
+        self.assertNotIn('gemma-4-31b-it',' '.join(names))
         gate={'decision':'deliver','issuer':{'name':'Fixture','ticker':'FIX'},'direction':'potentially_negative',
-              'event_type':'earnings_update','what_happened':'Revenue fell.','reason':'Fixture',
+              'event_type':'earnings_update','what_happened':'Revenue fell.', 'reason':'Fixture',
               'why_it_matters':'Operating leverage can weigh on margins.','risks':[],'unknowns':[]}
         text=importance.render({},gate,analysis=analysis,evaluators=names)
         self.assertIn('🔴',text)
-        self.assertIn('Analysis: gemini-3.6-flash via Google (key 2)',text)
-        self.assertIn('Review: Groq openai/gpt-oss-120b',text)
-        self.assertIn('Why it matters',text)
+        # Telegram messages stay clean and omit AI model-name clutter
+        self.assertNotIn('AI ·',text)
+        self.assertNotIn('gemini-3.6-flash',text)
         self.assertNotIn('gemma-4-31b-it',text)
+        self.assertIn('Why it matters',text)
         self.assertNotIn('Historical research pending',text)
 
     def test_unknown_delivery_receipt_is_never_automatically_retried(self):

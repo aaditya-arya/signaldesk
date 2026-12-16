@@ -599,6 +599,17 @@ def substantive_words(value, issuer):
     return set(re.findall(r'[a-z0-9]{2,}',value))-filler-{'in','of','on','by','an','as','to','at','it'}
 
 
+def _is_repetitive(candidate, summary, issuer_name):
+    cand_w = substantive_words(candidate, issuer_name)
+    sum_w = substantive_words(summary, issuer_name)
+    if not cand_w:
+        return True
+    if not sum_w:
+        return False
+    shared = len(cand_w & sum_w)
+    return cand_w <= sum_w or (shared / len(cand_w) >= 0.50) or (shared / len(sum_w) >= 0.45)
+
+
 def render(event, assessment, fact=None, analysis=None, *, evaluators=()):
     """Telegram HTML, escaped complete fields; never slice rendered HTML tags."""
     esc = lambda s, n=550: html.escape(compact(str(s))[:n], quote=True)
@@ -640,10 +651,9 @@ def render(event, assessment, fact=None, analysis=None, *, evaluators=()):
     if analysis and indirect:
         lines.append('<b>Potential exposure</b> · '+esc(' · '.join(h['company_id'] for h in hypotheses[:3])))
     why=assessment['why_it_matters']
-    news_words=substantive_words(summary,issuer['name'])
-    if why and substantive_words(why,issuer['name'])<=news_words:
+    if why and _is_repetitive(why, summary, issuer['name']):
         alternatives=[h.get('materiality_basis') for h in hypotheses if h.get('direction')==direction]
-        why=next((basis for basis in alternatives if basis and not substantive_words(basis,issuer['name'])<=news_words),'')
+        why=next((basis for basis in alternatives if basis and not _is_repetitive(basis, summary, issuer['name'])),'')
     if why:
         lines += ['', '<b>Why it matters</b>',esc(why,450)]
     comparisons = (analysis or {}).get('historical_memory_candidates') or (analysis or {}).get('historical_market_comparables') or []
@@ -662,12 +672,10 @@ def render(event, assessment, fact=None, analysis=None, *, evaluators=()):
         lines += ['', '<b>Watch</b> · '+esc(watch,280)]
     if withheld:
         lines += ['', '<i>Local preview only</i> · '+esc(assessment['reason'],280)]
-    label='AI · '+' · '.join(evaluators) if evaluators else ('AI evaluation details unavailable' if analysis else 'Source checks · No AI')
-    lines += ['', '<i>'+esc(label,350)+'</i>']
     url = event.get('url', '')
     if urlparse(url).scheme == 'https':
         label='View publisher report' if event.get('source_authority')=='publisher_report' else 'View official source'
-        lines += ['<a href="'+html.escape(url, quote=True)+'">'+label+'</a>']
+        lines += ['', '<a href="'+html.escape(url, quote=True)+'">'+label+'</a>']
     text = '\n'.join(lines)
     if len(text.encode('utf-16-le'))//2 > 3900:
         raise ValueError('Notification exceeds conservative Telegram length bound')
