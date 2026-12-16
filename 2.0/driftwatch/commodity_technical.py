@@ -92,11 +92,18 @@ def split_closed_and_forming(bars: list[dict], tf_label: str, now: datetime | No
 
 def detect_provisional_early_warning(asset: str, contract: dict, tf_results: dict[str, dict], *,
                                      live_ltp: float | None, feed_time: str | None = None,
-                                     forming_5m: dict | None = None) -> dict | None:
-    """Stage 1 Early Warning: detect live-price level crossing on a FORMING candle BEFORE 5m/15m close.
+                                     forming_5m: dict | None = None,
+                                     prev_ltp: float | None = None) -> dict | None:
+    """Stage 1 Early Warning: detect a GENUINE FRESH live-price crossing of an intact closed S/R level.
 
-    Strictly labeled provisional/unconfirmed — never claims a completed-candle breakout.
-    Uses ONLY strictly closed S/R levels from closed prior candles.
+    Strict anti-repeat & anti-stale rules:
+      - Support breakdown ('down'): prior closed 5m close MUST be strictly on/above support
+        (last_closed_5m >= level) AND live_ltp <= level - buf AND live_ltp < last_closed_5m.
+        If price was already below support at the previous close (e.g. 148,150 vs 148,266.78)
+        or bounced upward from it (148,150 -> 148,185), this is NOT a fresh breakdown!
+      - Resistance breakout ('up'): prior closed 5m close MUST be strictly on/below resistance
+        (last_closed_5m <= level) AND live_ltp >= level + buf AND live_ltp > last_closed_5m.
+      - Uses ONLY strictly closed S/R levels from closed prior candles.
     """
     if not live_ltp or not math.isfinite(live_ltp) or live_ltp <= 0 or contract.get('rollover_window'):
         return None
@@ -110,8 +117,9 @@ def detect_provisional_early_warning(asset: str, contract: dict, tf_results: dic
     tick = float(contract.get('tick_size') or 0.1)
     buf = max(0.15 * atr, tick)
     last_closed_5m = float(tf5.get('last_close') or tf15.get('last_close') or live_ltp)
+    obs_bar_time = tf5.get('last_bar') or tf15.get('last_bar')
 
-    # Check closed 15m and 1h S/R zones first (higher structural significance), then >=2-touch 5m zones
+    # Check closed 15m and 1h S/R zones first (higher structural significance), then >=3-touch 5m zones
     candidates = []
     for label, tf in (('15m', tf15), ('1h', tf1h), ('5m', tf5)):
         if tf.get('status') != 'ok':
@@ -119,14 +127,18 @@ def detect_provisional_early_warning(asset: str, contract: dict, tf_results: dic
         sr = tf.get('support_resistance') or {}
         res = sr.get('nearest_resistance')
         sup = sr.get('nearest_support')
-        if res and (label in ('15m', '1h') or res.get('touches', 0) >= 2):
+        min_touches = 1 if label in ('15m', '1h') else 3
+        if res and res.get('touches', 0) >= min_touches:
             lvl = float(res['level'])
-            # Fresh crossing: live LTP is cleanly above closed resistance while last closed 5m was at/below it
-            if live_ltp >= lvl + buf and last_closed_5m <= lvl + 0.25 * atr:
+            # Strictly intact prior closed bar (at/below resistance) + moving UP across resistance
+            prev_ok = (prev_ltp is None) or (live_ltp > prev_ltp)
+            if last_closed_5m <= lvl and live_ltp >= lvl + buf and live_ltp > last_closed_5m and prev_ok:
                 candidates.append(('provisional_breakout_up', label, lvl, res.get('touches', 1)))
-        if sup and (label in ('15m', '1h') or sup.get('touches', 0) >= 2):
+        if sup and sup.get('touches', 0) >= min_touches:
             lvl = float(sup['level'])
-            if live_ltp <= lvl - buf and last_closed_5m >= lvl - 0.25 * atr:
+            # Strictly intact prior closed bar (at/above support) + moving DOWN across support
+            prev_ok = (prev_ltp is None) or (live_ltp < prev_ltp)
+            if last_closed_5m >= lvl and live_ltp <= lvl - buf and live_ltp < last_closed_5m and prev_ok:
                 candidates.append(('provisional_breakdown_down', label, lvl, sup.get('touches', 1)))
 
     if not candidates:
@@ -146,12 +158,14 @@ def detect_provisional_early_warning(asset: str, contract: dict, tf_results: dic
         'level_touches': touches,
         'live_ltp': round(live_ltp, 2),
         'last_closed_5m': round(last_closed_5m, 2),
+        'last_closed_5m_bar': obs_bar_time,
+        'atr_ref': round(atr, 4),
         'distance_beyond_atr': round(abs(live_ltp - level) / max(atr, 1e-9), 2),
         'forming_5m_volume': forming_vol,
         'feed_time': feed_time,
         'detected_at': datetime.now(timezone.utc).isoformat(),
         'market_direction_probability': None,
-        'note': f"Provisional early warning: live price ₹{live_ltp:,.2f} crossed closed {tf_src} {'resistance' if 'up' in direction else 'support'} ₹{level:,.2f} (candle still forming; awaiting close confirmation).",
+        'note': f"Provisional fresh crossing: live price ₹{live_ltp:,.2f} crossed intact closed {tf_src} {'resistance' if 'up' in direction else 'support'} ₹{level:,.2f} from prior close ₹{last_closed_5m:,.2f} (candle still forming; awaiting close confirmation).",
     }
 
 
@@ -462,17 +476,147 @@ def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window:
     }
 
 
+def _timeframe_stance(tf: dict) -> dict:
+    """Assess a single timeframe's independent directional structure without mixing across timeframes."""
+    if not tf or tf.get('status') != 'ok':
+        return {'stance': 'unavailable', 'label': 'Unavailable', 'detail': None}
+    br = tf.get('breakout')
+    rt = tf.get('retest')
+    v4 = tf.get('driftwatch_v4')
+    td = tf.get('trend_direction') or 'flat'
+    tp = float(tf.get('trend_persistence') or 0.0)
+    move = float(tf.get('net_move_20_pct') or 0.0)
+    if br:
+        if br['type'] == 'breakout_up':
+            return {'stance': 'bullish', 'label': 'Bullish breakout', 'detail': f"above ₹{br['level']:,.2f} (rvol {tf.get('rvol_last')}x)"}
+        return {'stance': 'bearish', 'label': 'Bearish breakdown', 'detail': f"below ₹{br['level']:,.2f} (rvol {tf.get('rvol_last')}x)"}
+    if rt:
+        if rt['type'].startswith('bullish'):
+            return {'stance': 'bullish', 'label': 'Bullish rejection', 'detail': f"retest hold at ₹{rt['level']:,.2f}"}
+        return {'stance': 'bearish', 'label': 'Bearish rejection', 'detail': f"retest rejection at ₹{rt['level']:,.2f}"}
+    if v4:
+        if v4['direction'] == 'up':
+            return {'stance': 'bullish', 'label': 'Bullish drift', 'detail': f"{v4['move_pct']:+.2f}% (R²={v4['r_squared']})"}
+        return {'stance': 'bearish', 'label': 'Bearish drift', 'detail': f"{v4['move_pct']:+.2f}% (R²={v4['r_squared']})"}
+    if tp >= 0.45 and abs(move) >= 0.45:
+        if td == 'up':
+            return {'stance': 'bullish', 'label': 'Bullish structure', 'detail': f"{move:+.2f}% over 20 bars"}
+        if td == 'down':
+            return {'stance': 'bearish', 'label': 'Bearish structure', 'detail': f"{move:+.2f}% over 20 bars"}
+    if tf.get('compression_state') == 'tight_compression':
+        return {'stance': 'neutral', 'label': 'Tight compression', 'detail': f"range ratio {tf.get('compression_ratio')}"}
+    return {'stance': 'neutral', 'label': 'Neutral / range', 'detail': None}
+
+
+def build_mtf_structure(tf_results: dict[str, dict], primary_direction: str, signals: list[str]) -> dict:
+    """Assess Daily, 1h, 15m, and 5m structures separately and produce honest multi-timeframe interpretation."""
+    st = {k: _timeframe_stance(tf_results.get(k) or {}) for k in ('1d', '1h', '15m', '5m')}
+    d_st, h_st, m15_st, m5_st = st['1d']['stance'], st['1h']['stance'], st['15m']['stance'], st['5m']['stance']
+
+    # Intraday consensus from 1h + 15m
+    intraday_votes = [x for x in (h_st, m15_st) if x in ('bullish', 'bearish')]
+    if intraday_votes and all(x == 'bullish' for x in intraday_votes):
+        intraday_trend = 'bullish'
+    elif intraday_votes and all(x == 'bearish' for x in intraday_votes):
+        intraday_trend = 'bearish'
+    elif 'bullish' in intraday_votes and 'bearish' in intraday_votes:
+        intraday_trend = 'mixed'
+    else:
+        intraday_trend = 'neutral'
+
+    broader_trend = d_st if d_st in ('bullish', 'bearish') else 'neutral'
+    win_side = 'bullish' if primary_direction in ('breakout_up', 'bullish_drift') else (
+        'bearish' if primary_direction in ('breakout_down', 'bearish_drift') else 'neutral'
+    )
+
+    opposing_tfs = [k for k in ('1d', '1h', '15m', '5m') if win_side != 'neutral' and st[k]['stance'] in ('bullish', 'bearish') and st[k]['stance'] != win_side]
+    aligned_tfs = [k for k in ('1d', '1h', '15m', '5m') if win_side != 'neutral' and st[k]['stance'] == win_side]
+
+    # Classify honest regime + plain-English interpretation
+    if win_side == 'bearish' and broader_trend == 'bullish':
+        regime = 'intraday_weakness_in_bullish_daily'
+        headline = 'Intraday weakness'
+        agreement = 'divergent'
+        interp = 'Short-term bearish movement within a previously bullish daily structure. Longer-term reversal is not established.'
+    elif win_side == 'bullish' and broader_trend == 'bearish':
+        regime = 'intraday_strength_in_bearish_daily'
+        headline = 'Intraday rebound'
+        agreement = 'divergent'
+        interp = 'Short-term bullish movement within a previously bearish daily structure. Longer-term reversal is not established.'
+    elif win_side == 'bullish' and intraday_trend == 'bearish':
+        regime = 'countertrend_recovery'
+        headline = 'Countertrend recovery'
+        agreement = 'divergent'
+        interp = 'Short-term upward bounce inside a bearish intraday structure. Directional reversal is not established.'
+    elif win_side == 'bearish' and intraday_trend == 'bullish':
+        regime = 'countertrend_pullback'
+        headline = 'Countertrend pullback'
+        agreement = 'divergent'
+        interp = 'Short-term pullback inside a bullish intraday structure. Directional reversal is not established.'
+    elif win_side != 'neutral' and opposing_tfs:
+        regime = 'mixed_timeframe_signal'
+        headline = 'Intraday bullish move (mixed TFs)' if win_side == 'bullish' else 'Intraday bearish move (mixed TFs)'
+        agreement = 'mixed'
+        interp = f"Intraday {win_side} trigger observed, but {', '.join(opposing_tfs)} show opposing structure; not a unanimous directional signal."
+    elif win_side == 'bullish' and broader_trend == 'bullish':
+        regime = 'aligned_bullish'
+        headline = 'Aligned bullish breakout' if primary_direction == 'breakout_up' else 'Aligned bullish trend'
+        agreement = 'aligned'
+        interp = 'Intraday bullish trigger aligns with the broader daily bullish structure.'
+    elif win_side == 'bearish' and broader_trend == 'bearish':
+        regime = 'aligned_bearish'
+        headline = 'Aligned bearish breakdown' if primary_direction == 'breakout_down' else 'Aligned bearish trend'
+        agreement = 'aligned'
+        interp = 'Intraday bearish trigger aligns with the broader daily bearish structure.'
+    elif win_side == 'bullish':
+        regime = 'intraday_bullish'
+        headline = 'Intraday bullish breakout' if primary_direction == 'breakout_up' else 'Intraday bullish drift'
+        agreement = 'intraday_aligned'
+        interp = 'Intraday bullish structure confirmed on closed candles; broader daily trend is neutral.'
+    elif win_side == 'bearish':
+        regime = 'intraday_bearish'
+        headline = 'Intraday bearish breakdown' if primary_direction == 'breakout_down' else 'Intraday bearish drift'
+        agreement = 'intraday_aligned'
+        interp = 'Intraday bearish structure confirmed on closed candles; broader daily trend is neutral.'
+    else:
+        regime = 'neutral_or_range'
+        headline = 'Neutral / consolidation'
+        agreement = 'neutral'
+        interp = 'No decisive directional breakout established across closed candles.'
+
+    return {
+        'broader_trend': broader_trend,
+        'intraday_trend': intraday_trend,
+        'immediate_trigger': signals[0] if signals else None,
+        'regime': regime,
+        'headline': headline,
+        'agreement': agreement,
+        'aligned_timeframes': aligned_tfs,
+        'opposing_timeframes': opposing_tfs,
+        'interpretation': interp,
+        'per_timeframe': st,
+    }
+
+
 def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[str, dict],
                                    oi_info: dict | None = None) -> dict:
-    """Combine multi-timeframe numerical evidence into one independent technical assessment (NOT a profit probability)."""
+    """Combine multi-timeframe numerical evidence into one independent technical assessment (NOT a profit probability).
+
+    Key discipline:
+      - Opposing-timeframe evidence NEVER adds to the winning direction's strength score.
+      - Correlated observations across overlapping intraday timeframes (5m/15m/1h) use diminishing weights
+        instead of raw additive stacking.
+      - When opposing higher-timeframe structure exists (e.g. bullish 1d vs bearish 15m/1h), strength is
+        penalized and capped <= 0.78 so conflicting evidence is NEVER presented as 1.00 / 1.00.
+    """
     tf15 = tf_results.get('15m') or {}
     tf1h = tf_results.get('1h') or {}
     tf1d = tf_results.get('1d') or {}
     tf5 = tf_results.get('5m') or {}
 
-    signals = []
-    strength = 0.0
-    bull_pts, bear_pts = 0.0, 0.0
+    bull_items: list[tuple[str, float, str]] = []
+    bear_items: list[tuple[str, float, str]] = []
+    all_signals: list[str] = []
 
     for label, weight, tf in (('15m', 0.30, tf15), ('1h', 0.35, tf1h), ('1d', 0.25, tf1d), ('5m', 0.10, tf5)):
         if tf.get('status') != 'ok':
@@ -482,38 +626,40 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
         tp = float(tf.get('trend_persistence') or 0.0)
         rv = float(tf.get('rvol_5bar') or 1.0)
         if br:
-            bonus = 0.38 if br.get('volume_confirmed') else 0.24
-            strength += bonus * (1.2 if label in ('15m', '1h') else 1.0)
+            bonus = (0.38 if br.get('volume_confirmed') else 0.24) * (1.2 if label in ('15m', '1h') else 1.0)
             if br['type'] == 'breakout_up':
-                bull_pts += bonus
-                signals.append(f"{label} breakout above {br['level']} (rvol={tf.get('rvol_last')}x)")
+                txt = f"{label} breakout above {br['level']} (rvol={tf.get('rvol_last')}x)"
+                bull_items.append((label, bonus, txt))
+                all_signals.append(txt)
             else:
-                bear_pts += bonus
-                signals.append(f"{label} breakdown below {br['level']} (rvol={tf.get('rvol_last')}x)")
+                txt = f"{label} breakdown below {br['level']} (rvol={tf.get('rvol_last')}x)"
+                bear_items.append((label, bonus, txt))
+                all_signals.append(txt)
         if rt:
-            strength += 0.20
             if rt['type'].startswith('bullish'):
-                bull_pts += 0.20
-                signals.append(f"{label} bullish retest hold at {rt['level']}")
+                txt = f"{label} bullish retest hold at {rt['level']}"
+                bull_items.append((label, 0.22, txt))
+                all_signals.append(txt)
             else:
-                bear_pts += 0.20
-                signals.append(f"{label} bearish retest rejection at {rt['level']}")
+                txt = f"{label} bearish retest rejection at {rt['level']}"
+                bear_items.append((label, 0.22, txt))
+                all_signals.append(txt)
         if tp >= 0.48 and abs(float(tf.get('net_move_20_pct') or 0.0)) >= 0.5:
             pts = weight * tp * (1.2 if rv >= 1.25 else 1.0)
-            strength += pts
             if tf.get('trend_direction') == 'up':
-                bull_pts += pts
+                bull_items.append((label, pts, ''))
             elif tf.get('trend_direction') == 'down':
-                bear_pts += pts
+                bear_items.append((label, pts, ''))
         if tf.get('driftwatch_v4'):
             v4 = tf['driftwatch_v4']
-            strength += 0.22
             if v4['direction'] == 'up':
-                bull_pts += 0.22
-                signals.append(f"{label} DriftWatch v4 UP drift ({v4['move_pct']:+.2f}%, R²={v4['r_squared']})")
+                txt = f"{label} DriftWatch v4 UP drift ({v4['move_pct']:+.2f}%, R²={v4['r_squared']})"
+                bull_items.append((label, 0.22, txt))
+                all_signals.append(txt)
             else:
-                bear_pts += 0.22
-                signals.append(f"{label} DriftWatch v4 DOWN drift ({v4['move_pct']:+.2f}%, R²={v4['r_squared']})")
+                txt = f"{label} DriftWatch v4 DOWN drift ({v4['move_pct']:+.2f}%, R²={v4['r_squared']})"
+                bear_items.append((label, 0.22, txt))
+                all_signals.append(txt)
 
     # Fast closed-5m confirmation against closed 15m S/R: avoids waiting 10-15m for 15m close when
     # a strong volume-confirmed 5m candle already closed cleanly through the closed 15m level!
@@ -524,29 +670,77 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
         sr15 = tf15.get('support_resistance') or {}
         res15 = sr15.get('nearest_resistance')
         sup15 = sr15.get('nearest_support')
-        if res15 and c5 > float(res15['level']) + 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakout' in s for s in signals):
-            bull_pts += 0.42
-            strength += 0.56
-            signals.append(f"5m closed breakout above closed 15m resistance {res15['level']} (5m rvol={rv5:.2f}x)")
-        elif sup15 and c5 < float(sup15['level']) - 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakdown' in s for s in signals):
-            bear_pts += 0.42
-            strength += 0.56
-            signals.append(f"5m closed breakdown below closed 15m support {sup15['level']} (5m rvol={rv5:.2f}x)")
+        if res15 and c5 > float(res15['level']) + 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakout' in s for s in all_signals):
+            txt = f"5m closed breakout above closed 15m resistance {res15['level']} (5m rvol={rv5:.2f}x)"
+            bull_items.append(('5m_vs_15m', 0.56, txt))
+            all_signals.append(txt)
+        elif sup15 and c5 < float(sup15['level']) - 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakdown' in s for s in all_signals):
+            txt = f"5m closed breakdown below closed 15m support {sup15['level']} (5m rvol={rv5:.2f}x)"
+            bear_items.append(('5m_vs_15m', 0.56, txt))
+            all_signals.append(txt)
 
-    strength = round(min(1.0, strength), 3)
-    if bull_pts >= 0.30 and bull_pts > bear_pts * 1.4:
-        direction = 'breakout_up' if any('breakout above' in s for s in signals) else 'bullish_drift'
-    elif bear_pts >= 0.30 and bear_pts > bull_pts * 1.4:
-        direction = 'breakout_down' if any('breakdown below' in s for s in signals) else 'bearish_drift'
+    def _decorrelated_score(items: list[tuple[str, float, str]]) -> float:
+        """Combine evidence with diminishing weights so overlapping intraday TFs don't artificially hit 1.00."""
+        if not items:
+            return 0.0
+        # Keep strongest score per timeframe bucket first (avoid double counting multiple rules on same TF)
+        best_by_tf: dict[str, float] = {}
+        for tf_k, pts, _ in items:
+            best_by_tf[tf_k] = max(best_by_tf.get(tf_k, 0.0), pts)
+        # Sort descending and apply diminishing overlap multipliers [1.0, 0.55, 0.35, 0.25]
+        vals = sorted(best_by_tf.values(), reverse=True)
+        mults = (1.0, 0.55, 0.35, 0.25, 0.15)
+        total = sum(v * mults[min(i, len(mults) - 1)] for i, v in enumerate(vals))
+        return round(min(1.0, total), 3)
+
+    # Intraday-led direction (don't let a stale 1d breakout alone override fresh 15m/1h intraday weakness)
+    bull_intraday = sum(p for k, p, _ in bull_items if k != '1d')
+    bear_intraday = sum(p for k, p, _ in bear_items if k != '1d')
+    bull_pts = bull_intraday + 0.5 * sum(p for k, p, _ in bull_items if k == '1d')
+    bear_pts = bear_intraday + 0.5 * sum(p for k, p, _ in bear_items if k == '1d')
+
+    if bull_pts >= 0.30 and bull_pts > bear_pts * 1.35:
+        aligned_sigs = [t for _, _, t in bull_items if t]
+        direction = 'breakout_up' if any('breakout above' in s for s in aligned_sigs) else 'bullish_drift'
+        raw_strength = _decorrelated_score(bull_items)
+        opposing_score = _decorrelated_score(bear_items)
+    elif bear_pts >= 0.30 and bear_pts > bull_pts * 1.35:
+        aligned_sigs = [t for _, _, t in bear_items if t]
+        direction = 'breakout_down' if any('breakdown below' in s for s in aligned_sigs) else 'bearish_drift'
+        raw_strength = _decorrelated_score(bear_items)
+        opposing_score = _decorrelated_score(bull_items)
     elif tf1h.get('compression_state') == 'tight_compression' or tf15.get('compression_state') == 'tight_compression':
+        aligned_sigs = []
         direction = 'range_compression'
+        raw_strength = 0.0
+        opposing_score = 0.0
     else:
+        aligned_sigs = []
         direction = 'neutral'
+        raw_strength = 0.0
+        opposing_score = 0.0
 
+    mtf = build_mtf_structure(tf_results, direction, aligned_sigs or all_signals)
+
+    # Penalize and cap strength whenever an opposing timeframe exists (never claim 1.00 / 1.00 on conflicting TFs!)
+    if mtf['opposing_timeframes']:
+        htf_conflict = any(k in ('1d', '1h') for k in mtf['opposing_timeframes'])
+        penalty = 0.16 if htf_conflict else 0.08
+        cap = 0.74 if htf_conflict else 0.84
+        strength = round(max(0.0, min(cap, raw_strength - min(penalty, opposing_score * 0.5))), 3)
+    else:
+        strength = raw_strength
+
+    # A pure minor 5m countertrend bounce against an opposing 1h/15m intraday structure is NOT an alert-worthy reversal,
+    # EXCEPT when a volume-confirmed 5m candle actually closed through the closed 15m S/R boundary itself ('5m_vs_15m').
+    win_items = bull_items if direction in ('breakout_up', 'bullish_drift') else bear_items
+    broke_15m_level_on_5m = any(k == '5m_vs_15m' for k, _, _ in win_items)
+    is_countertrend_5m_only = mtf['regime'] in ('countertrend_recovery', 'countertrend_pullback') and not broke_15m_level_on_5m
     alert_worthy = bool(
         strength >= 0.55
         and direction in ('breakout_up', 'breakout_down', 'bullish_drift', 'bearish_drift')
         and not contract.get('rollover_window')
+        and not is_countertrend_5m_only
     )
     contextual_summary = {}
     for label, tf in (('5m', tf5), ('15m', tf15), ('1h', tf1h), ('1d', tf1d)):
@@ -559,14 +753,22 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
                 'recognizer': cp.get('recognizer'),
             }
 
+    obs_time = tf5.get('last_bar') or tf15.get('last_bar') or tf1h.get('last_bar') or datetime.now(timezone.utc).isoformat()
+    atr_ref = float(tf15.get('atr_14') or tf5.get('atr_14') or tf1h.get('atr_14') or 0.0)
+
     return {
         'asset': asset,
         'contract': contract,
         'as_of': datetime.now(timezone.utc).isoformat(),
+        'observation_time': obs_time,
         'technical_direction': direction,
         'technical_strength': strength,
+        'raw_aligned_strength': raw_strength,
         'alert_worthy': alert_worthy,
-        'signals': signals,
+        'signals': all_signals,
+        'aligned_signals': aligned_sigs,
+        'mtf_structure': mtf,
+        'atr_ref': round(atr_ref, 4),
         'contextual_patterns': contextual_summary,
         'open_interest': oi_info or {'available': False},
         'timeframes': tf_results,
@@ -784,9 +986,15 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
     return payload
 
 
-def fast_quote_early_warning_pass() -> dict:
-    """Ultra-fast (<1s, 1 single SmartAPI batch call) Stage 1 provisional check against cached closed S/R."""
+def fast_quote_early_warning_pass(*, episode_db: Path | None = None) -> dict:
+    """Ultra-fast (<1s, 1 single SmartAPI batch call) Stage 1 provisional check against cached closed S/R.
+
+    Tracks consecutive timestamped quote observations via signal_episodes.level_watch_state so only
+    genuine fresh crossings from the intact side (never stale already-broken levels) qualify.
+    """
     from server.smartapi import SmartAPI, load_env
+    from driftwatch import signal_episodes as se
+    ep_db = episode_db or se.DEFAULT_DB
     latest_file = OUT_DIR / 'latest.json'
     if not latest_file.exists():
         return {'status': 'no_cached_levels', 'warnings': []}
@@ -801,7 +1009,9 @@ def fast_quote_early_warning_pass() -> dict:
         return {'status': 'no_contracts', 'warnings': []}
     load_env(REPO_ROOT / '.env')
     q = SmartAPI().quotes({'MCX': list(tok_map)})
+    now_dt = datetime.now(timezone.utc)
     warnings = []
+    quotes_seen = {}
     for row in q.get('fetched', []):
         tok = str(row.get('symbolToken') or '')
         if tok not in tok_map:
@@ -810,13 +1020,38 @@ def fast_quote_early_warning_pass() -> dict:
         ltp = float(row.get('ltp') or 0)
         if not math.isfinite(ltp) or ltp <= 0:
             continue
+        quotes_seen[asset] = {'ltp': ltp, 'feed_time': row.get('exchFeedTime')}
+        tfs = entry.get('timeframes') or {}
+        atr = float(entry.get('atr_ref') or (tfs.get('15m') or {}).get('atr_14') or (tfs.get('5m') or {}).get('atr_14') or (ltp * 0.002))
+        sym = entry['contract']['symbol']
+
+        # Update consecutive level-watch observations for intact/reset tracking
+        prev_obs_by_key = {}
+        for label in ('15m', '1h', '5m'):
+            sr = (tfs.get(label) or {}).get('support_resistance') or {}
+            for side, key in (('up', 'nearest_resistance'), ('down', 'nearest_support')):
+                node = sr.get(key)
+                if node:
+                    w = se.update_level_watch(
+                        ep_db, asset=asset, contract_symbol=sym, timeframe=label,
+                        direction=side, level=float(node['level']), price=ltp, atr=atr,
+                        obs_dt=now_dt, is_closed_candle=False,
+                    )
+                    prev_obs_by_key[(label, side)] = w
+
         ew = detect_provisional_early_warning(
-            asset, entry['contract'], entry.get('timeframes') or {},
+            asset, entry['contract'], tfs,
             live_ltp=ltp, feed_time=row.get('exchFeedTime'),
         )
         if ew:
+            side = 'up' if 'up' in ew['direction'] else 'down'
+            w = prev_obs_by_key.get((ew['level_source_tf'], side)) or {}
+            # Reject if consecutive watch proves price was already broken without reset
+            if w.get('prev_price') is not None and not w.get('fresh_transition'):
+                continue
+            ew['watch_prev_price'] = w.get('prev_price')
             warnings.append(ew)
-    return {'status': 'ok', 'checked_at': datetime.now(timezone.utc).isoformat(), 'warnings': warnings}
+    return {'status': 'ok', 'checked_at': now_dt.isoformat(), 'quotes': quotes_seen, 'warnings': warnings}
 
 
 if __name__ == '__main__':

@@ -649,13 +649,15 @@ class LivePaper:
     def run_commodity_technical_fast(self):
         """Dedicated low-latency MCX 4-commodity worker (Natural Gas, Crude Oil, Gold, Silver).
 
-        Decoupled from equities and fundamental enrichment:
-          - Stage 1 (Provisional Early Warning, every ~30s): 1 batch SmartAPI FULL quote (<1s) checks
-            live crossings of strictly closed S/R levels BEFORE candle close; logs EVERY provisional
-            signal (including failures) to commodity_signal_ledger and emits clearly labeled unconfirmed alerts.
-          - Stage 2 (Confirmed Closed-Candle Scan, right after every 5m close): in-process 5m-only scan (~4-5s)
-            with strictly closed 5m/15m/1h/1d bars only (full 4-TF refresh once/hour). Emits independent
-            confirmed technical alerts without waiting on fundamental collection or LLM analysis.
+        Decoupled from equities and fundamental enrichment, with persistent Signal Episode Lifecycle:
+          - Stage 1 (Provisional Early Warning, every ~25s, SHADOW MODE): 1 batch SmartAPI FULL quote (<1s)
+            checks genuine fresh crossings of intact closed S/R levels. Records every qualifying provisional
+            signal into episodes.sqlite3 + commodity_signal_ledger (for outcome & false-positive tracking)
+            while suppressing noisy standalone provisional Telegram notifications until verified.
+          - Stage 2 (Confirmed Closed-Candle Scan, right after every 5m close): in-process closed-bar scan
+            (~20s 5m-only; full 4-TF hourly). Evaluates invalidations + persistent episode transitions so
+            Telegram only receives meaningful lifecycle changes (new signal, confirmation of provisional,
+            invalidation, material strengthening, or confirmed reversal) with honest multi-timeframe context.
         """
         import sys
         from . import market_schedule, signal_correlation as sc
@@ -673,7 +675,31 @@ class LivePaper:
             return
         if str(dw_root) not in sys.path:
             sys.path.append(str(dw_root))
-        from driftwatch import commodity_technical as ct
+        from driftwatch import commodity_technical as ct, signal_episodes as se
+
+        # Temporarily keep individual provisional early warnings in shadow mode (recorded in episodes + ledger, not sent to Telegram)
+        provisional_shadow_mode = True
+        ep_db = se.DEFAULT_DB
+        se.initialize(ep_db)
+
+        def _fmt_ist_hm(ts_str: str | None) -> str:
+            if not ts_str:
+                return 'N/A'
+            try:
+                return datetime.fromisoformat(ts_str).astimezone(commodity.INDIA).strftime('%H:%M IST')
+            except ValueError:
+                return str(ts_str)[:16]
+
+        def _render_tf_lines(mtf: dict) -> str:
+            ptf = mtf.get('per_timeframe') or {}
+            lines = []
+            for key, label in (('1d', 'Daily'), ('1h', '1 hour'), ('15m', '15 min'), ('5m', '5 min')):
+                info = ptf.get(key) or {}
+                if info.get('stance') == 'unavailable':
+                    continue
+                det = f" ({info['detail']})" if info.get('detail') else ''
+                lines.append(f"• {label}: {info.get('label', 'Neutral')}{det}")
+            return '\n'.join(lines) or '• Closed-candle structure evaluated'
 
         state = get(self.path, 'commodity_technical_fast', {})
         now_dt = datetime.now(timezone.utc)
@@ -683,8 +709,9 @@ class LivePaper:
         last_full = float(state.get('last_full_epoch') or 0.0)
         last_5m_bucket = state.get('last_5m_bucket')
         last_err = None
-        warnings_enqueued = 0
-        confirmed_enqueued = 0
+        shadow_provisional_recorded = 0
+        lifecycle_enqueued = 0
+        lifecycle_suppressed = 0
 
         # Current 5-minute candle bucket (closed at minute % 5 == 0, fetched after +8s buffer so SmartAPI publishes closed bar)
         ist_now = now_dt.astimezone(commodity.INDIA)
@@ -694,7 +721,7 @@ class LivePaper:
         need_5m_scan = (not latest_exists) or (past_boundary and cur_5m_bucket != last_5m_bucket) or (now_t - last_5m >= 310.0)
         need_full_scan = (not latest_exists) or (now_t - last_full >= 3600.0)
 
-        # Stage 2: Fast closed-candle scan immediately after each 5-minute candle close (~4-5s in-process)
+        # Stage 2: Fast closed-candle scan immediately after each 5-minute candle close
         if need_5m_scan:
             try:
                 out = ct.scan_mcx_commodities(fast_5m_only=not need_full_scan)
@@ -705,118 +732,171 @@ class LivePaper:
                 state['last_scan_elapsed_seconds'] = out.get('elapsed_seconds')
                 state['last_scan_mode'] = out.get('scan_mode')
                 comm_corr = sc.sync_commodity_correlations()
-                if settings['telegram'] and settings['level2']:
-                    bucket_2h = f"{now_dt.date().isoformat()}-b{now_dt.hour // 2}"
-                    for asset, td in (out.get('assets') or {}).items():
-                        if not td.get('alert_worthy'):
-                            continue
-                        contract = td.get('contract') or {}
-                        direction = td.get('technical_direction')
-                        sym = contract.get('symbol', asset)
-                        rel = (comm_corr.get('assets') or {}).get(asset) or {}
-                        t_dir_mapped = 'potentially_positive' if direction in ('breakout_up', 'bullish_drift') else 'potentially_negative'
-                        badge = '🟢' if t_dir_mapped == 'potentially_positive' else '🔴'
-                        sig_lines = '\n'.join(f"• {s}" for s in (td.get('signals') or [])[:3])
-                        oi = td.get('open_interest') or {}
-                        oi_str = f" · OI {oi['value']:,.0f}" + (f" ({oi['delta_pct']:+.2f}%)" if oi.get('delta_pct') is not None else '') if oi.get('available') else ''
-                        ltp_str = f"₹{oi['ltp']:,.2f}" if oi.get('ltp') else 'N/A'
-                        rel_kind = rel.get('relationship', 'technical_only')
-                        is_combined = rel_kind in ('agreement', 'conflict')
-                        if is_combined:
-                            header_tag = '<b>SignalDesk + DriftWatch · Confirmed Combined Assessment</b>'
-                            sub_tag = f"<i>Closed-candle confirmation · {'Signals AGREE' if rel_kind == 'agreement' else 'Signals CONFLICT — do not inflate confidence'}</i>"
-                        else:
-                            header_tag = '<b>DriftWatch 2.0 · Confirmed Commodity Signal (Closed Candle)</b>'
-                            sub_tag = '<i>Stage 2 confirmation · Strictly closed candles · Independent of fundamentals</i>'
-                        rel_note = (
-                            f"Fundamental alignment: {rel_kind.replace('_', ' ')} "
-                            f"(Cached outlook: {(rel.get('fundamental_direction') or 'undetermined').replace('_', ' ')})"
-                        )
-                        text = (
-                            f"{header_tag}\n{sub_tag}\n\n"
-                            f"{badge} <b>{asset.replace('_', ' ').title()} — {direction.replace('_', ' ').title()}</b>\n"
-                            f"Contract: <b>{sym}</b> (exp {contract.get('expiry', '?')}) · {ltp_str}{oi_str}\n"
-                            f"Technical strength: {td.get('technical_strength', 0):.2f} / 1.00\n\n"
-                            f"<b>Confirmed closed-candle patterns</b>\n{sig_lines}\n\n"
-                            f"<b>Cross-engine context</b>\n{rel_note}\n"
-                            f"<i>Independent technical check · No AI · Price-reaction probability unvalidated</i>"
-                        )
-                        eid = store.fingerprint(['dw_comm_tech_v2', asset, sym, direction, bucket_2h])
-                        enqueue_alert(
-                            self.path, eid, 2, text,
-                            source='https://www.mcxindia.com/market-data/spot-market-price',
-                            importance_decision={'version': importance.VERSION, 'decision': 'deliver',
-                                                 'direction': t_dir_mapped, 'preference': settings['alert_preference'],
-                                                 'reason': f'Confirmed closed-candle MCX technical signal ({direction})',
-                                                 'alert_category': 'breaking_material'},
-                            commodity_notice={'as_of': td.get('as_of') or store.stamp(), 'asset': asset,
-                                              'stage': 'confirmed_closed_candle', 'closed_bars_only': True,
-                                              'key': f'dw_tech:{sym}:{direction}:{bucket_2h}',
-                                              'alert_category': 'breaking_material', 'urgency': 'breaking',
-                                              'position_keys': []},
-                        )
-                        confirmed_enqueued += 1
+                eval_now = datetime.now(timezone.utc)
+                queued_ist = eval_now.astimezone(commodity.INDIA).strftime('%H:%M:%S IST')
+
+                for asset, td in (out.get('assets') or {}).items():
+                    contract = td.get('contract') or {}
+                    sym = contract.get('symbol', asset)
+                    tfs = td.get('timeframes') or {}
+                    c5 = (tfs.get('5m') or {}).get('last_close')
+                    c15 = (tfs.get('15m') or {}).get('last_close')
+                    atr = float(td.get('atr_ref') or (tfs.get('15m') or {}).get('atr_14') or (tfs.get('5m') or {}).get('atr_14') or 1.0)
+
+                    # Update closed-candle reset latches in level_watch_state
+                    if c5:
+                        for lbl in ('15m', '1h', '5m'):
+                            sr = (tfs.get(lbl) or {}).get('support_resistance') or {}
+                            for side, key in (('up', 'nearest_resistance'), ('down', 'nearest_support')):
+                                node = sr.get(key)
+                                if node:
+                                    se.update_level_watch(
+                                        ep_db, asset=asset, contract_symbol=sym, timeframe=lbl,
+                                        direction=side, level=float(node['level']), price=float(c5),
+                                        atr=atr, obs_dt=eval_now, is_closed_candle=True,
+                                    )
+
+                    # 1. Expire stale episodes & detect confirmed-episode invalidations
+                    inv_actions = se.expire_and_check_invalidations(
+                        ep_db, asset=asset, contract_symbol=sym,
+                        closed_5m_close=c5, closed_15m_close=c15, atr=atr, now_dt=eval_now,
+                    )
+                    if settings['telegram'] and settings['level2']:
+                        for inv in inv_actions:
+                            if not inv.get('should_deliver'):
+                                continue
+                            inv_text = (
+                                f"<b>DriftWatch 2.0 · Signal Invalidated</b>\n"
+                                f"<i>Prior confirmed episode invalidated on closed candle</i>\n\n"
+                                f"⚪ <b>{asset.replace('_', ' ').title()} — Prior {inv['timeframe']} {'Breakdown' if inv['direction'] == 'down' else 'Breakout'} Invalidated</b>\n"
+                                f"Contract: <b>{sym}</b> · Closed ₹{inv['ref_close']:,.2f}\n"
+                                f"Prior level: ₹{inv['level']:,.2f} (originally detected {_fmt_ist_hm(inv.get('first_detected_at'))})\n"
+                                f"Observed bar: {_fmt_ist_hm(td.get('observation_time'))} · Queued: {queued_ist}\n\n"
+                                f"<b>What changed</b>\n{inv['reason']}.\n"
+                                f"<i>Technical lifecycle update · Market prediction unvalidated</i>"
+                            )
+                            eid = store.fingerprint(['dw_comm_inv_v1', inv['episode_id']])
+                            enqueue_alert(
+                                self.path, eid, 2, inv_text,
+                                source='https://www.mcxindia.com/market-data/spot-market-price',
+                                importance_decision={'version': importance.VERSION, 'decision': 'deliver',
+                                                     'direction': 'undetermined', 'preference': settings['alert_preference'],
+                                                     'reason': inv['reason'], 'alert_category': 'evolving_fundamental'},
+                                commodity_notice={'as_of': eval_now.isoformat(), 'asset': asset,
+                                                  'stage': 'invalidation', 'episode_id': inv['episode_id'],
+                                                  'key': f"dw_inv:{inv['episode_id']}",
+                                                  'alert_category': 'evolving_fundamental', 'urgency': 'time_sensitive',
+                                                  'position_keys': []},
+                            )
+                            lifecycle_enqueued += 1
+
+                    # 2. Evaluate confirmed Stage 2 signal against persistent episodes
+                    if not td.get('alert_worthy'):
+                        continue
+                    dec = se.evaluate_confirmed(ep_db, td, now_dt=eval_now)
+                    if not dec.get('should_deliver'):
+                        lifecycle_suppressed += 1
+                        continue
+                    if not (settings['telegram'] and settings['level2']):
+                        continue
+
+                    action = dec['action']
+                    direction = td.get('technical_direction')
+                    rel = (comm_corr.get('assets') or {}).get(asset) or {}
+                    mtf = td.get('mtf_structure') or {}
+                    t_dir_mapped = 'potentially_positive' if direction in ('breakout_up', 'bullish_drift') else 'potentially_negative'
+                    badge = '🟢' if t_dir_mapped == 'potentially_positive' else '🔴'
+                    oi = td.get('open_interest') or {}
+                    oi_str = f" · OI {oi['value']:,.0f}" + (f" ({oi['delta_pct']:+.2f}%)" if oi.get('delta_pct') is not None else '') if oi.get('available') else ''
+                    ltp_str = f"₹{oi['ltp']:,.2f}" if oi.get('ltp') else (f"₹{c5:,.2f}" if c5 else 'N/A')
+                    rel_kind = rel.get('relationship', 'technical_only')
+                    is_combined = rel_kind in ('agreement', 'conflict')
+
+                    action_titles = {
+                        'new_confirmed_signal': 'Confirmed Commodity Signal',
+                        'confirmed_update': 'Provisional Signal Confirmed',
+                        'material_strengthening': 'Signal Strengthened',
+                        'confirmed_reversal': 'Confirmed Directional Reversal',
+                    }
+                    title_suffix = action_titles.get(action, 'Confirmed Commodity Signal')
+                    if is_combined and action in ('new_confirmed_signal', 'confirmed_update'):
+                        header_tag = '<b>SignalDesk + DriftWatch · Confirmed Combined Assessment</b>'
+                        sub_tag = f"<i>Closed-candle confirmation · {'Signals AGREE' if rel_kind == 'agreement' else 'Signals CONFLICT — do not inflate confidence'}</i>"
+                    else:
+                        header_tag = f"<b>DriftWatch 2.0 · {title_suffix}</b>"
+                        sub_tag = '<i>Closed-candle lifecycle alert · Independent of fundamentals</i>'
+
+                    headline = mtf.get('headline') or direction.replace('_', ' ').title()
+                    agree_tag = (mtf.get('agreement') or 'neutral').replace('_', ' ')
+                    lineage = f" · First provisional: {_fmt_ist_hm(dec.get('provisional_at'))}" if dec.get('provisional_at') else ''
+                    tf_block = _render_tf_lines(mtf)
+                    interp = mtf.get('interpretation') or 'Closed-candle technical pattern observed.'
+                    rel_note = (
+                        f"Fundamental alignment: {rel_kind.replace('_', ' ')} "
+                        f"(Cached outlook: {(rel.get('fundamental_direction') or 'undetermined').replace('_', ' ')})"
+                    )
+                    text = (
+                        f"{header_tag}\n{sub_tag}\n\n"
+                        f"{badge} <b>{asset.replace('_', ' ').title()} — {headline}</b>\n"
+                        f"Contract: <b>{sym}</b> (exp {contract.get('expiry', '?')}) · {ltp_str}{oi_str}\n"
+                        f"Key level: ₹{dec['level']:,.2f} ({dec['timeframe']}) · Observed bar: {_fmt_ist_hm(td.get('observation_time'))} · Queued: {queued_ist}{lineage}\n"
+                        f"Technical strength: {td.get('technical_strength', 0):.2f} / 1.00 ({agree_tag})\n\n"
+                        f"<b>Timeframe structure</b>\n{tf_block}\n\n"
+                        f"<b>Interpretation</b>\n{interp}\n\n"
+                        f"<b>Cross-engine context</b>\n{rel_note}\n"
+                        f"<i>Technical observation · No AI · Market prediction unvalidated</i>"
+                    )
+                    eid = store.fingerprint(['dw_comm_ep_v3', dec['episode_id'], action, dec['timeframe'], round(dec['level'], 1)])
+                    enqueue_alert(
+                        self.path, eid, 2, text,
+                        source='https://www.mcxindia.com/market-data/spot-market-price',
+                        importance_decision={'version': importance.VERSION, 'decision': 'deliver',
+                                             'direction': t_dir_mapped, 'preference': settings['alert_preference'],
+                                             'reason': dec['reason'], 'alert_category': 'breaking_material'},
+                        commodity_notice={'as_of': eval_now.isoformat(), 'asset': asset,
+                                          'stage': action, 'episode_id': dec['episode_id'],
+                                          'closed_bars_only': True,
+                                          'key': f"dw_ep:{dec['episode_id']}:{action}",
+                                          'alert_category': 'breaking_material', 'urgency': 'breaking',
+                                          'position_keys': []},
+                    )
+                    lifecycle_enqueued += 1
             except Exception as exc:
                 last_err = f'scan_5m:{type(exc).__name__}:{str(exc)[:120]}'
 
-        # Stage 1: Ultra-fast (<1s) provisional early-warning check via 1 batch SmartAPI quote every >=25s
+        # Stage 1: Ultra-fast (<1s) provisional fresh-crossing check via 1 batch SmartAPI quote every >=25s (SHADOW MODE)
         if time.time() - last_quote >= 25.0 and (ct.OUT_DIR / 'latest.json').exists():
             try:
-                ew_res = ct.fast_quote_early_warning_pass()
+                ew_res = ct.fast_quote_early_warning_pass(episode_db=ep_db)
                 last_quote = time.time()
+                eval_now = datetime.now(timezone.utc)
                 for ew in (ew_res.get('warnings') or []):
-                    # Record EVERY provisional crossing in the outcome ledger BEFORE outcomes occur (including failed ones!)
-                    rec_info = sc.record_provisional_commodity_signal(ew)
-                    if settings['telegram'] and settings['level2']:
-                        asset = ew['asset']
-                        sym = ew['symbol']
-                        direction = ew['direction']
-                        t_dir_mapped = 'potentially_positive' if 'up' in direction else 'potentially_negative'
-                        badge = '🟡📈' if t_dir_mapped == 'potentially_positive' else '🟡📉'
-                        lvl_kind = 'resistance' if 'up' in direction else 'support'
-                        b2h = rec_info['bucket_2h']
-                        text = (
-                            f"<b>DriftWatch 2.0 · Commodity Early Warning (Provisional)</b>\n"
-                            f"<i>Stage 1 UNCONFIRMED · Candle still forming · Awaiting closed-candle confirmation</i>\n\n"
-                            f"{badge} <b>{asset.replace('_', ' ').title()} — Potential {'Breakout' if 'up' in direction else 'Breakdown'} Forming</b>\n"
-                            f"Contract: <b>{sym}</b> (exp {ew.get('expiry', '?')}) · Live LTP ₹{ew['live_ltp']:,.2f}\n"
-                            f"Crossed closed {ew['level_source_tf']} {lvl_kind}: <b>₹{ew['crossed_level']:,.2f}</b> "
-                            f"({ew['level_touches']} touches · {ew['distance_beyond_atr']:.2f}× ATR beyond)\n"
-                            f"Last closed 5m close: ₹{ew['last_closed_5m']:,.2f}"
-                            + (f" · Exchange feed: {ew['feed_time']}" if ew.get('feed_time') else '') + "\n\n"
-                            f"<i>Provisional price crossing only — candle has NOT closed yet. Cached fundamental outlook: "
-                            f"{(rec_info.get('fundamental_direction') or 'undetermined').replace('_', ' ')}. "
-                            f"Price-reaction probability unvalidated.</i>"
-                        )
-                        eid = store.fingerprint(['dw_comm_early_v1', asset, sym, direction, str(ew['crossed_level']), b2h])
-                        enqueue_alert(
-                            self.path, eid, 2, text,
-                            source='https://www.mcxindia.com/market-data/spot-market-price',
-                            importance_decision={'version': importance.VERSION, 'decision': 'deliver',
-                                                 'direction': t_dir_mapped, 'preference': settings['alert_preference'],
-                                                 'reason': f'Provisional Stage 1 MCX early warning ({direction})',
-                                                 'alert_category': 'breaking_material'},
-                            commodity_notice={'as_of': ew.get('detected_at') or store.stamp(), 'asset': asset,
-                                              'stage': 'early_warning_provisional', 'confirmed': False,
-                                              'key': f'dw_early:{sym}:{direction}:{b2h}',
-                                              'alert_category': 'breaking_material', 'urgency': 'breaking',
-                                              'position_keys': []},
-                        )
-                        warnings_enqueued += 1
+                    atr = float(ew.get('atr_ref') or (ew['live_ltp'] * 0.002))
+                    pdec = se.evaluate_provisional(ep_db, ew, atr=atr, now_dt=eval_now, shadow_mode=provisional_shadow_mode)
+                    if pdec['action'].startswith('suppressed_'):
+                        lifecycle_suppressed += 1
+                        continue
+                    # Freeze EVERY qualifying provisional crossing into the outcome ledger BEFORE outcomes occur!
+                    sc.record_provisional_commodity_signal({**ew, 'episode_id': pdec.get('episode_id'), 'context': pdec.get('context')})
+                    shadow_provisional_recorded += 1
+                    # Provisional Telegram notifications stay suppressed while provisional_shadow_mode=True
             except Exception as exc:
                 last_err = last_err or f'quote_early:{type(exc).__name__}:{str(exc)[:120]}'
 
         put(self.path, 'commodity_technical_fast', {
             'status': 'degraded' if last_err else 'running',
             'checked_at': store.stamp(),
+            'provisional_shadow_mode': provisional_shadow_mode,
             'last_quote_epoch': last_quote,
             'last_5m_epoch': last_5m,
             'last_full_epoch': last_full,
             'last_5m_bucket': last_5m_bucket,
             'last_scan_elapsed_seconds': state.get('last_scan_elapsed_seconds'),
             'last_scan_mode': state.get('last_scan_mode'),
-            'warnings_enqueued_last_tick': warnings_enqueued,
-            'confirmed_enqueued_last_tick': confirmed_enqueued,
+            'shadow_provisional_recorded_last_tick': shadow_provisional_recorded,
+            'lifecycle_enqueued_last_tick': lifecycle_enqueued,
+            'lifecycle_suppressed_last_tick': lifecycle_suppressed,
+            'active_episodes': len(se.active_episodes(ep_db)),
             'last_error': last_err,
         })
 

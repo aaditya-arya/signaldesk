@@ -95,3 +95,80 @@ class CommodityTests(unittest.TestCase):
         self.assertEqual(result['return_pct'],6)
         with self.assertRaises(ValueError):
             commodity_market.reaction(bars[:3]+bars[4:],release,{'symbol':'NATURALGAS-TEST'})
+
+    def test_signal_episode_lifecycle_blocks_stale_crossings_and_stage1_after_stage2(self):
+        import sys, tempfile
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import commodity_technical as ct, signal_episodes as se
+
+        with tempfile.TemporaryDirectory() as td:
+            ep_db = Path(td) / 'episodes.sqlite3'
+            se.initialize(ep_db)
+            contract = {'asset': 'silver', 'symbol': 'SILVER05MAR27FUT', 'expiry': '2027-03-05', 'rollover_window': False}
+            tfs = {
+                '1h': {'status': 'ok', 'atr_14': 520.0, 'last_close': 148150.0, 'breakout': {'type': 'breakout_down', 'level': 149111.0}},
+                '15m': {'status': 'ok', 'atr_14': 450.0, 'last_close': 148150.0, 'support_resistance': {'nearest_support': {'level': 148266.78, 'touches': 9}, 'nearest_resistance': {'level': 149111.0, 'touches': 2}}},
+                '5m': {'status': 'ok', 'atr_14': 280.0, 'last_close': 148150.0, 'support_resistance': {'nearest_support': {'level': 148266.78, 'touches': 9}, 'nearest_resistance': {'level': 148753.20, 'touches': 5}}},
+            }
+            # 1. Silver 7:11 PM bug: prior close 148,150 already below support 148,266.78; LTP 148,185 bounced +35 -> NOT a fresh breakdown
+            self.assertIsNone(ct.detect_provisional_early_warning('silver', contract, tfs, live_ltp=148185.0))
+
+            # 2. Confirm Stage 2 breakdown -> Stage 1 must NEVER fire afterward for same episode
+            now_dt = datetime(2026, 12, 16, 13, 41, 6, tzinfo=timezone.utc)
+            synth = {
+                'asset': 'silver', 'contract': contract, 'technical_direction': 'breakout_down',
+                'technical_strength': 0.78, 'alert_worthy': True, 'signals': ['1h breakdown below 149111.0'],
+                'mtf_structure': {'headline': 'Intraday bearish breakdown', 'agreement': 'intraday_aligned'},
+                'open_interest': {'ltp': 148189.0}, 'timeframes': tfs,
+            }
+            d1 = se.evaluate_confirmed(ep_db, synth, now_dt=now_dt)
+            self.assertTrue(d1['should_deliver'])
+            self.assertEqual(d1['action'], 'new_confirmed_signal')
+
+            d_after = se.evaluate_provisional(ep_db, {
+                'asset': 'silver', 'symbol': 'SILVER05MAR27FUT', 'level_source_tf': '5m',
+                'crossed_level': 148266.78, 'live_ltp': 148185.0, 'direction': 'provisional_breakdown_down',
+            }, atr=450.0, now_dt=now_dt + timedelta(seconds=10), shadow_mode=False)
+            self.assertFalse(d_after['should_deliver'])
+            self.assertEqual(d_after['action'], 'suppressed_already_confirmed')
+
+            # 3. Silver 7:16 PM 5m bounce to 148,900 while 1h bear @ 149,111 active -> countertrend recovery, suppressed!
+            tfs['5m']['last_close'] = 148600.0
+            ew_up = ct.detect_provisional_early_warning('silver', contract, tfs, live_ltp=148900.0)
+            self.assertIsNotNone(ew_up)
+            d_ct = se.evaluate_provisional(ep_db, ew_up, atr=450.0, now_dt=now_dt + timedelta(minutes=5), shadow_mode=False)
+            self.assertFalse(d_ct['should_deliver'])
+            self.assertEqual(d_ct['context'], 'countertrend_recovery')
+
+            # 4. Invalidation on decisive closed reclaim above 149,111 + 0.55*ATR
+            invs = se.expire_and_check_invalidations(
+                ep_db, asset='silver', contract_symbol='SILVER05MAR27FUT',
+                closed_5m_close=149500.0, closed_15m_close=149500.0, atr=450.0,
+                now_dt=now_dt + timedelta(minutes=20),
+            )
+            self.assertEqual(len(invs), 1)
+            self.assertEqual(invs[0]['action'], 'invalidation')
+
+    def test_gold_conflicting_timeframes_never_claims_unanimous_1_00(self):
+        import sys
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import commodity_technical as ct
+
+        gold_tfs = {
+            '1d': {'status': 'ok', 'last_close': 124701.0, 'rvol_last': 0.82, 'rvol_5bar': 0.9, 'trend_direction': 'up', 'trend_persistence': 0.62, 'net_move_20_pct': 2.1, 'breakout': {'type': 'breakout_up', 'level': 126400.0, 'volume_confirmed': False}, 'retest': None, 'atr_14': 1200.0},
+            '1h': {'status': 'ok', 'last_close': 124701.0, 'rvol_last': 1.4, 'rvol_5bar': 1.3, 'trend_direction': 'down', 'trend_persistence': 0.55, 'net_move_20_pct': -0.9, 'breakout': None, 'retest': {'type': 'bearish_retest_hold', 'level': 125717.0}, 'atr_14': 350.0},
+            '15m': {'status': 'ok', 'last_close': 124701.0, 'rvol_last': 1.6, 'rvol_5bar': 1.5, 'trend_direction': 'down', 'trend_persistence': 0.60, 'net_move_20_pct': -0.8, 'breakout': None, 'retest': {'type': 'bearish_retest_hold', 'level': 125279.0}, 'atr_14': 200.0},
+            '5m': {'status': 'ok', 'last_close': 124701.0, 'rvol_last': 1.2, 'rvol_5bar': 1.1, 'trend_direction': 'down', 'trend_persistence': 0.52, 'net_move_20_pct': -0.6, 'breakout': None, 'retest': None, 'atr_14': 110.0},
+        }
+        g = ct.synthesize_commodity_technical('gold', {'asset': 'gold', 'symbol': 'GOLD05FEB27FUT', 'expiry': '2027-02-05', 'rollover_window': False}, gold_tfs)
+        self.assertLessEqual(g['technical_strength'], 0.74)
+        self.assertEqual(g['mtf_structure']['headline'], 'Intraday weakness')
+        self.assertEqual(g['mtf_structure']['agreement'], 'divergent')
+        self.assertIn('1d', g['mtf_structure']['opposing_timeframes'])
+        self.assertIn('Longer-term reversal is not established', g['mtf_structure']['interpretation'])
