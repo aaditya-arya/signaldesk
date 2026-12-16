@@ -1,0 +1,88 @@
+{
+  "version": "bounded-economic-mechanisms-v1",
+  "selection": "Purposive public-source demonstration, not a representative prediction or independently scored reasoning benchmark. Source inputs fixed before company hypotheses are generated. Three different channels plus a product-scope stress case; shared policy/company projections are not independent events.",
+  "events": [
+    {
+      "id": "us-connected-vehicles-final-2025",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00592.htm",
+      "public_at": "2025-01-16T23:59:59-05:00",
+      "publication_basis": "Federal Register issue date, conservative end of day US Eastern; NOT first announcement or exact exchange timestamp",
+      "source_id": "economic-source-f11ac2124067b203c4fb25f4",
+      "source_sha256": "f11ac2124067b203c4fb25f4f729f82180a134af532c04119c4916a84daee5c2",
+      "acquired_at": "2026-12-11T07:03:45.451114+00:00",
+      "acquisition": "fresh_public_request",
+      "reused": false
+    },
+    {
+      "id": "india-repo-june-2025",
+      "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=154573&id=154573&lang=2&reg=48",
+      "public_at": "2025-06-06T23:59:59+05:30",
+      "publication_basis": "Dated PIB government monetary-policy report, conservative end of day, not exact first release",
+      "source_id": "economic-source-5e986c3a073381072bfc46bc",
+      "source_sha256": "5e986c3a073381072bfc46bc81f528376eebe3d575dee0f9c165b6c6903df6d7",
+      "acquired_at": "2026-12-11T07:03:47.208813+00:00",
+      "acquisition": "fresh_public_request",
+      "reused": false
+    },
+    {
+      "id": "india-transmission-plan-2024",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980",
+      "public_at": "2024-09-23T18:38:00+05:30",
+      "publication_basis": "Original PIB posted timestamp; plan may previously have been known; already used by manual baseline, not an unseen evaluation",
+      "source_id": "economic-source-3b90257f6af84945dc876613",
+      "source_sha256": "3b90257f6af84945dc8766130e1a4c68307d9beb11fcde41b96878344933ecd2",
+      "acquired_at": "2026-12-11T07:03:48.782332+00:00",
+      "acquisition": "fresh_public_request",
+      "reused": false
+    },
+    {
+      "id": "india-flat-steel-safeguard-2025",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2123294&lang=2&reg=48",
+      "public_at": "2025-04-21T20:40:00+05:30",
+      "publication_basis": "PIB posted timestamp; source must establish exact product coverage, not generic steel exposure",
+      "source_id": "economic-source-584019d7d03840b79a523394",
+      "source_sha256": "584019d7d03840b79a52339455031a40549bc314218c497e00bf7772221d1358",
+      "acquired_at": "2026-12-11T07:03:49.722585+00:00",
+      "acquisition": "fresh_public_request",
+      "reused": false
+    },
+    {
+      "id": "external-development-2024-09-14",
+      "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2055008&lang=2&reg=48",
+      "public_at": "2024-09-14T18:38:00+05:30",
+      "publication_basis": "Original PIB posted timestamp; blinded runtime control",
+      "source_id": "external-control-343e8baea913fc4c86c7df1d",
+      "source_sha256": "343e8baea913fc4c86c7df1d4def11a3092d29d229894a6b722717358763ac42",
+      "acquisition": "fresh_public_request",
+      "reused": false
+    }
+  ],
+  "additional_company_documents": [
+    {
+      "company_id": "TATAMOTORS_HISTORICAL",
+      "name": "Tata Motors historical pre-demerger entity; not retroactively TMPV",
+      "documents": [
+        {
+          "url": "https://nsearchives.nseindia.com/corporate/TATAMOTORS_10052024155639_NSEBSELETTER.pdf",
+          "public_at": "2024-05-10T23:59:59+05:30",
+          "publication_basis": "Dated official NSE historical corporate filing; conservative day-end, exact dissemination time not independently checked",
+          "source_id": "economic-source-0bf9c1ee6981556d13a53287",
+          "source_sha256": "0bf9c1ee6981556d13a532879e4b3a86b20967ce9274f559a5660a25adc65e56",
+          "acquired_at": "2026-12-11T07:04:05.330588+00:00",
+          "acquisition": "fresh_public_request",
+          "reused": false
+        },
+        {
+          "url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "public_at": "2024-04-08T23:59:59+01:00",
+          "publication_basis": "Original dated issuer media release, conservative end of UK day; entity ownership must be established separately",
+          "source_id": "economic-source-20ef4a55ba5c21d16ab39c63",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "acquired_at": "2026-12-11T07:04:07.990448+00:00",
+          "acquisition": "fresh_public_request",
+          "reused": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-09",
+  "step": "Historical Learning and Financial Intelligence",
+  "build_id": "cb8773810b8c8cfdb89a749cd8d86596468a1d02c4f179b193f1caae0b20c3ee",
+  "run_id": "92f1bbb3f67301ebed5cfa246a496853337fe3967ad6f354e666373c97f5d847",
+  "unit_tests_passed": 57,
+  "synthetic_unit_fixtures_excluded_from_research": true,
+  "offline_build_idempotent": true,
+  "offline_evaluation_identical": true,
+  "real_api_trace_checked": true,
+  "real_pdf_hash_checked": true,
+  "real_event_candidates": 18,
+  "provisional_horizons": {
+    "1D": 17,
+    "5D": 17,
+    "20D": 17,
+    "60D": 17
+  },
+  "eligible_training_labels": 0,
+  "real_models_fitted": 0,
+  "market_spot_checks": {
+    "matched": 26,
+    "total": 26,
+    "full_market_history_verified": false
+  },
+  "leakage_audit": {
+    "mechanical_checks": {
+      "financial_publication_cutoffs": 72,
+      "pre_event_price_cutoffs": 18,
+      "entry_after_conservative_publication": 68,
+      "retrieval_outcome_availability": 75,
+      "source_artifact_sha256_integrity": 33
+    },
+    "detected_violations": [],
+    "mechanical_status": "pass",
+    "historical_information_set_verified": false,
+    "caveat": "Passing timestamp checks does not verify original posting times, financial meaning, source completeness, corporate actions or revision history. These remain eligibility gates."
+  },
+  "broker_probe": {
+    "v1_candle_http_status": 403,
+    "v2_attempt_http_status": 403,
+    "v2_failure_stage": "not retained",
+    "fresh_candles_obtained": false
+  },
+  "statistics": {
+    "artifacts": 33,
+    "builds": 4,
+    "events": 18,
+    "facts": 16,
+    "meta": 1,
+    "prices": 1485,
+    "receipts": 34,
+    "runs": 3,
+    "snapshots": 54,
+    "sources": 34,
+    "companies": 1,
+    "distinct_price_bars": 1485,
+    "source_bytes": 20054976
+  },
+  "paper_mode": true,
+  "ordinary_servers_restarted": false,
+  "telegram_sends": 0,
+  "scorecard_checked": true,
+  "requested_metrics": {
+    "scope": "Frozen historical pilot only; separate live feed leads are not combined",
+    "announcements_collected": 18,
+    "provisional_unique_event_groups": 18,
+    "verified_unique_corporate_events": 0,
+    "usable_filing_documents": 17,
+    "extracted_financial_facts": 16,
+    "verified_financial_facts": 0,
+    "completed_training_labels_1D": 0,
+    "earliest_historical_index_date": "2025-01-03",
+    "latest_historical_index_date": "2025-12-15",
+    "earliest_usable_pdf_date": "2025-01-03",
+    "latest_usable_pdf_date": "2025-12-12",
+    "companies": 1,
+    "industries": 1,
+    "events_with_verified_historical_matches": 0,
+    "events_with_provisional_price_outcomes": 17,
+    "model_metrics": {
+      "logistic_interactions": {
+        "out_of_sample_predictions": 0,
+        "out_of_sample_accuracy": null,
+        "expected_calibration_error_5_bins": null,
+        "brier_score": null,
+        "estimated_cost_performance": null,
+        "economic_policy": "Confidence >= 0.5; 20/50/100 bps costs; simplified long-only portfolio"
+      },
+      "catboost": {
+        "out_of_sample_predictions": 0,
+        "out_of_sample_accuracy": null,
+        "expected_calibration_error_5_bins": null,
+        "brier_score": null,
+        "estimated_cost_performance": null,
+        "economic_policy": "Confidence >= 0.5; 20/50/100 bps costs; simplified long-only portfolio"
+      },
+      "lightgbm": {
+        "out_of_sample_predictions": 0,
+        "out_of_sample_accuracy": null,
+        "expected_calibration_error_5_bins": null,
+        "brier_score": null,
+        "estimated_cost_performance": null,
+        "economic_policy": "Confidence >= 0.5; 20/50/100 bps costs; simplified long-only portfolio"
+      }
+    },
+    "date_caveat": "Index dates are issuer assertions. December index date is 15 Dec 2025 while its PDF says 12 Dec. The mismatched 2026 PDF is excluded from usable-document coverage."
+  }
+}

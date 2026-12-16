@@ -1,0 +1,51 @@
+.research-workbench { display:grid; gap:20px; }
+.research-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.research-heading h2 { margin:8px 0; }
+.research-heading p,.research-workbench small { color:var(--muted); }
+.research-scorecard { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.research-scorecard>div { background:var(--panel,#fff); border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:10px; }
+.research-scorecard strong { font-size:28px; font-weight:500; }
+.research-note { display:flex; gap:12px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--panel,#fff); }
+.research-note p { margin:0; line-height:1.7; }
+.research-tabs,.research-filters { display:flex; flex-wrap:wrap; gap:10px; }
+.research-tabs .active { box-shadow:inset 0 0 0 2px #7198ec; }
+.research-filters label { display:grid; gap:6px; min-width:140px; }
+.research-filters label:last-child { flex:1; }
+.research-filters input,.research-filters select { padding:12px; border-radius:10px; border:1px solid var(--line); color:inherit; background:var(--panel,#fff); }
+.research-layout { display:grid; grid-template-columns:280px minmax(0,1fr); align-items:start; gap:18px; }
+.research-list { max-height:1000px; overflow:auto; padding:8px; }
+.research-list button { display:grid; width:100%; gap:8px; text-align:left; padding:14px; border:0; border-bottom:1px solid var(--line); border-radius:8px; color:inherit; background:transparent; cursor:pointer; }
+.research-list button.selected { background:rgba(110,145,240,.13); }
+.research-list strong { font-weight:500; line-height:1.6; }
+.research-list span { font-size:12px; color:var(--muted); }
+.research-panel { padding:24px; min-width:0; }
+.research-event { display:grid; gap:24px; }
+.research-event section { min-width:0; }
+.research-output-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.research-output { padding:18px; border:1px solid var(--line); border-radius:14px; background:rgba(112,151,220,.05); }
+.research-workbench p,.research-workbench li { line-height:1.7; }
+.research-workbench h3 { margin:0 0 14px; font-size:17px; }
+.research-workbench a { color:var(--accent,#4776bf); overflow-wrap:anywhere; }
+.research-workbench a svg { vertical-align:middle; }
+.research-workbench dl { display:grid; gap:12px; }
+.research-workbench dl>div { display:flex; justify-content:space-between; gap:20px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+.research-workbench dd { margin:0; text-align:right; }
+.research-state { font-size:10px; padding:5px 8px; border-radius:7px; background:rgba(168,137,54,.12); text-transform:uppercase; letter-spacing:.05em; }
+.research-state.raw { background:rgba(229,83,83,.12); }
+.research-scroll { overflow:auto; max-width:100%; }
+.research-workbench table { border-collapse:collapse; width:100%; font-size:12px; }
+.research-workbench th,.research-workbench td { padding:12px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.research-workbench th { white-space:nowrap; }
+.research-workbench td small { display:block; margin-top:5px; }
+.research-workbench pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; background:rgba(128,128,128,.08); border-radius:10px; padding:15px; }
+.research-comparable { border:1px solid var(--line); border-radius:12px; padding:18px; margin:12px 0; }
+.research-comparable>div { display:flex; justify-content:space-between; gap:12px; }
+.research-facts-line { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:12px; }
+.research-workbench details { margin:10px 0; }
+@media(max-width:1100px){.research-layout{grid-template-columns:220px minmax(0,1fr)}.research-output-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.research-scorecard{grid-template-columns:repeat(2,minmax(0,1fr))}.research-layout{grid-template-columns:1fr}.research-list{max-height:270px}.research-panel{padding:16px}.research-heading{flex-wrap:wrap}.research-workbench dl>div{flex-wrap:wrap}.research-workbench dd{text-align:left}}
+.live-paper-panel > h2,
+.live-paper-panel > p,
+.live-paper-panel > details,
+.live-paper-panel > .assessment { margin: 18px 24px; }
+.live-paper-panel input[type="password"] { border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: transparent; color: inherit; }

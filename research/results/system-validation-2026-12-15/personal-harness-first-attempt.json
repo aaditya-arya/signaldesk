@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-15T13:45:17.314087+00:00",
+  "evidence_kind": "isolated fictional operational scenarios",
+  "external_messages": 0,
+  "production_positions_changed": 0,
+  "scenarios": [
+    {
+      "scenario": "Active long equity downside",
+      "status": "FAIL",
+      "error": "ValueError",
+      "reason": "delivery_spacing_seconds outside allowed range"
+    },
+    {
+      "scenario": "Active short equity upside",
+      "status": "FAIL",
+      "error": "ValueError",
+      "reason": "delivery_spacing_seconds outside allowed range"
+    },
+    {
+      "scenario": "Natural gas long exact contract",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "reason": ""
+    },
+    {
+      "scenario": "Crude long exact contract",
+      "status": "FAIL",
+      "error": "AttributeError",
+      "reason": "'NoneType' object has no attribute 'args'"
+    },
+    {
+      "scenario": "Unresolved L1 bidder catalyst",
+      "status": "PASS",
+      "evidence": {
+        "stage": "lowest_bidder",
+        "status": "pending",
+        "revenue_confirmed": false
+      }
+    },
+    {
+      "scenario": "Final award follows the same tender",
+      "status": "PASS",
+      "evidence": {
+        "stage": "awarded",
+        "linked_to_original_bid": true
+      }
+    },
+    {
+      "scenario": "Upcoming earnings reminder",
+      "status": "PASS",
+      "evidence": {
+        "dry_run_preview": "<b>Upcoming event · FIXTURE</b>\nIn two calendar days: 2026-12-17 (IST date)\nearnings\n<a href=\"https://example.invalid/fictional\">Exchange schedule</a>"
+      }
+    },
+    {
+      "scenario": "Upcoming commodity economic release reminder",
+      "status": "FAIL",
+      "evidence": "Executable commodity_reminders handles contract expiry dates. No per-position upcoming EIA release reminder path was found.",
+      "basis": "code inspection, no synthetic delivery claimed"
+    },
+    {
+      "scenario": "Exit removes equity priority",
+      "status": "FAIL",
+      "error": "AssertionError",
+      "reason": ""
+    }
+  ]
+}

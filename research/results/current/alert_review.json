@@ -1,0 +1,1441 @@
+{
+  "created_at": "2026-12-11T13:50:17.841925+00:00",
+  "policy": "economic-importance-v1",
+  "preference": "highly_selective",
+  "reviewed_documents": 25,
+  "decisions": {
+    "investigate": 22,
+    "suppress": 2,
+    "digest": 1
+  },
+  "prior_level1_cases": [
+    {
+      "event_id": "06f2043f2db9f8dae69c65f691d01a98395bc501b0b3a2909728ad25213d1498",
+      "title": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177",
+      "source_id": "prospective-source-977154aaa83c5061b0f22a6c",
+      "source_sha256": "49124be80212a0ad6cd857918045232e5c14fa32c98d5e277eee57b32e447179",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5599,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:15.933173+00:00",
+        "decision": "suppress",
+        "reason": "Existing cooperative-bank restrictions extended; no evidenced listed-company or systemic exposure.",
+        "issuer": {
+          "name": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "restriction_extension",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-977154aaa83c5061b0f22a6c",
+            "page": 1,
+            "quote": "the public interest, it is necessary to further extend the period of operation of the Directive beyond close of business on December 16, 2026. 2. Accordingly, the Reserve Bank of India, in the exercise of powers ve"
+          }
+        ],
+        "unknowns": [
+          "Material listed-company or systemic exposure is not established."
+        ],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal</b>\nrestriction extension · 11 Dec 2026 · 11:00 AM IST\n\n<b>What happened?</b>\nExisting cooperative-bank restrictions extended; no evidenced listed-company or systemic exposure.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Essential unknown</b>\nMaterial listed-company or systemic exposure is not established.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "ead8c4936761379258bc7ebed35d8cb94667b3fa16732121e6fb5310c006301e",
+      "title": "Reserve Bank of India imposes monetary penalty on Globe Fincap Limited",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184",
+      "source_id": "prospective-source-b668a0c1a369e9dccc0eb3ab",
+      "source_sha256": "d863018e3a918d3bd0c8c4370679dec1bf912a75960bc4f67c11bbb5be7232f0",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5706,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.662353+00:00",
+        "decision": "investigate",
+        "reason": "Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.",
+        "issuer": {
+          "name": "Reserve Bank of India imposes monetary penalty on Globe Fincap Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "monetary_penalty",
+        "novelty": "unknown",
+        "direction": "negative",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-b668a0c1a369e9dccc0eb3ab",
+            "page": 1,
+            "quote": ": Dec 11, 2026 Reserve Bank of India imposes monetary penalty on Globe Fincap Limited The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of ₹4.50 lakh (Rupees Four Lakh Fifty Thousand only) o"
+          }
+        ],
+        "unknowns": [
+          "Listed security identity, financial denominator and incremental operational consequences need corroboration."
+        ],
+        "financial_context": {},
+        "what_happened": "RBI imposed a monetary penalty for regulatory non-compliance.",
+        "why_it_matters": "",
+        "risks": [
+          "The underlying compliance finding may matter beyond the monetary fine."
+        ],
+        "market_reaction_probability": null,
+        "preference": "highly_selective",
+        "penalty_cr": 0.045
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India imposes monetary penalty on Globe Fincap Limited</b>\nmonetary penalty · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nRBI imposed a monetary penalty for regulatory non-compliance.\n\nPenalty: ₹4.50 lakh\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Key risk</b>\nThe underlying compliance finding may matter beyond the monetary fine.\n\n<b>Essential unknown</b>\nListed security identity, financial denominator and incremental operational consequences need corroboration.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "e280ad0cc0962f9abd4e0a92ccd2ce0123c7d59952e4af9e9cc0a5f080069efe",
+      "title": "Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183",
+      "source_id": "prospective-source-8762b5b9b004eb896422c3a1",
+      "source_sha256": "d6d1a929c4e15e9f2c2a6b1ca256c2abeef85114b768760a89929e92259b3da7",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5583,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.725878+00:00",
+        "decision": "investigate",
+        "reason": "Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.",
+        "issuer": {
+          "name": "Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "monetary_penalty",
+        "novelty": "unknown",
+        "direction": "negative",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-8762b5b9b004eb896422c3a1",
+            "page": 1,
+            "quote": ": Dec 11, 2026 Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of ₹4.50 Lakh (Rupees Four Lakh Fifty Thousand "
+          }
+        ],
+        "unknowns": [
+          "Listed security identity, financial denominator and incremental operational consequences need corroboration."
+        ],
+        "financial_context": {},
+        "what_happened": "RBI imposed a monetary penalty for regulatory non-compliance.",
+        "why_it_matters": "",
+        "risks": [
+          "The underlying compliance finding may matter beyond the monetary fine."
+        ],
+        "market_reaction_probability": null,
+        "preference": "highly_selective",
+        "penalty_cr": 0.045
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited</b>\nmonetary penalty · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nRBI imposed a monetary penalty for regulatory non-compliance.\n\nPenalty: ₹4.50 lakh\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Key risk</b>\nThe underlying compliance finding may matter beyond the monetary fine.\n\n<b>Essential unknown</b>\nListed security identity, financial denominator and incremental operational consequences need corroboration.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "2afef9ee72846ad6cc814ff9119ac8b505e93277560cd975184bd14afd47f0a2",
+      "title": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181",
+      "source_id": "prospective-source-f30b2b20e79b0673b239761b",
+      "source_sha256": "2711906aab8bf2b5ce2a7f9a8f9a51de1184666f2afc39e779a9929253af847c",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5774,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.791686+00:00",
+        "decision": "investigate",
+        "reason": "Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.",
+        "issuer": {
+          "name": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "monetary_penalty",
+        "novelty": "unknown",
+        "direction": "negative",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-f30b2b20e79b0673b239761b",
+            "page": 1,
+            "quote": ": Dec 11, 2026 Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited The Reserve Bank of India (RBI) has, by an order dated December 7, 2026, imposed a monetary penalty of ₹6.00 lakh (Rupees Six Lakh onl"
+          }
+        ],
+        "unknowns": [
+          "Listed security identity, financial denominator and incremental operational consequences need corroboration."
+        ],
+        "financial_context": {},
+        "what_happened": "RBI imposed a monetary penalty for regulatory non-compliance.",
+        "why_it_matters": "",
+        "risks": [
+          "The underlying compliance finding may matter beyond the monetary fine."
+        ],
+        "market_reaction_probability": null,
+        "preference": "highly_selective",
+        "penalty_cr": 0.06
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited</b>\nmonetary penalty · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nRBI imposed a monetary penalty for regulatory non-compliance.\n\nPenalty: ₹6.00 lakh\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Key risk</b>\nThe underlying compliance finding may matter beyond the monetary fine.\n\n<b>Essential unknown</b>\nListed security identity, financial denominator and incremental operational consequences need corroboration.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "0ee016d9f87b075c97fd692f41585880f89e2c0107b103c2e29e75b33a4ea00e",
+      "title": "Avio Smart Market Stack Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/BARTRONICS1_11122026104040_NSE_reply_on_financial_result.pdf",
+      "source_id": "prospective-source-b550649d88aea873baeed399",
+      "source_sha256": "acc75a138fee3d655323c5611365609b551ebeb53c693c587c0a7b3c8d46f4e9",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 17,
+      "characters_inspected": 45648,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.106487+00:00",
+        "decision": "investigate",
+        "reason": "Clarification/correction is not a new results announcement; establish incremental changes first.",
+        "issuer": {
+          "name": "Avio Smart Market Stack Limited",
+          "ticker": "ASMS",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "results_clarification",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-b550649d88aea873baeed399",
+            "page": 1,
+            "quote": "and addressing the observations raised by the Exchange. The revised submission includes the following: 1. Standalone Statement of Cash Flows. 2. Consolidated Statement of Cash Flows. 3. Rectified Financial Results in XBRL format. 4. Revised Financial Results"
+          }
+        ],
+        "unknowns": [
+          "Original-versus-corrected financial figures have not been independently compared."
+        ],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Avio Smart Market Stack Limited | ASMS</b>\nresults clarification · 11 Dec 2026 · 06:06 PM IST\n\n<b>What happened?</b>\nClarification/correction is not a new results announcement; establish incremental changes first.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Essential unknown</b>\nOriginal-versus-corrected financial figures have not been independently compared.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/BARTRONICS1_11122026104040_NSE_reply_on_financial_result.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "e62e1529176b3c9a799ee6c275bc24d882814a24ec85dbe2a782f81c511219af",
+      "title": "Delta Autocorp Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/DELTIC_11122026180937_Delta_final.pdf",
+      "source_id": "prospective-source-9da6da6617fbddedf41ccffb",
+      "source_sha256": "82b3ae3a6833c7303ee3678e95c305aaae31328d9d4c5e29a8e7742fb09b6f93",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 18,
+      "characters_inspected": 41811,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.233237+00:00",
+        "decision": "suppress",
+        "reason": "Explicitly unchanged resubmission; no new financial results.",
+        "issuer": {
+          "name": "Delta Autocorp Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unchanged_resubmission",
+        "novelty": "explicitly_unchanged",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-9da6da6617fbddedf41ccffb",
+            "page": 1,
+            "quote": "Contents Remain Unchanged"
+          }
+        ],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Delta Autocorp Limited</b>\nunchanged resubmission · 11 Dec 2026 · 06:14 PM IST\n\n<b>What happened?</b>\nExplicitly unchanged resubmission; no new financial results.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/DELTIC_11122026180937_Delta_final.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "cdc62e319264ab4bb57fbc03a9f93107dbb242f456c690eecc2c6db8c1df319f",
+      "title": "Sai Parenterals Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/SAIPARENTERALS_10122026114202_ClarificationFR.pdf",
+      "source_id": "prospective-source-6c92c94b843814ac479e7ddb",
+      "source_sha256": "178d8bc45398cee05889a5d676f8fb0c9ace8831b506a4a1943cbcd7b0a5a716",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 17,
+      "characters_inspected": 35088,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.356956+00:00",
+        "decision": "digest",
+        "reason": "All acquired original financial pages repeat in this clarification; no incremental economic effect established by the new cover letter.",
+        "issuer": {
+          "name": "Sai Parenterals Limited",
+          "ticker": "SAIPARENT",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "results_clarification",
+        "novelty": "financial_pages_repeat_original",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-6c92c94b843814ac479e7ddb",
+            "page": 1,
+            "quote": "renteral’s Limited NSE Symbol: SAIPARENT Subject: Clarification Regarding Submission of Standalone Balance Sheet – Sai Parenterals Limited (SAIPARENT) Dear Sir/Madam, With reference to your observation regarding the non-submission of the Stand"
+          }
+        ],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Sai Parenterals Limited | SAIPARENT</b>\nresults clarification · 11 Dec 2026 · 06:19 PM IST\n\n<b>What happened?</b>\nAll acquired original financial pages repeat in this clarification; no incremental economic effect established by the new cover letter.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/SAIPARENTERALS_10122026114202_ClarificationFR.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+      "title": "Kalpataru Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+      "source_id": "prospective-source-d9787c1c54d3069f916914af",
+      "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 4,
+      "characters_inspected": 9604,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.416119+00:00",
+        "decision": "investigate",
+        "reason": "Group acquisition/completion needs incremental economics; it is not automatically an internal transfer or a material new acquisition.",
+        "issuer": {
+          "name": "Kalpataru Limited",
+          "ticker": "KALPATARU",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "group_acquisition_update",
+        "novelty": "completion_or_group_ownership_change",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-d9787c1c54d3069f916914af",
+            "page": 1,
+            "quote": "imited and Agile Real Estate Dev Private Limited, step down Subsidiaries of the Company, by Kalpataru Properties Limited, a Wholly Owned Subsidiary of the Company Reference: Intimation under Regulation 30 of the SEBI (List"
+          }
+        ],
+        "unknowns": [
+          "Incremental ownership economics, consideration, earlier announcement and parent financial significance require comparison."
+        ],
+        "financial_context": {},
+        "what_happened": "A subsidiary ownership transaction was disclosed.",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Kalpataru Limited | KALPATARU</b>\ngroup acquisition update · 11 Dec 2026 · 06:28 PM IST\n\n<b>What happened?</b>\nA subsidiary ownership transaction was disclosed.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Essential unknown</b>\nIncremental ownership economics, consideration, earlier announcement and parent financial significance require comparison.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    }
+  ],
+  "documents": [
+    {
+      "event_id": "dc038c7903c64e9698097f40b472461ac18f770d5b33d387affa8b34f49b70ce",
+      "title": "Money Market Operations as on December 10, 2026",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175",
+      "source_id": "prospective-source-4ebf77012c4339c199f59100",
+      "source_sha256": "5afb54c67dcc61016bd9b7b919afcf86abfd9f18b52417dec5eb5415557c0bab",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 2,
+      "characters_inspected": 7054,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:15.715344+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Money Market Operations as on December 10, 2026",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Money Market Operations as on December 10, 2026</b>\nunclassified · 11 Dec 2026 · 09:00 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "7a7ffbbdb0e3665724f64fd7c206036a857ade618e05448f108a4d51c578d46c",
+      "title": "Result of Underwriting Auction conducted on December 11, 2026",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64176",
+      "source_id": "prospective-source-dad36783aeee985aaf3aab0b",
+      "source_sha256": "90285ce692168562495f3f8274c75d73c904c67e8c7717387109299bfb885a64",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 4771,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:15.854310+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Result of Underwriting Auction conducted on December 11, 2026",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Result of Underwriting Auction conducted on December 11, 2026</b>\nunclassified · 11 Dec 2026 · 09:45 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64176\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "06f2043f2db9f8dae69c65f691d01a98395bc501b0b3a2909728ad25213d1498",
+      "title": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177",
+      "source_id": "prospective-source-977154aaa83c5061b0f22a6c",
+      "source_sha256": "49124be80212a0ad6cd857918045232e5c14fa32c98d5e277eee57b32e447179",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5599,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:15.933173+00:00",
+        "decision": "suppress",
+        "reason": "Existing cooperative-bank restrictions extended; no evidenced listed-company or systemic exposure.",
+        "issuer": {
+          "name": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "restriction_extension",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-977154aaa83c5061b0f22a6c",
+            "page": 1,
+            "quote": "the public interest, it is necessary to further extend the period of operation of the Directive beyond close of business on December 16, 2026. 2. Accordingly, the Reserve Bank of India, in the exercise of powers ve"
+          }
+        ],
+        "unknowns": [
+          "Material listed-company or systemic exposure is not established."
+        ],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal</b>\nrestriction extension · 11 Dec 2026 · 11:00 AM IST\n\n<b>What happened?</b>\nExisting cooperative-bank restrictions extended; no evidenced listed-company or systemic exposure.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Essential unknown</b>\nMaterial listed-company or systemic exposure is not established.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "5e3d8a29a71e620502a435a7a5e7079fb8a4459610e1ba135d13156c38020be0",
+      "title": "Government Stock - Auction Results: Cut-off",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64178",
+      "source_id": "prospective-source-15f8a175da5f6524b0bb84de",
+      "source_sha256": "6c3cbf4923b8a70c43bca1aa6cd6e0f0c4df52dbbdcd6ad3cd4eedab6b88aa35",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 4278,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.033703+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Government Stock - Auction Results: Cut-off",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Government Stock - Auction Results: Cut-off</b>\nunclassified · 11 Dec 2026 · 01:25 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64178\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "42887d49eebe946bcad392c25db8b989c8383f3aa692e0b84b0c08dff2f8082f",
+      "title": "Government Stock - Full Auction Results",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64179",
+      "source_id": "prospective-source-d902e3018f21a01df390772d",
+      "source_sha256": "e02148a9e5eb9d7da734324b6d2a74c2786e4a9e435eaf6e98186370f097c924",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 4828,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.106699+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Government Stock - Full Auction Results",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Government Stock - Full Auction Results</b>\nunclassified · 11 Dec 2026 · 02:20 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64179\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "1dfe31cc3c5c785be00c5e35f7f2a22f61b6a9c7594751e09b3bbfe62ff20cce",
+      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180",
+      "source_id": "prospective-source-417cea6121411ace4f0dfdf7",
+      "source_sha256": "8bef3a7a70a1d8b34b3216f848f5091d2a5a3022cfdbba06c89ccc0da78c553c",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 2,
+      "characters_inspected": 8509,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.213996+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract</b>\nunclassified · 11 Dec 2026 · 05:00 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "c0b2b8d43a8125d18a2f5eea51f9fbce0d25d9b69019fa8399057ad72701c0ab",
+      "title": "Tieramet Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/TIERAMET_11122026172307_TierametSEIntimationInvestorPresentation.pdf",
+      "source_id": "prospective-source-56a218218e8329dbf5c43a71",
+      "source_sha256": "ade8b57b75b2249fa0bd5693073e37e9fdbe27ee319ab7d9f8eea18fbbc7afad",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 28,
+      "characters_inspected": 20575,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.447286+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Tieramet Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Tieramet Limited</b>\nunclassified · 11 Dec 2026 · 05:23 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/TIERAMET_11122026172307_TierametSEIntimationInvestorPresentation.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "8b23cb9c739ddb186a908f35b35fc756d4b18844f11ef2665b997014cd94607c",
+      "title": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64182",
+      "source_id": "prospective-source-92b239e99b87041fecc48bc9",
+      "source_sha256": "a596f8e78cc3b1f00b1fc97a85fb8c6dc6796faf7ba1d717ad2f503a8d791e2f",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 2,
+      "characters_inspected": 6357,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.533035+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Auction of 91-Day, 182-Day and 364-Day Treasury Bills</b>\nunclassified · 11 Dec 2026 · 05:30 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64182\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "10b20bf1c3113d8fae26d23a11a25564b193f55ae6cf6ff666c2e20f8eef9ef3",
+      "title": "Concord Biotech Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/CONCORD_11122026173021_Intimation_to_Stock_Exchanges_-_PMDA_Japan.pdf",
+      "source_id": "prospective-source-02f3b1b103d5684452a045ff",
+      "source_sha256": "bdea3e366ef6b0dafe71fb09279a944111cd8e80f8f5c3c663319d6c041387ff",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 1960,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.591469+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Concord Biotech Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Concord Biotech Limited</b>\nunclassified · 11 Dec 2026 · 05:30 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/CONCORD_11122026173021_Intimation_to_Stock_Exchanges_-_PMDA_Japan.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "ead8c4936761379258bc7ebed35d8cb94667b3fa16732121e6fb5310c006301e",
+      "title": "Reserve Bank of India imposes monetary penalty on Globe Fincap Limited",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184",
+      "source_id": "prospective-source-b668a0c1a369e9dccc0eb3ab",
+      "source_sha256": "d863018e3a918d3bd0c8c4370679dec1bf912a75960bc4f67c11bbb5be7232f0",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5706,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.662353+00:00",
+        "decision": "investigate",
+        "reason": "Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.",
+        "issuer": {
+          "name": "Reserve Bank of India imposes monetary penalty on Globe Fincap Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "monetary_penalty",
+        "novelty": "unknown",
+        "direction": "negative",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-b668a0c1a369e9dccc0eb3ab",
+            "page": 1,
+            "quote": ": Dec 11, 2026 Reserve Bank of India imposes monetary penalty on Globe Fincap Limited The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of ₹4.50 lakh (Rupees Four Lakh Fifty Thousand only) o"
+          }
+        ],
+        "unknowns": [
+          "Listed security identity, financial denominator and incremental operational consequences need corroboration."
+        ],
+        "financial_context": {},
+        "what_happened": "RBI imposed a monetary penalty for regulatory non-compliance.",
+        "why_it_matters": "",
+        "risks": [
+          "The underlying compliance finding may matter beyond the monetary fine."
+        ],
+        "market_reaction_probability": null,
+        "preference": "highly_selective",
+        "penalty_cr": 0.045
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India imposes monetary penalty on Globe Fincap Limited</b>\nmonetary penalty · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nRBI imposed a monetary penalty for regulatory non-compliance.\n\nPenalty: ₹4.50 lakh\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Key risk</b>\nThe underlying compliance finding may matter beyond the monetary fine.\n\n<b>Essential unknown</b>\nListed security identity, financial denominator and incremental operational consequences need corroboration.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "e280ad0cc0962f9abd4e0a92ccd2ce0123c7d59952e4af9e9cc0a5f080069efe",
+      "title": "Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183",
+      "source_id": "prospective-source-8762b5b9b004eb896422c3a1",
+      "source_sha256": "d6d1a929c4e15e9f2c2a6b1ca256c2abeef85114b768760a89929e92259b3da7",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5583,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.725878+00:00",
+        "decision": "investigate",
+        "reason": "Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.",
+        "issuer": {
+          "name": "Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "monetary_penalty",
+        "novelty": "unknown",
+        "direction": "negative",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-8762b5b9b004eb896422c3a1",
+            "page": 1,
+            "quote": ": Dec 11, 2026 Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of ₹4.50 Lakh (Rupees Four Lakh Fifty Thousand "
+          }
+        ],
+        "unknowns": [
+          "Listed security identity, financial denominator and incremental operational consequences need corroboration."
+        ],
+        "financial_context": {},
+        "what_happened": "RBI imposed a monetary penalty for regulatory non-compliance.",
+        "why_it_matters": "",
+        "risks": [
+          "The underlying compliance finding may matter beyond the monetary fine."
+        ],
+        "market_reaction_probability": null,
+        "preference": "highly_selective",
+        "penalty_cr": 0.045
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India imposes monetary penalty on SRG Housing Finance Limited</b>\nmonetary penalty · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nRBI imposed a monetary penalty for regulatory non-compliance.\n\nPenalty: ₹4.50 lakh\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Key risk</b>\nThe underlying compliance finding may matter beyond the monetary fine.\n\n<b>Essential unknown</b>\nListed security identity, financial denominator and incremental operational consequences need corroboration.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "2afef9ee72846ad6cc814ff9119ac8b505e93277560cd975184bd14afd47f0a2",
+      "title": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited",
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181",
+      "source_id": "prospective-source-f30b2b20e79b0673b239761b",
+      "source_sha256": "2711906aab8bf2b5ce2a7f9a8f9a51de1184666f2afc39e779a9929253af847c",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5774,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.791686+00:00",
+        "decision": "investigate",
+        "reason": "Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.",
+        "issuer": {
+          "name": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "monetary_penalty",
+        "novelty": "unknown",
+        "direction": "negative",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-f30b2b20e79b0673b239761b",
+            "page": 1,
+            "quote": ": Dec 11, 2026 Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited The Reserve Bank of India (RBI) has, by an order dated December 7, 2026, imposed a monetary penalty of ₹6.00 lakh (Rupees Six Lakh onl"
+          }
+        ],
+        "unknowns": [
+          "Listed security identity, financial denominator and incremental operational consequences need corroboration."
+        ],
+        "financial_context": {},
+        "what_happened": "RBI imposed a monetary penalty for regulatory non-compliance.",
+        "why_it_matters": "",
+        "risks": [
+          "The underlying compliance finding may matter beyond the monetary fine."
+        ],
+        "market_reaction_probability": null,
+        "preference": "highly_selective",
+        "penalty_cr": 0.06
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited</b>\nmonetary penalty · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nRBI imposed a monetary penalty for regulatory non-compliance.\n\nPenalty: ₹6.00 lakh\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Key risk</b>\nThe underlying compliance finding may matter beyond the monetary fine.\n\n<b>Essential unknown</b>\nListed security identity, financial denominator and incremental operational consequences need corroboration.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "ea989569325611a6a6292c5ae5a1e8f7e6629d5ff35b4f8b65014b72309ba23f",
+      "title": "Master Capital Services Limited",
+      "url": "https://nsearchives.nseindia.in/content/debt/WDM/MCSLDEBT_11122026173503_REG_57_111226.pdf",
+      "source_id": "prospective-source-e393d59d4fc45f0281d3b729",
+      "source_sha256": "0daf4fd98cc7dc351eab12ce6b116d87d284ffb1a84c44000f00218431dc23d9",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 1915,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.821749+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Master Capital Services Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Master Capital Services Limited</b>\nunclassified · 11 Dec 2026 · 05:35 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/content/debt/WDM/MCSLDEBT_11122026173503_REG_57_111226.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "56429b02446fc5bd9a51c607269bd0d5ef9935701fedea81093379668ab0d8b8",
+      "title": "IIFL Capital Services Limited",
+      "url": "https://nsearchives.nseindia.in/content/debt/WDM/IIFLSEC_11122026174356_Redemption.pdf",
+      "source_id": "prospective-source-03f3084052b618d2567ad0c7",
+      "source_sha256": "a1a102f1bb5a434a8cb562dee93d2d8fdf26bad8d28a37abb17faf887e92ed05",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 2,
+      "characters_inspected": 1767,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.850431+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "IIFL Capital Services Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>IIFL Capital Services Limited</b>\nunclassified · 11 Dec 2026 · 05:44 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/content/debt/WDM/IIFLSEC_11122026174356_Redemption.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "da4b1fdaefc7c6baf86e6e6a7139b2795f460b4947a323501d8179c90755d616",
+      "title": "The Investment Trust Of India Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_15384_WebXMLFile_20261211_175606890.xml",
+      "source_id": "prospective-source-f68fc347bc31c2321fe99406",
+      "source_sha256": "b8d040eec92f8b6fca3603bfd66dda623b472c5dff8a0d11c50a6108a802beb1",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 5296,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.866655+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "The Investment Trust Of India Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>The Investment Trust Of India Limited</b>\nunclassified · 11 Dec 2026 · 05:56 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_15384_WebXMLFile_20261211_175606890.xml\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "5cf76d29b57cc57f1f9244afe90d9ba8852269e9378c6cf87dabf75289e54a67",
+      "title": "Patel Engineering Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/PATELENG_11122026175609_NSE_Intimation_Final_Revised_signed.pdf",
+      "source_id": "prospective-source-62919bc053f4ce080f522809",
+      "source_sha256": "30a55a379d095632f22faefcba94a2d76b55ac0aefbc20b589c197d56e735b69",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 5,
+      "characters_inspected": 9129,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:16.926702+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Patel Engineering Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Patel Engineering Limited</b>\nunclassified · 11 Dec 2026 · 05:57 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/PATELENG_11122026175609_NSE_Intimation_Final_Revised_signed.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "0ee016d9f87b075c97fd692f41585880f89e2c0107b103c2e29e75b33a4ea00e",
+      "title": "Avio Smart Market Stack Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/BARTRONICS1_11122026104040_NSE_reply_on_financial_result.pdf",
+      "source_id": "prospective-source-b550649d88aea873baeed399",
+      "source_sha256": "acc75a138fee3d655323c5611365609b551ebeb53c693c587c0a7b3c8d46f4e9",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 17,
+      "characters_inspected": 45648,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.106487+00:00",
+        "decision": "investigate",
+        "reason": "Clarification/correction is not a new results announcement; establish incremental changes first.",
+        "issuer": {
+          "name": "Avio Smart Market Stack Limited",
+          "ticker": "ASMS",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "results_clarification",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-b550649d88aea873baeed399",
+            "page": 1,
+            "quote": "and addressing the observations raised by the Exchange. The revised submission includes the following: 1. Standalone Statement of Cash Flows. 2. Consolidated Statement of Cash Flows. 3. Rectified Financial Results in XBRL format. 4. Revised Financial Results"
+          }
+        ],
+        "unknowns": [
+          "Original-versus-corrected financial figures have not been independently compared."
+        ],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Avio Smart Market Stack Limited | ASMS</b>\nresults clarification · 11 Dec 2026 · 06:06 PM IST\n\n<b>What happened?</b>\nClarification/correction is not a new results announcement; establish incremental changes first.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Essential unknown</b>\nOriginal-versus-corrected financial figures have not been independently compared.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/BARTRONICS1_11122026104040_NSE_reply_on_financial_result.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "ae96f5538c4c3da979c2ee29d685f007c2b42d751cd6ec873e964f8ba4eb0d4b",
+      "title": "The Investment Trust Of India Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/THEINVEST_11122026180554_TITL_Surrender_of_License-Gilts.pdf",
+      "source_id": "prospective-source-a00562cee742394ada935d38",
+      "source_sha256": "f12d1bb0801e6d53832033b5841e9a3c31c097012440d86d1d196898662fc72f",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 2,
+      "characters_inspected": 3371,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.142462+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "The Investment Trust Of India Limited",
+          "ticker": "THEINVEST",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>The Investment Trust Of India Limited | THEINVEST</b>\nunclassified · 11 Dec 2026 · 06:07 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/THEINVEST_11122026180554_TITL_Surrender_of_License-Gilts.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "e62e1529176b3c9a799ee6c275bc24d882814a24ec85dbe2a782f81c511219af",
+      "title": "Delta Autocorp Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/DELTIC_11122026180937_Delta_final.pdf",
+      "source_id": "prospective-source-9da6da6617fbddedf41ccffb",
+      "source_sha256": "82b3ae3a6833c7303ee3678e95c305aaae31328d9d4c5e29a8e7742fb09b6f93",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 18,
+      "characters_inspected": 41811,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.233237+00:00",
+        "decision": "suppress",
+        "reason": "Explicitly unchanged resubmission; no new financial results.",
+        "issuer": {
+          "name": "Delta Autocorp Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unchanged_resubmission",
+        "novelty": "explicitly_unchanged",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-9da6da6617fbddedf41ccffb",
+            "page": 1,
+            "quote": "Contents Remain Unchanged"
+          }
+        ],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Delta Autocorp Limited</b>\nunchanged resubmission · 11 Dec 2026 · 06:14 PM IST\n\n<b>What happened?</b>\nExplicitly unchanged resubmission; no new financial results.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/DELTIC_11122026180937_Delta_final.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "fbebcc1148afcbc67128665e4434dcaa13708329231853ac525612b61e66d045",
+      "title": "Titan Company Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/TITAN_11122026181852_SE_intimation__NCD_11Dec2026.pdf",
+      "source_id": "prospective-source-bb932528651f08b9836f019e",
+      "source_sha256": "b4828f9bb4927a4684a76f286f1a822c58c95883e7ee7ca1525353cbc46d6b03",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 3,
+      "characters_inspected": 4867,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.266171+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Titan Company Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Titan Company Limited</b>\nunclassified · 11 Dec 2026 · 06:19 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/TITAN_11122026181852_SE_intimation__NCD_11Dec2026.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "cdc62e319264ab4bb57fbc03a9f93107dbb242f456c690eecc2c6db8c1df319f",
+      "title": "Sai Parenterals Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/SAIPARENTERALS_10122026114202_ClarificationFR.pdf",
+      "source_id": "prospective-source-6c92c94b843814ac479e7ddb",
+      "source_sha256": "178d8bc45398cee05889a5d676f8fb0c9ace8831b506a4a1943cbcd7b0a5a716",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 17,
+      "characters_inspected": 35088,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.356956+00:00",
+        "decision": "digest",
+        "reason": "All acquired original financial pages repeat in this clarification; no incremental economic effect established by the new cover letter.",
+        "issuer": {
+          "name": "Sai Parenterals Limited",
+          "ticker": "SAIPARENT",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "results_clarification",
+        "novelty": "financial_pages_repeat_original",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-6c92c94b843814ac479e7ddb",
+            "page": 1,
+            "quote": "renteral’s Limited NSE Symbol: SAIPARENT Subject: Clarification Regarding Submission of Standalone Balance Sheet – Sai Parenterals Limited (SAIPARENT) Dear Sir/Madam, With reference to your observation regarding the non-submission of the Stand"
+          }
+        ],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Sai Parenterals Limited | SAIPARENT</b>\nresults clarification · 11 Dec 2026 · 06:19 PM IST\n\n<b>What happened?</b>\nAll acquired original financial pages repeat in this clarification; no incremental economic effect established by the new cover letter.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/SAIPARENTERALS_10122026114202_ClarificationFR.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "b050e76db9e374aced2b742597d2ac0970d4dd50603118229ea926b06e203506",
+      "title": "Vision Infra Equipment Solutions Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/CTL_11122026182639_Breach_of_covenant_SE_September_30_2026.pdf",
+      "source_id": "prospective-source-559b27363670b3ad19549c28",
+      "source_sha256": "4529430ea197c1285075315e6cf6fcf63aa8e7f673e0816ae154c2953af1d4f3",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 1,
+      "characters_inspected": 1629,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.377197+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Vision Infra Equipment Solutions Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Vision Infra Equipment Solutions Limited</b>\nunclassified · 11 Dec 2026 · 06:28 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/CTL_11122026182639_Breach_of_covenant_SE_September_30_2026.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+      "title": "Kalpataru Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+      "source_id": "prospective-source-d9787c1c54d3069f916914af",
+      "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 4,
+      "characters_inspected": 9604,
+      "previously_in_level1_outbox": true,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.416119+00:00",
+        "decision": "investigate",
+        "reason": "Group acquisition/completion needs incremental economics; it is not automatically an internal transfer or a material new acquisition.",
+        "issuer": {
+          "name": "Kalpataru Limited",
+          "ticker": "KALPATARU",
+          "company_id": null,
+          "status": "official_filing_symbol"
+        },
+        "event_type": "group_acquisition_update",
+        "novelty": "completion_or_group_ownership_change",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [
+          {
+            "source_id": "prospective-source-d9787c1c54d3069f916914af",
+            "page": 1,
+            "quote": "imited and Agile Real Estate Dev Private Limited, step down Subsidiaries of the Company, by Kalpataru Properties Limited, a Wholly Owned Subsidiary of the Company Reference: Intimation under Regulation 30 of the SEBI (List"
+          }
+        ],
+        "unknowns": [
+          "Incremental ownership economics, consideration, earlier announcement and parent financial significance require comparison."
+        ],
+        "financial_context": {},
+        "what_happened": "A subsidiary ownership transaction was disclosed.",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Kalpataru Limited | KALPATARU</b>\ngroup acquisition update · 11 Dec 2026 · 06:28 PM IST\n\n<b>What happened?</b>\nA subsidiary ownership transaction was disclosed.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<b>Essential unknown</b>\nIncremental ownership economics, consideration, earlier announcement and parent financial significance require comparison.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "1bdefb0e5d96857866eeaaabb88ccc225e36440b1577c002fe6c869d7ae51f61",
+      "title": "Patel Engineering Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2262_WebXMLFile_20261211_183216458.xml",
+      "source_id": "prospective-source-cfa7ddbe8ac77dbb7434d01f",
+      "source_sha256": "7450c767c0b1b05e26d26e315f7754d75de6c329a646f2d2943f4a3e88384ed9",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 2,
+      "characters_inspected": 9061,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.435304+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Patel Engineering Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Patel Engineering Limited</b>\nunclassified · 11 Dec 2026 · 06:32 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2262_WebXMLFile_20261211_183216458.xml\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    },
+    {
+      "event_id": "fd7564f4b7699bd978a87e3d2922be35580496b7106facf20ece0391b331e9a8",
+      "title": "Emami Realty Limited",
+      "url": "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml",
+      "source_id": "prospective-source-90c647ee4e1d3acb9aa96e47",
+      "source_sha256": "bc0e3835b1562431e02838bf3da5e19e9ff58fb5a61533868e8391031b2f5217",
+      "retained_source_replay_not_fresh_acquisition": true,
+      "pages_or_blocks": 113,
+      "characters_inspected": 675397,
+      "previously_in_level1_outbox": false,
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T13:50:17.819247+00:00",
+        "decision": "investigate",
+        "reason": "Economic significance has not been established.",
+        "issuer": {
+          "name": "Emami Realty Limited",
+          "ticker": null,
+          "company_id": null,
+          "status": "unresolved_listed_identity"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Emami Realty Limited</b>\nunclassified · 11 Dec 2026 · 06:35 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml\">View official source</a>",
+      "preview_only": true,
+      "external_delivery": false
+    }
+  ],
+  "note": "Retrospective notification-policy replay of retained originals; not new prospective predictions or independent financial review."
+}

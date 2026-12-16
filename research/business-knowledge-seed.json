@@ -1,0 +1,27 @@
+{
+  "version": "business-knowledge-seed-v1",
+  "scope": "Explicitly curated initial assertions from retained issuer documents, not exhaustive or independently reviewed business knowledge",
+  "entities": [
+    {"id":"sector:transmission","type":"sector","name":"Power transmission and distribution"},
+    {"id":"product:transmission_lines","type":"product","name":"Power transmission lines"},
+    {"id":"product:transmission_towers","type":"product","name":"Power transmission towers and structures"},
+    {"id":"material:steel_billets","type":"raw_material","name":"Steel billets and blooms"},
+    {"id":"organization:PGCIL","type":"organization","name":"Power Grid Corporation of India Limited (PGCIL)"},
+    {"id":"subsidiary:KPIL:LMG","type":"subsidiary","name":"LMG (as named in KPIL's filing)"},
+    {"id":"geography:IN","type":"geography","name":"India"},
+    {"id":"geography:SE","type":"geography","name":"Sweden"}
+  ],
+  "relationships": [
+    {"subject":"company:KEC","predicate":"operates_in","object":"sector:transmission","geographies":["geography:IN"],"source_id":"epc-document-KEC-5cef8db087424090c48f","quote":"765 kV and 400 kV Transmission line orders in India","scope":"Reported domestic transmission activity; company share of future spending unknown"},
+    {"subject":"company:KEC","predicate":"delivers","object":"product:transmission_lines","geographies":["geography:IN"],"source_id":"epc-document-KEC-5cef8db087424090c48f","quote":"765 kV and 400 kV Transmission line orders in India","scope":"Reported orders; not a revenue fraction or capacity guarantee"},
+    {"subject":"company:KEC","predicate":"supplies_to","object":"organization:PGCIL","geographies":["geography:IN"],"source_id":"epc-document-KEC-5cef8db087424090c48f","quote":"Transmission line orders in India, from Power Grid Corporation of India Limited (PGCIL)","scope":"Disclosed customer relationship; future business not guaranteed"},
+    {"subject":"company:KPIL","predicate":"operates_in","object":"sector:transmission","geographies":["geography:IN"],"source_id":"epc-document-KPIL-e41ad276d061964146de","quote":"Orders in the Transmission & Distribution (T&D) business in India and overseas markets","scope":"Reported group activity; domestic revenue proportion unknown"},
+    {"subject":"company:KPIL","predicate":"owns_subsidiary","object":"subsidiary:KPIL:LMG","geographies":[],"source_id":"epc-document-KPIL-e41ad276d061964146de","quote":"our largest order in Sweden secured through subsidiary, LMG.","scope":"Subsidiary stated by issuer; percentage ownership and full legal entity identity unresolved"},
+    {"subject":"subsidiary:KPIL:LMG","predicate":"operates_in","object":"sector:transmission","geographies":["geography:SE"],"source_id":"epc-document-KPIL-e41ad276d061964146de","quote":"in our T&D business, including our largest order in Sweden secured through subsidiary, LMG.","scope":"Reported Swedish T&D order; no inference of Indian exposure through this subsidiary"},
+    {"subject":"company:SKIPPER","predicate":"operates_in","object":"sector:transmission","geographies":["geography:IN"],"source_id":"epc-document-SKIPPER-1037bba53d83aa8cff93","quote":"our order book in India's Transmission and Distribution (T&D) domain","scope":"Reported domestic activity, not a forecast of procurement share"},
+    {"subject":"company:SKIPPER","predicate":"delivers","object":"product:transmission_lines","geographies":["geography:IN"],"source_id":"epc-document-SKIPPER-1037bba53d83aa8cff93","quote":"new 765 kV Transmission Line Project for Power Grid Corporation of India Limited (PGCIL)","scope":"Reported engineering project; not evidence of future awards"},
+    {"subject":"company:SKIPPER","predicate":"supplies_to","object":"organization:PGCIL","geographies":["geography:IN"],"source_id":"epc-document-SKIPPER-1037bba53d83aa8cff93","quote":"new 765 kV Transmission Line Project for Power Grid Corporation of India Limited (PGCIL)","scope":"Disclosed customer relationship"},
+    {"subject":"company:SKIPPER","predicate":"manufactures","object":"product:transmission_towers","geographies":[],"source_id":"epc-document-SKIPPER-44b2db9db5b56b69ae66","quote":"Fabricate & Galvanize Complete Towers","scope":"Manufacturing value-chain statement; capacity and product mix not quantified"},
+    {"subject":"company:SKIPPER","predicate":"consumes","object":"material:steel_billets","geographies":[],"source_id":"epc-document-SKIPPER-44b2db9db5b56b69ae66","quote":"Steel Billets & blooms as input","scope":"Input-material exposure; cost share, hedging and pass-through unknown"}
+  ]
+}

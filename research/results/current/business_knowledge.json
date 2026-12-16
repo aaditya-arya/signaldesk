@@ -1,0 +1,982 @@
+{
+  "scope": "Initial curated, historical business-knowledge demonstration",
+  "paper_mode": true,
+  "entities": [
+    {
+      "id": "company:BAJEL",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Bajel Projects",
+      "symbol": "BAJEL-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:HGINFRA",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "HG Infra Engineering",
+      "symbol": "HGINFRA-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:IRCON",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Ircon International",
+      "symbol": "IRCON-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:KEC",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "KEC International",
+      "symbol": "KEC-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:KPIL",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Kalpataru Projects International",
+      "symbol": "KPIL-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:LT",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Larsen & Toubro",
+      "symbol": "LT-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:NCC",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "NCC",
+      "symbol": "NCC-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:PNCINFRA",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "PNC Infratech",
+      "symbol": "PNCINFRA-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:POWERMECH",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Power Mech Projects",
+      "symbol": "POWERMECH-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:SKIPPER",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Skipper",
+      "symbol": "SKIPPER-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:TECHNOE",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Techno Electric & Engineering",
+      "symbol": "TECHNOE-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "company:TRANSRAILL",
+      "identity_status": "configured_research_universe_not_independent_historical_entity_review",
+      "name": "Transrail Lighting",
+      "symbol": "TRANSRAILL-EQ",
+      "type": "listed_company"
+    },
+    {
+      "id": "geography:IN",
+      "name": "India",
+      "type": "geography"
+    },
+    {
+      "id": "geography:SE",
+      "name": "Sweden",
+      "type": "geography"
+    },
+    {
+      "id": "material:steel_billets",
+      "name": "Steel billets and blooms",
+      "type": "raw_material"
+    },
+    {
+      "id": "organization:PGCIL",
+      "name": "Power Grid Corporation of India Limited (PGCIL)",
+      "type": "organization"
+    },
+    {
+      "id": "product:transmission_lines",
+      "name": "Power transmission lines",
+      "type": "product"
+    },
+    {
+      "id": "product:transmission_towers",
+      "name": "Power transmission towers and structures",
+      "type": "product"
+    },
+    {
+      "id": "sector:transmission",
+      "name": "Power transmission and distribution",
+      "type": "sector"
+    },
+    {
+      "id": "subsidiary:KPIL:LMG",
+      "name": "LMG (as named in KPIL's filing)",
+      "type": "subsidiary"
+    }
+  ],
+  "relationships": [
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "1b516fed5d46d9006e67fce0763d4420010565acc82e3faf13ffb0744f296e79",
+      "independently_verified": false,
+      "known_from": "2024-02-25T23:59:59.999999+05:30",
+      "object": "organization:PGCIL",
+      "ownership_fraction": null,
+      "page": 2,
+      "predicate": "supplies_to",
+      "quote": "new 765 kV Transmission Line Project for Power Grid Corporation of India Limited (PGCIL)",
+      "revenue_fraction": null,
+      "scope": "Disclosed customer relationship",
+      "source_id": "epc-document-SKIPPER-1037bba53d83aa8cff93",
+      "source_sha256": "4fdabfaeb2ade00b0aaf84a707632f9d723efed91fbfcbe9022617665de3ea74",
+      "source_url": "https://www.skipperlimited.com/investor/downloadfile/477pdctfile_PressRelease25224.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:SKIPPER",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "1fed487effdca5f4f73827566a5bbd4e07edb65811881a400df00ab0f4bb6ace",
+      "independently_verified": false,
+      "known_from": "2024-02-25T23:59:59.999999+05:30",
+      "object": "sector:transmission",
+      "ownership_fraction": null,
+      "page": 2,
+      "predicate": "operates_in",
+      "quote": "our order book in India's Transmission and Distribution (T&D) domain",
+      "revenue_fraction": null,
+      "scope": "Reported domestic activity, not a forecast of procurement share",
+      "source_id": "epc-document-SKIPPER-1037bba53d83aa8cff93",
+      "source_sha256": "4fdabfaeb2ade00b0aaf84a707632f9d723efed91fbfcbe9022617665de3ea74",
+      "source_url": "https://www.skipperlimited.com/investor/downloadfile/477pdctfile_PressRelease25224.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:SKIPPER",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [],
+      "id": "291e238c0348dcb5e0b82ea1a3374bfe14856eb2179711f602e3fd009205f1bc",
+      "independently_verified": false,
+      "known_from": "2024-07-30T23:59:59.999999+05:30",
+      "object": "product:transmission_towers",
+      "ownership_fraction": null,
+      "page": 9,
+      "predicate": "manufactures",
+      "quote": "Fabricate & Galvanize Complete Towers",
+      "revenue_fraction": null,
+      "scope": "Manufacturing value-chain statement; capacity and product mix not quantified",
+      "source_id": "epc-document-SKIPPER-44b2db9db5b56b69ae66",
+      "source_sha256": "e3c119eb2a251c0cd2bd158608a615336b361e1237606d06ab03a93e3e524ace",
+      "source_url": "https://www.skipperlimited.com/investor/downloadfile/456pdctfile_Investorpresentation-30jul.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:SKIPPER",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [],
+      "id": "3600c51becc40e7c8d94972be442cc8b80f99681b4072c42635de0096f17a808",
+      "independently_verified": false,
+      "known_from": "2024-07-30T23:59:59.999999+05:30",
+      "object": "material:steel_billets",
+      "ownership_fraction": null,
+      "page": 9,
+      "predicate": "consumes",
+      "quote": "Steel Billets & blooms as input",
+      "revenue_fraction": null,
+      "scope": "Input-material exposure; cost share, hedging and pass-through unknown",
+      "source_id": "epc-document-SKIPPER-44b2db9db5b56b69ae66",
+      "source_sha256": "e3c119eb2a251c0cd2bd158608a615336b361e1237606d06ab03a93e3e524ace",
+      "source_url": "https://www.skipperlimited.com/investor/downloadfile/456pdctfile_Investorpresentation-30jul.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:SKIPPER",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [],
+      "id": "3778195146e532b8ece064c81b6aa3132eb6b4ccfa1085be0ccbe8dcffc7f93a",
+      "independently_verified": false,
+      "known_from": "2024-06-25T23:59:59.999999+05:30",
+      "object": "subsidiary:KPIL:LMG",
+      "ownership_fraction": null,
+      "page": 1,
+      "predicate": "owns_subsidiary",
+      "quote": "our largest order in Sweden secured through subsidiary, LMG.",
+      "revenue_fraction": null,
+      "scope": "Subsidiary stated by issuer; percentage ownership and full legal entity identity unresolved",
+      "source_id": "epc-document-KPIL-e41ad276d061964146de",
+      "source_sha256": "5df9d64e28eab7e3b7e0d45696226302ffb24680910074105b71102d87c2db87",
+      "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/June%2023/KPIL_Press_Release_25_June_24.docx.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:KPIL",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "4c3b471ed0af075012434e0728b506a6da8e79af84593b17ad9a579d3c393057",
+      "independently_verified": false,
+      "known_from": "2024-02-25T23:59:59.999999+05:30",
+      "object": "product:transmission_lines",
+      "ownership_fraction": null,
+      "page": 2,
+      "predicate": "delivers",
+      "quote": "new 765 kV Transmission Line Project for Power Grid Corporation of India Limited (PGCIL)",
+      "revenue_fraction": null,
+      "scope": "Reported engineering project; not evidence of future awards",
+      "source_id": "epc-document-SKIPPER-1037bba53d83aa8cff93",
+      "source_sha256": "4fdabfaeb2ade00b0aaf84a707632f9d723efed91fbfcbe9022617665de3ea74",
+      "source_url": "https://www.skipperlimited.com/investor/downloadfile/477pdctfile_PressRelease25224.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:SKIPPER",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:SE"
+      ],
+      "id": "9533ba25adfce703b90760e0a82d58af490a5c53bad7df83a6e9bb77b92446fe",
+      "independently_verified": false,
+      "known_from": "2024-06-25T23:59:59.999999+05:30",
+      "object": "sector:transmission",
+      "ownership_fraction": null,
+      "page": 1,
+      "predicate": "operates_in",
+      "quote": "in our T&D business, including our largest order in Sweden secured through subsidiary, LMG.",
+      "revenue_fraction": null,
+      "scope": "Reported Swedish T&D order; no inference of Indian exposure through this subsidiary",
+      "source_id": "epc-document-KPIL-e41ad276d061964146de",
+      "source_sha256": "5df9d64e28eab7e3b7e0d45696226302ffb24680910074105b71102d87c2db87",
+      "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/June%2023/KPIL_Press_Release_25_June_24.docx.pdf",
+      "status": "source_supported_provisional",
+      "subject": "subsidiary:KPIL:LMG",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "9f22758646318efe871d872be5c8537db80e4a2a3c7c420a6c67cdb2296ffb34",
+      "independently_verified": false,
+      "known_from": "2024-07-25T23:59:59.999999+05:30",
+      "object": "sector:transmission",
+      "ownership_fraction": null,
+      "page": 2,
+      "predicate": "operates_in",
+      "quote": "765 kV and 400 kV Transmission line orders in India",
+      "revenue_fraction": null,
+      "scope": "Reported domestic transmission activity; company share of future spending unknown",
+      "source_id": "epc-document-KEC-5cef8db087424090c48f",
+      "source_sha256": "6af44c5e8a52ffdd659821b7db3ac4d0863c03474134165500dafb3337d7ae7d",
+      "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease_24july2024.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:KEC",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "ad4449ef09f3c02e19ff268c1997a6620b0e826375e1f7eeb23ccb485202aa28",
+      "independently_verified": false,
+      "known_from": "2024-07-25T23:59:59.999999+05:30",
+      "object": "product:transmission_lines",
+      "ownership_fraction": null,
+      "page": 2,
+      "predicate": "delivers",
+      "quote": "765 kV and 400 kV Transmission line orders in India",
+      "revenue_fraction": null,
+      "scope": "Reported orders; not a revenue fraction or capacity guarantee",
+      "source_id": "epc-document-KEC-5cef8db087424090c48f",
+      "source_sha256": "6af44c5e8a52ffdd659821b7db3ac4d0863c03474134165500dafb3337d7ae7d",
+      "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease_24july2024.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:KEC",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "e4281d989084ad278a522ab9dd682dfa20d0ff0779a5ae0556a2aacb366d1ee2",
+      "independently_verified": false,
+      "known_from": "2024-07-25T23:59:59.999999+05:30",
+      "object": "organization:PGCIL",
+      "ownership_fraction": null,
+      "page": 2,
+      "predicate": "supplies_to",
+      "quote": "Transmission line orders in India, from Power Grid Corporation of India Limited (PGCIL)",
+      "revenue_fraction": null,
+      "scope": "Disclosed customer relationship; future business not guaranteed",
+      "source_id": "epc-document-KEC-5cef8db087424090c48f",
+      "source_sha256": "6af44c5e8a52ffdd659821b7db3ac4d0863c03474134165500dafb3337d7ae7d",
+      "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease_24july2024.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:KEC",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    },
+    {
+      "evidence_tier": "C",
+      "geographies": [
+        "geography:IN"
+      ],
+      "id": "e6b9e5c98996f91c39fe8b40ee7e7aa181e519533c1b630806b30f9d6f8f9089",
+      "independently_verified": false,
+      "known_from": "2024-06-25T23:59:59.999999+05:30",
+      "object": "sector:transmission",
+      "ownership_fraction": null,
+      "page": 1,
+      "predicate": "operates_in",
+      "quote": "Orders in the Transmission & Distribution (T&D) business in India and overseas markets",
+      "revenue_fraction": null,
+      "scope": "Reported group activity; domestic revenue proportion unknown",
+      "source_id": "epc-document-KPIL-e41ad276d061964146de",
+      "source_sha256": "5df9d64e28eab7e3b7e0d45696226302ffb24680910074105b71102d87c2db87",
+      "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/June%2023/KPIL_Press_Release_25_June_24.docx.pdf",
+      "status": "source_supported_provisional",
+      "subject": "company:KPIL",
+      "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+      "valid_from": null,
+      "valid_to": null
+    }
+  ],
+  "developments": [
+    {
+      "development": {
+        "event_type": "transmission_investment_plan",
+        "geographies": [
+          "geography:IN"
+        ],
+        "id": "c5b252d027c45a06df1288fbbdf868c9ce479ef6102736c881e0ad415aac94fa",
+        "independently_verified": false,
+        "is_scenario": false,
+        "public_at": "2024-09-23T18:38:00+05:30",
+        "source_fact": "The government reported a multi-year transmission plan and a total cost of Rs 9.15 lakh crore.",
+        "source_id": "business-policy-7847316809a0df85ef1b",
+        "source_sha256": "7847316809a0df85ef1becb3d71ac1d807bd07cb4c243a015a3dbcc0d5f6c670",
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980",
+        "target_entities": [
+          "sector:transmission"
+        ],
+        "target_mapping": "explicit_curated_transmission_demand_rule",
+        "timing_caveat": "Timestamp of this government report, not a claim of first disclosure or unanticipated policy news.",
+        "title": "India reports finalisation of the 2023-2032 transmission plan"
+      },
+      "discovery": {
+        "status": "research_hypotheses_only",
+        "as_of": "2024-09-23T18:38:00+05:30",
+        "relationship_max_age_days": 365,
+        "candidates": [
+          {
+            "company_id": "company:KEC",
+            "company": "KEC International",
+            "company_mentioned_in_catalyst": false,
+            "connection_type": "documented_business_activity",
+            "paths": [
+              [
+                {
+                  "evidence_tier": "C",
+                  "geographies": [
+                    "geography:IN"
+                  ],
+                  "id": "9f22758646318efe871d872be5c8537db80e4a2a3c7c420a6c67cdb2296ffb34",
+                  "independently_verified": false,
+                  "known_from": "2024-07-25T23:59:59.999999+05:30",
+                  "object": "sector:transmission",
+                  "ownership_fraction": null,
+                  "page": 2,
+                  "predicate": "operates_in",
+                  "quote": "765 kV and 400 kV Transmission line orders in India",
+                  "revenue_fraction": null,
+                  "scope": "Reported domestic transmission activity; company share of future spending unknown",
+                  "source_id": "epc-document-KEC-5cef8db087424090c48f",
+                  "source_sha256": "6af44c5e8a52ffdd659821b7db3ac4d0863c03474134165500dafb3337d7ae7d",
+                  "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease_24july2024.pdf",
+                  "status": "source_supported_provisional",
+                  "subject": "company:KEC",
+                  "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+                  "valid_from": null,
+                  "valid_to": null
+                }
+              ]
+            ],
+            "fundamental_direction": "Potentially positive for addressable demand; net financial impact undetermined",
+            "economic_transmission": "Planned transmission investment could generate tenders for relevant businesses, conditional on implementation, eligibility and competitive awards.",
+            "connection_explanations": [
+              "KEC International \u2192 operates in \u2192 Power transmission and distribution"
+            ],
+            "counterarguments": [
+              "A multi-year plan is not a company contract, budget disbursement or incremental revenue.",
+              "The plan or its components may already have been anticipated.",
+              "Competitive bidding, capacity constraints, execution delays and working-capital needs may offset demand.",
+              "Domestic revenue exposure, procurement share and incremental contract margins are not established."
+            ],
+            "financial_materiality": {
+              "status": "undetermined",
+              "earnings_impact": null,
+              "revenue_fraction": null,
+              "reason": "No sourced mapping from this development to incremental company revenue, cost or contract profitability."
+            },
+            "source_reliability": {
+              "status": "retained_official_sources_with_exact_spans",
+              "independent_verification": false
+            },
+            "comparable_historical_evidence": {
+              "status": "not_acquired_for_this_catalyst_family",
+              "matches": []
+            },
+            "market_reaction_probability": null,
+            "combined_confidence": null,
+            "research_state": "hypothesis_only",
+            "external_delivery": false,
+            "predictive_alert_enabled": false,
+            "real_trading": false,
+            "preview": "SignalDesk Intelligence - PAPER RESEARCH PREVIEW\nKEC International - Potential business exposure\nResearch hypothesis; not a prediction or delivered alert.\nCatalyst: India reports finalisation of the 2023-2032 transmission plan\nEconomic transmission: Planned transmission investment could generate tenders for relevant businesses, conditional on implementation, eligibility and competitive awards.\nCompany connection: KEC International \u2192 operates in \u2192 Power transmission and distribution\nPotential impact: demand, revenue, costs or competitive position require financial quantification.\nCounterarguments: A multi-year plan is not a company contract, budget disbursement or incremental revenue. The plan or its components may already have been anticipated. Competitive bidding, capacity constraints, execution delays and working-capital needs may offset demand. Domestic revenue exposure, procurement share and incremental contract margins are not established.\nFundamental direction: Potentially positive for addressable demand; net financial impact undetermined\nFinancial materiality: Undetermined\nComparable historical evidence: Not acquired for this catalyst family\nMarket reaction probability: Unavailable\nSource-supported relationships are provisional, not independently verified.\nCatalyst evidence: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980\nBusiness evidence: https://www.kecrpg.com/media/stockExchangeMedia/PressRelease_24july2024.pdf"
+          },
+          {
+            "company_id": "company:KPIL",
+            "company": "Kalpataru Projects International",
+            "company_mentioned_in_catalyst": false,
+            "connection_type": "documented_business_activity",
+            "paths": [
+              [
+                {
+                  "evidence_tier": "C",
+                  "geographies": [
+                    "geography:IN"
+                  ],
+                  "id": "e6b9e5c98996f91c39fe8b40ee7e7aa181e519533c1b630806b30f9d6f8f9089",
+                  "independently_verified": false,
+                  "known_from": "2024-06-25T23:59:59.999999+05:30",
+                  "object": "sector:transmission",
+                  "ownership_fraction": null,
+                  "page": 1,
+                  "predicate": "operates_in",
+                  "quote": "Orders in the Transmission & Distribution (T&D) business in India and overseas markets",
+                  "revenue_fraction": null,
+                  "scope": "Reported group activity; domestic revenue proportion unknown",
+                  "source_id": "epc-document-KPIL-e41ad276d061964146de",
+                  "source_sha256": "5df9d64e28eab7e3b7e0d45696226302ffb24680910074105b71102d87c2db87",
+                  "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/June%2023/KPIL_Press_Release_25_June_24.docx.pdf",
+                  "status": "source_supported_provisional",
+                  "subject": "company:KPIL",
+                  "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+                  "valid_from": null,
+                  "valid_to": null
+                }
+              ]
+            ],
+            "fundamental_direction": "Potentially positive for addressable demand; net financial impact undetermined",
+            "economic_transmission": "Planned transmission investment could generate tenders for relevant businesses, conditional on implementation, eligibility and competitive awards.",
+            "connection_explanations": [
+              "Kalpataru Projects International \u2192 operates in \u2192 Power transmission and distribution"
+            ],
+            "counterarguments": [
+              "A multi-year plan is not a company contract, budget disbursement or incremental revenue.",
+              "The plan or its components may already have been anticipated.",
+              "Competitive bidding, capacity constraints, execution delays and working-capital needs may offset demand.",
+              "Domestic revenue exposure, procurement share and incremental contract margins are not established."
+            ],
+            "financial_materiality": {
+              "status": "undetermined",
+              "earnings_impact": null,
+              "revenue_fraction": null,
+              "reason": "No sourced mapping from this development to incremental company revenue, cost or contract profitability."
+            },
+            "source_reliability": {
+              "status": "retained_official_sources_with_exact_spans",
+              "independent_verification": false
+            },
+            "comparable_historical_evidence": {
+              "status": "not_acquired_for_this_catalyst_family",
+              "matches": []
+            },
+            "market_reaction_probability": null,
+            "combined_confidence": null,
+            "research_state": "hypothesis_only",
+            "external_delivery": false,
+            "predictive_alert_enabled": false,
+            "real_trading": false,
+            "preview": "SignalDesk Intelligence - PAPER RESEARCH PREVIEW\nKalpataru Projects International - Potential business exposure\nResearch hypothesis; not a prediction or delivered alert.\nCatalyst: India reports finalisation of the 2023-2032 transmission plan\nEconomic transmission: Planned transmission investment could generate tenders for relevant businesses, conditional on implementation, eligibility and competitive awards.\nCompany connection: Kalpataru Projects International \u2192 operates in \u2192 Power transmission and distribution\nPotential impact: demand, revenue, costs or competitive position require financial quantification.\nCounterarguments: A multi-year plan is not a company contract, budget disbursement or incremental revenue. The plan or its components may already have been anticipated. Competitive bidding, capacity constraints, execution delays and working-capital needs may offset demand. Domestic revenue exposure, procurement share and incremental contract margins are not established.\nFundamental direction: Potentially positive for addressable demand; net financial impact undetermined\nFinancial materiality: Undetermined\nComparable historical evidence: Not acquired for this catalyst family\nMarket reaction probability: Unavailable\nSource-supported relationships are provisional, not independently verified.\nCatalyst evidence: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980\nBusiness evidence: https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/June%2023/KPIL_Press_Release_25_June_24.docx.pdf"
+          },
+          {
+            "company_id": "company:SKIPPER",
+            "company": "Skipper",
+            "company_mentioned_in_catalyst": false,
+            "connection_type": "documented_business_activity",
+            "paths": [
+              [
+                {
+                  "evidence_tier": "C",
+                  "geographies": [
+                    "geography:IN"
+                  ],
+                  "id": "1fed487effdca5f4f73827566a5bbd4e07edb65811881a400df00ab0f4bb6ace",
+                  "independently_verified": false,
+                  "known_from": "2024-02-25T23:59:59.999999+05:30",
+                  "object": "sector:transmission",
+                  "ownership_fraction": null,
+                  "page": 2,
+                  "predicate": "operates_in",
+                  "quote": "our order book in India's Transmission and Distribution (T&D) domain",
+                  "revenue_fraction": null,
+                  "scope": "Reported domestic activity, not a forecast of procurement share",
+                  "source_id": "epc-document-SKIPPER-1037bba53d83aa8cff93",
+                  "source_sha256": "4fdabfaeb2ade00b0aaf84a707632f9d723efed91fbfcbe9022617665de3ea74",
+                  "source_url": "https://www.skipperlimited.com/investor/downloadfile/477pdctfile_PressRelease25224.pdf",
+                  "status": "source_supported_provisional",
+                  "subject": "company:SKIPPER",
+                  "temporal_caveat": "Documented at this historical release; continued validity and original posting/revision history are not independently verified.",
+                  "valid_from": null,
+                  "valid_to": null
+                }
+              ]
+            ],
+            "fundamental_direction": "Potentially positive for addressable demand; net financial impact undetermined",
+            "economic_transmission": "Planned transmission investment could generate tenders for relevant businesses, conditional on implementation, eligibility and competitive awards.",
+            "connection_explanations": [
+              "Skipper \u2192 operates in \u2192 Power transmission and distribution"
+            ],
+            "counterarguments": [
+              "A multi-year plan is not a company contract, budget disbursement or incremental revenue.",
+              "The plan or its components may already have been anticipated.",
+              "Competitive bidding, capacity constraints, execution delays and working-capital needs may offset demand.",
+              "Domestic revenue exposure, procurement share and incremental contract margins are not established."
+            ],
+            "financial_materiality": {
+              "status": "undetermined",
+              "earnings_impact": null,
+              "revenue_fraction": null,
+              "reason": "No sourced mapping from this development to incremental company revenue, cost or contract profitability."
+            },
+            "source_reliability": {
+              "status": "retained_official_sources_with_exact_spans",
+              "independent_verification": false
+            },
+            "comparable_historical_evidence": {
+              "status": "not_acquired_for_this_catalyst_family",
+              "matches": []
+            },
+            "market_reaction_probability": null,
+            "combined_confidence": null,
+            "research_state": "hypothesis_only",
+            "external_delivery": false,
+            "predictive_alert_enabled": false,
+            "real_trading": false,
+            "preview": "SignalDesk Intelligence - PAPER RESEARCH PREVIEW\nSkipper - Potential business exposure\nResearch hypothesis; not a prediction or delivered alert.\nCatalyst: India reports finalisation of the 2023-2032 transmission plan\nEconomic transmission: Planned transmission investment could generate tenders for relevant businesses, conditional on implementation, eligibility and competitive awards.\nCompany connection: Skipper \u2192 operates in \u2192 Power transmission and distribution\nPotential impact: demand, revenue, costs or competitive position require financial quantification.\nCounterarguments: A multi-year plan is not a company contract, budget disbursement or incremental revenue. The plan or its components may already have been anticipated. Competitive bidding, capacity constraints, execution delays and working-capital needs may offset demand. Domestic revenue exposure, procurement share and incremental contract margins are not established.\nFundamental direction: Potentially positive for addressable demand; net financial impact undetermined\nFinancial materiality: Undetermined\nComparable historical evidence: Not acquired for this catalyst family\nMarket reaction probability: Unavailable\nSource-supported relationships are provisional, not independently verified.\nCatalyst evidence: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980\nBusiness evidence: https://www.skipperlimited.com/investor/downloadfile/477pdctfile_PressRelease25224.pdf"
+          }
+        ],
+        "caveat": "No path means insufficient mapped evidence, not no economic exposure. This dated replay is not proof of real-time detection or first policy disclosure."
+      }
+    }
+  ],
+  "counts": {
+    "entities": 20,
+    "relationships": 11,
+    "listed_companies": 12,
+    "companies_with_relationships": 3,
+    "real_developments": 1,
+    "hypotheses": 3
+  },
+  "coverage_as_of": "2024-09-23T18:38:00+05:30",
+  "coverage": [
+    {
+      "company_id": "company:BAJEL",
+      "company": "Bajel Projects",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:HGINFRA",
+      "company": "HG Infra Engineering",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:IRCON",
+      "company": "Ircon International",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:KEC",
+      "company": "KEC International",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 1,
+        "customers": 1,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 1,
+        "industry_activity": 1
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:KPIL",
+      "company": "Kalpataru Projects International",
+      "dimensions": {
+        "subsidiaries": 1,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 1,
+        "industry_activity": 1
+      },
+      "unknown_dimensions": [
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:LT",
+      "company": "Larsen & Toubro",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:NCC",
+      "company": "NCC",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:PNCINFRA",
+      "company": "PNC Infratech",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:POWERMECH",
+      "company": "Power Mech Projects",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:SKIPPER",
+      "company": "Skipper",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 2,
+        "customers": 1,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 1,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 1,
+        "industry_activity": 1
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "suppliers",
+        "competitors",
+        "regulations",
+        "geographical_revenue"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:TECHNOE",
+      "company": "Techno Electric & Engineering",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    },
+    {
+      "company_id": "company:TRANSRAILL",
+      "company": "Transrail Lighting",
+      "dimensions": {
+        "subsidiaries": 0,
+        "products": 0,
+        "customers": 0,
+        "suppliers": 0,
+        "competitors": 0,
+        "raw_materials": 0,
+        "regulations": 0,
+        "geographical_revenue": 0,
+        "documented_business_geographies": 0,
+        "industry_activity": 0
+      },
+      "unknown_dimensions": [
+        "subsidiaries",
+        "products",
+        "customers",
+        "suppliers",
+        "competitors",
+        "raw_materials",
+        "regulations",
+        "geographical_revenue",
+        "documented_business_geographies",
+        "industry_activity"
+      ],
+      "note": "Zero means no eligible mapped evidence, not absence of the relationship. Geographic activity is not geographic revenue."
+    }
+  ],
+  "limitations": [
+    "Curated seed covers three companies; other universe entities have explicit knowledge gaps.",
+    "Relationship extraction and catalyst classification are curated/deterministic, not autonomous LLM reasoning.",
+    "No sourced competitor overlap, suppliers, geographic revenue fractions or regulatory-company mapping yet.",
+    "Ownership percentage and full identity of LMG remain unresolved; do not assume 100% earnings exposure.",
+    "Historical source dates are conservative availability assertions, not independently verified original postings.",
+    "Historical activity does not establish continued exposure, capacity, margins or procurement eligibility.",
+    "One dated policy report is not necessarily the first disclosure or an unanticipated market shock.",
+    "Existing order-event experiments do not evaluate policy, trade, commodity, subsidiary or competitive-disruption predictions.",
+    "No market outcome, comparable policy-event dataset, calibrated probability or independently verified alert is produced."
+  ],
+  "alert_delivery": false,
+  "real_trading": false,
+  "implementation_sha256": "fc0d083d8a8f32176bacfaf4594459dd7b9c4716f47aed1b5e0dbe415490c7a3",
+  "snapshot_id": "37a5f3ff9285f3d1a9b546940403c51d364fe76b0d8e854079fd4b0c5753b931"
+}

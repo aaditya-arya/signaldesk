@@ -1,0 +1,22 @@
+[
+  {
+    "path": "research/results/current/scorecard.json",
+    "sha256": "4eadce043f3140e5e25d325b11afb7004770dfb18a1ae932462502ab4d50b3d5",
+    "unchanged": true
+  },
+  {
+    "path": "research/results/current/experiments.json",
+    "sha256": "4e0b281577e6a0ac77eaf79c7f2de75c14f4ff8bf0b2c64bdebff1bb893e52c4",
+    "unchanged": true
+  },
+  {
+    "path": "research/results/historical-expansion/scorecard.json",
+    "sha256": "d0b5e9ae892f7cfead080ae8c296cade4b2f4d6a6086d4651a4074f5b9e33758",
+    "unchanged": true
+  },
+  {
+    "path": "research/results/historical-expansion/experiments.json",
+    "sha256": "a1bde845e524cc749af654b7e889ea12488d3c53333e016f2fae0c26e23747ae",
+    "unchanged": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "run_id": "92f1bbb3f67301ebed5cfa246a496853337fe3967ad6f354e666373c97f5d847",
+  "sha256": {
+    "calibration.png": "e8bf151a432d63968c1250716da15079a2768ac9753fbd17412d6b458e5a9085",
+    "calibration.svg": "b671629c91f1c4b75d0a60a61a49278646d22b3ed6397233f710bf1af807feab",
+    "confidence-thresholds.csv": "06e1686468f2899721007742202632529bf2a3ea939c061b386fc2bfe430bb83",
+    "confidence-thresholds.png": "1d68764543b65cbef4913e2893a81d41e4ed38c6e139e5e6911507367650cd5b",
+    "evaluation.json": "c9de4e2915c43f2aa7faa6a7af8cfa377d8707bb4acbf0fa8372821e76f62b5d",
+    "events.csv": "3a7d6f7554608ab6038bda99024c182d39e5f3bef35444e62e924ab09c98d17d",
+    "example-trace.json": "f293beedd28155d99da776086f2bd074d81e91e0cb5a56e6371fe9bd22dc624c",
+    "market-cross-checks.csv": "777fbafdc97364018fb0dc6a84081d7dd2ff37e19eebdf9ba51ef57fcf6431ac",
+    "provisional-reactions.png": "473949e345da6d4acb06031b9515a6747dc948241c19e5f5fc1b46eee5470136",
+    "REPORT.md": "d84a1bd2e04992fba42d280abd7b69f9da5c1e73081aadcc8ad0cdc1b94e1e57",
+    "scorecard.json": "296c6382133dba437663e56ebe7c9314fb47098ca0387886dd7a79e8d2d1e208",
+    "snapshots.json": "857f056b01852c7586c8064689b5d9ee66baa0b9a1b01166209165da61aa8a8b"
+  }
+}

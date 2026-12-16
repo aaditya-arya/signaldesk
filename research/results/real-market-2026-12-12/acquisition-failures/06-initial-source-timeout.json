@@ -1,0 +1,52 @@
+{
+  "case_id": "06",
+  "started_at": "2026-12-12T08:04:57.209398+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "06",
+    "test_category": "earnings",
+    "title": "Heads UP Ventures Limited",
+    "description": "Integrated Filing- Financial financial result for the quarter ended on September 30, 2026.",
+    "url": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+    "public_at": "2026-12-02T11:56:47+00:00",
+    "publication_basis": "publisher_feed_assertion_not_independently_verified",
+    "provider": "nse",
+    "publisher_symbol": "HEADSUP",
+    "publisher_record": {
+      "an_dt": "02-Dec-2026 17:26:47",
+      "attFilePath": null,
+      "attFileSize": "4.24 MB",
+      "attchmntFile": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+      "attchmntText": "financial result for the quarter ended on September 30, 2026.",
+      "bflag": null,
+      "csvName": null,
+      "desc": "Integrated Filing- Financial",
+      "difference": "00:00:01",
+      "dt": "02122026172647",
+      "exchdisstime": "02-Dec-2026 17:26:48",
+      "fileSize": "4.24 MB",
+      "hasXbrl": true,
+      "nasUploadFlag": null,
+      "objUploadFlag": null,
+      "old_new": null,
+      "orgid": null,
+      "seq_id": "106876876",
+      "smIndustry": null,
+      "sm_isin": "INE759V01019",
+      "sm_name": "Heads UP Ventures Limited",
+      "sort_date": "2026-12-02 17:26:47",
+      "symbol": "HEADSUP"
+    },
+    "acquisition_error": "TimeoutError: The read operation timed out"
+  },
+  "no_outcomes_revealed": true,
+  "failure": {
+    "kind": "invalid_schema",
+    "retryable": false,
+    "message": "TimeoutError: The read operation timed out"
+  },
+  "frozen_at": "2026-12-12T08:04:57.209457+00:00",
+  "processing_seconds": 0.0,
+  "provider_requests": 0,
+  "model_attempts": []
+}

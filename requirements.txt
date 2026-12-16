@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+pypdf>=6,<8
+tzdata>=2025.2; platform_system == "Windows"
+jsonschema>=4.23,<5
+beautifulsoup4>=4.14,<5
+truststore>=0.10,<1

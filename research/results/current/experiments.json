@@ -1,0 +1,4627 @@
+{
+  "status": "experimental_only",
+  "protocol": {
+    "version": "small-sample-experiments-v1",
+    "purpose": "Hypothesis exploration on traceable imperfect evidence; no validation or alert authority",
+    "primary_evidence_tiers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "sensitivity_evidence_tiers": [
+      "A",
+      "B"
+    ],
+    "outcome_key": "1D",
+    "outcome_display": "Entry open to following-session close (two holding sessions), minus Nifty 50 return",
+    "chronological_train_day_fraction": 0.6,
+    "minimum_training_rows": 8,
+    "minimum_test_rows": 4,
+    "minimum_training_classes": 2,
+    "logistic_C": 0.25,
+    "logistic_max_iter": 2000,
+    "seed": 20261211,
+    "probability_threshold": 0.5,
+    "order_revenue_group_threshold_pct": 10,
+    "relative_volume_group_threshold": 3,
+    "round_trip_cost_bps": [
+      20,
+      50,
+      100
+    ],
+    "calibration": "No fitted calibration on this small sample; reliability bins and ECE are exploratory only",
+    "model_selection": "Report all fixed specifications; do not select or tune on test results",
+    "independent_validation_required": true,
+    "external_predictions": false,
+    "real_trading": false
+  },
+  "protocol_sha256": "02c05f14a06505f62f9dac95260c0daf11f7a2f2e853803e9e74efc41bbe512f",
+  "implementation_sha256": "756af3cd174aefa8b81f77b24d11006ec88ad8a98afaff0d44d508c2eaa9b299",
+  "cohort": {
+    "n": 35,
+    "tier_counts": {
+      "B": 25,
+      "C": 10
+    },
+    "company_counts": {
+      "KPIL": 11,
+      "KEC": 24
+    },
+    "ids": [
+      "epc-document-KPIL-e41ad276d061964146de",
+      "epc-document-KPIL-8941a536f6a3894c2409",
+      "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+      "epc-document-KEC-b4a7bea1b067b6b22ae2",
+      "epc-document-KEC-a153a670bf03d89738d8",
+      "epc-document-KEC-7bef366ec03ca7997277",
+      "epc-document-KPIL-684ebde5577b01e85425",
+      "epc-document-KEC-e6f12b83359689aaaab5",
+      "epc-document-KEC-7c0b593ff4ff1fc5b954",
+      "epc-document-KEC-baabb73e742033189a2e",
+      "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+      "epc-document-KEC-62c6f786f2ee7db8a6d3",
+      "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+      "epc-document-KEC-0a4bde1d0fdea9d650f3",
+      "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+      "epc-document-KEC-35f22646eb38c63744d1",
+      "epc-document-KPIL-13fbaef3c75963ef789a",
+      "epc-document-KEC-b877adf5fe811a67d5a4",
+      "epc-document-KPIL-07da635fa7e505874155",
+      "epc-document-KEC-5a8c8204d0f0a303b9c6",
+      "epc-document-KEC-548bfd6f7446deeb8ff6",
+      "epc-document-KPIL-7596f603daa75e697494",
+      "epc-document-KEC-9e23ba5a822a84ce8120",
+      "epc-document-KEC-867c869388eb969c3122",
+      "epc-document-KEC-9ded686943c59b770612",
+      "epc-document-KEC-775c1c0f9c0221f0ee6f",
+      "epc-document-KEC-1886ccef2a9b8c227f44",
+      "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+      "epc-document-KEC-4006f8bee3edb045f09d",
+      "epc-document-KEC-f5c4b2f2523e4fb39c34",
+      "epc-document-KEC-7ceb1f665388f45a91c9",
+      "epc-document-KEC-59aaf06e230185cdcf78",
+      "epc-document-KPIL-b21946c64492445950c8",
+      "epc-document-KPIL-cffb6745955255b4ab5f",
+      "epc-document-KEC-43f3ab788e6f1b46ae6e"
+    ]
+  },
+  "descriptive_complete_cohort": {
+    "materiality_pct": {
+      "n": 35,
+      "missing": 0,
+      "pearson": 0.2518926865360741,
+      "spearman": 0.17759103641456583,
+      "threshold": 10,
+      "groups": {
+        "above_threshold": {
+          "n": 13,
+          "mean_excess_return_pp": -1.0051751163881282,
+          "median_excess_return_pp": -0.6908165050160786,
+          "positive_fraction": 0.3076923076923077,
+          "ids": [
+            "epc-document-KPIL-e41ad276d061964146de",
+            "epc-document-KPIL-8941a536f6a3894c2409",
+            "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "epc-document-KPIL-684ebde5577b01e85425",
+            "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "epc-document-KEC-35f22646eb38c63744d1",
+            "epc-document-KPIL-13fbaef3c75963ef789a",
+            "epc-document-KPIL-07da635fa7e505874155",
+            "epc-document-KPIL-7596f603daa75e697494",
+            "epc-document-KEC-9e23ba5a822a84ce8120",
+            "epc-document-KPIL-b21946c64492445950c8",
+            "epc-document-KPIL-cffb6745955255b4ab5f",
+            "epc-document-KEC-43f3ab788e6f1b46ae6e"
+          ]
+        },
+        "other": {
+          "n": 22,
+          "mean_excess_return_pp": -2.7503334232398697,
+          "median_excess_return_pp": -2.2354329234366146,
+          "positive_fraction": 0.3181818181818182,
+          "ids": [
+            "epc-document-KEC-b4a7bea1b067b6b22ae2",
+            "epc-document-KEC-a153a670bf03d89738d8",
+            "epc-document-KEC-7bef366ec03ca7997277",
+            "epc-document-KEC-e6f12b83359689aaaab5",
+            "epc-document-KEC-7c0b593ff4ff1fc5b954",
+            "epc-document-KEC-baabb73e742033189a2e",
+            "epc-document-KEC-62c6f786f2ee7db8a6d3",
+            "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+            "epc-document-KEC-0a4bde1d0fdea9d650f3",
+            "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+            "epc-document-KEC-b877adf5fe811a67d5a4",
+            "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "epc-document-KEC-867c869388eb969c3122",
+            "epc-document-KEC-9ded686943c59b770612",
+            "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "epc-document-KEC-1886ccef2a9b8c227f44",
+            "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "epc-document-KEC-4006f8bee3edb045f09d",
+            "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "epc-document-KEC-7ceb1f665388f45a91c9",
+            "epc-document-KEC-59aaf06e230185cdcf78"
+          ]
+        }
+      },
+      "within_company_pearson": {
+        "KEC": 0.11141696059933606,
+        "KPIL": 0.044415695365279485
+      },
+      "confidence_interval": null,
+      "inference": "Descriptive only; repeated issuers/events and tiny issuer count invalidate naive independent-event confidence intervals."
+    },
+    "relative_volume": {
+      "n": 35,
+      "missing": 0,
+      "pearson": 0.2583585316332239,
+      "spearman": 0.07142857142857142,
+      "threshold": 3,
+      "groups": {
+        "above_threshold": {
+          "n": 7,
+          "mean_excess_return_pp": -0.4493052418935147,
+          "median_excess_return_pp": 0.13582389759074776,
+          "positive_fraction": 0.5714285714285714,
+          "ids": [
+            "epc-document-KPIL-8941a536f6a3894c2409",
+            "epc-document-KEC-7bef366ec03ca7997277",
+            "epc-document-KPIL-684ebde5577b01e85425",
+            "epc-document-KEC-62c6f786f2ee7db8a6d3",
+            "epc-document-KPIL-7596f603daa75e697494",
+            "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "epc-document-KEC-f5c4b2f2523e4fb39c34"
+          ]
+        },
+        "other": {
+          "n": 28,
+          "mean_excess_return_pp": -2.51533839753815,
+          "median_excess_return_pp": -1.4508286683824256,
+          "positive_fraction": 0.25,
+          "ids": [
+            "epc-document-KPIL-e41ad276d061964146de",
+            "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "epc-document-KEC-b4a7bea1b067b6b22ae2",
+            "epc-document-KEC-a153a670bf03d89738d8",
+            "epc-document-KEC-e6f12b83359689aaaab5",
+            "epc-document-KEC-7c0b593ff4ff1fc5b954",
+            "epc-document-KEC-baabb73e742033189a2e",
+            "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+            "epc-document-KEC-0a4bde1d0fdea9d650f3",
+            "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+            "epc-document-KEC-35f22646eb38c63744d1",
+            "epc-document-KPIL-13fbaef3c75963ef789a",
+            "epc-document-KEC-b877adf5fe811a67d5a4",
+            "epc-document-KPIL-07da635fa7e505874155",
+            "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "epc-document-KEC-9e23ba5a822a84ce8120",
+            "epc-document-KEC-867c869388eb969c3122",
+            "epc-document-KEC-9ded686943c59b770612",
+            "epc-document-KEC-1886ccef2a9b8c227f44",
+            "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "epc-document-KEC-4006f8bee3edb045f09d",
+            "epc-document-KEC-7ceb1f665388f45a91c9",
+            "epc-document-KEC-59aaf06e230185cdcf78",
+            "epc-document-KPIL-b21946c64492445950c8",
+            "epc-document-KPIL-cffb6745955255b4ab5f",
+            "epc-document-KEC-43f3ab788e6f1b46ae6e"
+          ]
+        }
+      },
+      "within_company_pearson": {
+        "KEC": 0.27199150752539164,
+        "KPIL": 0.26771206035711376
+      },
+      "confidence_interval": null,
+      "inference": "Descriptive only; repeated issuers/events and tiny issuer count invalidate naive independent-event confidence intervals."
+    },
+    "debt_change": {
+      "n": 35,
+      "missing": 0,
+      "pearson": 0.06795457115254423,
+      "spearman": 0.21992292508590586,
+      "threshold": 0,
+      "groups": {
+        "above_threshold": {
+          "n": 28,
+          "mean_excess_return_pp": -2.0519177152724355,
+          "median_excess_return_pp": -0.9173189623408406,
+          "positive_fraction": 0.35714285714285715,
+          "ids": [
+            "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "epc-document-KEC-b4a7bea1b067b6b22ae2",
+            "epc-document-KEC-a153a670bf03d89738d8",
+            "epc-document-KEC-7bef366ec03ca7997277",
+            "epc-document-KPIL-684ebde5577b01e85425",
+            "epc-document-KEC-e6f12b83359689aaaab5",
+            "epc-document-KEC-7c0b593ff4ff1fc5b954",
+            "epc-document-KEC-baabb73e742033189a2e",
+            "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "epc-document-KEC-62c6f786f2ee7db8a6d3",
+            "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+            "epc-document-KEC-0a4bde1d0fdea9d650f3",
+            "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+            "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "epc-document-KEC-9e23ba5a822a84ce8120",
+            "epc-document-KEC-867c869388eb969c3122",
+            "epc-document-KEC-9ded686943c59b770612",
+            "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "epc-document-KEC-1886ccef2a9b8c227f44",
+            "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "epc-document-KEC-4006f8bee3edb045f09d",
+            "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "epc-document-KEC-7ceb1f665388f45a91c9",
+            "epc-document-KEC-59aaf06e230185cdcf78",
+            "epc-document-KPIL-b21946c64492445950c8",
+            "epc-document-KPIL-cffb6745955255b4ab5f",
+            "epc-document-KEC-43f3ab788e6f1b46ae6e"
+          ]
+        },
+        "other": {
+          "n": 7,
+          "mean_excess_return_pp": -2.3029879709563734,
+          "median_excess_return_pp": -1.9054586837623844,
+          "positive_fraction": 0.14285714285714285,
+          "ids": [
+            "epc-document-KPIL-e41ad276d061964146de",
+            "epc-document-KPIL-8941a536f6a3894c2409",
+            "epc-document-KEC-35f22646eb38c63744d1",
+            "epc-document-KPIL-13fbaef3c75963ef789a",
+            "epc-document-KEC-b877adf5fe811a67d5a4",
+            "epc-document-KPIL-07da635fa7e505874155",
+            "epc-document-KPIL-7596f603daa75e697494"
+          ]
+        }
+      },
+      "within_company_pearson": {
+        "KEC": 0.06634663926157783,
+        "KPIL": 0.3733245646548551
+      },
+      "confidence_interval": null,
+      "inference": "Descriptive only; repeated issuers/events and tiny issuer count invalidate naive independent-event confidence intervals."
+    },
+    "companies": [
+      {
+        "company": "KEC",
+        "n": 24,
+        "positive_fraction": 0.2916666666666667,
+        "mean_excess_return_pp": -2.739540067380397
+      },
+      {
+        "company": "KPIL",
+        "n": 11,
+        "positive_fraction": 0.36363636363636365,
+        "mean_excess_return_pp": -0.711422746108479
+      }
+    ]
+  },
+  "descriptive_pairwise_available_sensitivity": {
+    "n": 88,
+    "results": {
+      "materiality_pct": {
+        "n": 61,
+        "missing": 27,
+        "pearson": 0.41079154400752615,
+        "spearman": 0.11227160950844814,
+        "threshold": 10,
+        "groups": {
+          "above_threshold": {
+            "n": 26,
+            "mean_excess_return_pp": -0.5054822765632525,
+            "median_excess_return_pp": -1.4278171677671203,
+            "positive_fraction": 0.3076923076923077,
+            "ids": [
+              "epc-document-SKIPPER-0c5da82950dcc0bae6c6",
+              "epc-document-SKIPPER-90d6ac8a5dce89c0c79b",
+              "epc-document-SKIPPER-b244349720af2f4fbb22",
+              "epc-document-SKIPPER-fe70397e7d6b93ae011d",
+              "epc-document-KPIL-e41ad276d061964146de",
+              "epc-document-KPIL-8941a536f6a3894c2409",
+              "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+              "epc-document-KPIL-684ebde5577b01e85425",
+              "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "epc-document-KPIL-2e20a62f46bd5e64954b",
+              "epc-document-KEC-35f22646eb38c63744d1",
+              "epc-document-KPIL-13fbaef3c75963ef789a",
+              "epc-document-KPIL-07da635fa7e505874155",
+              "epc-document-KPIL-7596f603daa75e697494",
+              "epc-document-KEC-9e23ba5a822a84ce8120",
+              "epc-document-KPIL-b4ee4656e90763de2684",
+              "epc-document-KPIL-b21946c64492445950c8",
+              "epc-document-KPIL-cffb6745955255b4ab5f",
+              "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "epc-document-KPIL-b91192fb6dabd7135aa3",
+              "epc-document-SKIPPER-c139ada93627436ad885",
+              "epc-document-SKIPPER-f4d3cbdbe68dd33ce598",
+              "epc-document-KPIL-970b6927087026fe3c69",
+              "epc-document-TRANSRAILL-3e374abc5eed8cfc7497",
+              "epc-document-KEC-80022d63dc17c068c1d3",
+              "epc-document-SKIPPER-691e275f3e2d1245198a"
+            ]
+          },
+          "other": {
+            "n": 35,
+            "mean_excess_return_pp": -2.284803977821454,
+            "median_excess_return_pp": -1.698067464636177,
+            "positive_fraction": 0.2857142857142857,
+            "ids": [
+              "epc-document-KEC-b4a7bea1b067b6b22ae2",
+              "epc-document-KEC-a153a670bf03d89738d8",
+              "epc-document-KEC-7bef366ec03ca7997277",
+              "epc-document-KEC-e6f12b83359689aaaab5",
+              "epc-document-KEC-7c0b593ff4ff1fc5b954",
+              "epc-document-KEC-baabb73e742033189a2e",
+              "epc-document-KEC-62c6f786f2ee7db8a6d3",
+              "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+              "epc-document-KEC-0a4bde1d0fdea9d650f3",
+              "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+              "epc-document-KEC-b877adf5fe811a67d5a4",
+              "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "epc-document-KEC-867c869388eb969c3122",
+              "epc-document-KEC-9ded686943c59b770612",
+              "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "epc-document-KEC-1886ccef2a9b8c227f44",
+              "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "epc-document-KEC-4006f8bee3edb045f09d",
+              "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "epc-document-KEC-7ceb1f665388f45a91c9",
+              "epc-document-KEC-59aaf06e230185cdcf78",
+              "epc-document-KEC-ba417739f11f2acf72a2",
+              "epc-document-KPIL-7bbec2a2fd571dbee4a0",
+              "epc-document-TRANSRAILL-663a5436c367d219a5e4",
+              "epc-document-TRANSRAILL-5cb00973ac954ce76cb7",
+              "epc-document-KEC-920d18a21e8a8d2ed4c5",
+              "epc-document-KEC-724f3126284c469e5ec2",
+              "epc-document-KPIL-4cb8f43f4db8e73166d7",
+              "epc-document-TRANSRAILL-3583c976300b52aef6e6",
+              "epc-document-TRANSRAILL-5e6d619f05cfd9d2b645",
+              "epc-document-KEC-f44289753d0685dbb8bb",
+              "epc-document-KPIL-9e027b04b37d1b01c8c6",
+              "epc-document-KEC-8ae27cb00bd46dfb733d",
+              "epc-document-KEC-919d9e15a6964c7c6c47"
+            ]
+          }
+        },
+        "within_company_pearson": {
+          "KEC": 0.019388172078891323,
+          "KPIL": 0.17250812020668793,
+          "SKIPPER": 0.8506347871054821,
+          "TRANSRAILL": -0.03162289328217133
+        },
+        "confidence_interval": null,
+        "inference": "Descriptive only; repeated issuers/events and tiny issuer count invalidate naive independent-event confidence intervals."
+      },
+      "relative_volume": {
+        "n": 88,
+        "missing": 0,
+        "pearson": 0.08098978147396947,
+        "spearman": -0.04750646114334527,
+        "threshold": 3,
+        "groups": {
+          "above_threshold": {
+            "n": 10,
+            "mean_excess_return_pp": 0.27225599642760145,
+            "median_excess_return_pp": 0.16306129611756703,
+            "positive_fraction": 0.6,
+            "ids": [
+              "epc-document-SKIPPER-ea5f77ed8798aacdb356",
+              "epc-document-SKIPPER-0c5da82950dcc0bae6c6",
+              "epc-document-KPIL-4119800f8a722aa984e3",
+              "epc-document-KPIL-8941a536f6a3894c2409",
+              "epc-document-KEC-7bef366ec03ca7997277",
+              "epc-document-KPIL-684ebde5577b01e85425",
+              "epc-document-KEC-62c6f786f2ee7db8a6d3",
+              "epc-document-KPIL-7596f603daa75e697494",
+              "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "epc-document-KEC-f5c4b2f2523e4fb39c34"
+            ]
+          },
+          "other": {
+            "n": 78,
+            "mean_excess_return_pp": -1.6658128833461177,
+            "median_excess_return_pp": -1.0995540612959265,
+            "positive_fraction": 0.3076923076923077,
+            "ids": [
+              "epc-document-SKIPPER-6b5ff951686c29638092",
+              "epc-document-KPIL-1b605ef5deb9938d106e",
+              "epc-document-KPIL-ef78057eff9fbcbc5e54",
+              "epc-document-KPIL-75d90c1f75ffb19d11b7",
+              "epc-document-KPIL-eb0171be2b973d637933",
+              "epc-document-SKIPPER-90d6ac8a5dce89c0c79b",
+              "epc-document-KPIL-770c37c51e40a5b07255",
+              "epc-document-SKIPPER-b244349720af2f4fbb22",
+              "epc-document-KPIL-327239d7f7eef3b22023",
+              "epc-document-SKIPPER-fe70397e7d6b93ae011d",
+              "epc-document-KPIL-3ee05c6f103c18165889",
+              "epc-document-KPIL-5537da85b71c22e11e62",
+              "epc-document-KPIL-1f993c1afc3b682a3fb8",
+              "epc-document-KPIL-e41ad276d061964146de",
+              "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+              "epc-document-KEC-b4a7bea1b067b6b22ae2",
+              "epc-document-KEC-a153a670bf03d89738d8",
+              "epc-document-KEC-e6f12b83359689aaaab5",
+              "epc-document-KEC-7c0b593ff4ff1fc5b954",
+              "epc-document-KEC-baabb73e742033189a2e",
+              "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "official-seed-POWERMECH-fe93bb85da26c567",
+              "epc-document-TRANSRAILL-4f18d9220028141f93ee",
+              "epc-document-TRANSRAILL-368d0559d5c9f2923502",
+              "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+              "epc-document-TRANSRAILL-5b8cc36b088981b7dcf1",
+              "epc-document-TRANSRAILL-b025d132900660a11a10",
+              "epc-document-KEC-0a4bde1d0fdea9d650f3",
+              "epc-document-KPIL-2e20a62f46bd5e64954b",
+              "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+              "epc-document-TRANSRAILL-8d69003742e1ec558c10",
+              "epc-document-KEC-35f22646eb38c63744d1",
+              "epc-document-KPIL-13fbaef3c75963ef789a",
+              "epc-document-KEC-b877adf5fe811a67d5a4",
+              "official-seed-NCC-486336f422db1b12",
+              "epc-document-KPIL-07da635fa7e505874155",
+              "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "epc-document-TRANSRAILL-91b2d13e6e772af72366",
+              "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "epc-document-TRANSRAILL-4606590e6b6aef3c8b73",
+              "epc-document-TRANSRAILL-68552a3151ae185f37ab",
+              "epc-document-KEC-9e23ba5a822a84ce8120",
+              "epc-document-KEC-867c869388eb969c3122",
+              "epc-document-KEC-9ded686943c59b770612",
+              "epc-document-KPIL-b4ee4656e90763de2684",
+              "epc-document-KEC-1886ccef2a9b8c227f44",
+              "epc-document-TRANSRAILL-32359619f347063ba501",
+              "epc-document-TRANSRAILL-d7e16c220ac1d4cf05ce",
+              "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "epc-document-KEC-4006f8bee3edb045f09d",
+              "epc-document-TRANSRAILL-0301cf5c3ea52e234a7d",
+              "epc-document-TRANSRAILL-eddb9cfe10d81a8617fa",
+              "epc-document-KEC-7ceb1f665388f45a91c9",
+              "epc-document-KEC-59aaf06e230185cdcf78",
+              "epc-document-KPIL-b21946c64492445950c8",
+              "epc-document-KPIL-cffb6745955255b4ab5f",
+              "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "epc-document-KEC-ba417739f11f2acf72a2",
+              "epc-document-KPIL-7bbec2a2fd571dbee4a0",
+              "epc-document-TRANSRAILL-663a5436c367d219a5e4",
+              "epc-document-TRANSRAILL-5cb00973ac954ce76cb7",
+              "epc-document-KEC-920d18a21e8a8d2ed4c5",
+              "epc-document-KPIL-b91192fb6dabd7135aa3",
+              "epc-document-KEC-724f3126284c469e5ec2",
+              "epc-document-SKIPPER-c139ada93627436ad885",
+              "epc-document-SKIPPER-f4d3cbdbe68dd33ce598",
+              "epc-document-KPIL-4cb8f43f4db8e73166d7",
+              "epc-document-KPIL-970b6927087026fe3c69",
+              "epc-document-TRANSRAILL-3583c976300b52aef6e6",
+              "epc-document-TRANSRAILL-5e6d619f05cfd9d2b645",
+              "epc-document-KEC-f44289753d0685dbb8bb",
+              "epc-document-KPIL-9e027b04b37d1b01c8c6",
+              "epc-document-TRANSRAILL-3e374abc5eed8cfc7497",
+              "epc-document-KEC-8ae27cb00bd46dfb733d",
+              "epc-document-KEC-80022d63dc17c068c1d3",
+              "epc-document-BAJEL-a599fbe40a4ac402e0b8",
+              "epc-document-KEC-919d9e15a6964c7c6c47",
+              "epc-document-SKIPPER-691e275f3e2d1245198a"
+            ]
+          }
+        },
+        "within_company_pearson": {
+          "BAJEL": null,
+          "KEC": 0.2774762748580788,
+          "KPIL": 0.15398335093026944,
+          "NCC": null,
+          "POWERMECH": null,
+          "SKIPPER": -0.032402672742615435,
+          "TRANSRAILL": -0.1878070424393458
+        },
+        "confidence_interval": null,
+        "inference": "Descriptive only; repeated issuers/events and tiny issuer count invalidate naive independent-event confidence intervals."
+      },
+      "debt_change": {
+        "n": 49,
+        "missing": 39,
+        "pearson": 0.10557829432704696,
+        "spearman": 0.2042173491201865,
+        "threshold": 0,
+        "groups": {
+          "above_threshold": {
+            "n": 41,
+            "mean_excess_return_pp": -1.7920842230153853,
+            "median_excess_return_pp": -1.6276540583787802,
+            "positive_fraction": 0.34146341463414637,
+            "ids": [
+              "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+              "epc-document-KEC-b4a7bea1b067b6b22ae2",
+              "epc-document-KEC-a153a670bf03d89738d8",
+              "epc-document-KEC-7bef366ec03ca7997277",
+              "epc-document-KPIL-684ebde5577b01e85425",
+              "epc-document-KEC-e6f12b83359689aaaab5",
+              "epc-document-KEC-7c0b593ff4ff1fc5b954",
+              "epc-document-KEC-baabb73e742033189a2e",
+              "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "epc-document-KEC-62c6f786f2ee7db8a6d3",
+              "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+              "epc-document-KEC-0a4bde1d0fdea9d650f3",
+              "epc-document-KPIL-2e20a62f46bd5e64954b",
+              "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+              "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "epc-document-KEC-9e23ba5a822a84ce8120",
+              "epc-document-KEC-867c869388eb969c3122",
+              "epc-document-KEC-9ded686943c59b770612",
+              "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "epc-document-KEC-1886ccef2a9b8c227f44",
+              "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "epc-document-KEC-4006f8bee3edb045f09d",
+              "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "epc-document-KEC-7ceb1f665388f45a91c9",
+              "epc-document-KEC-59aaf06e230185cdcf78",
+              "epc-document-KPIL-b21946c64492445950c8",
+              "epc-document-KPIL-cffb6745955255b4ab5f",
+              "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "epc-document-KEC-ba417739f11f2acf72a2",
+              "epc-document-KPIL-7bbec2a2fd571dbee4a0",
+              "epc-document-KEC-920d18a21e8a8d2ed4c5",
+              "epc-document-KPIL-b91192fb6dabd7135aa3",
+              "epc-document-KEC-724f3126284c469e5ec2",
+              "epc-document-KPIL-4cb8f43f4db8e73166d7",
+              "epc-document-KPIL-970b6927087026fe3c69",
+              "epc-document-KEC-f44289753d0685dbb8bb",
+              "epc-document-KPIL-9e027b04b37d1b01c8c6",
+              "epc-document-KEC-8ae27cb00bd46dfb733d",
+              "epc-document-KEC-80022d63dc17c068c1d3",
+              "epc-document-KEC-919d9e15a6964c7c6c47"
+            ]
+          },
+          "other": {
+            "n": 8,
+            "mean_excess_return_pp": -2.383405798952694,
+            "median_excess_return_pp": -2.221263226999554,
+            "positive_fraction": 0.125,
+            "ids": [
+              "epc-document-KPIL-e41ad276d061964146de",
+              "epc-document-KPIL-8941a536f6a3894c2409",
+              "epc-document-KEC-35f22646eb38c63744d1",
+              "epc-document-KPIL-13fbaef3c75963ef789a",
+              "epc-document-KEC-b877adf5fe811a67d5a4",
+              "epc-document-KPIL-07da635fa7e505874155",
+              "epc-document-KPIL-7596f603daa75e697494",
+              "epc-document-KPIL-b4ee4656e90763de2684"
+            ]
+          }
+        },
+        "within_company_pearson": {
+          "KEC": 0.10388241996388739,
+          "KPIL": 0.3125635323314363
+        },
+        "confidence_interval": null,
+        "inference": "Descriptive only; repeated issuers/events and tiny issuer count invalidate naive independent-event confidence intervals."
+      },
+      "companies": [
+        {
+          "company": "BAJEL",
+          "n": 1,
+          "positive_fraction": 0.0,
+          "mean_excess_return_pp": -6.235254154111347
+        },
+        {
+          "company": "KEC",
+          "n": 31,
+          "positive_fraction": 0.2903225806451613,
+          "mean_excess_return_pp": -2.5431385453908524
+        },
+        {
+          "company": "KPIL",
+          "n": 28,
+          "positive_fraction": 0.39285714285714285,
+          "mean_excess_return_pp": -0.4521607426434926
+        },
+        {
+          "company": "NCC",
+          "n": 1,
+          "positive_fraction": 1.0,
+          "mean_excess_return_pp": 1.5003453569874425
+        },
+        {
+          "company": "POWERMECH",
+          "n": 1,
+          "positive_fraction": 0.0,
+          "mean_excess_return_pp": -4.366852568032009
+        },
+        {
+          "company": "SKIPPER",
+          "n": 9,
+          "positive_fraction": 0.2222222222222222,
+          "mean_excess_return_pp": -1.6898797386379882
+        },
+        {
+          "company": "TRANSRAILL",
+          "n": 17,
+          "positive_fraction": 0.4117647058823529,
+          "mean_excess_return_pp": -0.6707276601581847
+        }
+      ]
+    },
+    "caveat": "Pairwise fields can be missing or stale; each question has a different denominator. Never a model-training cohort."
+  },
+  "chronological": {
+    "held_company": null,
+    "train_ids": [
+      "epc-document-KPIL-e41ad276d061964146de",
+      "epc-document-KPIL-8941a536f6a3894c2409",
+      "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+      "epc-document-KEC-b4a7bea1b067b6b22ae2",
+      "epc-document-KEC-a153a670bf03d89738d8",
+      "epc-document-KEC-7bef366ec03ca7997277",
+      "epc-document-KPIL-684ebde5577b01e85425",
+      "epc-document-KEC-e6f12b83359689aaaab5",
+      "epc-document-KEC-7c0b593ff4ff1fc5b954",
+      "epc-document-KEC-baabb73e742033189a2e",
+      "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+      "epc-document-KEC-62c6f786f2ee7db8a6d3",
+      "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+      "epc-document-KEC-0a4bde1d0fdea9d650f3",
+      "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+      "epc-document-KEC-35f22646eb38c63744d1",
+      "epc-document-KPIL-13fbaef3c75963ef789a",
+      "epc-document-KEC-b877adf5fe811a67d5a4",
+      "epc-document-KPIL-07da635fa7e505874155",
+      "epc-document-KEC-5a8c8204d0f0a303b9c6",
+      "epc-document-KEC-548bfd6f7446deeb8ff6"
+    ],
+    "test_ids": [
+      "epc-document-KPIL-7596f603daa75e697494",
+      "epc-document-KEC-9e23ba5a822a84ce8120",
+      "epc-document-KEC-867c869388eb969c3122",
+      "epc-document-KEC-9ded686943c59b770612",
+      "epc-document-KEC-775c1c0f9c0221f0ee6f",
+      "epc-document-KEC-1886ccef2a9b8c227f44",
+      "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+      "epc-document-KEC-4006f8bee3edb045f09d",
+      "epc-document-KEC-f5c4b2f2523e4fb39c34",
+      "epc-document-KEC-7ceb1f665388f45a91c9",
+      "epc-document-KEC-59aaf06e230185cdcf78",
+      "epc-document-KPIL-b21946c64492445950c8",
+      "epc-document-KPIL-cffb6745955255b4ab5f",
+      "epc-document-KEC-43f3ab788e6f1b46ae6e"
+    ],
+    "purged_ids": [],
+    "test_start_day": "2025-09-11",
+    "train_companies": [
+      "KEC",
+      "KPIL"
+    ],
+    "test_companies": [
+      "KEC",
+      "KPIL"
+    ],
+    "models": {
+      "constant_rate": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.6428571428571429,
+          "precision": null,
+          "recall": 0.0,
+          "brier": 0.23237915203888737,
+          "exploratory_uncalibrated_ece_two_bins": 0.05279503105590061,
+          "reliability_bins": [
+            {
+              "n": 14,
+              "mean_probability": 0.30434782608695654,
+              "observed_rate": 0.35714285714285715
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.0,
+          "hypothetical_long_trades": 0,
+          "mean_selected_excess_return_pp": null,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": null,
+            "50": null,
+            "100": null
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.30434782608695654,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": null
+      },
+      "historical_similarity": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.6428571428571429,
+          "precision": null,
+          "recall": 0.0,
+          "brier": 0.2323865204015785,
+          "exploratory_uncalibrated_ece_two_bins": 0.0947455582240595,
+          "reliability_bins": [
+            {
+              "n": 14,
+              "mean_probability": 0.26239729891879765,
+              "observed_rate": 0.35714285714285715
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.0,
+          "hypothetical_long_trades": 0,
+          "mean_selected_excess_return_pp": null,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": null,
+            "50": null,
+            "100": null
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.24382611783083522,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.24673523726372926,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2474284473198095,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2479233278273408,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.24502423114762517,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2464870090434852,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.3554476445750741,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2536470416375706,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.23895088789988597,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.24888481614573035,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2394769151369301,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.26090121695083324,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.3586697932242153,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2401594988601023,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": null
+      },
+      "company_rate": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.6428571428571429,
+          "precision": null,
+          "recall": 0.0,
+          "brier": 0.27728337394521624,
+          "exploratory_uncalibrated_ece_two_bins": 0.055684955141476866,
+          "reliability_bins": [
+            {
+              "n": 14,
+              "mean_probability": 0.3014579020013803,
+              "observed_rate": 0.35714285714285715
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.0,
+          "hypothetical_long_trades": 0,
+          "mean_selected_excess_return_pp": null,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": null,
+            "50": null,
+            "100": null
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.17874396135265702,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.17874396135265702,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.17874396135265702,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.17874396135265702,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35054347826086957,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": null
+      },
+      "logistic_order_size": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.6428571428571429,
+          "precision": null,
+          "recall": 0.0,
+          "brier": 0.26150859522177733,
+          "exploratory_uncalibrated_ece_two_bins": 0.06791610365763123,
+          "reliability_bins": [
+            {
+              "n": 14,
+              "mean_probability": 0.2892267534852259,
+              "observed_rate": 0.35714285714285715
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.0,
+          "hypothetical_long_trades": 0,
+          "mean_selected_excess_return_pp": null,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": null,
+            "50": null,
+            "100": null
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.21885876683059605,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.18206585950961743,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3486001994565719,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.34163755457771644,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3548626713065707,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35703113548420445,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.27159190535626626,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3536832500734443,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35663627499982514,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35841521970558254,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3134188906918811,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.23612805932892328,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.1272578097194843,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.22898695175247927,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": {
+          "feature_names": [
+            "log_order_revenue"
+          ],
+          "imputation_statistics": [
+            0.0667902980773355
+          ],
+          "missing_indicator_columns": [],
+          "scaler_means": [
+            0.08082312479978253
+          ],
+          "scaler_scales": [
+            0.030422142434770566
+          ],
+          "standardized_coefficients": [
+            -0.29919585273930693
+          ],
+          "intercept": -0.9360994356574306,
+          "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+        }
+      },
+      "logistic_financial_health": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.6428571428571429,
+          "precision": null,
+          "recall": 0.0,
+          "brier": 0.2812012449569652,
+          "exploratory_uncalibrated_ece_two_bins": 0.06394392431784435,
+          "reliability_bins": [
+            {
+              "n": 14,
+              "mean_probability": 0.2931989328250128,
+              "observed_rate": 0.35714285714285715
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.0,
+          "hypothetical_long_trades": 0,
+          "mean_selected_excess_return_pp": null,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": null,
+            "50": null,
+            "100": null
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.12599739784915753,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.24949777421935632,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.32853618735289525,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3255489899551462,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.331211108462131,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.39337371431419244,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.17772677220882077,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3918382634356444,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.39319284446388997,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3940072382095825,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.37297707332215124,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.16597616211960717,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.12504860849984756,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3298529251377572,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": {
+          "feature_names": [
+            "log_order_revenue",
+            "net_debt_to_annual_revenue",
+            "annual_ebitda_margin_pct"
+          ],
+          "imputation_statistics": [
+            0.0667902980773355,
+            0.24479333546940082,
+            7.0
+          ],
+          "missing_indicator_columns": [],
+          "scaler_means": [
+            0.0808231247997825,
+            0.21964482842412628,
+            6.995238095238094
+          ],
+          "scaler_scales": [
+            0.030422142434770566,
+            0.06231010869539627,
+            0.961881187829939
+          ],
+          "standardized_coefficients": [
+            -0.1318183123668245,
+            0.3191479842181574,
+            -0.10527289366535378
+          ],
+          "intercept": -0.9800764032126424,
+          "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+        }
+      },
+      "logistic_volume_debt_change": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.5714285714285714,
+          "precision": 0.0,
+          "recall": 0.0,
+          "brier": 0.28903662994731594,
+          "exploratory_uncalibrated_ece_two_bins": 0.11032425767650837,
+          "reliability_bins": [
+            {
+              "n": 13,
+              "mean_probability": 0.30966458774308425,
+              "observed_rate": 0.38461538461538464
+            },
+            {
+              "n": 1,
+              "mean_probability": 0.5701792481312121,
+              "observed_rate": 0
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.07142857142857142,
+          "hypothetical_long_trades": 1,
+          "mean_selected_excess_return_pp": -3.4719395281349263,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": -2.4317298797409737,
+            "50": -2.7317298797409735,
+            "100": -3.2317298797409735
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.15480430791283295,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.20185586267282654,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3405188466021249,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3297534944817178,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.5701792481312121,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.42573690418841637,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.3115036159448346,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.36746120669613935,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.48436602437760934,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3753708209013098,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.36518419503952615,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.25903522031167353,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.16556032729821937,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2444888142328648,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": {
+          "feature_names": [
+            "log_order_revenue",
+            "relative_volume",
+            "debt_change"
+          ],
+          "imputation_statistics": [
+            0.0667902980773355,
+            1.6052329312447848,
+            0.008787787486190619
+          ],
+          "missing_indicator_columns": [],
+          "scaler_means": [
+            0.0808231247997825,
+            2.6152340915571366,
+            -0.0015010525995969462
+          ],
+          "scaler_scales": [
+            0.030422142434770566,
+            3.417839900724347,
+            0.03686293478284838
+          ],
+          "standardized_coefficients": [
+            -0.29672139924420404,
+            0.5389701948901654,
+            0.3417513521751609
+          ],
+          "intercept": -1.0203118894894796,
+          "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+        }
+      },
+      "logistic_size_plus_memory": {
+        "status": "experimental_only",
+        "metrics": {
+          "n": 14,
+          "positive_labels": 5,
+          "negative_labels": 9,
+          "accuracy": 0.6428571428571429,
+          "precision": null,
+          "recall": 0.0,
+          "brier": 0.2596049010480478,
+          "exploratory_uncalibrated_ece_two_bins": 0.061090856603357446,
+          "reliability_bins": [
+            {
+              "n": 14,
+              "mean_probability": 0.2960520005394997,
+              "observed_rate": 0.35714285714285715
+            }
+          ],
+          "alert_coverage_for_hypothetical_threshold": 0.0,
+          "hypothetical_long_trades": 0,
+          "mean_selected_excess_return_pp": null,
+          "mean_selected_stock_return_after_cost_pct": {
+            "20": null,
+            "50": null,
+            "100": null
+          },
+          "portfolio_drawdown": null,
+          "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+          "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+        },
+        "predictions": [
+          {
+            "id": "epc-document-KPIL-7596f603daa75e697494",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.24398334737639263,
+            "label": 1,
+            "excess_return_pp": 0.1902986946443863,
+            "stock_return_pct": 0.1693610469591933
+          },
+          {
+            "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2095897942232184,
+            "label": 0,
+            "excess_return_pp": -0.3113466370636475,
+            "stock_return_pct": -0.9147025813692422
+          },
+          {
+            "id": "epc-document-KEC-867c869388eb969c3122",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35266201753458143,
+            "label": 0,
+            "excess_return_pp": -0.08120102082067593,
+            "stock_return_pct": -0.2372685185185186
+          },
+          {
+            "id": "epc-document-KEC-9ded686943c59b770612",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3466225062071253,
+            "label": 0,
+            "excess_return_pp": -4.610230782870994,
+            "stock_return_pct": -4.428251121076232
+          },
+          {
+            "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.35919337591351447,
+            "label": 0,
+            "excess_return_pp": -3.4719395281349263,
+            "stock_return_pct": -2.2317298797409735
+          },
+          {
+            "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3601598807749607,
+            "label": 0,
+            "excess_return_pp": -11.324804442813342,
+            "stock_return_pct": -11.206249999999995
+          },
+          {
+            "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.2369484879061329,
+            "label": 0,
+            "excess_return_pp": -0.8384392716792144,
+            "stock_return_pct": 0.2307692307692344
+          },
+          {
+            "id": "epc-document-KEC-4006f8bee3edb045f09d",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3533725460540268,
+            "label": 1,
+            "excess_return_pp": 0.6762859061275162,
+            "stock_return_pct": 1.0402684563758369
+          },
+          {
+            "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.36410038180359455,
+            "label": 0,
+            "excess_return_pp": -1.9527097629500223,
+            "stock_return_pct": -2.078318086984443
+          },
+          {
+            "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.3599474893220634,
+            "label": 1,
+            "excess_return_pp": 0.02092503816318869,
+            "stock_return_pct": -0.04198505332101421
+          },
+          {
+            "id": "epc-document-KEC-59aaf06e230185cdcf78",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.32768525137523763,
+            "label": 0,
+            "excess_return_pp": -0.9961986530024669,
+            "stock_return_pct": -3.208461877479074
+          },
+          {
+            "id": "epc-document-KPIL-b21946c64492445950c8",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.2512526914534913,
+            "label": 1,
+            "excess_return_pp": 3.101686331235687,
+            "stock_return_pct": 0.43273753527750536
+          },
+          {
+            "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+            "company": "KPIL",
+            "tier": "B",
+            "p": 0.124570253860876,
+            "label": 1,
+            "excess_return_pp": 1.982515178174027,
+            "stock_return_pct": 0.9211392048124711
+          },
+          {
+            "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+            "company": "KEC",
+            "tier": "B",
+            "p": 0.2546399837477806,
+            "label": 0,
+            "excess_return_pp": -3.8632602567055807,
+            "stock_return_pct": -3.2712250231852202
+          }
+        ],
+        "fit": {
+          "feature_names": [
+            "log_order_revenue",
+            "historical_memory"
+          ],
+          "imputation_statistics": [
+            0.0667902980773355,
+            0.2853878279917025
+          ],
+          "missing_indicator_columns": [],
+          "scaler_means": [
+            0.0808231247997825,
+            0.28491044439364427
+          ],
+          "scaler_scales": [
+            0.030422142434770566,
+            0.10191918542083381
+          ],
+          "standardized_coefficients": [
+            -0.24616740669100234,
+            -0.2498539955678671
+          ],
+          "intercept": -0.9550436205568625,
+          "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+        }
+      }
+    },
+    "status": "experimental_only",
+    "memory_audit": [
+      {
+        "id": "epc-document-KPIL-7596f603daa75e697494",
+        "matches": [
+          {
+            "id": "epc-document-KEC-b877adf5fe811a67d5a4",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-27T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25062025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-35f22646eb38c63744d1",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+            "company": "KEC",
+            "outcome_public_after": "2025-05-20T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17052025.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-8941a536f6a3894c2409",
+            "company": "KPIL",
+            "outcome_public_after": "2024-07-15T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/July%2023/KPIL_Press_Release_11_July_2024.docx.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-867c869388eb969c3122",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-9ded686943c59b770612",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+        "matches": [
+          {
+            "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-35f22646eb38c63744d1",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-b877adf5fe811a67d5a4",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-27T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25062025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-62c6f786f2ee7db8a6d3",
+            "company": "KEC",
+            "outcome_public_after": "2025-03-18T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease15032025.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-4006f8bee3edb045f09d",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-59aaf06e230185cdcf78",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KPIL-b21946c64492445950c8",
+        "matches": [
+          {
+            "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-35f22646eb38c63744d1",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-7c0b593ff4ff1fc5b954",
+            "company": "KEC",
+            "outcome_public_after": "2025-01-10T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease08012025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-b877adf5fe811a67d5a4",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-27T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25062025.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+        "matches": [
+          {
+            "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+            "company": "KEC",
+            "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-62c6f786f2ee7db8a6d3",
+            "company": "KEC",
+            "outcome_public_after": "2025-03-18T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease15032025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-7c0b593ff4ff1fc5b954",
+            "company": "KEC",
+            "outcome_public_after": "2025-01-10T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease08012025.pdf"
+          },
+          {
+            "id": "epc-document-KEC-35f22646eb38c63744d1",
+            "company": "KEC",
+            "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+            "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+          }
+        ]
+      },
+      {
+        "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+        "matches": [
+          {
+            "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+            "company": "KPIL",
+            "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-07da635fa7e505874155",
+            "company": "KPIL",
+            "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+            "company": "KPIL",
+            "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+          },
+          {
+            "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+            "company": "KPIL",
+            "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+          },
+          {
+            "id": "epc-document-KPIL-684ebde5577b01e85425",
+            "company": "KPIL",
+            "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+            "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+          }
+        ]
+      }
+    ],
+    "memory_coverage": 1.0,
+    "calibration_model_fitted": false
+  },
+  "company_holdouts": [
+    {
+      "held_company": "KEC",
+      "train_ids": [
+        "epc-document-KPIL-e41ad276d061964146de",
+        "epc-document-KPIL-8941a536f6a3894c2409",
+        "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+        "epc-document-KPIL-684ebde5577b01e85425",
+        "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+        "epc-document-KPIL-13fbaef3c75963ef789a",
+        "epc-document-KPIL-07da635fa7e505874155"
+      ],
+      "test_ids": [
+        "epc-document-KEC-9e23ba5a822a84ce8120",
+        "epc-document-KEC-867c869388eb969c3122",
+        "epc-document-KEC-9ded686943c59b770612",
+        "epc-document-KEC-775c1c0f9c0221f0ee6f",
+        "epc-document-KEC-1886ccef2a9b8c227f44",
+        "epc-document-KEC-4006f8bee3edb045f09d",
+        "epc-document-KEC-f5c4b2f2523e4fb39c34",
+        "epc-document-KEC-7ceb1f665388f45a91c9",
+        "epc-document-KEC-59aaf06e230185cdcf78",
+        "epc-document-KEC-43f3ab788e6f1b46ae6e"
+      ],
+      "purged_ids": [],
+      "test_start_day": "2025-09-11",
+      "train_companies": [
+        "KPIL"
+      ],
+      "test_companies": [
+        "KEC"
+      ],
+      "models": {},
+      "status": "insufficient_experimental_sample",
+      "reasons": [
+        "fewer_than_8_training_rows"
+      ]
+    },
+    {
+      "held_company": "KPIL",
+      "train_ids": [
+        "epc-document-KEC-b4a7bea1b067b6b22ae2",
+        "epc-document-KEC-a153a670bf03d89738d8",
+        "epc-document-KEC-7bef366ec03ca7997277",
+        "epc-document-KEC-e6f12b83359689aaaab5",
+        "epc-document-KEC-7c0b593ff4ff1fc5b954",
+        "epc-document-KEC-baabb73e742033189a2e",
+        "epc-document-KEC-62c6f786f2ee7db8a6d3",
+        "epc-document-KEC-f74b5c0f4f9e6e6a21d4",
+        "epc-document-KEC-0a4bde1d0fdea9d650f3",
+        "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+        "epc-document-KEC-35f22646eb38c63744d1",
+        "epc-document-KEC-b877adf5fe811a67d5a4",
+        "epc-document-KEC-5a8c8204d0f0a303b9c6",
+        "epc-document-KEC-548bfd6f7446deeb8ff6"
+      ],
+      "test_ids": [
+        "epc-document-KPIL-7596f603daa75e697494",
+        "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+        "epc-document-KPIL-b21946c64492445950c8",
+        "epc-document-KPIL-cffb6745955255b4ab5f"
+      ],
+      "purged_ids": [],
+      "test_start_day": "2025-09-11",
+      "train_companies": [
+        "KEC"
+      ],
+      "test_companies": [
+        "KPIL"
+      ],
+      "models": {
+        "constant_rate": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.25,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.328125,
+            "exploratory_uncalibrated_ece_two_bins": 0.375,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "mean_probability": 0.375,
+                "observed_rate": 0.75
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": null
+        },
+        "historical_similarity": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.25,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.383899521857198,
+            "exploratory_uncalibrated_ece_two_bins": 0.4112098924289608,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "mean_probability": 0.3387901075710392,
+                "observed_rate": 0.75
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.27621230844640204,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.38776085498296525,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.29621955568579234,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.3949677111689972,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": null
+        },
+        "company_rate": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.25,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.328125,
+            "exploratory_uncalibrated_ece_two_bins": 0.375,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "mean_probability": 0.375,
+                "observed_rate": 0.75
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.375,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": null
+        },
+        "logistic_order_size": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.25,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.4070920665563627,
+            "exploratory_uncalibrated_ece_two_bins": 0.44945887397028983,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "mean_probability": 0.30054112602971017,
+                "observed_rate": 0.75
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.3058172065649243,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.33362232842131123,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.31523651831955596,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.24748845081304915,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue"
+            ],
+            "imputation_statistics": [
+              0.057847230844446144
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.062490845449168116
+            ],
+            "scaler_scales": [
+              0.0125099820261849
+            ],
+            "standardized_coefficients": [
+              -0.05506571799903885
+            ],
+            "intercept": -0.5885681000679128,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        },
+        "logistic_financial_health": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.25,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.6146946602904338,
+            "exploratory_uncalibrated_ece_two_bins": 0.6488347141906938,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "mean_probability": 0.10116528580930614,
+                "observed_rate": 0.75
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.06536520350434434,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.11272696083487226,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.11291210606736138,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.11365687283064657,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue",
+              "net_debt_to_annual_revenue",
+              "annual_ebitda_margin_pct"
+            ],
+            "imputation_statistics": [
+              0.057847230844446144,
+              0.26438686351310636,
+              6.1
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.062490845449168116,
+              0.258056265866747,
+              6.357142857142857
+            ],
+            "scaler_scales": [
+              0.0125099820261849,
+              0.02297025399489838,
+              0.4065785563073633
+            ],
+            "standardized_coefficients": [
+              0.0012139997480064525,
+              0.25284598283280807,
+              -0.04122870846591979
+            ],
+            "intercept": -0.6011570866601946,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        },
+        "logistic_volume_debt_change": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.25,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.3356738022502064,
+            "exploratory_uncalibrated_ece_two_bins": 0.360266210235808,
+            "reliability_bins": [
+              {
+                "n": 4,
+                "mean_probability": 0.389733789764192,
+                "observed_rate": 0.75
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.29092495941815333,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.4188008039259952,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.39029598906713503,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.4589134066454844,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue",
+              "relative_volume",
+              "debt_change"
+            ],
+            "imputation_statistics": [
+              0.057847230844446144,
+              1.5615720886208524,
+              0.008787787486190619
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.062490845449168116,
+              2.0660108268545168,
+              0.006721733788320138
+            ],
+            "scaler_scales": [
+              0.0125099820261849,
+              1.6403706798757374,
+              0.023504605508862287
+            ],
+            "standardized_coefficients": [
+              -0.0012757751392514871,
+              0.41842921183031856,
+              0.2730041544195369
+            ],
+            "intercept": -0.6290485240461603,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        },
+        "logistic_size_plus_memory": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 4,
+            "positive_labels": 3,
+            "negative_labels": 1,
+            "accuracy": 0.5,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "brier": 0.2919599694419649,
+            "exploratory_uncalibrated_ece_two_bins": 0.3348983155239451,
+            "reliability_bins": [
+              {
+                "n": 3,
+                "mean_probability": 0.38459952271665604,
+                "observed_rate": 0.6666666666666666
+              },
+              {
+                "n": 1,
+                "mean_probability": 0.5066081697542514,
+                "observed_rate": 1
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.25,
+            "hypothetical_long_trades": 1,
+            "mean_selected_excess_return_pp": 0.1902986946443863,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": -0.030638953040806716,
+              "50": -0.3306389530408067,
+              "100": -0.8306389530408067
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.5066081697542514,
+              "label": 1,
+              "excess_return_pp": 0.1902986946443863,
+              "stock_return_pct": 0.1693610469591933
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.3832809807739197,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.4893898839439745,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.2811277034320739,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue",
+              "historical_memory"
+            ],
+            "imputation_statistics": [
+              0.057847230844446144,
+              0.4226190476190476
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.062490845449168116,
+              0.43054663590377873
+            ],
+            "scaler_scales": [
+              0.0125099820261849,
+              0.07298168656034892
+            ],
+            "standardized_coefficients": [
+              -0.05536423063401516,
+              -0.4126240837592053
+            ],
+            "intercept": -0.6137087883913793,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        }
+      },
+      "status": "experimental_only",
+      "memory_audit": [
+        {
+          "id": "epc-document-KPIL-7596f603daa75e697494",
+          "matches": [
+            {
+              "id": "epc-document-KEC-b877adf5fe811a67d5a4",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-27T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25062025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-f612a8a57f0ac0eb4a6f",
+              "company": "KEC",
+              "outcome_public_after": "2025-05-20T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17052025.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+          "matches": [
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-b877adf5fe811a67d5a4",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-27T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25062025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-62c6f786f2ee7db8a6d3",
+              "company": "KEC",
+              "outcome_public_after": "2025-03-18T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease15032025.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KPIL-b21946c64492445950c8",
+          "matches": [
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-7c0b593ff4ff1fc5b954",
+              "company": "KEC",
+              "outcome_public_after": "2025-01-10T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease08012025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-b877adf5fe811a67d5a4",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-27T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25062025.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+          "matches": [
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-62c6f786f2ee7db8a6d3",
+              "company": "KEC",
+              "outcome_public_after": "2025-03-18T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease15032025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-7c0b593ff4ff1fc5b954",
+              "company": "KEC",
+              "outcome_public_after": "2025-01-10T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease08012025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            }
+          ]
+        }
+      ],
+      "memory_coverage": 1.0,
+      "calibration_model_fitted": false
+    }
+  ],
+  "corroborated_only_sensitivity": {
+    "n": 25,
+    "result": {
+      "held_company": null,
+      "train_ids": [
+        "epc-document-KPIL-e41ad276d061964146de",
+        "epc-document-KPIL-8941a536f6a3894c2409",
+        "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+        "epc-document-KPIL-684ebde5577b01e85425",
+        "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+        "epc-document-KEC-35f22646eb38c63744d1",
+        "epc-document-KPIL-13fbaef3c75963ef789a",
+        "epc-document-KEC-b877adf5fe811a67d5a4",
+        "epc-document-KPIL-07da635fa7e505874155",
+        "epc-document-KEC-5a8c8204d0f0a303b9c6",
+        "epc-document-KEC-548bfd6f7446deeb8ff6",
+        "epc-document-KPIL-7596f603daa75e697494",
+        "epc-document-KEC-9e23ba5a822a84ce8120",
+        "epc-document-KEC-867c869388eb969c3122"
+      ],
+      "test_ids": [
+        "epc-document-KEC-775c1c0f9c0221f0ee6f",
+        "epc-document-KEC-1886ccef2a9b8c227f44",
+        "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+        "epc-document-KEC-4006f8bee3edb045f09d",
+        "epc-document-KEC-f5c4b2f2523e4fb39c34",
+        "epc-document-KEC-7ceb1f665388f45a91c9",
+        "epc-document-KEC-59aaf06e230185cdcf78",
+        "epc-document-KPIL-b21946c64492445950c8",
+        "epc-document-KPIL-cffb6745955255b4ab5f",
+        "epc-document-KEC-43f3ab788e6f1b46ae6e"
+      ],
+      "purged_ids": [
+        "epc-document-KEC-9ded686943c59b770612"
+      ],
+      "test_start_day": "2025-10-15",
+      "train_companies": [
+        "KEC",
+        "KPIL"
+      ],
+      "test_companies": [
+        "KEC",
+        "KPIL"
+      ],
+      "models": {
+        "constant_rate": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.2625,
+            "exploratory_uncalibrated_ece_two_bins": 0.15000000000000002,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.25,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.25,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.25,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": null
+        },
+        "historical_similarity": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.250180207022666,
+            "exploratory_uncalibrated_ece_two_bins": 0.1315805816388309,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.2684194183611691,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.33156499350069174,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.3244396164358933,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.22357752380571627,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.33890615318397804,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.22657505243269163,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.32083008329711094,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.22722258865064848,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.22714194560546852,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.2348042643763428,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.22913196232314956,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": null
+        },
+        "company_rate": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.268359375,
+            "exploratory_uncalibrated_ece_two_bins": 0.19375000000000003,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.20625,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.25,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.25,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.25,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1875,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": null
+        },
+        "logistic_order_size": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.27713227522405165,
+            "exploratory_uncalibrated_ece_two_bins": 0.17395044598305887,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.22604955401694116,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.2417811140980258,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.2423018250603941,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.22104050330234615,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.2414976220046417,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.24220705635296594,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.24263384488011544,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.23167330445075865,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.21150711088741495,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.17634152808135295,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.209511631051396,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue"
+            ],
+            "imputation_statistics": [
+              0.10192571547815205
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.10039048147743178
+            ],
+            "scaler_scales": [
+              0.031752272237683156
+            ],
+            "standardized_coefficients": [
+              -0.09370350534468422
+            ],
+            "intercept": -1.302216226989652,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        },
+        "logistic_financial_health": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.2769934089353064,
+            "exploratory_uncalibrated_ece_two_bins": 0.1869458728025704,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.2130541271974296,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.22323324215565252,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.2188862589498494,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.24106404789087246,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.21788673085161805,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.21876841909561814,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.21929922083481873,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.20576177424257364,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.22759053000602408,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.17901556394791993,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.17903548399934904,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue",
+              "net_debt_to_annual_revenue",
+              "annual_ebitda_margin_pct"
+            ],
+            "imputation_statistics": [
+              0.10192571547815205,
+              0.18689493528992154,
+              8.2
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.10039048147743178,
+              0.1774077306365672,
+              7.721428571428572
+            ],
+            "scaler_scales": [
+              0.031752272237683156,
+              0.05900687902556087,
+              0.6258463657075816
+            ],
+            "standardized_coefficients": [
+              -0.12512082887417406,
+              -0.03306571987249266,
+              0.10340119316019175
+            ],
+            "intercept": -1.3026489664363046,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        },
+        "logistic_volume_debt_change": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.30658020162751803,
+            "exploratory_uncalibrated_ece_two_bins": 0.19071661238078222,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.2092833876192178,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.34868404447877455,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.22708623539124762,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.18457497536335146,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.19436613670550967,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.263708079357403,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.19742883530544855,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.20541768846168992,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.1651072429908159,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.14522625378166734,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.16123438435627005,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue",
+              "relative_volume",
+              "debt_change"
+            ],
+            "imputation_statistics": [
+              0.10192571547815205,
+              1.563712879094734,
+              -0.0039822844373843605
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.10039048147743178,
+              2.7876366057557678,
+              -0.010774661765878648
+            ],
+            "scaler_scales": [
+              0.031752272237683156,
+              3.971776522752801,
+              0.049319064201614776
+            ],
+            "standardized_coefficients": [
+              -0.12502761122768988,
+              0.5220993846130046,
+              0.03159650103620929
+            ],
+            "intercept": -1.3600603701356315,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        },
+        "logistic_size_plus_memory": {
+          "status": "experimental_only",
+          "metrics": {
+            "n": 10,
+            "positive_labels": 4,
+            "negative_labels": 6,
+            "accuracy": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "brier": 0.2851704469861123,
+            "exploratory_uncalibrated_ece_two_bins": 0.18465205817118782,
+            "reliability_bins": [
+              {
+                "n": 10,
+                "mean_probability": 0.2153479418288122,
+                "observed_rate": 0.4
+              }
+            ],
+            "alert_coverage_for_hypothetical_threshold": 0.0,
+            "hypothetical_long_trades": 0,
+            "mean_selected_excess_return_pp": null,
+            "mean_selected_stock_return_after_cost_pct": {
+              "20": null,
+              "50": null,
+              "100": null
+            },
+            "portfolio_drawdown": null,
+            "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+            "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+          },
+          "predictions": [
+            {
+              "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1912096329310383,
+              "label": 0,
+              "excess_return_pp": -3.4719395281349263,
+              "stock_return_pct": -2.2317298797409735
+            },
+            {
+              "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1952603015844388,
+              "label": 0,
+              "excess_return_pp": -11.324804442813342,
+              "stock_return_pct": -11.206249999999995
+            },
+            {
+              "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.23756954552790838,
+              "label": 0,
+              "excess_return_pp": -0.8384392716792144,
+              "stock_return_pct": 0.2307692307692344
+            },
+            {
+              "id": "epc-document-KEC-4006f8bee3edb045f09d",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.1872581477253423,
+              "label": 1,
+              "excess_return_pp": 0.6762859061275162,
+              "stock_return_pct": 1.0402684563758369
+            },
+            {
+              "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.2519175228599557,
+              "label": 0,
+              "excess_return_pp": -1.9527097629500223,
+              "stock_return_pct": -2.078318086984443
+            },
+            {
+              "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.19738009897057243,
+              "label": 1,
+              "excess_return_pp": 0.02092503816318869,
+              "stock_return_pct": -0.04198505332101421
+            },
+            {
+              "id": "epc-document-KEC-59aaf06e230185cdcf78",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.24351155471010233,
+              "label": 0,
+              "excess_return_pp": -0.9961986530024669,
+              "stock_return_pct": -3.208461877479074
+            },
+            {
+              "id": "epc-document-KPIL-b21946c64492445950c8",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.22803220486734044,
+              "label": 1,
+              "excess_return_pp": 3.101686331235687,
+              "stock_return_pct": 0.43273753527750536
+            },
+            {
+              "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+              "company": "KPIL",
+              "tier": "B",
+              "p": 0.19602887584021017,
+              "label": 1,
+              "excess_return_pp": 1.982515178174027,
+              "stock_return_pct": 0.9211392048124711
+            },
+            {
+              "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+              "company": "KEC",
+              "tier": "B",
+              "p": 0.22531153327121306,
+              "label": 0,
+              "excess_return_pp": -3.8632602567055807,
+              "stock_return_pct": -3.2712250231852202
+            }
+          ],
+          "fit": {
+            "feature_names": [
+              "log_order_revenue",
+              "historical_memory"
+            ],
+            "imputation_statistics": [
+              0.10192571547815205,
+              0.2417213389597851
+            ],
+            "missing_indicator_columns": [],
+            "scaler_means": [
+              0.10039048147743178,
+              0.26361534671126613
+            ],
+            "scaler_scales": [
+              0.031752272237683156,
+              0.09517968579342229
+            ],
+            "standardized_coefficients": [
+              -0.06905208032109235,
+              -0.31915148163238255
+            ],
+            "intercept": -1.331698744411834,
+            "interpretation": "Penalized associations, not causal effects; all preprocessing fitted only on training rows."
+          }
+        }
+      },
+      "status": "experimental_only",
+      "memory_audit": [
+        {
+          "id": "epc-document-KEC-775c1c0f9c0221f0ee6f",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-684ebde5577b01e85425",
+              "company": "KPIL",
+              "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KEC-1886ccef2a9b8c227f44",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-684ebde5577b01e85425",
+              "company": "KPIL",
+              "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KPIL-1c5048ceba7c23f1f7f1",
+          "matches": [
+            {
+              "id": "epc-document-KEC-867c869388eb969c3122",
+              "company": "KEC",
+              "outcome_public_after": "2025-10-08T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease06102025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+              "company": "KEC",
+              "outcome_public_after": "2025-09-24T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease22092025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KEC-4006f8bee3edb045f09d",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-684ebde5577b01e85425",
+              "company": "KPIL",
+              "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KEC-f5c4b2f2523e4fb39c34",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+              "company": "KPIL",
+              "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KEC-7ceb1f665388f45a91c9",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-684ebde5577b01e85425",
+              "company": "KPIL",
+              "outcome_public_after": "2024-12-10T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Dec_24/KPIL_Press+Release_6+Dec+2024.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KEC-59aaf06e230185cdcf78",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+              "company": "KPIL",
+              "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KPIL-b21946c64492445950c8",
+          "matches": [
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-867c869388eb969c3122",
+              "company": "KEC",
+              "outcome_public_after": "2025-10-08T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease06102025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+              "company": "KEC",
+              "outcome_public_after": "2025-09-24T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease22092025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KPIL-cffb6745955255b4ab5f",
+          "matches": [
+            {
+              "id": "epc-document-KEC-548bfd6f7446deeb8ff6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-19T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease17082025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-5a8c8204d0f0a303b9c6",
+              "company": "KEC",
+              "outcome_public_after": "2025-08-01T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease30072025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-9e23ba5a822a84ce8120",
+              "company": "KEC",
+              "outcome_public_after": "2025-09-24T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease22092025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-867c869388eb969c3122",
+              "company": "KEC",
+              "outcome_public_after": "2025-10-08T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease06102025.pdf"
+            },
+            {
+              "id": "epc-document-KEC-35f22646eb38c63744d1",
+              "company": "KEC",
+              "outcome_public_after": "2025-06-06T23:59:59.999999+05:30",
+              "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease04062025.pdf"
+            }
+          ]
+        },
+        {
+          "id": "epc-document-KEC-43f3ab788e6f1b46ae6e",
+          "matches": [
+            {
+              "id": "epc-document-KPIL-7596f603daa75e697494",
+              "company": "KPIL",
+              "outcome_public_after": "2025-09-15T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_11_Sep_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
+              "company": "KPIL",
+              "outcome_public_after": "2024-11-18T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Nov+24/KPIL_Press+Release_13+Nov+24.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-07da635fa7e505874155",
+              "company": "KPIL",
+              "outcome_public_after": "2025-07-21T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_July_2025.docx"
+            },
+            {
+              "id": "epc-document-KPIL-5dd66bcbdf9b0d74fcfc",
+              "company": "KPIL",
+              "outcome_public_after": "2025-01-28T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/Jan_25/KPIL_Press_Release_24_Jan_2025__002_.docx.pdf"
+            },
+            {
+              "id": "epc-document-KPIL-13fbaef3c75963ef789a",
+              "company": "KPIL",
+              "outcome_public_after": "2025-06-11T23:59:59.999999+05:30",
+              "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press_Release_9_June_2025.docx"
+            }
+          ]
+        }
+      ],
+      "memory_coverage": 1.0,
+      "calibration_model_fitted": false
+    }
+  },
+  "independently_verified_validation_rows": 0,
+  "validated_track_unchanged": true,
+  "external_predictions": false,
+  "real_trading": false,
+  "limitations": [
+    "The 120-label threshold is a validated-track engineering safeguard, not a scientific minimum for fitting.",
+    "Only two issuers have complete financial coverage; event-level observations are dependent and selection is not representative.",
+    "No independently verified test labels exist. These are real fits and held-out exploratory measurements, not validated performance.",
+    "Specifications and descriptive questions were chosen after observing earlier descriptive evidence; no external preregistration or untouched scientific confirmation set.",
+    "No fitted calibration, boosted trees, hyperparameter search or automatic best-model selection.",
+    "Missing data are explicit; median imputation and scaling are fitted only on training rows.",
+    "All prices remain provisionally unadjusted; corporate-action completeness, original publication revisions and canonical contract lifecycle can still bias results.",
+    "No causal inference, event independence assumption, reliable confidence interval, portfolio drawdown or live tradability claim."
+  ],
+  "experiment_id": "62440cb1f736ee4f1535ac0677debf61ca3095afbadeabcfdcfc3f2c4828d9f5"
+}

@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-12T05:08:16.736974+00:00",
+  "controls_unchanged": true,
+  "controls": {
+    "alert_preference": "highly_selective",
+    "collectors": true,
+    "daily_alert_limit": 20,
+    "delivery_spacing_seconds": 60,
+    "historical": true,
+    "level1": false,
+    "level2": true,
+    "level3": false,
+    "live_capacity_reserve_fraction": 0.25,
+    "max_alert_age_hours": 24,
+    "min_order_cr": 100,
+    "research": true,
+    "telegram": true
+  },
+  "delivery_receipts": 9,
+  "last_receipt": {
+    "id": 9,
+    "alert_id": "9e80c833d51cd58c53309c393a1ef3924676d100273c7350504855294f59f885",
+    "at": "2026-12-11T13:03:28.787860+00:00",
+    "status": "sent"
+  },
+  "audit_telegram_messages": 0,
+  "no_restart_performed": true,
+  "protected_experiment_hashes": {
+    "research/results/current/scorecard.json": "4eadce043f3140e5e25d325b11afb7004770dfb18a1ae932462502ab4d50b3d5",
+    "research/results/current/experiments.json": "4e0b281577e6a0ac77eaf79c7f2de75c14f4ff8bf0b2c64bdebff1bb893e52c4",
+    "research/results/historical-expansion/scorecard.json": "d0b5e9ae892f7cfead080ae8c296cade4b2f4d6a6086d4651a4074f5b9e33758",
+    "research/results/historical-expansion/experiments.json": "a1bde845e524cc749af654b7e889ea12488d3c53333e016f2fae0c26e23747ae"
+  }
+}

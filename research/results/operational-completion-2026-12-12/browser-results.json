@@ -1,0 +1,117 @@
+{
+  "mode": "Read-only interaction with actual running application; no delivery or control writes",
+  "before": {
+    "scrollY": 1242,
+    "innerHeight": 1000,
+    "main": {
+      "text": "SignalDesk / Financial intelligenceYour market intelligenceSee the market. Follow the developments. Understand what actually matters.12 Dec 2026Explore newsConnected · refreshes every 10 secondsView refreshed 12:04:46 pm IST · Quotes keep their own t",
+      "top": -1148,
+      "bottom": 1921.9375,
+      "height": 3069.9375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "workspace": {
+      "text": "Connected · refreshes every 10 secondsView refreshed 12:04:46 pm IST · Quotes keep their own timestampsYour market, with contextBeyond the headline.Understand the business.Official developments, company exposure and measured consequences. One connect",
+      "top": -978.046875,
+      "bottom": 1871.9375,
+      "height": 2849.984375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "overlay": null,
+    "drawer": null,
+    "title": null
+  },
+  "scrolledDrawer": {
+    "scrollY": 1372,
+    "innerHeight": 1000,
+    "main": {
+      "text": "SignalDesk / Financial intelligenceYour market intelligenceSee the market. Follow the developments. Understand what actually matters.12 Dec 2026Explore newsConnected · refreshes every 10 secondsView refreshed 12:04:46 pm IST · Quotes keep their own t",
+      "top": -1278,
+      "bottom": 1791.9375,
+      "height": 3069.9375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "workspace": {
+      "text": "Connected · refreshes every 10 secondsView refreshed 12:04:46 pm IST · Quotes keep their own timestampsYour market, with contextBeyond the headline.Understand the business.Official developments, company exposure and measured consequences. One connect",
+      "top": -1108.046875,
+      "bottom": 1741.9375,
+      "height": 2849.984375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "overlay": {
+      "text": "investigatingNSE · 12 Dec, 11:58 am ISTFiem Industries LimitedFiem Industries Limited has informed the Exchange about Disruption of operations (Sub-para 6-Para B).Unsupported financial reasoning4 min elapsedBounded correction blocked; original assess",
+      "top": 0,
+      "bottom": 1000,
+      "height": 1000,
+      "transform": "none",
+      "position": "fixed"
+    },
+    "drawer": {
+      "text": "investigatingNSE · 12 Dec, 11:58 am ISTFiem Industries LimitedFiem Industries Limited has informed the Exchange about Disruption of operations (Sub-para 6-Para B).Unsupported financial reasoning4 min elapsedBounded correction blocked; original assess",
+      "top": 0,
+      "bottom": 1000,
+      "height": 1000,
+      "transform": "none",
+      "position": "static"
+    },
+    "title": {
+      "text": "Fiem Industries Limited",
+      "top": 114.5,
+      "bottom": 152,
+      "height": 37.5,
+      "transform": "none",
+      "position": "static"
+    },
+    "bodyTextLength": 1341
+  },
+  "topDrawer": {
+    "scrollY": 0,
+    "innerHeight": 1000,
+    "main": {
+      "text": "SignalDesk / Financial intelligenceStocks in NewsOfficial developments connected to companies, financial context and research decisions.12 Dec 2026Connected · refreshes every 10 secondsView refreshed 12:04:52 pm IST · Quotes keep their own timestamps",
+      "top": 94,
+      "bottom": 5583.765625,
+      "height": 5489.765625,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "workspace": {
+      "text": "Connected · refreshes every 10 secondsView refreshed 12:04:52 pm IST · Quotes keep their own timestampsThe actual official-news ledgerStocks in NewsSources stay visible through every research decision. Routine disclosures are excluded from the defaul",
+      "top": 263.953125,
+      "bottom": 5533.765625,
+      "height": 5269.8125,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "overlay": {
+      "text": "investigatingNSE · 12 Dec, 11:58 am ISTFiem Industries LimitedFiem Industries Limited has informed the Exchange about Disruption of operations (Sub-para 6-Para B).Unsupported financial reasoning4 min elapsedBounded correction blocked; original assess",
+      "top": 0,
+      "bottom": 1000,
+      "height": 1000,
+      "transform": "none",
+      "position": "fixed"
+    },
+    "drawer": {
+      "text": "investigatingNSE · 12 Dec, 11:58 am ISTFiem Industries LimitedFiem Industries Limited has informed the Exchange about Disruption of operations (Sub-para 6-Para B).Unsupported financial reasoning4 min elapsedBounded correction blocked; original assess",
+      "top": 0,
+      "bottom": 1000,
+      "height": 1000,
+      "transform": "none",
+      "position": "static"
+    },
+    "title": {
+      "text": "Fiem Industries Limited",
+      "top": 114.5,
+      "bottom": 152,
+      "height": 37.5,
+      "transform": "none",
+      "position": "static"
+    },
+    "bodyTextLength": 1341
+  },
+  "errors": []
+}

@@ -1,0 +1,5 @@
+{
+  "frozen_at": "2026-12-15T13:44:14.930692+00:00",
+  "selection": "first 30 items returned by each freshly acquired official NSE and BSE feed; complete bounded sample retained before production matching",
+  "importance_rule": "Reference material candidate if publisher assertion states actual new order/contract, termination, acquisition, earnings/profit deterioration, debt repayment/default, business closure/commissioning, regulator operating restriction, or a new major policy. Routine secretarial/PIT/SAST allotment/meeting notices excluded unless source describes incremental economics. Ambiguous titles remain unknown. These are AI analyst triage references using publisher metadata and require document-level review before a recall claim."
+}

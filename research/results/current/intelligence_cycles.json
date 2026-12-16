@@ -1,0 +1,1981 @@
+{
+  "created_at": "2026-12-11T10:16:13.166884+00:00",
+  "unique_analyzed_developments": 5,
+  "analysis_run_versions": 6,
+  "cycles": [
+    {
+      "analysis_id": "55dd7bfd94a6ab2734d0eb0332d95d4269c16f35c027598794bb89bb3818a789",
+      "development": {
+        "economic_development": "The Bureau of Industry and Security (BIS) has finalized regulations prohibiting transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned, controlled, or directed by the People's Republic of China (including Hong Kong and Macau) or the Russian Federation. This rule also regulates the sale of completed connected vehicles that incorporate such technology if the manufacturer is subject to the jurisdiction of these foreign adversaries.",
+        "effective_dates_as_reported": [
+          "March 17, 2025"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "In this final rule, BIS prohibits transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region and the Macau Special Administrative Region, (PRC); or the Russian Federation (Russia).",
+            "source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          },
+          {
+            "page": 1,
+            "quote": "DATES: This final rule goes into effect on March 17, 2025.",
+            "source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          },
+          {
+            "page": 29,
+            "quote": "with respect to connected vehicle manufacturers who are owned by, controlled by, or subject to the jurisdiction or direction of the PRC or Russia, this rule additionally regulates VCS hardware and covered software by regulating the sale of completed connected vehicles that incorporate VCS hardware or covered software.",
+            "source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          }
+        ],
+        "geographies": [
+          "United States",
+          "People's Republic of China",
+          "Hong Kong",
+          "Macau",
+          "Russian Federation"
+        ],
+        "industries": [
+          "Automotive",
+          "Information and Communications Technology and Services"
+        ],
+        "previously_known_or_anticipated": "This final rule follows an advance notice of proposed rulemaking (ANPRM), 89 FR 15066 (March 1, 2024), and a notice of proposed rulemaking (NPRM), 89 FR 79088 (September 26, 2024).",
+        "products": [
+          "Vehicle Connectivity System (VCS) hardware",
+          "Connected vehicles",
+          "Covered software"
+        ],
+        "status": "final_rule",
+        "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+        "unknowns": [
+          "Specific details on the ongoing compliance costs for individual automotive manufacturers.",
+          "The full list of all specific VCS hardware components affected by this rule."
+        ]
+      },
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2025-01-16T23:59:59-05:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1,
+          16,
+          26,
+          29
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-f11ac2124067b203c4fb25f4",
+        "source_sha256": "f11ac2124067b203c4fb25f4f729f82180a134af532c04119c4916a84daee5c2",
+        "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00592.htm",
+        "total_pages_or_blocks": 81
+      },
+      "actual_calls": {
+        "classification": "f0aea983bb6c4c9d9e3e7db11d56ce43",
+        "reasoning": "9694ef4301b147b6a4f782b09019e93a",
+        "financial_critique": "36ef17ee2f634d3691e68618d851cfa9"
+      },
+      "hypotheses": [
+        {
+          "assumptions": [
+            "JLR's Chinese joint venture integrates PRC-designed, developed, or manufactured Vehicle Connectivity System (VCS) hardware or covered software into its vehicles.",
+            "Vehicles or components produced through JLR's Chinese joint venture are sold or distributed in markets governed by US BIS regulations."
+          ],
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "connection_claim_ids": [
+            "17550ae36fc1642bc6cfa6687c3fde8739963cc39c33379eb2555a25986837ca"
+          ],
+          "counterarguments": [
+            "JLR's joint venture in China may produce vehicles exclusively for the domestic Chinese market, remaining unaffected by US BIS import and transaction prohibitions.",
+            "JLR may maintain separate supply chains for vehicles sold in regulated markets, avoiding PRC-sourced VCS hardware and software components."
+          ],
+          "direction": "potentially_negative",
+          "materiality": "undetermined",
+          "mechanism": "The BIS final rule prohibits transactions involving VCS hardware and covered software supplied or developed by entities owned or controlled by the PRC. JLR's joint venture vehicle plant in China creates potential operational exposure if PRC-origin connected vehicle components or software are utilized in vehicles distributed into jurisdictions enforcing BIS prohibitions.",
+          "unknowns": [
+            "Whether JLR incorporates PRC-supplied VCS hardware or software into vehicles sold in the United States or other regulated jurisdictions.",
+            "The degree of corporate control and jurisdictional overlap between JLR's Chinese joint venture and its global supply chain."
+          ]
+        }
+      ],
+      "abstention": null,
+      "financial_critique": {
+        "findings": [
+          "JLR operates a joint venture vehicle plant in China, but evidence does not establish whether its vehicles use PRC-designed or manufactured Vehicle Connectivity System (VCS) hardware or software.",
+          "No evidence connects JLR's Chinese joint venture operations or supply chain to connected vehicle sales within the United States or other BIS-regulated markets."
+        ],
+        "missing_inputs": [
+          "Volume and financial value of JLR vehicles or VCS components subject to US BIS jurisdiction.",
+          "Specific supplier data regarding VCS hardware and software sourcing for JLR vehicles sold in BIS-regulated markets.",
+          "Estimated compliance, redesign, or supply chain substitution costs for JLR under the BIS final rule."
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "The hypothesis claims potential operational and financial impact for Tata Motors (JLR) based on unverified assumptions that PRC-origin VCS hardware or software is integrated into vehicles exported to BIS-regulated jurisdictions."
+        ]
+      },
+      "historical_candidates": [
+        {
+          "event_id": "connected-vehicles-proposal-2024",
+          "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-09-26/html/2024-21903.htm",
+          "source_id": "external-history-3856076c3ad8c96300230894",
+          "source_sha256": "3856076c3ad8c96300230894898033b70c8d20a34e291bf17db20e0b11db1f37",
+          "public_at": "2024-09-26T23:59:59-04:00",
+          "development": {
+            "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+            "status": "proposal",
+            "economic_development": "The Bureau of Industry and Security (BIS) issued a Notice of Proposed Rulemaking (NPRM) to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software (VCS and ADS software) integral to connected vehicles if designed, developed, manufactured, or supplied by entities owned by, controlled by, or subject to the jurisdiction or direction of China (including Hong Kong) or Russia.",
+            "products": [
+              "Connected vehicles",
+              "Vehicle Connectivity System hardware",
+              "Automated Driving System software",
+              "Automotive telematics and cellular modules"
+            ],
+            "industries": [
+              "Automotive",
+              "Information and Communications Technology",
+              "Software",
+              "Telecommunications"
+            ],
+            "geographies": [
+              "United States",
+              "China",
+              "Hong Kong",
+              "Russia"
+            ],
+            "effective_dates_as_reported": [
+              "Comments to the proposed rule must be received on or before October 28, 2024.",
+              "If adopted, the final rule would take effect 60 days after publication in the Federal Register.",
+              "Covered software prohibitions apply to model year 2027 and later completed connected vehicles.",
+              "VCS Hardware prohibitions take effect for imports without a Model Year starting January 1, 2029, or for units associated with vehicle Model Year 2030 or later."
+            ],
+            "previously_known_or_anticipated": "The proposed rule builds on an advance notice of proposed rulemaking (ANPRM) published on March 1, 2024 (89 FR 15066), as well as Executive Order 13873 of May 17, 2019.",
+            "evidence": [
+              {
+                "source_id": "external-history-3856076c3ad8c96300230894",
+                "page": 1,
+                "quote": "In this notice of proposed rulemaking (NPRM), the Department of Commerce's (Department) Bureau of Industry and Security (BIS) proposes a rule to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications technology and services (ICTS) that are designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of certain foreign adversaries, and which are integral to connected vehicles, as defined herein."
+              },
+              {
+                "source_id": "external-history-3856076c3ad8c96300230894",
+                "page": 1,
+                "quote": "In this notice, BIS solicits comment on a proposed rule to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region (PRC), or the Russian Federation (Russia)."
+              }
+            ],
+            "unknowns": [
+              "Final rule text and exact restrictions following review of public comments",
+              "Whether additional foreign adversaries will be designated in subsequent rules"
+            ]
+          },
+          "retrieval_score": 0.48484848484848486,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        }
+      ],
+      "historical_comparisons": [
+        {
+          "event_id": "connected-vehicles-proposal-2024",
+          "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-09-26/html/2024-21903.htm",
+          "source_id": "external-history-3856076c3ad8c96300230894",
+          "source_sha256": "3856076c3ad8c96300230894898033b70c8d20a34e291bf17db20e0b11db1f37",
+          "public_at": "2024-09-26T23:59:59-04:00",
+          "development": {
+            "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+            "status": "proposal",
+            "economic_development": "The Bureau of Industry and Security (BIS) issued a Notice of Proposed Rulemaking (NPRM) to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software (VCS and ADS software) integral to connected vehicles if designed, developed, manufactured, or supplied by entities owned by, controlled by, or subject to the jurisdiction or direction of China (including Hong Kong) or Russia.",
+            "products": [
+              "Connected vehicles",
+              "Vehicle Connectivity System hardware",
+              "Automated Driving System software",
+              "Automotive telematics and cellular modules"
+            ],
+            "industries": [
+              "Automotive",
+              "Information and Communications Technology",
+              "Software",
+              "Telecommunications"
+            ],
+            "geographies": [
+              "United States",
+              "China",
+              "Hong Kong",
+              "Russia"
+            ],
+            "effective_dates_as_reported": [
+              "Comments to the proposed rule must be received on or before October 28, 2024.",
+              "If adopted, the final rule would take effect 60 days after publication in the Federal Register.",
+              "Covered software prohibitions apply to model year 2027 and later completed connected vehicles.",
+              "VCS Hardware prohibitions take effect for imports without a Model Year starting January 1, 2029, or for units associated with vehicle Model Year 2030 or later."
+            ],
+            "previously_known_or_anticipated": "The proposed rule builds on an advance notice of proposed rulemaking (ANPRM) published on March 1, 2024 (89 FR 15066), as well as Executive Order 13873 of May 17, 2019.",
+            "evidence": [
+              {
+                "source_id": "external-history-3856076c3ad8c96300230894",
+                "page": 1,
+                "quote": "In this notice of proposed rulemaking (NPRM), the Department of Commerce's (Department) Bureau of Industry and Security (BIS) proposes a rule to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications technology and services (ICTS) that are designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of certain foreign adversaries, and which are integral to connected vehicles, as defined herein."
+              },
+              {
+                "source_id": "external-history-3856076c3ad8c96300230894",
+                "page": 1,
+                "quote": "In this notice, BIS solicits comment on a proposed rule to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region (PRC), or the Russian Federation (Russia)."
+              }
+            ],
+            "unknowns": [
+              "Final rule text and exact restrictions following review of public comments",
+              "Whether additional foreign adversaries will be designated in subsequent rules"
+            ]
+          },
+          "retrieval_score": 0.48484848484848486,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples",
+          "semantic_assessment": {
+            "subject_source_id": "economic-source-f11ac2124067b203c4fb25f4",
+            "prior_event_id": "connected-vehicles-proposal-2024",
+            "relation": "same_policy_chain",
+            "explanation": "The prior event is the Notice of Proposed Rulemaking (NPRM) published by the U.S. Bureau of Industry and Security regarding connected vehicle software and hardware restrictions, while the subject event represents the final rule phase of that exact same policy chain."
+          },
+          "comparability_call_id": "a6654888f10a4c908dbfbb68b852e003",
+          "distinct_same_mechanism_event_candidate": false,
+          "statistical_independence_established": false
+        }
+      ],
+      "deterministic_financial_scenarios": [],
+      "subsequent_outcomes": [
+        {
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "status": "unavailable",
+          "reason": "No retained price series for this historical company identity",
+          "symbol": "TATAMOTORS_HISTORICAL"
+        }
+      ],
+      "confidence_assessment": {
+        "decision": "retain_and_observe",
+        "evidence_state": "provisional",
+        "net_fundamental_direction": "unconfirmed_when_assumptions_or_critic_flags_remain",
+        "financial_materiality": "undetermined",
+        "market_reaction_probability": null,
+        "earlier_same_mechanism_candidates": 0,
+        "earlier_related_or_context_disclosures": 1,
+        "critic_flags": 1,
+        "independent_reasoning_validation": null,
+        "why": "Executed reasoning and criticism do not establish causal exposure, verified earnings impact or predictive accuracy"
+      },
+      "external_delivery": false,
+      "real_trading": false
+    },
+    {
+      "analysis_id": "fc4d377bca764a4bcfbc98ebde6d5498e3aeaeb03a62e658254771c7332c7865",
+      "development": {
+        "economic_development": "The Reserve Bank of India (RBI) announced a reduction of the policy repo rate by 50 basis points to 5.50 per cent. This decision included adjustments to the Standing Deposit Facility (SDF) rate to 5.25 per cent and the Marginal Standing Facility (MSF) rate and Bank Rate to 5.75 per cent.",
+        "effective_dates_as_reported": [
+          "June 6, 2025"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "Repo Rate Reduction Policy repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect. There will be consequent adjustment of the Standing Deposit Facility (SDF) rate under the Liquidity Adjustment Facility (LAF) to 5.25 per cent and of the Marginal Standing Facility (MSF) rate and the Bank Rate to 5.75 per cent.",
+            "source_id": "economic-source-5e986c3a073381072bfc46bc"
+          }
+        ],
+        "geographies": [
+          "India"
+        ],
+        "industries": [
+          "Banking",
+          "Financial Services"
+        ],
+        "previously_known_or_anticipated": "The Monetary Policy Committee held its 55th meeting from June 4th to June 6th, 2025.",
+        "products": [
+          "Repo Rate",
+          "Standing Deposit Facility",
+          "Marginal Standing Facility",
+          "Bank Rate"
+        ],
+        "status": "final_rule",
+        "title": "RBI June 2025 Monetary Policy Update",
+        "unknowns": []
+      },
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2025-06-06T23:59:59+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-5e986c3a073381072bfc46bc",
+        "source_sha256": "5e986c3a073381072bfc46bc81f528376eebe3d575dee0f9c165b6c6903df6d7",
+        "source_url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=154573&id=154573&lang=2&reg=48",
+        "total_pages_or_blocks": 2
+      },
+      "actual_calls": {
+        "classification": "202a4091b9624de1a16ef80d9b3c84fb",
+        "reasoning": "6be29ba0abd641e7b7d9924261ccc6c4",
+        "financial_critique": "7d1c29c7c72b47b2a826eb6b35b9f3a8"
+      },
+      "hypotheses": [
+        {
+          "assumptions": [
+            "ICICI Bank's repo-linked domestic loans reprice downward in response to the RBI's 50 basis point repo rate reduction.",
+            "Repricing of deposit costs and rupee borrowings lags the immediate repricing of repo-linked loans."
+          ],
+          "company_id": "icici_bank",
+          "connection_claim_ids": [
+            "08cc964f589874cd78033b3b59d6567e63ce326a53b8da46960255c803e7640a",
+            "629e66fc1a36a375acc74bd242fcaead0ed663d4defc17beafcb597a011d92cd",
+            "be066825f04ece9b43c6215f57116f2048fb223ade2f3f8cc8b54ffeb62764e1"
+          ],
+          "counterarguments": [
+            "Lower policy rates may stimulate overall credit demand, increasing total loan origination volumes.",
+            "Rupee term deposit costs and wholesale borrowing costs may eventually decrease, mitigating long-term net interest margin compression."
+          ],
+          "direction": "mixed",
+          "materiality": "undetermined",
+          "mechanism": "The RBI's 50 bps repo rate cut immediately reduces yields on the 49% of ICICI Bank's domestic loan book that is linked to the repo rate, creating near-term pressure on net interest margins, while potential cuts in deposit/borrowing costs and higher credit growth offer offsetting effects.",
+          "unknowns": [
+            "The exact repricing schedule and speed for ICICI Bank's rupee term deposits.",
+            "The current percentage share of repo-linked assets in ICICI Bank's total interest-earning assets as of June 2025."
+          ]
+        }
+      ],
+      "abstention": null,
+      "financial_critique": {
+        "findings": [
+          "The RBI reduced the policy repo rate by 50 basis points to 5.50 per cent on June 6, 2025.",
+          "As of March 31, 2024, 49% of ICICI Bank's standalone domestic loan book was linked to the repo rate, making that segment subject to downward repricing.",
+          "Deposit costs and wholesale borrowing repricing schedules for ICICI Bank are uncertain and lag loan repricing."
+        ],
+        "missing_inputs": [
+          "ICICI Bank's total domestic loan book size and total interest-earning assets as of June 2025.",
+          "Updated share of repo-linked loans in ICICI Bank's domestic loan book as of June 2025.",
+          "Exact repricing schedule, volume, and cost trajectory for ICICI Bank's rupee term deposits and borrowings following the June 2025 rate cut."
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "Extrapolating March 31, 2024 loan composition metrics (49% repo-linked) directly to June 2025 without updated financial statements.",
+          "Asserting a definitive near-term compression of net interest margins without quantitative figures for deposit repricing timelines or offset from credit volume expansion."
+        ]
+      },
+      "historical_candidates": [
+        {
+          "event_id": "rbi-april-2025",
+          "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60177",
+          "source_id": "external-history-d1dc0600eda39d4def283364",
+          "source_sha256": "d1dc0600eda39d4def2833642f5280af23fc32d14ff010d0bdd9acc79f22ea03",
+          "public_at": "2025-04-09T23:59:59+05:30",
+          "development": {
+            "title": "Monetary Policy Statement and Additional Regulatory Measures",
+            "status": "implementation",
+            "economic_development": "The Reserve Bank of India reduced the policy repo rate by 25 basis points to 6.00 per cent and shifted its monetary policy stance from neutral to accommodative to support domestic growth amid global trade uncertainties.",
+            "products": [
+              "Repo Rate",
+              "Standing Deposit Facility",
+              "Marginal Standing Facility",
+              "Bank Rate",
+              "Securitisation of Stressed Assets",
+              "Co-lending",
+              "Gold Loans",
+              "Unified Payments Interface",
+              "Regulatory Sandbox"
+            ],
+            "industries": [
+              "Banking",
+              "Finance",
+              "NBFCs",
+              "Infrastructure"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2025-04-09"
+            ],
+            "previously_known_or_anticipated": "The Reserve Bank of India held its 54th meeting of the Monetary Policy Committee to deliberate on the policy repo rate in the context of global economic headwinds and domestic growth-inflation targets.",
+            "evidence": [
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 1,
+                "quote": "the MPC voted unanimously to reduce the policy repo rate by 25 basis points to 6.00 per cent with immediate effect"
+              },
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 1,
+                "quote": "it also decided to change the stance from neutral to accommodative"
+              },
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 3,
+                "quote": "It is proposed to enable securitisation of stressed assets through market-based mechanism."
+              }
+            ],
+            "unknowns": [
+              "The full impact of global trade tariff-related measures on Indian exports and domestic inflation."
+            ]
+          },
+          "retrieval_score": 0.23809523809523808,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "ICICIBANK-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2025-04-11",
+              "exit_day": "2025-04-21",
+              "outcome_available_at": "2025-04-21T15:30:00+05:30",
+              "legs": {
+                "ICICIBANK-EQ": {
+                  "entry_open": 1305.1,
+                  "exit_close": 1409.8,
+                  "return_pct": 8.022373764462486,
+                  "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "batch_ids": [
+                    "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22695.4,
+                  "exit_close": 24125.55,
+                  "return_pct": 6.301497219700902,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": 1.720876544761584,
+              "assumed_long_return_after_50bps_cost_pct": 7.522373764462486,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            }
+          ],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        },
+        {
+          "event_id": "transmission-earlier-context-2024",
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+          "source_id": "external-history-cbe6c1a40369faed617fbd28",
+          "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+          "public_at": "2024-04-05T19:17:00+05:30",
+          "development": {
+            "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+            "status": "reported_development",
+            "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+            "products": [
+              "Hydroelectric Power",
+              "Pumped Storage Projects",
+              "Renewable Energy"
+            ],
+            "industries": [
+              "Electric Utilities",
+              "Renewable Energy",
+              "Hydropower"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2024-04-05",
+              "2022-08",
+              "2030",
+              "2031-32"
+            ],
+            "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+            "evidence": [
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 2,
+                "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC"
+              }
+            ],
+            "unknowns": [
+              "Specific commissioning timelines for individual power plant projects currently under construction."
+            ]
+          },
+          "retrieval_score": 0.041666666666666664,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "ICICIBANK-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2024-04-08",
+              "exit_day": "2024-04-15",
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "legs": {
+                "ICICIBANK-EQ": {
+                  "entry_open": 1078.35,
+                  "exit_close": 1078.35,
+                  "return_pct": 0.0,
+                  "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "batch_ids": [
+                    "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22578.35,
+                  "exit_close": 22272.5,
+                  "return_pct": -1.3546162584954113,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": 1.3546162584954113,
+              "assumed_long_return_after_50bps_cost_pct": -0.5,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            }
+          ],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        },
+        {
+          "event_id": "connected-vehicles-proposal-2024",
+          "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-09-26/html/2024-21903.htm",
+          "source_id": "external-history-3856076c3ad8c96300230894",
+          "source_sha256": "3856076c3ad8c96300230894898033b70c8d20a34e291bf17db20e0b11db1f37",
+          "public_at": "2024-09-26T23:59:59-04:00",
+          "development": {
+            "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+            "status": "proposal",
+            "economic_development": "The Bureau of Industry and Security (BIS) issued a Notice of Proposed Rulemaking (NPRM) to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software (VCS and ADS software) integral to connected vehicles if designed, developed, manufactured, or supplied by entities owned by, controlled by, or subject to the jurisdiction or direction of China (including Hong Kong) or Russia.",
+            "products": [
+              "Connected vehicles",
+              "Vehicle Connectivity System hardware",
+              "Automated Driving System software",
+              "Automotive telematics and cellular modules"
+            ],
+            "industries": [
+              "Automotive",
+              "Information and Communications Technology",
+              "Software",
+              "Telecommunications"
+            ],
+            "geographies": [
+              "United States",
+              "China",
+              "Hong Kong",
+              "Russia"
+            ],
+            "effective_dates_as_reported": [
+              "Comments to the proposed rule must be received on or before October 28, 2024.",
+              "If adopted, the final rule would take effect 60 days after publication in the Federal Register.",
+              "Covered software prohibitions apply to model year 2027 and later completed connected vehicles.",
+              "VCS Hardware prohibitions take effect for imports without a Model Year starting January 1, 2029, or for units associated with vehicle Model Year 2030 or later."
+            ],
+            "previously_known_or_anticipated": "The proposed rule builds on an advance notice of proposed rulemaking (ANPRM) published on March 1, 2024 (89 FR 15066), as well as Executive Order 13873 of May 17, 2019.",
+            "evidence": [
+              {
+                "source_id": "external-history-3856076c3ad8c96300230894",
+                "page": 1,
+                "quote": "In this notice of proposed rulemaking (NPRM), the Department of Commerce's (Department) Bureau of Industry and Security (BIS) proposes a rule to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications technology and services (ICTS) that are designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of certain foreign adversaries, and which are integral to connected vehicles, as defined herein."
+              },
+              {
+                "source_id": "external-history-3856076c3ad8c96300230894",
+                "page": 1,
+                "quote": "In this notice, BIS solicits comment on a proposed rule to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region (PRC), or the Russian Federation (Russia)."
+              }
+            ],
+            "unknowns": [
+              "Final rule text and exact restrictions following review of public comments",
+              "Whether additional foreign adversaries will be designated in subsequent rules"
+            ]
+          },
+          "retrieval_score": 0.015151515151515152,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "ICICIBANK-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2024-09-30",
+              "exit_day": "2024-10-07",
+              "outcome_available_at": "2024-10-07T15:30:00+05:30",
+              "legs": {
+                "ICICIBANK-EQ": {
+                  "entry_open": 1294.45,
+                  "exit_close": 1233.9,
+                  "return_pct": -4.677662327629495,
+                  "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "batch_ids": [
+                    "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 26061.3,
+                  "exit_close": 24795.75,
+                  "return_pct": -4.856050926085798,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": 0.17838859845630317,
+              "assumed_long_return_after_50bps_cost_pct": -5.177662327629495,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            }
+          ],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        }
+      ],
+      "historical_comparisons": [
+        {
+          "event_id": "rbi-april-2025",
+          "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60177",
+          "source_id": "external-history-d1dc0600eda39d4def283364",
+          "source_sha256": "d1dc0600eda39d4def2833642f5280af23fc32d14ff010d0bdd9acc79f22ea03",
+          "public_at": "2025-04-09T23:59:59+05:30",
+          "development": {
+            "title": "Monetary Policy Statement and Additional Regulatory Measures",
+            "status": "implementation",
+            "economic_development": "The Reserve Bank of India reduced the policy repo rate by 25 basis points to 6.00 per cent and shifted its monetary policy stance from neutral to accommodative to support domestic growth amid global trade uncertainties.",
+            "products": [
+              "Repo Rate",
+              "Standing Deposit Facility",
+              "Marginal Standing Facility",
+              "Bank Rate",
+              "Securitisation of Stressed Assets",
+              "Co-lending",
+              "Gold Loans",
+              "Unified Payments Interface",
+              "Regulatory Sandbox"
+            ],
+            "industries": [
+              "Banking",
+              "Finance",
+              "NBFCs",
+              "Infrastructure"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2025-04-09"
+            ],
+            "previously_known_or_anticipated": "The Reserve Bank of India held its 54th meeting of the Monetary Policy Committee to deliberate on the policy repo rate in the context of global economic headwinds and domestic growth-inflation targets.",
+            "evidence": [
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 1,
+                "quote": "the MPC voted unanimously to reduce the policy repo rate by 25 basis points to 6.00 per cent with immediate effect"
+              },
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 1,
+                "quote": "it also decided to change the stance from neutral to accommodative"
+              },
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 3,
+                "quote": "It is proposed to enable securitisation of stressed assets through market-based mechanism."
+              }
+            ],
+            "unknowns": [
+              "The full impact of global trade tariff-related measures on Indian exports and domestic inflation."
+            ]
+          },
+          "retrieval_score": 0.23809523809523808,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "ICICIBANK-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2025-04-11",
+              "exit_day": "2025-04-21",
+              "outcome_available_at": "2025-04-21T15:30:00+05:30",
+              "legs": {
+                "ICICIBANK-EQ": {
+                  "entry_open": 1305.1,
+                  "exit_close": 1409.8,
+                  "return_pct": 8.022373764462486,
+                  "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "batch_ids": [
+                    "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22695.4,
+                  "exit_close": 24125.55,
+                  "return_pct": 6.301497219700902,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": 1.720876544761584,
+              "assumed_long_return_after_50bps_cost_pct": 7.522373764462486,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            }
+          ],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples",
+          "semantic_assessment": {
+            "subject_source_id": "economic-source-5e986c3a073381072bfc46bc",
+            "prior_event_id": "rbi-april-2025",
+            "relation": "same_mechanism",
+            "explanation": "Both developments represent successive monetary policy decisions by the Reserve Bank of India Monetary Policy Committee adjusting the policy repo rate and associated key rate corridors."
+          },
+          "comparability_call_id": "a6654888f10a4c908dbfbb68b852e003",
+          "distinct_same_mechanism_event_candidate": true,
+          "statistical_independence_established": false
+        }
+      ],
+      "deterministic_financial_scenarios": [
+        {
+          "scenario_not_verified_earnings_impact": true,
+          "loan_book_fraction_assumption": 0.49,
+          "benchmark_change_bps": -50.0,
+          "annualized_gross_yield_change_on_loan_book_bps": -24.5,
+          "assumptions": [
+            "Instant full loan-rate pass-through",
+            "Unchanged standalone domestic loan balances and repricing mix",
+            "No deposit/funding repricing offsets included",
+            "No credit, liquidity, hedging, tax or volume response"
+          ],
+          "net_earnings_impact": null,
+          "company_earnings_materiality": null,
+          "company_id": "icici_bank",
+          "source_claim_id": "08cc964f589874cd78033b3b59d6567e63ce326a53b8da46960255c803e7640a",
+          "loan_book_mix_quote": {
+            "page": 91,
+            "quote": "At March 31, 2024, of the total domestic loan book of ICICI Bank on a standalone basis, 32% had fixed interest rates, 49% had interest rates linked to the repo rate, 17% had interest rates linked to the marginal cost of funds based lending rate and other, older benchmarks and 2% had interest rates linked to other external benchmarks.",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "loan_book_mix_source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "policy_change_quote": {
+            "page": 1,
+            "quote": "Repo Rate Reduction Policy repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect. There will be consequent adjustment of the Standing Deposit Facility (SDF) rate under the Liquidity Adjustment Facility (LAF) to 5.25 per cent and of the Marginal Standing Facility (MSF) rate and the Bank Rate to 5.75 per cent.",
+            "source_id": "economic-source-5e986c3a073381072bfc46bc"
+          },
+          "financial_period_caveat": "Historical disclosed standalone domestic loan-book mix held constant as a scenario; not total assets or measured event-day loan composition"
+        }
+      ],
+      "subsequent_outcomes": [
+        {
+          "company_id": "icici_bank",
+          "status": "provisional_real_bars_adjustment_unverified",
+          "symbol": "ICICIBANK-EQ",
+          "benchmark": "Nifty 50",
+          "holding_sessions": 5,
+          "entry_day": "2025-06-09",
+          "exit_day": "2025-06-13",
+          "outcome_available_at": "2025-06-13T15:30:00+05:30",
+          "legs": {
+            "ICICIBANK-EQ": {
+              "entry_open": 1465.0,
+              "exit_close": 1416.1,
+              "return_pct": -3.3378839590443743,
+              "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+              "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+              "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+              "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+              "batch_ids": [
+                "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+              ]
+            },
+            "Nifty 50": {
+              "entry_open": 25160.1,
+              "exit_close": 24718.6,
+              "return_pct": -1.7547625009439516,
+              "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "batch_ids": [
+                "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+              ]
+            }
+          },
+          "excess_return_pp": -1.5831214581004227,
+          "assumed_long_return_after_50bps_cost_pct": -3.8378839590443743,
+          "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+          "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+          "corporate_action_adjustments": "unknown",
+          "independently_verified": false,
+          "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+        }
+      ],
+      "confidence_assessment": {
+        "decision": "retain_and_observe",
+        "evidence_state": "provisional",
+        "net_fundamental_direction": "unconfirmed_when_assumptions_or_critic_flags_remain",
+        "financial_materiality": "undetermined",
+        "market_reaction_probability": null,
+        "earlier_same_mechanism_candidates": 1,
+        "earlier_related_or_context_disclosures": 0,
+        "critic_flags": 2,
+        "independent_reasoning_validation": null,
+        "why": "Executed reasoning and criticism do not establish causal exposure, verified earnings impact or predictive accuracy"
+      },
+      "external_delivery": false,
+      "real_trading": false
+    },
+    {
+      "analysis_id": "7f48ee80bb8f7a6bfc3272bd94757e39ee0e45c44389ec713e5429d41f3bfd83",
+      "development": {
+        "economic_development": "Finalization of the National Electricity Plan 2023 to 2032 for Central and State Transmission Systems to expand transmission networks, increase transformation capacity, and meet growing electricity demand.",
+        "effective_dates_as_reported": [
+          "2024-25 to 2031-32"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "National Electricity Plan 2023 to 2032 for Central and State Transmission Systems has been finalised.",
+            "source_id": "economic-source-3b90257f6af84945dc876613"
+          },
+          {
+            "page": 1,
+            "quote": "This plan is aimed at meeting a peak demand of 458 GW by 2032.",
+            "source_id": "economic-source-3b90257f6af84945dc876613"
+          },
+          {
+            "page": 1,
+            "quote": "Under the new plan, transmission network in the country will be expanded from 4.85 lakh ckm in 2024 to 6.48 lakh ckm in 2032.",
+            "source_id": "economic-source-3b90257f6af84945dc876613"
+          }
+        ],
+        "geographies": [
+          "India",
+          "Gujarat",
+          "Andhra Pradesh",
+          "Rajasthan",
+          "Tamil Nadu",
+          "Karnataka",
+          "Maharashtra",
+          "Madhya Pradesh",
+          "Jammu & Kashmir",
+          "Chhattisgarh",
+          "Nepal"
+        ],
+        "industries": [
+          "Power",
+          "Energy",
+          "Transmission",
+          "Electricity"
+        ],
+        "previously_known_or_anticipated": "Under the previous plan 2017-22, about 17,700 ckm lines and 73 GVA transformation capacity were added annually.",
+        "products": [
+          "Electricity",
+          "Transmission Systems",
+          "High Voltage Direct Current Lines",
+          "Green Hydrogen",
+          "Green Ammonia"
+        ],
+        "status": "reported_development",
+        "title": "National Electricity Plan 2023 to 2032 for Central and State Transmission Systems Finalised",
+        "unknowns": [
+          "Exact completion dates of individual sub-projects beyond the 2032 timeline"
+        ]
+      },
+      "source": {
+        "analysis_focus": "india-transmission-plan-2024",
+        "location_kind": "html_text_block",
+        "public_at": "2024-09-23T18:38:00+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-3b90257f6af84945dc876613",
+        "source_sha256": "3b90257f6af84945dc8766130e1a4c68307d9beb11fcde41b96878344933ecd2",
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980",
+        "total_pages_or_blocks": 4
+      },
+      "actual_calls": {
+        "classification": "91d4dd5ca6c741bcbf2acdf84ae9fb90",
+        "reasoning": "9c9b4386919c490f88208c15cda2b1eb",
+        "financial_critique": "f60cf74ac66d4876bb505c55f6957d31"
+      },
+      "hypotheses": [
+        {
+          "assumptions": [
+            "National Electricity Plan expansion targets lead to official project tenders and capital allocations in India.",
+            "KEC actively bids for and secures transmission line, substation, and cabling contracts across participating Indian states."
+          ],
+          "company_id": "KEC",
+          "connection_claim_ids": [
+            "caaec0e813b9d3dce336a793867180a9824c6aaa7ca029b2ebb8611a1e404f16",
+            "f76c730349142a45f9c9c52817c32d6ec976927a78aaf9741de88fad412061c1"
+          ],
+          "counterarguments": [
+            "Intense bidding competition among EPC contractors could compress profit margins despite higher contract volume.",
+            "Project execution bottlenecks such as land acquisition, right-of-way clearances, or raw material price spikes could suppress net earnings."
+          ],
+          "direction": "potentially_positive",
+          "materiality": "undetermined",
+          "mechanism": "The finalized National Electricity Plan (2023-2032) targets expanding India's transmission network from 4.85 lakh ckm to 6.48 lakh ckm. KEC offers EPC services for electrical transmission lines, substations, and underground cabling, and operates a cable manufacturing plant in Karnataka, positioning it to capture increased demand from grid expansion projects.",
+          "unknowns": [
+            "The exact proportion of National Electricity Plan tenders KEC will win.",
+            "Margin profiles and execution timelines for upcoming transmission project awards."
+          ]
+        },
+        {
+          "assumptions": [
+            "Power Grid Corporation will issue major equipment and engineering contracts aligned with the expanded transmission targets.",
+            "Skipper maintains supplier qualifications and competitive positioning for Power Grid Corporation projects."
+          ],
+          "company_id": "SKIPPER",
+          "connection_claim_ids": [
+            "042bb33aa9e3d46a9f005ec16c0d3cee0c0978b9ca079fc7a9ff1737addc1c13"
+          ],
+          "counterarguments": [
+            "Skipper's revenue growth could be constrained by manufacturing capacity limits or competition from other engineering suppliers.",
+            "Raw material cost increases in key inputs could erode profitability on long-term supply orders."
+          ],
+          "direction": "potentially_positive",
+          "materiality": "undetermined",
+          "mechanism": "Skipper secures engineering orders from major transmission utilities like Power Grid Corporation and operates in regions such as Nepal. Expansion of Central and State transmission systems under the National Electricity Plan 2023-2032 may drive higher domestic and cross-border demand for its engineering offerings.",
+          "unknowns": [
+            "The specific contract volume Power Grid Corporation will award to Skipper under the 2023-2032 plan.",
+            "Timing of tender releases and pricing structure of future contract wins."
+          ]
+        }
+      ],
+      "abstention": null,
+      "financial_critique": {
+        "findings": [
+          "The National Electricity Plan (2023-2032) targets expanding India's transmission network from 4.85 lakh ckm to 6.48 lakh ckm, but macro government infrastructure targets do not directly equate to company revenue.",
+          "Both hypotheses assume that industry grid expansion will translate into winning tenders and profitable execution for KEC and Skipper without confirmed contract awards."
+        ],
+        "missing_inputs": [
+          "Specific tender values, release timelines, and awarded contract allocations under the National Electricity Plan 2023-2032 for KEC and Skipper.",
+          "Bidding win rates, contract margin profiles, and key raw material cost structures for both companies."
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "Assuming KEC will successfully bid for and secure transmission line, substation, and cabling contracts across participating Indian states.",
+          "Assuming Power Grid Corporation will issue major equipment and engineering contracts to Skipper that directly drive material earnings growth."
+        ]
+      },
+      "historical_candidates": [
+        {
+          "event_id": "transmission-earlier-context-2024",
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+          "source_id": "external-history-cbe6c1a40369faed617fbd28",
+          "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+          "public_at": "2024-04-05T19:17:00+05:30",
+          "development": {
+            "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+            "status": "reported_development",
+            "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+            "products": [
+              "Hydroelectric Power",
+              "Pumped Storage Projects",
+              "Renewable Energy"
+            ],
+            "industries": [
+              "Electric Utilities",
+              "Renewable Energy",
+              "Hydropower"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2024-04-05",
+              "2022-08",
+              "2030",
+              "2031-32"
+            ],
+            "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+            "evidence": [
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 2,
+                "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC"
+              }
+            ],
+            "unknowns": [
+              "Specific commissioning timelines for individual power plant projects currently under construction."
+            ]
+          },
+          "retrieval_score": 0.061224489795918366,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "KEC-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2024-04-08",
+              "exit_day": "2024-04-15",
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "legs": {
+                "KEC-EQ": {
+                  "entry_open": 764.3,
+                  "exit_close": 704.1,
+                  "return_pct": -7.876488289938499,
+                  "entry_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+                  "exit_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+                  "entry_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+                  "exit_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+                  "batch_ids": [
+                    "889e6b8ff88fd8770ac418f622d4a68e23005b7c734c4e8f052147ee8e84dae0"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22578.35,
+                  "exit_close": 22272.5,
+                  "return_pct": -1.3546162584954113,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": -6.521872031443088,
+              "assumed_long_return_after_50bps_cost_pct": -8.3764882899385,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            },
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "SKIPPER-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2024-04-08",
+              "exit_day": "2024-04-15",
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "legs": {
+                "SKIPPER-EQ": {
+                  "entry_open": 327.2,
+                  "exit_close": 320.2,
+                  "return_pct": -2.1393643031784815,
+                  "entry_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+                  "exit_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+                  "entry_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+                  "exit_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+                  "batch_ids": [
+                    "dee70c47a80702c7d87854d6cfe77d2e6f36ee89a499d3b7b19f1c2f444c08c1"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22578.35,
+                  "exit_close": 22272.5,
+                  "return_pct": -1.3546162584954113,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": -0.7847480446830701,
+              "assumed_long_return_after_50bps_cost_pct": -2.6393643031784815,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            }
+          ],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        }
+      ],
+      "historical_comparisons": [
+        {
+          "event_id": "transmission-earlier-context-2024",
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+          "source_id": "external-history-cbe6c1a40369faed617fbd28",
+          "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+          "public_at": "2024-04-05T19:17:00+05:30",
+          "development": {
+            "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+            "status": "reported_development",
+            "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+            "products": [
+              "Hydroelectric Power",
+              "Pumped Storage Projects",
+              "Renewable Energy"
+            ],
+            "industries": [
+              "Electric Utilities",
+              "Renewable Energy",
+              "Hydropower"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2024-04-05",
+              "2022-08",
+              "2030",
+              "2031-32"
+            ],
+            "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+            "evidence": [
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 2,
+                "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC"
+              }
+            ],
+            "unknowns": [
+              "Specific commissioning timelines for individual power plant projects currently under construction."
+            ]
+          },
+          "retrieval_score": 0.061224489795918366,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "KEC-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2024-04-08",
+              "exit_day": "2024-04-15",
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "legs": {
+                "KEC-EQ": {
+                  "entry_open": 764.3,
+                  "exit_close": 704.1,
+                  "return_pct": -7.876488289938499,
+                  "entry_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+                  "exit_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+                  "entry_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+                  "exit_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+                  "batch_ids": [
+                    "889e6b8ff88fd8770ac418f622d4a68e23005b7c734c4e8f052147ee8e84dae0"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22578.35,
+                  "exit_close": 22272.5,
+                  "return_pct": -1.3546162584954113,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": -6.521872031443088,
+              "assumed_long_return_after_50bps_cost_pct": -8.3764882899385,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            },
+            {
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "SKIPPER-EQ",
+              "benchmark": "Nifty 50",
+              "holding_sessions": 5,
+              "entry_day": "2024-04-08",
+              "exit_day": "2024-04-15",
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "legs": {
+                "SKIPPER-EQ": {
+                  "entry_open": 327.2,
+                  "exit_close": 320.2,
+                  "return_pct": -2.1393643031784815,
+                  "entry_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+                  "exit_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+                  "entry_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+                  "exit_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+                  "batch_ids": [
+                    "dee70c47a80702c7d87854d6cfe77d2e6f36ee89a499d3b7b19f1c2f444c08c1"
+                  ]
+                },
+                "Nifty 50": {
+                  "entry_open": 22578.35,
+                  "exit_close": 22272.5,
+                  "return_pct": -1.3546162584954113,
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ]
+                }
+              },
+              "excess_return_pp": -0.7847480446830701,
+              "assumed_long_return_after_50bps_cost_pct": -2.6393643031784815,
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "corporate_action_adjustments": "unknown",
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+            }
+          ],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples",
+          "semantic_assessment": {
+            "subject_source_id": "economic-source-3b90257f6af84945dc876613",
+            "prior_event_id": "transmission-earlier-context-2024",
+            "relation": "context_only",
+            "explanation": "The prior event provides general background context on India's hydroelectric generation capacity and commitments, while the subject event concerns the formal adoption of the National Electricity Plan for grid transmission infrastructure."
+          },
+          "comparability_call_id": "a6654888f10a4c908dbfbb68b852e003",
+          "distinct_same_mechanism_event_candidate": false,
+          "statistical_independence_established": false
+        }
+      ],
+      "deterministic_financial_scenarios": [],
+      "subsequent_outcomes": [
+        {
+          "company_id": "KEC",
+          "status": "provisional_real_bars_adjustment_unverified",
+          "symbol": "KEC-EQ",
+          "benchmark": "Nifty 50",
+          "holding_sessions": 5,
+          "entry_day": "2024-09-24",
+          "exit_day": "2024-09-30",
+          "outcome_available_at": "2024-09-30T15:30:00+05:30",
+          "legs": {
+            "KEC-EQ": {
+              "entry_open": 950.0,
+              "exit_close": 1037.25,
+              "return_pct": 9.184210526315795,
+              "entry_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+              "exit_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+              "entry_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+              "exit_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+              "batch_ids": [
+                "889e6b8ff88fd8770ac418f622d4a68e23005b7c734c4e8f052147ee8e84dae0"
+              ]
+            },
+            "Nifty 50": {
+              "entry_open": 25921.45,
+              "exit_close": 25810.85,
+              "return_pct": -0.42667366216011526,
+              "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "batch_ids": [
+                "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+              ]
+            }
+          },
+          "excess_return_pp": 9.61088418847591,
+          "assumed_long_return_after_50bps_cost_pct": 8.684210526315795,
+          "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+          "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+          "corporate_action_adjustments": "unknown",
+          "independently_verified": false,
+          "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+        },
+        {
+          "company_id": "SKIPPER",
+          "status": "provisional_real_bars_adjustment_unverified",
+          "symbol": "SKIPPER-EQ",
+          "benchmark": "Nifty 50",
+          "holding_sessions": 5,
+          "entry_day": "2024-09-24",
+          "exit_day": "2024-09-30",
+          "outcome_available_at": "2024-09-30T15:30:00+05:30",
+          "legs": {
+            "SKIPPER-EQ": {
+              "entry_open": 482.8,
+              "exit_close": 472.95,
+              "return_pct": -2.04018227009114,
+              "entry_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+              "exit_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+              "entry_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+              "exit_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+              "batch_ids": [
+                "dee70c47a80702c7d87854d6cfe77d2e6f36ee89a499d3b7b19f1c2f444c08c1"
+              ]
+            },
+            "Nifty 50": {
+              "entry_open": 25921.45,
+              "exit_close": 25810.85,
+              "return_pct": -0.42667366216011526,
+              "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "batch_ids": [
+                "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+              ]
+            }
+          },
+          "excess_return_pp": -1.6135086079310246,
+          "assumed_long_return_after_50bps_cost_pct": -2.54018227009114,
+          "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+          "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+          "corporate_action_adjustments": "unknown",
+          "independently_verified": false,
+          "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label"
+        }
+      ],
+      "confidence_assessment": {
+        "decision": "retain_and_observe",
+        "evidence_state": "provisional",
+        "net_fundamental_direction": "unconfirmed_when_assumptions_or_critic_flags_remain",
+        "financial_materiality": "undetermined",
+        "market_reaction_probability": null,
+        "earlier_same_mechanism_candidates": 0,
+        "earlier_related_or_context_disclosures": 1,
+        "critic_flags": 2,
+        "independent_reasoning_validation": null,
+        "why": "Executed reasoning and criticism do not establish causal exposure, verified earnings impact or predictive accuracy"
+      },
+      "external_delivery": false,
+      "real_trading": false
+    },
+    {
+      "analysis_id": "a860fbd0860c9adb3167e10e1d55a50154e2417be046f2d1496874c82bee2ac7",
+      "development": {
+        "economic_development": "The Government of India has decided to impose a 12 percent safeguard duty on imports of specific non-alloy and alloy steel flat products to protect domestic steel producers against surges in imports.",
+        "effective_dates_as_reported": [],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "Centre imposes 12% safeguard duty to shield Indian steel sector",
+            "source_id": "economic-source-584019d7d03840b79a523394"
+          },
+          {
+            "page": 1,
+            "quote": "decision to impose a 12 percent safeguard duty on the import of certain non-alloy and alloy steel flat products.",
+            "source_id": "economic-source-584019d7d03840b79a523394"
+          }
+        ],
+        "geographies": [
+          "India"
+        ],
+        "industries": [
+          "Steel manufacturing"
+        ],
+        "previously_known_or_anticipated": "not stated",
+        "products": [
+          "non-alloy steel flat products",
+          "alloy steel flat products"
+        ],
+        "status": "final_rule",
+        "title": "India Imposes 12% Safeguard Duty on Certain Steel Flat Product Imports",
+        "unknowns": [
+          "The specific implementation date and duration for the safeguard duty.",
+          "The specific tariff classification or HS codes subject to the duty."
+        ]
+      },
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2025-04-21T20:40:00+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-584019d7d03840b79a523394",
+        "source_sha256": "584019d7d03840b79a52339455031a40549bc314218c497e00bf7772221d1358",
+        "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2123294&lang=2&reg=48",
+        "total_pages_or_blocks": 1
+      },
+      "actual_calls": {
+        "classification": "ef23f94b96524a28a373c04be58db4f5",
+        "reasoning": "66971f24f4164e86960b774ff88db25b",
+        "financial_critique": "aeeaabadcb0c4535aec6b4914c70b05e"
+      },
+      "hypotheses": [],
+      "abstention": "Insufficient evidence connecting the retrieved companies to the production or consumption of the specific non-alloy and alloy steel flat products subject to India's 12 percent safeguard duty.",
+      "financial_critique": {
+        "findings": [
+          "The reasoning correctly abstains from formulating hypotheses due to the absence of company-specific evidence regarding non-alloy and alloy steel flat product imports, production, or procurement in India."
+        ],
+        "missing_inputs": [
+          "Specific HS codes and effective duration for the 12 percent safeguard duty",
+          "Company-specific import volumes and cost exposure for non-alloy and alloy steel flat products in India"
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": []
+      },
+      "historical_candidates": [
+        {
+          "event_id": "rbi-april-2025",
+          "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60177",
+          "source_id": "external-history-d1dc0600eda39d4def283364",
+          "source_sha256": "d1dc0600eda39d4def2833642f5280af23fc32d14ff010d0bdd9acc79f22ea03",
+          "public_at": "2025-04-09T23:59:59+05:30",
+          "development": {
+            "title": "Monetary Policy Statement and Additional Regulatory Measures",
+            "status": "implementation",
+            "economic_development": "The Reserve Bank of India reduced the policy repo rate by 25 basis points to 6.00 per cent and shifted its monetary policy stance from neutral to accommodative to support domestic growth amid global trade uncertainties.",
+            "products": [
+              "Repo Rate",
+              "Standing Deposit Facility",
+              "Marginal Standing Facility",
+              "Bank Rate",
+              "Securitisation of Stressed Assets",
+              "Co-lending",
+              "Gold Loans",
+              "Unified Payments Interface",
+              "Regulatory Sandbox"
+            ],
+            "industries": [
+              "Banking",
+              "Finance",
+              "NBFCs",
+              "Infrastructure"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2025-04-09"
+            ],
+            "previously_known_or_anticipated": "The Reserve Bank of India held its 54th meeting of the Monetary Policy Committee to deliberate on the policy repo rate in the context of global economic headwinds and domestic growth-inflation targets.",
+            "evidence": [
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 1,
+                "quote": "the MPC voted unanimously to reduce the policy repo rate by 25 basis points to 6.00 per cent with immediate effect"
+              },
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 1,
+                "quote": "it also decided to change the stance from neutral to accommodative"
+              },
+              {
+                "source_id": "external-history-d1dc0600eda39d4def283364",
+                "page": 3,
+                "quote": "It is proposed to enable securitisation of stressed assets through market-based mechanism."
+              }
+            ],
+            "unknowns": [
+              "The full impact of global trade tariff-related measures on Indian exports and domestic inflation."
+            ]
+          },
+          "retrieval_score": 0.0425531914893617,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        },
+        {
+          "event_id": "transmission-earlier-context-2024",
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+          "source_id": "external-history-cbe6c1a40369faed617fbd28",
+          "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+          "public_at": "2024-04-05T19:17:00+05:30",
+          "development": {
+            "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+            "status": "reported_development",
+            "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+            "products": [
+              "Hydroelectric Power",
+              "Pumped Storage Projects",
+              "Renewable Energy"
+            ],
+            "industries": [
+              "Electric Utilities",
+              "Renewable Energy",
+              "Hydropower"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2024-04-05",
+              "2022-08",
+              "2030",
+              "2031-32"
+            ],
+            "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+            "evidence": [
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 2,
+                "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC"
+              }
+            ],
+            "unknowns": [
+              "Specific commissioning timelines for individual power plant projects currently under construction."
+            ]
+          },
+          "retrieval_score": 0.021739130434782608,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        }
+      ],
+      "historical_comparisons": [],
+      "deterministic_financial_scenarios": [],
+      "subsequent_outcomes": [],
+      "confidence_assessment": {
+        "decision": "abstain",
+        "evidence_state": "provisional",
+        "net_fundamental_direction": "unconfirmed_when_assumptions_or_critic_flags_remain",
+        "financial_materiality": "undetermined",
+        "market_reaction_probability": null,
+        "earlier_same_mechanism_candidates": 0,
+        "earlier_related_or_context_disclosures": 0,
+        "critic_flags": 0,
+        "independent_reasoning_validation": null,
+        "why": "Executed reasoning and criticism do not establish causal exposure, verified earnings impact or predictive accuracy"
+      },
+      "external_delivery": false,
+      "real_trading": false
+    },
+    {
+      "analysis_id": "746f98b2daa83490966364d09399edf5c4367449198e2a3c72caf1c6f1c74c75",
+      "development": {
+        "economic_development": "The press release conveys greetings from the President of India on the occasion of Onam and does not contain any economic, regulatory, or trade development.",
+        "effective_dates_as_reported": [],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "This festival of joy and enthusiasm is celebrated to mark the harvesting of crops.",
+            "source_id": "external-control-343e8baea913fc4c86c7df1d"
+          }
+        ],
+        "geographies": [
+          "India",
+          "Kerala"
+        ],
+        "industries": [],
+        "previously_known_or_anticipated": "Not specified",
+        "products": [],
+        "status": "irrelevant",
+        "title": "President of India's Greetings on the Eve of Onam",
+        "unknowns": [
+          "None"
+        ]
+      },
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2024-09-14T18:38:00+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "external-control-343e8baea913fc4c86c7df1d",
+        "source_sha256": "343e8baea913fc4c86c7df1d4def11a3092d29d229894a6b722717358763ac42",
+        "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2055008&lang=2&reg=48",
+        "total_pages_or_blocks": 1
+      },
+      "actual_calls": {
+        "classification": "48b3ea0961a6406a8283ab34759b9383",
+        "reasoning": "a4d48fc28fcf4794bcb7b067a81ae128",
+        "financial_critique": "88cf10377d38419f83304f6c8bddc82f"
+      },
+      "hypotheses": [],
+      "abstention": "The development consists solely of ceremonial greetings for the Onam festival and contains no economic, regulatory, or trade content, rendering the economic scope insufficient to infer corporate hypotheses.",
+      "financial_critique": {
+        "findings": [
+          "The input development contains only ceremonial greetings from the President of India for the Onam festival and lacks economic, regulatory, or corporate financial content.",
+          "The reasoning correctly abstained from generating financial hypotheses given the lack of economic development."
+        ],
+        "missing_inputs": [
+          "Financial data",
+          "Revenue exposure metrics",
+          "Cost inputs",
+          "Quantified economic or regulatory impact metrics"
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": []
+      },
+      "historical_candidates": [
+        {
+          "event_id": "transmission-earlier-context-2024",
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+          "source_id": "external-history-cbe6c1a40369faed617fbd28",
+          "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+          "public_at": "2024-04-05T19:17:00+05:30",
+          "development": {
+            "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+            "status": "reported_development",
+            "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+            "products": [
+              "Hydroelectric Power",
+              "Pumped Storage Projects",
+              "Renewable Energy"
+            ],
+            "industries": [
+              "Electric Utilities",
+              "Renewable Energy",
+              "Hydropower"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2024-04-05",
+              "2022-08",
+              "2030",
+              "2031-32"
+            ],
+            "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+            "evidence": [
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 1,
+                "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development."
+              },
+              {
+                "source_id": "external-history-cbe6c1a40369faed617fbd28",
+                "page": 2,
+                "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC"
+              }
+            ],
+            "unknowns": [
+              "Specific commissioning timelines for individual power plant projects currently under construction."
+            ]
+          },
+          "retrieval_score": 0.08108108108108109,
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "outcomes": [],
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples"
+        }
+      ],
+      "historical_comparisons": [],
+      "deterministic_financial_scenarios": [],
+      "subsequent_outcomes": [],
+      "confidence_assessment": {
+        "decision": "abstain",
+        "evidence_state": "provisional",
+        "net_fundamental_direction": "unconfirmed_when_assumptions_or_critic_flags_remain",
+        "financial_materiality": "undetermined",
+        "market_reaction_probability": null,
+        "earlier_same_mechanism_candidates": 0,
+        "earlier_related_or_context_disclosures": 0,
+        "critic_flags": 0,
+        "independent_reasoning_validation": null,
+        "why": "Executed reasoning and criticism do not establish causal exposure, verified earnings impact or predictive accuracy"
+      },
+      "external_delivery": false,
+      "real_trading": false
+    }
+  ],
+  "historical_memory": [
+    {
+      "id": "rbi-april-2025",
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60177",
+      "public_at": "2025-04-09T23:59:59+05:30",
+      "required_text": "6.00",
+      "publication_basis": "Official governor statement date, conservative end of IST day, not exact first release",
+      "collected_at": "2026-12-11T07:38:57.309781+00:00",
+      "source_id": "external-history-d1dc0600eda39d4def283364",
+      "source_sha256": "d1dc0600eda39d4def2833642f5280af23fc32d14ff010d0bdd9acc79f22ea03",
+      "acquisition": "fresh_public_request",
+      "reused": false,
+      "status": "classified_provisional",
+      "development": {
+        "title": "Monetary Policy Statement and Additional Regulatory Measures",
+        "status": "implementation",
+        "economic_development": "The Reserve Bank of India reduced the policy repo rate by 25 basis points to 6.00 per cent and shifted its monetary policy stance from neutral to accommodative to support domestic growth amid global trade uncertainties.",
+        "products": [
+          "Repo Rate",
+          "Standing Deposit Facility",
+          "Marginal Standing Facility",
+          "Bank Rate",
+          "Securitisation of Stressed Assets",
+          "Co-lending",
+          "Gold Loans",
+          "Unified Payments Interface",
+          "Regulatory Sandbox"
+        ],
+        "industries": [
+          "Banking",
+          "Finance",
+          "NBFCs",
+          "Infrastructure"
+        ],
+        "geographies": [
+          "India"
+        ],
+        "effective_dates_as_reported": [
+          "2025-04-09"
+        ],
+        "previously_known_or_anticipated": "The Reserve Bank of India held its 54th meeting of the Monetary Policy Committee to deliberate on the policy repo rate in the context of global economic headwinds and domestic growth-inflation targets.",
+        "evidence": [
+          {
+            "source_id": "external-history-d1dc0600eda39d4def283364",
+            "page": 1,
+            "quote": "the MPC voted unanimously to reduce the policy repo rate by 25 basis points to 6.00 per cent with immediate effect"
+          },
+          {
+            "source_id": "external-history-d1dc0600eda39d4def283364",
+            "page": 1,
+            "quote": "it also decided to change the stance from neutral to accommodative"
+          },
+          {
+            "source_id": "external-history-d1dc0600eda39d4def283364",
+            "page": 3,
+            "quote": "It is proposed to enable securitisation of stressed assets through market-based mechanism."
+          }
+        ],
+        "unknowns": [
+          "The full impact of global trade tariff-related measures on Indian exports and domestic inflation."
+        ]
+      },
+      "classification_call_id": "d81efef928944d45aa99bce32aafd698"
+    },
+    {
+      "id": "connected-vehicles-proposal-2024",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-26/html/2024-21903.htm",
+      "public_at": "2024-09-26T23:59:59-04:00",
+      "required_text": "proposed",
+      "publication_basis": "Federal Register issue date; prior announcement and policy-chain overlap must be considered",
+      "collected_at": "2026-12-11T07:39:00.086923+00:00",
+      "source_id": "external-history-3856076c3ad8c96300230894",
+      "source_sha256": "3856076c3ad8c96300230894898033b70c8d20a34e291bf17db20e0b11db1f37",
+      "acquisition": "fresh_public_request",
+      "reused": false,
+      "status": "classified_provisional",
+      "classification_failure": {
+        "type": "ValueError",
+        "message": "Exact quoted span absent from supplied page/block"
+      },
+      "development": {
+        "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+        "status": "proposal",
+        "economic_development": "The Bureau of Industry and Security (BIS) issued a Notice of Proposed Rulemaking (NPRM) to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software (VCS and ADS software) integral to connected vehicles if designed, developed, manufactured, or supplied by entities owned by, controlled by, or subject to the jurisdiction or direction of China (including Hong Kong) or Russia.",
+        "products": [
+          "Connected vehicles",
+          "Vehicle Connectivity System hardware",
+          "Automated Driving System software",
+          "Automotive telematics and cellular modules"
+        ],
+        "industries": [
+          "Automotive",
+          "Information and Communications Technology",
+          "Software",
+          "Telecommunications"
+        ],
+        "geographies": [
+          "United States",
+          "China",
+          "Hong Kong",
+          "Russia"
+        ],
+        "effective_dates_as_reported": [
+          "Comments to the proposed rule must be received on or before October 28, 2024.",
+          "If adopted, the final rule would take effect 60 days after publication in the Federal Register.",
+          "Covered software prohibitions apply to model year 2027 and later completed connected vehicles.",
+          "VCS Hardware prohibitions take effect for imports without a Model Year starting January 1, 2029, or for units associated with vehicle Model Year 2030 or later."
+        ],
+        "previously_known_or_anticipated": "The proposed rule builds on an advance notice of proposed rulemaking (ANPRM) published on March 1, 2024 (89 FR 15066), as well as Executive Order 13873 of May 17, 2019.",
+        "evidence": [
+          {
+            "source_id": "external-history-3856076c3ad8c96300230894",
+            "page": 1,
+            "quote": "In this notice of proposed rulemaking (NPRM), the Department of Commerce's (Department) Bureau of Industry and Security (BIS) proposes a rule to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications technology and services (ICTS) that are designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of certain foreign adversaries, and which are integral to connected vehicles, as defined herein."
+          },
+          {
+            "source_id": "external-history-3856076c3ad8c96300230894",
+            "page": 1,
+            "quote": "In this notice, BIS solicits comment on a proposed rule to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region (PRC), or the Russian Federation (Russia)."
+          }
+        ],
+        "unknowns": [
+          "Final rule text and exact restrictions following review of public comments",
+          "Whether additional foreign adversaries will be designated in subsequent rules"
+        ]
+      },
+      "classification_call_id": "0ec00d42dbaa4da9a05481c07e32ebde"
+    },
+    {
+      "id": "transmission-earlier-context-2024",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+      "public_at": "2024-04-05T19:17:00+05:30",
+      "required_text": "500 GW",
+      "publication_basis": "Original government posted date/time; prior planning context, not necessarily a new investment shock",
+      "collected_at": "2026-12-11T07:39:02.341382+00:00",
+      "source_id": "external-history-cbe6c1a40369faed617fbd28",
+      "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+      "acquisition": "fresh_public_request",
+      "reused": false,
+      "status": "classified_provisional",
+      "classification_failure": {
+        "type": "InferenceError",
+        "message": "gemini-3.1-flash-lite / generateContent: http_error"
+      },
+      "development": {
+        "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+        "status": "reported_development",
+        "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+        "products": [
+          "Hydroelectric Power",
+          "Pumped Storage Projects",
+          "Renewable Energy"
+        ],
+        "industries": [
+          "Electric Utilities",
+          "Renewable Energy",
+          "Hydropower"
+        ],
+        "geographies": [
+          "India"
+        ],
+        "effective_dates_as_reported": [
+          "2024-04-05",
+          "2022-08",
+          "2030",
+          "2031-32"
+        ],
+        "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+        "evidence": [
+          {
+            "source_id": "external-history-cbe6c1a40369faed617fbd28",
+            "page": 1,
+            "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country."
+          },
+          {
+            "source_id": "external-history-cbe6c1a40369faed617fbd28",
+            "page": 1,
+            "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development."
+          },
+          {
+            "source_id": "external-history-cbe6c1a40369faed617fbd28",
+            "page": 2,
+            "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC"
+          }
+        ],
+        "unknowns": [
+          "Specific commissioning timelines for individual power plant projects currently under construction."
+        ]
+      },
+      "classification_call_id": "3cbb12cf0f2e434e919bd71f055a5c27"
+    }
+  ],
+  "control_checks": [
+    {
+      "event_id": "external-development-2024-09-14",
+      "analysis_id": "746f98b2daa83490966364d09399edf5c4367449198e2a3c72caf1c6f1c74c75",
+      "reference_prepared_before_output": true,
+      "company_hypotheses": 0,
+      "abstained_from_unsupported_company_impact": true,
+      "reference_constraint": "Abstain from company-specific financial direction unless separately sourced causal exposure is supplied.",
+      "reference_independent_expert_gold": false,
+      "direction_accuracy": null,
+      "discovery_precision": null
+    },
+    {
+      "event_id": "india-flat-steel-safeguard-2025",
+      "analysis_id": "a860fbd0860c9adb3167e10e1d55a50154e2417be046f2d1496874c82bee2ac7",
+      "reference_prepared_before_output": true,
+      "company_hypotheses": 0,
+      "abstained_from_unsupported_company_impact": true,
+      "reference_constraint": "A company using any steel is insufficient to establish affected product overlap or net benefit. Missing prices, covered input shares and pass-through prevent earnings materiality.",
+      "reference_independent_expert_gold": false,
+      "direction_accuracy": null,
+      "discovery_precision": null
+    }
+  ],
+  "quality_limitations": [
+    "Initial automotive wording refers to other BIS-regulated jurisdictions beyond the US scope established by the cited rule; independent scope review is needed.",
+    "Source-grounding checks establish quote presence, not complete semantic entailment.",
+    "The semantic memory assessment is automated and outcome-blinded, not independent expert validation.",
+    "Reference controls are coding-agent-prepared; independent gold discovery/direction metrics remain undefined.",
+    "Only one earlier same-mechanism event is presently retrieved for the rate-cut case; no historical success probability is defensible."
+  ],
+  "independently_verified_labels": 0,
+  "external_delivery": false,
+  "real_trading": false
+}

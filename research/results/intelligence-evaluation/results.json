@@ -1,0 +1,830 @@
+{
+  "created_at": "2026-12-11T11:01:48.244958+00:00",
+  "reference_id": "f8769fe358720ccfd643bb95eb80a53fa9a8b61203cfe1625e281364ea6ea140",
+  "reference_frozen_at": "2026-12-11T10:42:54.219536+00:00",
+  "cases": 20,
+  "judgments_returned": 20,
+  "failed_or_deferred": 0,
+  "results": [
+    {
+      "case_id": "epc-document-BAJEL-006e9a1c5e66f584bcb9",
+      "call_id": "cc75bba45e8347d9ad560d984423b1fa",
+      "output": {
+        "case_id": "epc-document-BAJEL-006e9a1c5e66f584bcb9",
+        "company_names": [
+          "Bajel Projects Limited",
+          "PowerGrid Corporation of India Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing the transmission line package contract directly adds INR 92.18 Crores to order backlog, expanding top-line revenue upon execution.",
+        "counterarguments": [
+          "Tight execution period of 3 months increases exposure to delay penalties or operational strain.",
+          "Contract value excludes taxes, which may impact gross billings and net cash flows depending on tax treatment."
+        ],
+        "unknowns": [
+          "The baseline financial denominator (annual revenue/order book) to determine financial materiality.",
+          "Expected operating profit margins for this supply and service project."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-BAJEL-006e9a1c5e66f584bcb9",
+            "page": 1,
+            "quote": "Company has been awarded a supply of Goods"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-HGINFRA-9ed082408b62a4393b37",
+      "call_id": "cc75bba45e8347d9ad560d984423b1fa",
+      "output": {
+        "case_id": "epc-document-HGINFRA-9ed082408b62a4393b37",
+        "company_names": [
+          "H.G. Infra Engineering Limited",
+          "NTPC Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Award of the rate contract for pond ash transportation provides incremental revenue generation over its one-year term.",
+        "counterarguments": [
+          "As an item rate contract, realized revenues depend on actual off-take volumes rather than a guaranteed sum.",
+          "The INR 36.20 Crore award is inclusive of GST, reducing net recognized revenue."
+        ],
+        "unknowns": [
+          "Net contract value excluding GST.",
+          "H.G. Infra Engineering Limited's overall revenue base to evaluate financial significance."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-HGINFRA-9ed082408b62a4393b37",
+            "page": 1,
+            "quote": "Receipt of Letter of Award from NTPC Limited"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-IRCON-bf1050b8df178b8e6297",
+      "call_id": "cc75bba45e8347d9ad560d984423b1fa",
+      "output": {
+        "case_id": "epc-document-IRCON-bf1050b8df178b8e6297",
+        "company_names": [
+          "Ircon International Limited",
+          "Rail Vikas Nigam Limited",
+          "SSNR Projects Private Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing the railway tunnel project adds Rs. 610.89 Crores (IRCON's 70% share inclusive of GST) to multi-year revenue pipeline.",
+        "counterarguments": [
+          "Long 40-month execution timeframe introduces risks of raw material inflation and scheduling delays.",
+          "The project value is shared with a JV partner (70% IRCON / 30% SSNR) and includes GST, lowering IRCON's direct net baseline revenue."
+        ],
+        "unknowns": [
+          "Net revenue share excluding GST.",
+          "IRCON's total standalone/consolidated order book to gauge relative materiality."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-IRCON-bf1050b8df178b8e6297",
+            "page": 1,
+            "quote": "awarded the Letter of Award (LOA) for the project"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-KEC-b4a7bea1b067b6b22ae2",
+      "call_id": "cc75bba45e8347d9ad560d984423b1fa",
+      "output": {
+        "case_id": "epc-document-KEC-b4a7bea1b067b6b22ae2",
+        "company_names": [
+          "KEC International Ltd."
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing new orders worth Rs. 1,114 Crores boosts YTD order intake to ~Rs. 14,600 Crores, supporting future revenue growth across divisions.",
+        "counterarguments": [
+          "Diversified orders across multiple verticals and geographies subject the firm to regional supply chain and foreign exchange fluctuations.",
+          "Project execution delays or raw material price volatility could erode operating margins."
+        ],
+        "unknowns": [
+          "Individual profit margin expectations across T&D, Civil, Railways, and Cables segments.",
+          "Execution timelines for each specific order."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-KEC-b4a7bea1b067b6b22ae2",
+            "page": 1,
+            "quote": "New Orders worth Rs. 1,114 Crores"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-KPIL-1b605ef5deb9938d106e",
+      "call_id": "cc75bba45e8347d9ad560d984423b1fa",
+      "output": {
+        "case_id": "epc-document-KPIL-1b605ef5deb9938d106e",
+        "company_names": [
+          "Kalpataru Power Transmission Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing Rs. 1,247 Crores of T&D orders increases cumulative YTD inflows past Rs. 17,031 Crores, enhancing top-line visibility for upcoming quarters.",
+        "counterarguments": [
+          "International orders face geopolitical, currency risk, and global freight cost fluctuations.",
+          "Order execution schedules could encounter supply chain bottlenecks."
+        ],
+        "unknowns": [
+          "Breakdown of contract values between domestic and international markets.",
+          "Target profit margin profile of the awarded T&D contracts."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-KPIL-1b605ef5deb9938d106e",
+            "page": 1,
+            "quote": "secured new orders / notification of awards of"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": false,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-SKIPPER-ea5f77ed8798aacdb356",
+      "call_id": "027ecddf238f44ffb266e93b20ba1969",
+      "output": {
+        "case_id": "epc-document-SKIPPER-ea5f77ed8798aacdb356",
+        "company_names": [
+          "Skipper Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing new engineering orders worth Rs 225 crores increases order book volume and provides future revenue visibility.",
+        "counterarguments": [
+          "Project execution delays or raw material price increases could reduce anticipated margins.",
+          "A portion of prospective orders remains subject to bidding and final contract conversion risks."
+        ],
+        "unknowns": [
+          "Contract profit margins and timeline for complete execution.",
+          "Company total revenue baseline needed to gauge financial materiality."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-SKIPPER-ea5f77ed8798aacdb356",
+            "page": 1,
+            "quote": "secured fresh new order of Rs 225 crores"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-TRANSRAILL-4f18d9220028141f93ee",
+      "call_id": "027ecddf238f44ffb266e93b20ba1969",
+      "output": {
+        "case_id": "epc-document-TRANSRAILL-4f18d9220028141f93ee",
+        "company_names": [
+          "Transrail Lighting Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing new T&D orders of Rs 2,752 crore expands the order book, creating future revenue generation streams.",
+        "counterarguments": [
+          "Potential execution bottlenecks or supply chain disruptions could impact project completion times.",
+          "Input cost inflation might compress profit margins on fixed-price components."
+        ],
+        "unknowns": [
+          "Net margin expectations across the awarded project portfolio.",
+          "Financial baseline figures to assess overall contract materiality."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-TRANSRAILL-4f18d9220028141f93ee",
+            "page": 1,
+            "quote": "New Orders worth Rs.2,752 Crore"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-BAJEL-40e09b3ef3386c36c7a8",
+      "call_id": "027ecddf238f44ffb266e93b20ba1969",
+      "output": {
+        "case_id": "epc-document-BAJEL-40e09b3ef3386c36c7a8",
+        "company_names": [
+          "Bajel Projects Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Winning a contract worth Rs 358.43 crores (exclusive of taxes) provides revenue growth over the 21-month execution period.",
+        "counterarguments": [
+          "Failure to adhere to the 21-month execution timeline could lead to liquidated damages or cost overruns.",
+          "Fluctuations in commodity prices may erode profit margins during the construction period."
+        ],
+        "unknowns": [
+          "Project-specific net margins and payment milestone structures.",
+          "Baseline annual revenues required to assess materiality."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-BAJEL-40e09b3ef3386c36c7a8",
+            "page": 1,
+            "quote": "aggregating to Rs. 358.43 crores"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-IRCON-a7ccd7fa5c3c6319e199",
+      "call_id": "027ecddf238f44ffb266e93b20ba1969",
+      "output": {
+        "case_id": "epc-document-IRCON-a7ccd7fa5c3c6319e199",
+        "company_names": [
+          "Ircon International Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Receiving a Letter of Award for a Rs 127.80 crore railway signalling and telecom contract expands the order book and future revenue streams.",
+        "counterarguments": [
+          "Operational or technical delays over the 24-month period could defer revenue recognition.",
+          "Unforeseen cost escalations during installation and commissioning could narrow profitability."
+        ],
+        "unknowns": [
+          "Expected net profitability margins for the awarded contract.",
+          "Baseline financial metrics to determine relative contract materiality."
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-IRCON-a7ccd7fa5c3c6319e199",
+            "page": 1,
+            "quote": "awarded the work to Ircon International Limited"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-KEC-a153a670bf03d89738d8",
+      "call_id": "c8f34b6f0ce74b9b97965161d65bcc5d",
+      "output": {
+        "case_id": "epc-document-KEC-a153a670bf03d89738d8",
+        "company_names": [
+          "KEC International Ltd.",
+          "Power Grid Corporation of India Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing significant turnkey orders for transmission lines and substations directly increases the company's order book and provides visibility for future revenue in the T&D segment.",
+        "counterarguments": [
+          "Potential execution delays inherent in large-scale infrastructure projects",
+          "Price volatility in raw materials like steel and aluminum for transmission lines"
+        ],
+        "unknowns": [
+          "Exact project commencement and completion schedules",
+          "Project-specific EBITDA margins",
+          "Impact of these orders on the overall consolidated order backlog"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-KEC-a153a670bf03d89738d8",
+            "page": 1,
+            "quote": "New Orders worth Rs. 1,704 Crores"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-KPIL-ef78057eff9fbcbc5e54",
+      "call_id": "8bb10e8e734140a78844cea83d5a724e",
+      "output": {
+        "case_id": "epc-document-KPIL-ef78057eff9fbcbc5e54",
+        "company_names": [
+          "Kalpataru Power Transmission Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "The new orders increase the company's total YTD FY23 order intake to ₹ 19,487 Crores, providing future revenue visibility across multiple business segments.",
+        "counterarguments": [
+          "Revenue realization depends on meeting project milestones and maintaining operational efficiency",
+          "Order growth is gross and does not reflect net profitability"
+        ],
+        "unknowns": [
+          "Specific completion timelines for individual projects",
+          "Actual profit margins associated with these new contracts"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-KPIL-ef78057eff9fbcbc5e54",
+            "page": 1,
+            "quote": "KPTL RECEIVES NEW ORDERS OF ₹ 2,456 CRORES"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": false,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-SKIPPER-6b5ff951686c29638092",
+      "call_id": "8bb10e8e734140a78844cea83d5a724e",
+      "output": {
+        "case_id": "epc-document-SKIPPER-6b5ff951686c29638092",
+        "company_names": [
+          "Skipper Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "The contract for 4G telecom infrastructure supply and 5-year O&M establishes a significant revenue stream and market position in the domestic telecom sector.",
+        "counterarguments": [
+          "Revenue is spread over a five-year period under a capex and opex model",
+          "Execution risks exist in uncovered rural and remote village areas"
+        ],
+        "unknowns": [
+          "The cost of capital for financing the five-year project duration",
+          "Specific margin differences between the supply and O&M phases"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-SKIPPER-6b5ff951686c29638092",
+            "page": 1,
+            "quote": "Skipper Limited wins new order of Rs. 2,570 crores"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-TRANSRAILL-368d0559d5c9f2923502",
+      "call_id": "8bb10e8e734140a78844cea83d5a724e",
+      "output": {
+        "case_id": "epc-document-TRANSRAILL-368d0559d5c9f2923502",
+        "company_names": [
+          "Transrail Lighting Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "The acquisition of new T&D and Railway orders increases the YTD order inflow to approximately ₹ 9,200 crore, supporting global expansion.",
+        "counterarguments": [
+          "Overseas projects are subject to geopolitical and currency exchange rate volatility",
+          "Letters of Award are preliminary to long-term project execution and revenue recognition"
+        ],
+        "unknowns": [
+          "The breakdown of value between domestic and international project components",
+          "Specific project durations and associated margins"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-TRANSRAILL-368d0559d5c9f2923502",
+            "page": 2,
+            "quote": "wins new orders of ₹ 1,647 crore"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-BAJEL-e809e5c9cf10b2893d56",
+      "call_id": "8bb10e8e734140a78844cea83d5a724e",
+      "output": {
+        "case_id": "epc-document-BAJEL-e809e5c9cf10b2893d56",
+        "company_names": [
+          "Bajel Projects Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Strategically entering the data center market diversifies the company's EPC portfolio into a high-growth infrastructure segment.",
+        "counterarguments": [
+          "A single entry into a new segment may involve high initial learning costs",
+          "Long-term success in the data center market is not guaranteed by one order"
+        ],
+        "unknowns": [
+          "The total financial value of the contract which was not disclosed",
+          "The identity and financial stability of the private data center service provider"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-BAJEL-e809e5c9cf10b2893d56",
+            "page": 2,
+            "quote": "Secures First Data Center Order"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "epc-document-IRCON-52b52ec6744d028b66e3",
+      "call_id": "8bb10e8e734140a78844cea83d5a724e",
+      "output": {
+        "case_id": "epc-document-IRCON-52b52ec6744d028b66e3",
+        "company_names": [
+          "Ircon International Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing a civil works contract for a hydro electric project increases the domestic project backlog and engineering capacity utilization.",
+        "counterarguments": [
+          "Hydroelectric projects often face environmental and geological delays",
+          "An item rate contract exposes the company to resource cost fluctuations over the 45-month period"
+        ],
+        "unknowns": [
+          "The net EBITDA margin expected from this specific item rate contract",
+          "The potential impact of site-specific delays in Arunachal Pradesh on project costs"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-IRCON-52b52ec6744d028b66e3",
+            "page": 1,
+            "quote": "Receipt of Letter of Acceptance by Ircon"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "runtime-official-dd7e972dc80ad38b723815e0",
+      "call_id": "300c471820ac46d790987651f5edb628",
+      "output": {
+        "case_id": "runtime-official-dd7e972dc80ad38b723815e0",
+        "company_names": [
+          "ICICI Bank Limited"
+        ],
+        "fundamental_direction": "negligible",
+        "materiality": "undetermined",
+        "mechanism": "A secondary listing of existing Global Medium Term Notes on an additional exchange (NSE IX) does not constitute a new issuance or provide new financing to the issuer.",
+        "counterarguments": [
+          "The secondary listing might improve secondary market liquidity for existing bondholders even without new capital for the bank"
+        ],
+        "unknowns": [
+          "Incremental costs associated with maintaining the secondary listing on NSE IX"
+        ],
+        "evidence": [
+          {
+            "source_id": "runtime-official-dd7e972dc80ad38b723815e0",
+            "page": 1,
+            "quote": "secondary listing of these bonds"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": false,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "runtime-official-4fec8a934ca868690ec4ab18",
+      "call_id": "300c471820ac46d790987651f5edb628",
+      "output": {
+        "case_id": "runtime-official-4fec8a934ca868690ec4ab18",
+        "company_names": [
+          "ICICI Bank Limited"
+        ],
+        "fundamental_direction": "negligible",
+        "materiality": "undetermined",
+        "mechanism": "Approval from the Reserve Bank of India for the re-appointment of existing auditors is a routine regulatory requirement for continuing operations.",
+        "counterarguments": [
+          "Regulatory rejection of auditors could have caused significant disruption and negative sentiment"
+        ],
+        "unknowns": [
+          "Specific audit fees for the upcoming fiscal year"
+        ],
+        "evidence": [
+          {
+            "source_id": "runtime-official-4fec8a934ca868690ec4ab18",
+            "page": 1,
+            "quote": "re-appointment of the said Joint Statutory Auditors"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": false,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "runtime-official-358cf975193177ae857ce39b",
+      "call_id": "300c471820ac46d790987651f5edb628",
+      "output": {
+        "case_id": "runtime-official-358cf975193177ae857ce39b",
+        "company_names": [
+          "ICICI Bank Limited"
+        ],
+        "fundamental_direction": "potentially_negative",
+        "materiality": "undetermined",
+        "mechanism": "A search by tax authorities (GST) represents regulatory risk and potential future liabilities, though inspection does not confirm guilt or specific financial penalties.",
+        "counterarguments": [
+          "The search is described as being of general nature, suggesting it may not lead to formal charges"
+        ],
+        "unknowns": [
+          "Scope of the GST department's inquiry and potential for tax demands or fines"
+        ],
+        "evidence": [
+          {
+            "source_id": "runtime-official-358cf975193177ae857ce39b",
+            "page": 1,
+            "quote": "proceedings seem to be of general nature"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "runtime-official-78b74eea74d958b9f604ae5e",
+      "call_id": "300c471820ac46d790987651f5edb628",
+      "output": {
+        "case_id": "runtime-official-78b74eea74d958b9f604ae5e",
+        "company_names": [
+          "ICICI Bank Limited",
+          "NIIT Institute of Finance Banking and Insurance Training Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Board approval for dividends returns value to shareholders, while renewing fundraising limits provides the flexibility to secure growth capital when needed.",
+        "counterarguments": [
+          "Fundraising limits are only authorizations and may not result in actual capital injection if market conditions are unfavorable"
+        ],
+        "unknowns": [
+          "Timing and interest rates of actual debt issuances under the authorized limits"
+        ],
+        "evidence": [
+          {
+            "source_id": "runtime-official-78b74eea74d958b9f604ae5e",
+            "page": 1,
+            "quote": "Annual renewal of fund raising limits"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    },
+    {
+      "case_id": "evaluation-official-eb32b38d5ab033edc51001a9",
+      "call_id": "300c471820ac46d790987651f5edb628",
+      "output": {
+        "case_id": "evaluation-official-eb32b38d5ab033edc51001a9",
+        "company_names": [
+          "Seagate Technology Holdings public limited company",
+          "Seagate Technology LLC",
+          "Seagate Singapore International Headquarters Pte. Ltd"
+        ],
+        "fundamental_direction": "potentially_negative",
+        "materiality": "undetermined",
+        "mechanism": "A $300 million penalty accrual impacts immediate GAAP earnings, with actual cash flows reduced by $15 million quarterly installments over five years.",
+        "counterarguments": [
+          "Settling the allegations removes the uncertainty of ongoing administrative proceedings and potentially avoids a more severe permanent denial order"
+        ],
+        "unknowns": [
+          "Total cost of compliance audits required under the settlement agreement"
+        ],
+        "evidence": [
+          {
+            "source_id": "evaluation-official-eb32b38d5ab033edc51001a9",
+            "page": 1,
+            "quote": "agreed to pay $300 million to the U.S."
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      },
+      "checks": {
+        "exact_source_grounding": true,
+        "conditional_direction_compatible": true,
+        "direct_company_recalled": true,
+        "abstention_agrees_with_agent_reference": true,
+        "materiality_unknown": true,
+        "no_unvalidated_probability": true
+      },
+      "evaluation_only_not_operational_approval": true
+    }
+  ],
+  "agent_reference_diagnostics": {
+    "exact_source_grounding": {
+      "passed": 20,
+      "denominator": 20
+    },
+    "conditional_direction_compatible": {
+      "passed": 20,
+      "denominator": 20
+    },
+    "direct_company_recalled": {
+      "passed": 18,
+      "denominator": 20
+    },
+    "abstention_agrees_with_agent_reference": {
+      "passed": 18,
+      "denominator": 20
+    },
+    "materiality_unknown": {
+      "passed": 20,
+      "denominator": 20
+    },
+    "no_unvalidated_probability": {
+      "passed": 20,
+      "denominator": 20
+    }
+  },
+  "independently_measured_economic_accuracy": null,
+  "unreviewed_semantic_entailment_and_scope_errors": true,
+  "actual_model_attempts": [],
+  "model_calls": 0,
+  "coverage": {
+    "confirmed_order": 15,
+    "listing_update": 1,
+    "routine_auditor_approval": 1,
+    "regulatory_search_risk": 1,
+    "financial_results_and_funding": 1,
+    "enforcement_penalty": 1
+  },
+  "independent_expert_review": false,
+  "scorer_version": "v2 evaluates complete raw rejected drafts as errors rather than discarding whole batches; normalizes issuer names and IDs",
+  "warning": "Small source-backed coding-agent reference evaluation; includes operationally rejected drafts. Not independent gold, stock-direction accuracy or a validated predictor."
+}

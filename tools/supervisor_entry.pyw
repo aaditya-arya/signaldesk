@@ -1,0 +1,9 @@
+"""Absolute-path entry point for current-user Windows logon."""
+import os
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[1]
+os.chdir(root);sys.path.insert(0,str(root))
+from tools.supervise_live import supervise
+try:supervise()
+except RuntimeError:pass

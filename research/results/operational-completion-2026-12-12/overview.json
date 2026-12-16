@@ -1,0 +1,4872 @@
+{
+  "as_of": "2026-12-12T06:36:39.497145+00:00",
+  "indices": [
+    {
+      "acquired_at": "2026-12-12T06:34:29.108119+00:00",
+      "company_key": null,
+      "exchange": "BSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "BSE:99919000",
+      "ltp": 84605.19,
+      "net_change": 765.42,
+      "percent_change": 0.91,
+      "previous_close": 83839.77,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:12:25+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 83839.77,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 15:42:25",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "BSE",
+        "high": 84708.39,
+        "lastTradeQty": 0,
+        "low": 83317.45,
+        "lowerCircuit": 0.0,
+        "ltp": 84605.19,
+        "netChange": 765.42,
+        "open": 83547.4,
+        "opnInterest": 0,
+        "percentChange": 0.91,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99919000",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "SENSEX",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SENSEX",
+      "timestamp_as_reported": "11-Dec-2026 15:42:25",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T06:34:29.108119+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926000",
+      "ltp": 25921.8,
+      "net_change": 202.35,
+      "percent_change": 0.79,
+      "previous_close": 25719.45,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 25719.45,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 25953.9,
+        "lastTradeQty": 0,
+        "low": 25549.9,
+        "lowerCircuit": 0.0,
+        "ltp": 25921.8,
+        "netChange": 202.35,
+        "open": 25590.35,
+        "opnInterest": 0,
+        "percentChange": 0.79,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926000",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty 50",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty 50",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    }
+  ],
+  "sectors": [
+    {
+      "acquired_at": "2026-12-12T06:34:29.108119+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926009",
+      "ltp": 64552.9,
+      "net_change": 683.35,
+      "percent_change": 1.07,
+      "previous_close": 63869.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 63869.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 64639.85,
+        "lastTradeQty": 0,
+        "low": 63439.95,
+        "lowerCircuit": 0.0,
+        "ltp": 64552.9,
+        "netChange": 683.35,
+        "open": 63536.35,
+        "opnInterest": 0,
+        "percentChange": 1.07,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926009",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Bank",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Bank",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T06:34:29.108119+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926008",
+      "ltp": 34191.65,
+      "net_change": -303.45,
+      "percent_change": -0.88,
+      "previous_close": 34495.1,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 34495.1,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 34487.55,
+        "lastTradeQty": 0,
+        "low": 33964.2,
+        "lowerCircuit": 0.0,
+        "ltp": 34191.65,
+        "netChange": -303.45,
+        "open": 34307.95,
+        "opnInterest": 0,
+        "percentChange": -0.88,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926008",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty IT",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty IT",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T06:36:34.921482+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926019",
+      "ltp": 9374.95,
+      "net_change": 63.2,
+      "percent_change": 0.68,
+      "previous_close": 9311.75,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 9311.75,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 9393.55,
+        "lastTradeQty": 0,
+        "low": 9246.65,
+        "lowerCircuit": 0.0,
+        "ltp": 9374.95,
+        "netChange": 63.2,
+        "open": 9267.0,
+        "opnInterest": 0,
+        "percentChange": 0.68,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926019",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Infra",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Infra",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T06:36:34.921482+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926023",
+      "ltp": 30224.45,
+      "net_change": -34.55,
+      "percent_change": -0.11,
+      "previous_close": 30259.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 30259.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 30394.9,
+        "lastTradeQty": 0,
+        "low": 30040.15,
+        "lowerCircuit": 0.0,
+        "ltp": 30224.45,
+        "netChange": -34.55,
+        "open": 30161.8,
+        "opnInterest": 0,
+        "percentChange": -0.11,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926023",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Pharma",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Pharma",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T06:36:34.921482+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926020",
+      "ltp": 36702.1,
+      "net_change": -31.9,
+      "percent_change": -0.09,
+      "previous_close": 36734.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 36734.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 36820.15,
+        "lastTradeQty": 0,
+        "low": 36393.75,
+        "lowerCircuit": 0.0,
+        "ltp": 36702.1,
+        "netChange": -31.9,
+        "open": 36522.5,
+        "opnInterest": 0,
+        "percentChange": -0.09,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926020",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Energy",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Energy",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T06:36:34.921482+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926029",
+      "ltp": 28700.35,
+      "net_change": 464.45,
+      "percent_change": 1.64,
+      "previous_close": 28235.9,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 28235.9,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 28764.6,
+        "lastTradeQty": 0,
+        "low": 27991.4,
+        "lowerCircuit": 0.0,
+        "ltp": 28700.35,
+        "netChange": 464.45,
+        "open": 28122.5,
+        "opnInterest": 0,
+        "percentChange": 1.64,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926029",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Auto",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Auto",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    }
+  ],
+  "quote_samples": {
+    "BSE:99919000": [
+      {
+        "at": "2026-12-11T10:12:25+00:00",
+        "value": 84605.19
+      }
+    ],
+    "NSE:99926000": [
+      {
+        "at": "2026-12-11T10:38:11+00:00",
+        "value": 25921.8
+      }
+    ]
+  },
+  "gainers": [
+    {
+      "acquired_at": "2026-12-12T04:44:46.219378+00:00",
+      "company_key": "INE260E01014",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:767441",
+      "ltp": 89.94,
+      "net_change": 14.99,
+      "percent_change": 20.0,
+      "previous_close": 74.95,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 89.94,
+        "52WeekLow": 0.0,
+        "avgPrice": 85.68,
+        "close": 74.95,
+        "depth": {
+          "buy": [
+            {
+              "orders": 13,
+              "price": 89.94,
+              "quantity": 7661
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:21:22",
+        "exchange": "NSE",
+        "high": 89.94,
+        "lastTradeQty": 3,
+        "low": 76.0,
+        "lowerCircuit": 71.96,
+        "ltp": 89.94,
+        "netChange": 14.99,
+        "open": 76.0,
+        "opnInterest": 0,
+        "percentChange": 20.0,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "767441",
+        "totBuyQuan": 7661,
+        "totSellQuan": 0,
+        "tradeVolume": 12815,
+        "tradingSymbol": "SKCIL-EQ",
+        "upperCircuit": 107.92
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SKCIL",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 12815
+    },
+    {
+      "acquired_at": "2026-12-12T04:55:38.050964+00:00",
+      "company_key": "INE1EKW01013",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:767460",
+      "ltp": 770.0,
+      "net_change": 128.0,
+      "percent_change": 19.94,
+      "previous_close": 642.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 770.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 740.45,
+        "close": 642.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 77,
+              "price": 770.0,
+              "quantity": 196481
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:56",
+        "exchange": "NSE",
+        "high": 770.0,
+        "lastTradeQty": 23,
+        "low": 700.0,
+        "lowerCircuit": 693.0,
+        "ltp": 770.0,
+        "netChange": 128.0,
+        "open": 700.0,
+        "opnInterest": 0,
+        "percentChange": 19.94,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "767460",
+        "totBuyQuan": 196481,
+        "totSellQuan": 0,
+        "tradeVolume": 4164686,
+        "tradingSymbol": "TMCINDIA-EQ",
+        "upperCircuit": 847.0
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "TMCINDIA",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 4164686
+    },
+    {
+      "acquired_at": "2026-12-12T04:53:23.067740+00:00",
+      "company_key": "INE014B01011",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:3453",
+      "ltp": 8.38,
+      "net_change": 1.39,
+      "percent_change": 19.89,
+      "previous_close": 6.99,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 21.38,
+        "52WeekLow": 6.9,
+        "avgPrice": 8.11,
+        "close": 6.99,
+        "depth": {
+          "buy": [
+            {
+              "orders": 9,
+              "price": 8.38,
+              "quantity": 35463
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:22:04",
+        "exchange": "NSE",
+        "high": 8.38,
+        "lastTradeQty": 4,
+        "low": 7.37,
+        "lowerCircuit": 6.71,
+        "ltp": 8.38,
+        "netChange": 1.39,
+        "open": 7.4,
+        "opnInterest": 0,
+        "percentChange": 19.89,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "3453",
+        "totBuyQuan": 35463,
+        "totSellQuan": 0,
+        "tradeVolume": 149462,
+        "tradingSymbol": "TECILCHEM-EQ",
+        "upperCircuit": 10.05
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "TECILCHEM",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 149462
+    },
+    {
+      "acquired_at": "2026-12-12T06:23:37.330874+00:00",
+      "company_key": "INE0KZ301010",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:19287",
+      "ltp": 54.4,
+      "net_change": 7.7,
+      "percent_change": 16.49,
+      "previous_close": 46.7,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 87.0,
+        "52WeekLow": 40.0,
+        "avgPrice": 53.1,
+        "close": 46.7,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:29:21",
+        "exchange": "NSE",
+        "high": 54.9,
+        "lastTradeQty": 600,
+        "low": 49.8,
+        "lowerCircuit": 43.55,
+        "ltp": 54.4,
+        "netChange": 7.7,
+        "open": 49.8,
+        "opnInterest": 0,
+        "percentChange": 16.49,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "19287",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 10800,
+        "tradingSymbol": "KONTOR-SM",
+        "upperCircuit": 65.25
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "KONTOR",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 10800
+    },
+    {
+      "acquired_at": "2026-12-12T05:22:14.651456+00:00",
+      "company_key": "INE213C01025",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:13880",
+      "ltp": 798.1,
+      "net_change": 102.55,
+      "percent_change": 14.74,
+      "previous_close": 695.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 834.0,
+        "52WeekLow": 502.0,
+        "avgPrice": 791.02,
+        "close": 695.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 102,
+              "price": 798.1,
+              "quantity": 33966
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:59:13",
+        "exchange": "NSE",
+        "high": 834.0,
+        "lastTradeQty": 10,
+        "low": 689.15,
+        "lowerCircuit": 638.5,
+        "ltp": 798.1,
+        "netChange": 102.55,
+        "open": 691.15,
+        "opnInterest": 0,
+        "percentChange": 14.74,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "13880",
+        "totBuyQuan": 0,
+        "totSellQuan": 33966,
+        "tradeVolume": 22173759,
+        "tradingSymbol": "BANCOINDIA-EQ",
+        "upperCircuit": 957.7
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "BANCOINDIA",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 22173759
+    },
+    {
+      "acquired_at": "2026-12-12T06:12:02.093963+00:00",
+      "company_key": "INE495S01016",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:18679",
+      "ltp": 329.17,
+      "net_change": 40.77,
+      "percent_change": 14.14,
+      "previous_close": 288.4,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 416.5,
+        "52WeekLow": 223.6,
+        "avgPrice": 319.73,
+        "close": 288.4,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 31,
+              "price": 329.17,
+              "quantity": 16678
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:59:56",
+        "exchange": "NSE",
+        "high": 338.67,
+        "lastTradeQty": 129,
+        "low": 297.84,
+        "lowerCircuit": 263.34,
+        "ltp": 329.17,
+        "netChange": 40.77,
+        "open": 300.4,
+        "opnInterest": 0,
+        "percentChange": 14.14,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "18679",
+        "totBuyQuan": 0,
+        "totSellQuan": 16678,
+        "tradeVolume": 45127891,
+        "tradingSymbol": "HPL-EQ",
+        "upperCircuit": 395.0
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "HPL",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 45127891
+    },
+    {
+      "acquired_at": "2026-12-12T04:38:13.408962+00:00",
+      "company_key": "INE0PUC01020",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:19863",
+      "ltp": 64.95,
+      "net_change": 7.7,
+      "percent_change": 13.45,
+      "previous_close": 57.25,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 264.85,
+        "52WeekLow": 50.0,
+        "avgPrice": 63.22,
+        "close": 57.25,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:29:52",
+        "exchange": "NSE",
+        "high": 66.3,
+        "lastTradeQty": 500,
+        "low": 58.45,
+        "lowerCircuit": 52.0,
+        "ltp": 64.95,
+        "netChange": 7.7,
+        "open": 58.45,
+        "opnInterest": 0,
+        "percentChange": 13.45,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "19863",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 179500,
+        "tradingSymbol": "SARTELE-SM",
+        "upperCircuit": 77.9
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SARTELE",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 179500
+    },
+    {
+      "acquired_at": "2026-12-12T04:40:35.968560+00:00",
+      "company_key": "INE414Y01015",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:764885",
+      "ltp": 844.6,
+      "net_change": 99.45,
+      "percent_change": 13.35,
+      "previous_close": 745.15,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 855.0,
+        "52WeekLow": 477.05,
+        "avgPrice": 814.67,
+        "close": 745.15,
+        "depth": {
+          "buy": [
+            {
+              "orders": 1,
+              "price": 844.6,
+              "quantity": 145
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:50:08",
+        "exchange": "NSE",
+        "high": 855.0,
+        "lastTradeQty": 5,
+        "low": 750.0,
+        "lowerCircuit": 675.7,
+        "ltp": 844.6,
+        "netChange": 99.45,
+        "open": 750.0,
+        "opnInterest": 0,
+        "percentChange": 13.35,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "764885",
+        "totBuyQuan": 145,
+        "totSellQuan": 0,
+        "tradeVolume": 145378,
+        "tradingSymbol": "SGRL-EQ",
+        "upperCircuit": 1013.5
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SGRL",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 145378
+    }
+  ],
+  "losers": [
+    {
+      "acquired_at": "2026-12-12T04:55:33.739742+00:00",
+      "company_key": "INE2S5801018",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:767448",
+      "ltp": 285.3,
+      "net_change": -130.25,
+      "percent_change": -31.34,
+      "previous_close": 415.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 299.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 292.04,
+        "close": 415.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 4,
+              "price": 285.3,
+              "quantity": 623
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:20",
+        "exchange": "NSE",
+        "high": 299.0,
+        "lastTradeQty": 29,
+        "low": 285.3,
+        "lowerCircuit": 271.05,
+        "ltp": 285.3,
+        "netChange": -130.25,
+        "open": 299.0,
+        "opnInterest": 0,
+        "percentChange": -31.34,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "767448",
+        "totBuyQuan": 0,
+        "totSellQuan": 623,
+        "tradeVolume": 102144,
+        "tradingSymbol": "TIERAMET-BE",
+        "upperCircuit": 299.55
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "TIERAMET",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 102144
+    },
+    {
+      "acquired_at": "2026-12-12T04:24:19.251744+00:00",
+      "company_key": "INE619A01035",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:17029",
+      "ltp": 333.5,
+      "net_change": -61.05,
+      "percent_change": -15.47,
+      "previous_close": 394.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 582.35,
+        "52WeekLow": 322.75,
+        "avgPrice": 363.61,
+        "close": 394.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 1,
+              "price": 333.5,
+              "quantity": 956
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:51",
+        "exchange": "NSE",
+        "high": 397.4,
+        "lastTradeQty": 1,
+        "low": 322.75,
+        "lowerCircuit": 300.15,
+        "ltp": 333.5,
+        "netChange": -61.05,
+        "open": 394.4,
+        "opnInterest": 49563800,
+        "percentChange": -15.47,
+        "referenceLimitPrice": 338.45,
+        "symbolToken": "17029",
+        "totBuyQuan": 0,
+        "totSellQuan": 956,
+        "tradeVolume": 17620224,
+        "tradingSymbol": "PATANJALI-EQ",
+        "upperCircuit": 366.85
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PATANJALI",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 17620224
+    },
+    {
+      "acquired_at": "2026-12-12T04:26:25.521483+00:00",
+      "company_key": "INE603J01030",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:24184",
+      "ltp": 1348.1,
+      "net_change": -242.9,
+      "percent_change": -15.27,
+      "previous_close": 1591.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 3414.8,
+        "52WeekLow": 1342.8,
+        "avgPrice": 1428.39,
+        "close": 1591.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 14,
+              "price": 1348.1,
+              "quantity": 1003
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:58",
+        "exchange": "NSE",
+        "high": 1575.9,
+        "lastTradeQty": 15,
+        "low": 1342.8,
+        "lowerCircuit": 1213.3,
+        "ltp": 1348.1,
+        "netChange": -242.9,
+        "open": 1573.0,
+        "opnInterest": 24108550,
+        "percentChange": -15.27,
+        "referenceLimitPrice": 1354.3,
+        "symbolToken": "24184",
+        "totBuyQuan": 0,
+        "totSellQuan": 1003,
+        "tradeVolume": 8287247,
+        "tradingSymbol": "PIIND-EQ",
+        "upperCircuit": 1482.9
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PIIND",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 8287247
+    },
+    {
+      "acquired_at": "2026-12-12T04:28:33.816644+00:00",
+      "company_key": "INE0CQA01020",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:759023",
+      "ltp": 135.9,
+      "net_change": -17.75,
+      "percent_change": -11.55,
+      "previous_close": 153.65,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 222.0,
+        "52WeekLow": 70.4,
+        "avgPrice": 137.76,
+        "close": 153.65,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:29:51",
+        "exchange": "NSE",
+        "high": 151.0,
+        "lastTradeQty": 800,
+        "low": 133.0,
+        "lowerCircuit": 108.75,
+        "ltp": 135.9,
+        "netChange": -17.75,
+        "open": 151.0,
+        "opnInterest": 0,
+        "percentChange": -11.55,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "759023",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 196800,
+        "tradingSymbol": "PRIMECAB-SM",
+        "upperCircuit": 163.05
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PRIMECAB",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 196800
+    },
+    {
+      "acquired_at": "2026-12-12T05:13:23.966670+00:00",
+      "company_key": "INE0MTP01013",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:11939",
+      "ltp": 69.9,
+      "net_change": -9.1,
+      "percent_change": -11.52,
+      "previous_close": 79.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 98.5,
+        "52WeekLow": 52.5,
+        "avgPrice": 0.0,
+        "close": 79.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "04-Dec-2026 12:18:44",
+        "exchange": "NSE",
+        "high": 77.7,
+        "lastTradeQty": 1600,
+        "low": 64.35,
+        "lowerCircuit": 55.95,
+        "ltp": 69.9,
+        "netChange": -9.1,
+        "open": 0.0,
+        "opnInterest": 0,
+        "percentChange": -11.52,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "11939",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "AMIABLE-SM",
+        "upperCircuit": 83.85
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "AMIABLE",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:50:37.339265+00:00",
+      "company_key": "INE278R01034",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:759203",
+      "ltp": 0.08,
+      "net_change": -0.01,
+      "percent_change": -11.11,
+      "previous_close": 0.09,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 0.35,
+        "52WeekLow": 0.08,
+        "avgPrice": 0.08,
+        "close": 0.09,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 2,
+              "price": 0.08,
+              "quantity": 361465
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:59:34",
+        "exchange": "NSE",
+        "high": 0.09,
+        "lastTradeQty": 500,
+        "low": 0.08,
+        "lowerCircuit": 0.07,
+        "ltp": 0.08,
+        "netChange": -0.01,
+        "open": 0.09,
+        "opnInterest": 0,
+        "percentChange": -11.11,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "759203",
+        "totBuyQuan": 0,
+        "totSellQuan": 361465,
+        "tradeVolume": 105377109,
+        "tradingSymbol": "DHARAN-BZ",
+        "upperCircuit": 0.09
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "DHARAN",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 105377109
+    },
+    {
+      "acquired_at": "2026-12-12T06:09:55.041480+00:00",
+      "company_key": "INE1B7I01014",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:766373",
+      "ltp": 57.2,
+      "net_change": -6.8,
+      "percent_change": -10.62,
+      "previous_close": 64.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 93.0,
+        "52WeekLow": 51.1,
+        "avgPrice": 58.65,
+        "close": 64.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:21:31",
+        "exchange": "NSE",
+        "high": 60.05,
+        "lastTradeQty": 1200,
+        "low": 57.2,
+        "lowerCircuit": 45.8,
+        "ltp": 57.2,
+        "netChange": -6.8,
+        "open": 60.05,
+        "opnInterest": 0,
+        "percentChange": -10.62,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "766373",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 7200,
+        "tradingSymbol": "HIMALAYAN-SM",
+        "upperCircuit": 68.6
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "HIMALAYAN",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 7200
+    },
+    {
+      "acquired_at": "2026-12-12T04:28:33.816644+00:00",
+      "company_key": "INE0XUS01020",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:29662",
+      "ltp": 48.6,
+      "net_change": -5.4,
+      "percent_change": -10.0,
+      "previous_close": 54.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 108.0,
+        "52WeekLow": 46.41,
+        "avgPrice": 50.22,
+        "close": 54.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 3,
+              "price": 48.6,
+              "quantity": 10000
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:29:24",
+        "exchange": "NSE",
+        "high": 54.4,
+        "lastTradeQty": 1250,
+        "low": 48.6,
+        "lowerCircuit": 43.75,
+        "ltp": 48.6,
+        "netChange": -5.4,
+        "open": 54.25,
+        "opnInterest": 0,
+        "percentChange": -10.0,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "29662",
+        "totBuyQuan": 0,
+        "totSellQuan": 10000,
+        "tradeVolume": 127500,
+        "tradingSymbol": "PSRAJ-SM",
+        "upperCircuit": 53.45
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PSRAJ",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 127500
+    }
+  ],
+  "volume_shockers": [],
+  "market_status": {
+    "checked_at": "2026-12-12T06:36:38.748192+00:00",
+    "diagnostics": [
+      {
+        "at": "2026-12-12T12:06:33.090376+05:30",
+        "authenticated": false,
+        "endpoint": "https://apiconnect-v2.angelone.in/rest/auth/angelbroking/user/v1/loginByPassword",
+        "errorcode": "",
+        "http_status": 200,
+        "provider_status": true,
+        "public_ip_configured": false,
+        "request": {},
+        "response": "SUCCESS",
+        "rows": null,
+        "stage": "login"
+      },
+      {
+        "at": "2026-12-12T12:06:34.668882+05:30",
+        "authenticated": true,
+        "endpoint": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "errorcode": "",
+        "http_status": 200,
+        "provider_status": true,
+        "public_ip_configured": false,
+        "request": {},
+        "response": "SUCCESS",
+        "rows": null,
+        "stage": "quote"
+      },
+      {
+        "at": "2026-12-12T12:06:37.387543+05:30",
+        "authenticated": true,
+        "endpoint": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "errorcode": "",
+        "http_status": 200,
+        "provider_status": true,
+        "public_ip_configured": false,
+        "request": {},
+        "response": "SUCCESS",
+        "rows": null,
+        "stage": "quote"
+      }
+    ],
+    "next_attempt_epoch": 1797057518.74821,
+    "quotes_returned": 88,
+    "scope": "Rotating quote subset plus indices and news identities; not full-market gainers/losers.",
+    "status": "acquired",
+    "targets_requested": 88,
+    "unfetched_count": 0
+  },
+  "latest_market_acquisition": "2026-12-12T06:36:34.921482+00:00",
+  "market_quotes_n": 3234,
+  "coverage": {
+    "directory_isin_groups": 5514,
+    "exchange_rows": {
+      "BSE": 4726,
+      "NSE": 3232
+    },
+    "quoted_equities": 3226,
+    "identified_live_news": 319,
+    "historical_universe": 12,
+    "sources": [
+      {
+        "kind": "bse_equity_bhavcopy",
+        "acquired_at": "2026-12-11T14:36:17.923980+00:00",
+        "url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4"
+      },
+      {
+        "kind": "nse_equities",
+        "acquired_at": "2026-12-11T16:19:39.860180+00:00",
+        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0"
+      },
+      {
+        "kind": "nse_sme",
+        "acquired_at": "2026-12-11T16:19:40.760625+00:00",
+        "url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+        "sha256": "ee4fb8c19927368160f2365c1082b59042be19544753a0c7c3db6f8571694db2"
+      },
+      {
+        "kind": "master_fresh",
+        "acquired_at": "2026-12-11T16:21:54.678396+00:00",
+        "url": "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json",
+        "sha256": "fa596515f176f7237141aee4583f0582717ab7fe4b87728bb6100c7143f0f321"
+      },
+      {
+        "kind": "nse_meetings",
+        "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+        "url": "https://www.nseindia.in/api/corporate-board-meetings?index=equities",
+        "sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e"
+      },
+      {
+        "kind": "nse_actions_future",
+        "acquired_at": "2026-12-11T16:21:55.654878+00:00",
+        "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities",
+        "sha256": "2b66f450c540ae972e6badb1ee0cc3bb5ed45fd49f5110f9b6f2f35676654269"
+      },
+      {
+        "kind": "quote_batch_0",
+        "acquired_at": "2026-12-12T06:36:34.934723+00:00",
+        "url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "sha256": "b33ffce929b5e726ff392a5111992d50e33d64c98379ce2fe72f687d9cba95a0"
+      },
+      {
+        "kind": "quote_batch_1",
+        "acquired_at": "2026-12-12T06:36:37.771513+00:00",
+        "url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "sha256": "76b52595c46dc5e935381fc78ec23f7d052aefde4e583cd710426f49e93a5305"
+      }
+    ],
+    "fundamental_company_count": 17,
+    "limitations": [
+      "BSE coverage depends on successfully acquired official equity sources; broker cash rows alone are excluded.",
+      "Market movers describe the quoted subset, not the whole market.",
+      "Current security lists do not establish historical name/demerger continuity."
+    ]
+  },
+  "pipeline": {
+    "collected": 529,
+    "documents": 170,
+    "extracted_facts": 16,
+    "completed_investigations": 69,
+    "useful_hypotheses": 12,
+    "abstentions": 28,
+    "critique_flagged": 15,
+    "pending_critique": 4,
+    "selected_alerts": 0,
+    "identified_news": 319,
+    "pending": 87,
+    "oldest_queue_seconds": 66051.202272,
+    "completed_last_hour": 24,
+    "latency": {
+      "fast": {
+        "measured_n": 117,
+        "median_seconds": 72.536601,
+        "p95_seconds": 206.350186
+      },
+      "deep": {
+        "measured_n": 69,
+        "median_seconds": 373.097181,
+        "p95_seconds": 34433.221952
+      }
+    },
+    "useful_is_provisional_not_verified": true,
+    "corrections": {
+      "completed": 26,
+      "failed": 17
+    },
+    "stages": [
+      {
+        "key": "collected",
+        "label": "Collected",
+        "count": 529
+      },
+      {
+        "key": "documents",
+        "label": "Documents",
+        "count": 170
+      },
+      {
+        "key": "facts",
+        "label": "Facts extracted",
+        "count": 16
+      },
+      {
+        "key": "investigations",
+        "label": "Investigations completed",
+        "count": 69
+      },
+      {
+        "key": "useful",
+        "label": "Reviewed hypotheses",
+        "count": 12
+      },
+      {
+        "key": "alerts",
+        "label": "Alert eligible",
+        "count": 0
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 17:53:06",
+      "company_key": "INE052I01032",
+      "date_type": "meeting_date",
+      "description": "To consider, discuss and decide various matters in connection with the Rights Issue at the meeting of the Securities Issue and Allotment Committee of the Board to be held on Tuesday, December 15, 2026.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "9c36f84d0c79be25decd6a0c2b04ccf4a0e4fbf75e8f6792878e8a41cac05c89",
+      "kind": "rights",
+      "name": "Camlin Fine Sciences Limited",
+      "payment_date": null,
+      "purpose": "Fund Raising",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/CAMLINFINE_10122026175243_SIAC_SE_Intimation.pdf",
+      "status": "scheduled_not_completed",
+      "ticker": "CAMLINFINE"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 17:50:41",
+      "company_key": "INE052I01032",
+      "date_type": "meeting_date",
+      "description": "Camlin Fine Sciences Limited has informed the Exchange about Board Meeting to be held on 15-Dec-2026 to consider Fund raising.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "d86f4e9b9377d588de10dc712a556f015335565686c453177db3c1ddeb1eaca7",
+      "kind": "fund_raising",
+      "name": "Camlin Fine Sciences Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_11353_WebXMLFile_20261210_175039223.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "CAMLINFINE"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "11-Dec-2026 21:17:57",
+      "company_key": "INE0GGO01015",
+      "date_type": "meeting_date",
+      "description": "KRISHIVAL FOODS LIMITED has informed the Exchange about Board Meeting to be held on 15-Dec-2026 to consider Other business.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "19908c5d99c03e8a63176504ac06ea6b26ad05742eae78006864b91558a43fd7",
+      "kind": "board_meeting",
+      "name": "Krishival Foods Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [
+        {
+          "purpose": "Other business matters",
+          "url": "https://nsearchives.nseindia.in/corporate/EMPYREAN_11122026212114_Intimation11.pdf"
+        }
+      ],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_20442_WebXMLFile_20261211_211755663.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "KRISHIVAL"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 18:33:09",
+      "company_key": "INE586G01017",
+      "date_type": "meeting_date",
+      "description": "GP Petroleums Limited has informed the Exchange about Board Meeting to be held on 15-Dec-2026 to consider and approve Fund raising/Other business.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "957ba76f6e58b051596c734abd4f37ab08717570f5a5deb7bb7db407cb23d874",
+      "kind": "fund_raising",
+      "name": "GP Petroleums Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [
+        {
+          "purpose": "Fund Raising/Other business matters",
+          "url": "https://nsearchives.nseindia.in/corporate/GULFPETRO_10122026191034_AnnouncementUR29LODRNSEdscaffixed.pdf"
+        }
+      ],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_2235_WebXMLFile_20261210_183307081.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "GULFPETRO"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 18:20:51",
+      "company_key": "INE04AK01028",
+      "date_type": "meeting_date",
+      "description": "To Consider And Evaluate The Proposal For Raising Of Funds Through The Convertible Securities And/Or Warrants And/Or Other Eligible Securities, On A Rights Basis, Preferential BaTo consider Fund Raising",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "f04d63a190139cc4ce089ffdabbc6c1c1d92814971b64a633f610c893d8b426b",
+      "kind": "rights",
+      "name": "SBC Exports Limited",
+      "payment_date": null,
+      "purpose": "Fund Raising",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBC_10122026182037_Prior_Intimation_Reg_29_signed.pdf",
+      "status": "scheduled_not_completed",
+      "ticker": "SBC"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 18:14:36",
+      "company_key": "INE04AK01028",
+      "date_type": "meeting_date",
+      "description": "SBC Exports Limited has informed the Exchange about Board Meeting to be held on 16-Dec-2026 to consider and approve Fund raising/Other business.",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "8376f6db59d6350db1d83feed9db035d1b891471c62407cf4b8d9511c379d5c5",
+      "kind": "fund_raising",
+      "name": "SBC Exports Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_20202_WebXMLFile_20261210_181434756.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "SBC"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "11-Dec-2026 16:50:17",
+      "company_key": "INE129A01019",
+      "date_type": "meeting_date",
+      "description": "GAIL (India) Limited has informed the Exchange about Board Meeting to be held on 16-Dec-2026 to consider Dividend.",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "4484825c48c9eb4a90e82e2d35db36435ea2bca0d4c8c81e48734ae009f0ff6f",
+      "kind": "dividend_consideration",
+      "name": "GAIL (India) Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [
+        {
+          "purpose": "Dividend/Other business matters",
+          "url": "https://nsearchives.nseindia.in/corporate/DEVIKA_11122026171928_Letter.pdf"
+        }
+      ],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1594_WebXMLFile_20261211_165015772.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "GAIL"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "11-Dec-2026 10:39:05",
+      "company_key": "INE141D01018",
+      "date_type": "meeting_date",
+      "description": "To consider other business matters",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "b18e2343e9aae5a4c4abf9c72aff401afb38bf0b80b11657f8e64806961b7a40",
+      "kind": "board_meeting",
+      "name": "Tamilnadu Telecommunication Limited",
+      "payment_date": null,
+      "purpose": "Other business matters",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TNTELE_11122026103853_nse.pdf",
+      "status": "scheduled_not_completed",
+      "ticker": "TNTELE"
+    }
+  ],
+  "news": [
+    {
+      "acquired_at": "2026-12-12T06:30:39.778344+00:00",
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Fiem Industries Limited | FIEMIND</b>\nunclassified · 12 Dec 2026 · 11:58 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\nAnnual revenue: ₹2,815.61 Cr (consolidated; source extraction)\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2449_WebXMLFile_20261212_115804822.xml\">View official source</a>",
+      "description": "Fiem Industries Limited has informed the Exchange about Disruption of operations (Sub-para 6-Para B) |SUBJECT: Disruption of operations (Sub-para 6-Para B)",
+      "document_source_id": "prospective-source-e3963027c2760ad3f71f638b",
+      "fast_fact": null,
+      "feed_source_sha256": "46c7b2ae4fb631e722cd551a73b9409e4a1e1d1fe055bfb7db986634ac858808",
+      "id": "f6fcdf10e4f7fe88d4698bdc05cc4f8b40fc8e03f83fd445abbad6d976881423",
+      "identity": "238526e49f3347d7b4b0f797bf5cc04f8842e91c8a3f377aeb46abb53a25855e",
+      "importance": {
+        "assessed_at": "2026-12-12T06:30:50.731831+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {
+          "annual_revenue_cr": 2815.6087,
+          "revenue_evidence": {
+            "basis": "consolidated",
+            "company": "FIEMIND",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 2,815.61 crore",
+            "evidence_tier": "B",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "id": "eddd520ed10d74e8c43a76ceda1846ae89a6f910b78ba12f57ced09c0c841e85",
+            "independently_verified": false,
+            "metric": "annual_revenue_cr",
+            "period_days": 365,
+            "period_end": "2026-03-31",
+            "period_start": "2025-04-01",
+            "public_at": "2026-05-30T13:52:21+00:00",
+            "raw_value_str": "2,81,560.87",
+            "source_id": "nse-ixbrl-d7fd98b1806b3fdfdbb21da9",
+            "source_sha256": "d7fd98b1806b3fdfdbb21da9e152ab9b50c6339696539f630db0205a725496dd",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164973_30052026192222_iXBRL_WEB.html",
+            "unit": "INR_crore",
+            "value": 2815.6087
+          },
+          "scope": "consolidated",
+          "verification": "source_span_checked_provisional_not_independent"
+        },
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "FIEMIND",
+          "company_key": "INE737H01014",
+          "exchange": "NSE",
+          "instrument_token": "13710",
+          "isin": "INE737H01014",
+          "name": "Fiem Industries Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "FIEMIND"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v2",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 11:58:05",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T06:28:05+00:00",
+      "screen_status": "investigate_uncertain",
+      "security_identity": {
+        "company_key": "INE737H01014",
+        "exchange": "NSE",
+        "instrument_token": "13710",
+        "isin": "INE737H01014",
+        "name": "Fiem Industries Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "FIEMIND"
+      },
+      "source_sha256": "e9b2099a5be32e18f3caed2404a438fd9732a2af3f5c557dab1620e48b8c880d",
+      "status": "retained_no_fast_alert",
+      "title": "Fiem Industries Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2449_WebXMLFile_20261212_115804822.xml",
+      "company_name": "Fiem Industries Limited",
+      "ticker": "FIEMIND",
+      "company_key": "INE737H01014",
+      "headline": "Fiem Industries Limited has informed the Exchange about Disruption of operations (Sub-para 6-Para B).",
+      "category": "announcement",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "gemini-3.1-flash-lite / generateContent: unsupported_financial_reasoning",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Unsupported financial reasoning",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "reasoning",
+        "state": "failed",
+        "elapsed_seconds": 309.726538,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 87,
+        "blockers": [
+          "gemini-3.1-flash-lite / generateContent: unsupported_financial_reasoning"
+        ],
+        "detail": "Analyzing issuer exposure and economic consequences",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T06:31:37.047674+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T06:31:37.199914+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T06:31:41.731237+00:00"
+          }
+        ],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-12T06:26:54.399965+00:00",
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj</b>\nunclassified · 12 Dec 2026 · 11:56 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348686&amp;lang=2\">View official source</a>",
+      "description": "NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj",
+      "document_source_id": "prospective-source-9e6bf74416235ac7b13e6689",
+      "fast_fact": null,
+      "feed_source_sha256": "7a00449781d2aff80f1e873a7aca25efd70a7816f01577b90af1e43689269965",
+      "id": "340ed3ddf7090679f1af69eb3e9467ed5b6b4616b187a78c570d14151926c824",
+      "identity": "ae0e3bc9eac98a477f92e93c97eec294ba71cb1e11501e836555056f6df859be",
+      "importance": {
+        "assessed_at": "2026-12-12T06:32:18.908361+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": null,
+          "name": "NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj",
+          "status": "unresolved_listed_identity",
+          "ticker": null
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Resolve listed security identities before sending company-specific indirect hypotheses.",
+        "risks": [],
+        "unknowns": [
+          "Unresolved security mapping: DISCOVERED_df0251fb46e0"
+        ],
+        "version": "economic-importance-v2",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "pib",
+      "publication_assertion": "Posted on: 12 Dec 2026",
+      "publication_basis": "official_date_only_conservative_bound",
+      "published_at": "2026-12-12T06:26:54.399965+00:00",
+      "screen_status": "investigate",
+      "source_sha256": "37510d0ebfa78ae69dcc34bbdba4b1f3c44bf852d61e7a8c6661ddc51233ff38",
+      "status": "retained_no_fast_alert",
+      "title": "NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348686&lang=2",
+      "company_name": "NLMC successfully concludes e-auction of its 12 residential properties in Chennai and Prayagraj",
+      "ticker": null,
+      "company_key": null,
+      "headline": "National Land Monetization Corporation successfully concludes e-auction of 12 residential flats in Chennai and Prayagraj",
+      "category": "announcement",
+      "routine": false,
+      "research_status": "hypothesis",
+      "fundamental_direction": "potentially_positive",
+      "significance": "undetermined",
+      "why_it_matters": "Successful e-auction of 12 residential flats in Chennai and Prayagraj, generating bids aggregating to ₹9.82 crore against a combined reserve price of ₹7.47 crore.",
+      "risks": [
+        "The net impact on NLMC's bottom line is unknown as operational expenses and costs of sale related to the auction are not disclosed.",
+        "The scale of ₹9.82 crore relative to NLMC's total annual revenue or total asset valuation is unknown, making it impossible to determine financial significance."
+      ],
+      "analysis": {
+        "analysis_mode": "prospective_revision",
+        "classification_call_id": "23bd7a66c8644b7db50485ee756ca04f",
+        "created_at": "2026-12-12T06:32:17.433869+00:00",
+        "development": {
+          "economic_development": "The e-auction generated successful bids aggregating to ⁰9.82 crore against a combined reserve price of ⁰7.47 crore, registering an overall premium of approximately 31% and an additional value of ⁰2.35 crore over the reserve price.",
+          "effective_dates_as_reported": [],
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "The National Land Monetization Corporation (NLMC), a Government of India Enterprise under the Department of Public Enterprises, Ministry of Finance, has successfully concluded the e-auction of 12 residential flats owned by NLMC, located in Chennai, Tamil Nadu, and Prayagraj, Uttar Pradesh, achieving a 100% success rate.",
+              "source_id": "prospective-source-9e6bf74416235ac7b13e6689"
+            }
+          ],
+          "geographies": [
+            "Chennai, Tamil Nadu",
+            "Prayagraj, Uttar Pradesh"
+          ],
+          "industries": [
+            "Real Estate",
+            "Asset Monetisation"
+          ],
+          "previously_known_or_anticipated": "These NLMC-owned residential properties had been offered for auction on earlier occasions but had remained unsold.",
+          "products": [
+            "residential flats"
+          ],
+          "status": "reported_development",
+          "title": "National Land Monetization Corporation successfully concludes e-auction of 12 residential flats in Chennai and Prayagraj",
+          "unknowns": []
+        },
+        "event_source": {
+          "location_kind": "html_text_block",
+          "public_at": "2026-12-12T06:26:54.399965+00:00",
+          "publication_status": "source_or_archive_bound_not_independent_review",
+          "selected_pages_or_blocks": [
+            1
+          ],
+          "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+          "source_id": "prospective-source-9e6bf74416235ac7b13e6689",
+          "source_sha256": "37510d0ebfa78ae69dcc34bbdba4b1f3c44bf852d61e7a8c6661ddc51233ff38",
+          "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348686&lang=2",
+          "total_pages_or_blocks": 1
+        },
+        "evidence_refresh_requests": [],
+        "external_delivery": false,
+        "financial_review": {
+          "findings": [
+            "Identity is correctly identified as the National Land Monetization Corporation (NLMC), a Government of India Enterprise.",
+            "Transaction status is explicitly reported as 'successfully concluded'.",
+            "Scope is correctly limited to the e-auction of 12 residential flats in Chennai and Prayagraj.",
+            "Units are correctly reported in crore (INR)."
+          ],
+          "missing_inputs": [
+            "NLMC's total annual revenue",
+            "NLMC's total asset valuation",
+            "Operational expenses and costs of sale related to the auction",
+            "Total number of assets in the monetization pipeline"
+          ],
+          "quantitative_impact_available": false,
+          "unsupported_or_overstated_claims": []
+        },
+        "financial_review_call_id": "9a9334ab7bdb475a944bbc5285e6ce80",
+        "financial_review_error": null,
+        "financial_review_failure": null,
+        "financial_review_status": "completed",
+        "historical_market_comparables": [],
+        "historical_memory_candidates": [],
+        "id": "b1d1387a0e807e431703b4e1d884eee76b0a0428a96a89166d2ae5cfabbb15ad",
+        "independent_reasoning_accuracy": null,
+        "independently_verified": false,
+        "knowledge_cutoff": "2026-12-12T06:31:18.175149+00:00",
+        "market_reaction_probability": null,
+        "news_company_mentions": [
+          {
+            "company_name": "National Land Monetization Corporation",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "The National Land Monetization Corporation (NLMC), a Government of India Enterprise",
+              "source_id": "prospective-source-9e6bf74416235ac7b13e6689"
+            }
+          }
+        ],
+        "real_trading": false,
+        "reasoning": {
+          "abstention_reason": null,
+          "evidence_limits": [
+            "Lack of denominator data (total revenue/assets) prevents materiality assessment.",
+            "Missing expense data prevents determination of net economic consequence.",
+            "Evidence is limited to the results of a specific e-auction event."
+          ],
+          "hypotheses": [
+            {
+              "assumptions": [
+                "Successful bids of ₹9.82 crore represent realized or near-term cash inflows from asset sales."
+              ],
+              "company_id": "DISCOVERED_df0251fb46e0",
+              "connection_claim_ids": [
+                "0cd6998c1c336a517b7433eb62b427f31f2bc67b79321e1a678861fe1b773f79"
+              ],
+              "counterarguments": [
+                "The net impact on NLMC's bottom line is unknown as operational expenses and costs of sale related to the auction are not disclosed.",
+                "The scale of ₹9.82 crore relative to NLMC's total annual revenue or total asset valuation is unknown, making it impossible to determine financial significance."
+              ],
+              "direction": "potentially_positive",
+              "materiality": "undetermined",
+              "materiality_basis": null,
+              "mechanism": "Successful e-auction of 12 residential flats in Chennai and Prayagraj, generating bids aggregating to ₹9.82 crore against a combined reserve price of ₹7.47 crore.",
+              "unknowns": [
+                "NLMC's total annual revenue",
+                "NLMC's total asset valuation",
+                "Operational expenses and costs of sale related to the auction",
+                "Total number of assets in the monetization pipeline"
+              ]
+            }
+          ]
+        },
+        "reasoning_call_id": "0d1915c35f1f4423b5f41962e6bc1813",
+        "reasoning_input_claim_ids": [
+          "0cd6998c1c336a517b7433eb62b427f31f2bc67b79321e1a678861fe1b773f79",
+          "138dcb451d509c2f723d52fc504b525dd621f35ca13ef82e5e0b72fb22741c0f",
+          "f36249b6065b285d22f9404b0b31250c40819c53ca1fe375abad1a4b13024989"
+        ],
+        "reasoning_origin": "generative_model",
+        "resolution": {
+          "action": "expanded_retained_source_and_narrowed_analysis",
+          "attempt_limit": 1,
+          "evidence_actions": [
+            {
+              "action": "expanded_original_source_reinspection",
+              "fresh_network_acquisition": false,
+              "selected_blocks": [
+                1
+              ],
+              "source_id": "prospective-source-9e6bf74416235ac7b13e6689",
+              "source_sha256": "37510d0ebfa78ae69dcc34bbdba4b1f3c44bf852d61e7a8c6661ddc51233ff38"
+            },
+            {
+              "action": "unresolved_security_identity",
+              "status": "No invented company mapping"
+            }
+          ],
+          "evidence_known_as_of": "2026-12-12T06:31:18.175149+00:00",
+          "not_a_backdated_historical_prediction": true,
+          "parent_assessment_id": "dc4b6f1fc5d54e6e7a8ea42b9d9b007841c1bd54e005727e2481a05ac1a4e32e",
+          "prior_analysis_id": "76aa668f501d27119dd57f54597d7c4116dbffd0b7666df5965632d00df0f3b5"
+        },
+        "retrieval": {
+          "claims": [
+            {
+              "call_id": "d26bf11d892249ba8b71809fe36a2c4d",
+              "company_id": "DISCOVERED_df0251fb46e0",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "The e-auction generated successful bids aggregating to ₹9.82 crore against a combined reserve price of ₹7.47 crore",
+                "source_id": "prospective-source-9e6bf74416235ac7b13e6689"
+              },
+              "evidence_tier": "C",
+              "id": "0cd6998c1c336a517b7433eb62b427f31f2bc67b79321e1a678861fe1b773f79",
+              "independently_verified": false,
+              "known_from": "2026-12-12T06:26:54.399965+00:00",
+              "object": "residential flats",
+              "quantity_as_reported": "₹9.82 crore",
+              "relationship": "produces",
+              "retrieval_score": 2.4594594594594597,
+              "scope": "Asset monetization revenue",
+              "source_id": "prospective-source-9e6bf74416235ac7b13e6689",
+              "source_sha256": "37510d0ebfa78ae69dcc34bbdba4b1f3c44bf852d61e7a8c6661ddc51233ff38",
+              "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348686&lang=2",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "National Land Monetization Corporation"
+            },
+            {
+              "call_id": "d26bf11d892249ba8b71809fe36a2c4d",
+              "company_id": "DISCOVERED_df0251fb46e0",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "e-auction of 12 residential flats owned by NLMC, located in Chennai, Tamil Nadu, and Prayagraj, Uttar Pradesh",
+                "source_id": "prospective-source-9e6bf74416235ac7b13e6689"
+              },
+              "evidence_tier": "C",
+              "id": "138dcb451d509c2f723d52fc504b525dd621f35ca13ef82e5e0b72fb22741c0f",
+              "independently_verified": false,
+              "known_from": "2026-12-12T06:26:54.399965+00:00",
+              "object": "Chennai, Tamil Nadu and Prayagraj, Uttar Pradesh",
+              "quantity_as_reported": "12",
+              "relationship": "operates_in",
+              "retrieval_score": 2.358974358974359,
+              "scope": "Asset monetization",
+              "source_id": "prospective-source-9e6bf74416235ac7b13e6689",
+              "source_sha256": "37510d0ebfa78ae69dcc34bbdba4b1f3c44bf852d61e7a8c6661ddc51233ff38",
+              "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348686&lang=2",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "National Land Monetization Corporation"
+            },
+            {
+              "call_id": "d26bf11d892249ba8b71809fe36a2c4d",
+              "company_id": "DISCOVERED_df0251fb46e0",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "The National Land Monetization Corporation (NLMC), a Government of India Enterprise",
+                "source_id": "prospective-source-9e6bf74416235ac7b13e6689"
+              },
+              "evidence_tier": "C",
+              "id": "f36249b6065b285d22f9404b0b31250c40819c53ca1fe375abad1a4b13024989",
+              "independently_verified": false,
+              "known_from": "2026-12-12T06:26:54.399965+00:00",
+              "object": "Government of India",
+              "quantity_as_reported": null,
+              "relationship": "subject_to",
+              "retrieval_score": 2.0952380952380953,
+              "scope": "Governmental status",
+              "source_id": "prospective-source-9e6bf74416235ac7b13e6689",
+              "source_sha256": "37510d0ebfa78ae69dcc34bbdba4b1f3c44bf852d61e7a8c6661ddc51233ff38",
+              "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348686&lang=2",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "National Land Monetization Corporation"
+            }
+          ],
+          "excluded": {
+            "future": 0,
+            "ontology_conflict": 16,
+            "stale": 44,
+            "unknown_date": 0
+          },
+          "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+          "maximum_age_days": 730,
+          "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+          "public_at": "2026-12-12T06:31:18.175149+00:00"
+        }
+      },
+      "investigation_reason": "research_candidate",
+      "hypotheses_count": 1,
+      "useful_hypothesis": true,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Reviewed provisional hypothesis",
+        "step": 5,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "history",
+        "state": "completed",
+        "elapsed_seconds": 553.415503,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 87,
+        "blockers": [],
+        "detail": "Retrieving prior developments and observed outcomes",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T06:27:35.965629+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T06:27:36.271173+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T06:27:45.623963+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T06:27:52.036309+00:00"
+          },
+          {
+            "detail": "Checking source support, financial scope and counterarguments",
+            "phase": "critique",
+            "started_at": "2026-12-12T06:28:03.243584+00:00"
+          },
+          {
+            "detail": "Retrieving prior developments and observed outcomes",
+            "phase": "history",
+            "started_at": "2026-12-12T06:28:12.179234+00:00"
+          }
+        ],
+        "correction_attempted": true,
+        "correction_state": "completed"
+      }
+    },
+    {
+      "acquired_at": "2026-12-12T06:30:39.778344+00:00",
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Fiem Industries Limited | FIEMIND</b>\nunclassified · 12 Dec 2026 · 11:56 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\nAnnual revenue: ₹2,815.61 Cr (consolidated; source extraction)\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/FIEMIND_12122026115430_FIEMTapukara_InsuranceAdhoc12122026.pdf\">View official source</a>",
+      "description": "Fiem Industries Limited has informed the Exchange about strikes/lockouts/disturbances |SUBJECT: Strikes/Lockouts/Disturbances",
+      "document_source_id": "prospective-source-b9120dcb5243c3d2c8d014f6",
+      "fast_fact": null,
+      "feed_source_sha256": "46c7b2ae4fb631e722cd551a73b9409e4a1e1d1fe055bfb7db986634ac858808",
+      "id": "1877363d1ff25ceeb668de54390880dc72fb0528d6093fe55eb3700c2c542e0c",
+      "identity": "16223056ea385d5eaa35b5fa9955543b7dc0cc5c7ccf6575a8d4610d9152c40d",
+      "importance": {
+        "assessed_at": "2026-12-12T06:30:50.670842+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {
+          "annual_revenue_cr": 2815.6087,
+          "revenue_evidence": {
+            "basis": "consolidated",
+            "company": "FIEMIND",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 2,815.61 crore",
+            "evidence_tier": "B",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "id": "eddd520ed10d74e8c43a76ceda1846ae89a6f910b78ba12f57ced09c0c841e85",
+            "independently_verified": false,
+            "metric": "annual_revenue_cr",
+            "period_days": 365,
+            "period_end": "2026-03-31",
+            "period_start": "2025-04-01",
+            "public_at": "2026-05-30T13:52:21+00:00",
+            "raw_value_str": "2,81,560.87",
+            "source_id": "nse-ixbrl-d7fd98b1806b3fdfdbb21da9",
+            "source_sha256": "d7fd98b1806b3fdfdbb21da9e152ab9b50c6339696539f630db0205a725496dd",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164973_30052026192222_iXBRL_WEB.html",
+            "unit": "INR_crore",
+            "value": 2815.6087
+          },
+          "scope": "consolidated",
+          "verification": "source_span_checked_provisional_not_independent"
+        },
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "FIEMIND",
+          "company_key": "INE737H01014",
+          "exchange": "NSE",
+          "instrument_token": "13710",
+          "isin": "INE737H01014",
+          "name": "Fiem Industries Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "FIEMIND"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v2",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 11:56:40",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T06:26:40+00:00",
+      "screen_status": "investigate_uncertain",
+      "security_identity": {
+        "company_key": "INE737H01014",
+        "exchange": "NSE",
+        "instrument_token": "13710",
+        "isin": "INE737H01014",
+        "name": "Fiem Industries Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "FIEMIND"
+      },
+      "source_sha256": "0f7498b285f6df10b1945e28e85877ca5c1cb394c5ed9492290a049ecf8084c7",
+      "status": "retained_no_fast_alert",
+      "title": "Fiem Industries Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/FIEMIND_12122026115430_FIEMTapukara_InsuranceAdhoc12122026.pdf",
+      "company_name": "Fiem Industries Limited",
+      "ticker": "FIEMIND",
+      "company_key": "INE737H01014",
+      "headline": "Fiem Industries Limited has informed the Exchange about strikes/lockouts/disturbances.",
+      "category": "announcement",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "new",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Waiting for retry",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": null,
+        "state": "pending",
+        "elapsed_seconds": null,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": 352.4144940376282,
+        "queued_tasks": 87,
+        "blockers": [
+          "new"
+        ],
+        "detail": null,
+        "phase_history": [],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-12T06:20:23.724387+00:00",
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>NTPC Limited | NTPC</b>\nunclassified · 12 Dec 2026 · 11:48 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\nAnnual revenue: ₹187,384.63 Cr (consolidated; source extraction)\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/NTPC_12122026114534_12122026_STEX_COD_NGEL.pdf\">View official source</a>",
+      "description": "NTPC Limited has informed the Exchange about declaration of Commercial Operation of fifth part capacity of 6.3 MW of Vanki Wind Energy Project, Nakhatrana, Kutch, Gujarat of NTPC Renewable Energy Limited, a stepdown subsidiary of NTPC Limited through NGEL. |SUBJECT: General Updates",
+      "document_source_id": "prospective-source-0e5d381d152b5c4acb4d80b6",
+      "fast_fact": null,
+      "feed_source_sha256": "80aceb8ed21efcee4ca4739be8e4f1da774d288e324796c345c490feffd574a8",
+      "id": "4534c5e5116e2b1645740a7547c51b67b914a20029bb1c75bbcb4dc70d91e51e",
+      "identity": "cdc2ca3d33ba96807592931a460da4e5adfc1ec994d8e3dc0ba57eecdd02166d",
+      "importance": {
+        "assessed_at": "2026-12-12T06:20:48.782711+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {
+          "annual_revenue_cr": 187384.63,
+          "revenue_evidence": {
+            "basis": "consolidated",
+            "company": "NTPC",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 187,384.63 crore",
+            "evidence_tier": "B",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "id": "1b4e3881d5cc763df83bc8aec36574e732720dc463a580f051eb1e13e07359fb",
+            "independently_verified": false,
+            "metric": "annual_revenue_cr",
+            "period_days": 365,
+            "period_end": "2026-03-31",
+            "period_start": "2025-04-01",
+            "public_at": "2026-05-23T10:37:05+00:00",
+            "raw_value_str": "1,87,38,463.00",
+            "source_id": "nse-ixbrl-beebe73d446bb9a3c51b72b2",
+            "source_sha256": "beebe73d446bb9a3c51b72b289ea2756a375c49238d778ca374cfeaeafa84360",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160541_23052026160706_iXBRL_WEB.html",
+            "unit": "INR_crore",
+            "value": 187384.63
+          },
+          "scope": "consolidated",
+          "verification": "source_span_checked_provisional_not_independent"
+        },
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "NTPC",
+          "company_key": "INE733E01010",
+          "exchange": "NSE",
+          "instrument_token": "11630",
+          "isin": "INE733E01010",
+          "name": "NTPC Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "NTPC"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v2",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 11:48:30",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T06:18:30+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE733E01010",
+        "exchange": "NSE",
+        "instrument_token": "11630",
+        "isin": "INE733E01010",
+        "name": "NTPC Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "NTPC"
+      },
+      "source_sha256": "ede4d42eaf5d55530993623605671e3e08adcaed5178e07ce1218202e4f88cce",
+      "status": "retained_no_fast_alert",
+      "title": "NTPC Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/NTPC_12122026114534_12122026_STEX_COD_NGEL.pdf",
+      "company_name": "NTPC Limited",
+      "ticker": "NTPC",
+      "company_key": "INE733E01010",
+      "headline": "NTPC Limited has informed the Exchange about declaration of Commercial Operation of fifth part capacity of 6.3 MW of Vanki Wind Energy Project, Nakhatrana, Kutch, Gujarat of NTPC Renewable Energy Limited, a stepdown subsidiary of NTPC Limited through NGEL..",
+      "category": "capacity",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "gemini-3.1-flash-lite / generateContent: unsupported_financial_reasoning",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Unsupported financial reasoning",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "reasoning",
+        "state": "failed",
+        "elapsed_seconds": 934.282369,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 87,
+        "blockers": [
+          "gemini-3.1-flash-lite / generateContent: unsupported_financial_reasoning"
+        ],
+        "detail": "Analyzing issuer exposure and economic consequences",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T06:21:10.756425+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T06:21:10.966800+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T06:22:38.117081+00:00"
+          }
+        ],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-12T06:20:23.724387+00:00",
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>HDFC Life Insurance Company Limited | HDFCLIFE</b>\nunclassified · 12 Dec 2026 · 11:46 AM IST\n\n<b>What happened?</b>\nThe company published an acquisition-related disclosure.\n\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf\">View official source</a>",
+      "description": "HDFC Life Insurance Company Limited has informed the Exchange about IRDAI Approval - Acquisition of equity shares of HDFC Life Insurance Company Limited by ICICI Prudential Mutual Fund through its various Schemes. |SUBJECT: General Updates",
+      "document_source_id": "prospective-source-c51d5071af3ef14602dbb0ed",
+      "fast_fact": {
+        "annual_revenue_cr": null,
+        "category": "Acquisition disclosure",
+        "company_name": "HDFC Life Insurance Company Limited",
+        "financial_materiality": "undetermined",
+        "fundamental_direction": "undetermined",
+        "market_reaction_probability": null,
+        "order_revenue_ratio_pct": null,
+        "order_value_cr": null,
+        "source_id": "prospective-source-c51d5071af3ef14602dbb0ed",
+        "source_quote": "ecurity Code: 540777 Dear Sir/ Madam, Sub: IRDAI Approval - Acquisition of equity shares of HDFC Life Insurance Company Limited by ICICI Prudential Mutual Fund through its various Schemes We wish to inform that the Insurance Regulatory and Development Authority of India (IRDAI), vide",
+        "source_url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+        "summary": "The company published an acquisition-related disclosure.",
+        "verification": "official source acquired; deterministic extraction; not independent financial review"
+      },
+      "feed_source_sha256": "80aceb8ed21efcee4ca4739be8e4f1da774d288e324796c345c490feffd574a8",
+      "id": "7289ec76bee7af916aaece5f29fef46cbd52bc29fcae538b6eca5cb538651d4e",
+      "identity": "eed487f28fcc0dcc2c6a176768c6a575a42ec67633bac5c1a6783a7b2906234f",
+      "importance": {
+        "assessed_at": "2026-12-12T06:23:06.202659+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "HDFCLIFE",
+          "company_key": "INE795G01014",
+          "exchange": "NSE",
+          "instrument_token": "467",
+          "isin": "INE795G01014",
+          "name": "HDFC Life Insurance Company Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "HDFCLIFE"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v2",
+        "what_happened": "The company published an acquisition-related disclosure.",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 11:46:38",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T06:16:38+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE795G01014",
+        "exchange": "NSE",
+        "instrument_token": "467",
+        "isin": "INE795G01014",
+        "name": "HDFC Life Insurance Company Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "HDFCLIFE"
+      },
+      "source_sha256": "028a30df4aad00b245f1a262c7bc6cb14014322e557f85e555419b9b55b85499",
+      "status": "official_news_ready",
+      "title": "HDFC Life Insurance Company Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+      "company_name": "HDFC Life Insurance Company Limited",
+      "ticker": "HDFCLIFE",
+      "company_key": "INE795G01014",
+      "headline": "IRDAI Approval for Acquisition of Equity Shares of HDFC Life Insurance Company Limited by ICICI Prudential Mutual Fund",
+      "category": "acquisition",
+      "routine": false,
+      "research_status": "retained_uncertain",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "The IRDAI approval grants the fund a regulatory pathway to acquire up to 9.95% of HDFC Life's paid-up equity share capital, creating an administrative capability that did not exist prior to the December 11, 2026, letter.",
+      "risks": [
+        "Regulatory approval does not mandate an actual purchase of shares.",
+        "Market conditions or investment strategies may limit the fund from reaching the 9.95% threshold."
+      ],
+      "analysis": {
+        "analysis_mode": "prospective_revision",
+        "classification_call_id": "8d7484fcf61644aba7979da98eba392f",
+        "created_at": "2026-12-12T06:23:04.038476+00:00",
+        "development": {
+          "economic_development": "ICICI Prudential Mutual Fund received regulatory approval to acquire up to 9.95% of the paid-up equity share capital of HDFC Life Insurance Company Limited. This approval is valid for six months from December 11, 2026.",
+          "effective_dates_as_reported": [
+            "2026-12-11"
+          ],
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Insurance Regulatory and Development Authority of India (IRDAI), vide its letter dated December 11, 2026, has accorded its approval to ICICI Prudential Mutual Fund for acquisition of up to 9.95% of the paid-up equity share capital of HDFC Life Insurance Company Limited through its various schemes.",
+              "source_id": "prospective-source-c51d5071af3ef14602dbb0ed"
+            },
+            {
+              "page": 1,
+              "quote": "the aforesaid approval is valid for a period of six months from the date of the IRDAI letter.",
+              "source_id": "prospective-source-c51d5071af3ef14602dbb0ed"
+            }
+          ],
+          "geographies": [
+            "India"
+          ],
+          "industries": [
+            "Insurance",
+            "Financial Services"
+          ],
+          "previously_known_or_anticipated": "None",
+          "products": [
+            "Equity shares"
+          ],
+          "status": "reported_development",
+          "title": "IRDAI Approval for Acquisition of Equity Shares of HDFC Life Insurance Company Limited by ICICI Prudential Mutual Fund",
+          "unknowns": [
+            "Total financial consideration",
+            "Specific execution date",
+            "Specific schemes participating"
+          ]
+        },
+        "event_source": {
+          "location_kind": "pdf_page",
+          "public_at": "2026-12-12T06:16:38+00:00",
+          "publication_status": "source_or_archive_bound_not_independent_review",
+          "selected_pages_or_blocks": [
+            1
+          ],
+          "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+          "source_id": "prospective-source-c51d5071af3ef14602dbb0ed",
+          "source_sha256": "028a30df4aad00b245f1a262c7bc6cb14014322e557f85e555419b9b55b85499",
+          "source_url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+          "total_pages_or_blocks": 1
+        },
+        "evidence_refresh_requests": [],
+        "external_delivery": false,
+        "financial_review": {
+          "findings": [
+            "The IRDAI approved ICICI Prudential Mutual Fund to acquire up to 9.95% of HDFC Life Insurance Company Limited's paid-up equity share capital.",
+            "The approval is valid for six months from December 11, 2026."
+          ],
+          "missing_inputs": [
+            "Total financial consideration",
+            "Specific execution date",
+            "Specific schemes participating"
+          ],
+          "quantitative_impact_available": false,
+          "unsupported_or_overstated_claims": []
+        },
+        "financial_review_call_id": "2979ee160e384f379ecbaecec06b84f2",
+        "financial_review_error": null,
+        "financial_review_failure": null,
+        "financial_review_status": "completed",
+        "historical_market_comparables": [],
+        "historical_memory_candidates": [
+          {
+            "development": {
+              "economic_development": "Acquisition of equity shares by promoter group member via open market purchase.",
+              "effective_dates_as_reported": [
+                "2026-12-11"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Mr. Mahesh Sonthalia, forming part of the Promoter Group of the Company, has acquired 3,200 (Three Thousand Two Hundred) equity shares",
+                  "source_id": "prospective-source-1c846ef755c5d67ab140f805"
+                }
+              ],
+              "geographies": [
+                "India"
+              ],
+              "industries": [
+                "Oil and Gas"
+              ],
+              "previously_known_or_anticipated": "not mentioned",
+              "products": [
+                "Equity Shares"
+              ],
+              "status": "implementation",
+              "title": "Acquisition of Shares by Promoter and Promoter Group",
+              "unknowns": [
+                "Name of Exchange"
+              ]
+            },
+            "event_id": "02b40ac107dc1bc95a9ab78a9cbb51d7d6efc71231080eb3743d38d94cd802b2",
+            "interpretation": "Mechanism-matched prior development; event identity and financial comparability remain provisional",
+            "mechanism_bucket": "acquisition_merger",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "mechanism_matched_lexical_similarity_not_calibrated_forecast",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "HDFCLIFE-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T14:10:08+00:00",
+            "retrieval_score": 0.10344827586206896,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-1c846ef755c5d67ab140f805",
+            "source_sha256": "e77848ece7279bcb3d96b279d028eb82fef665234b9be22df8230c63803b78d1",
+            "source_url": "https://nsearchives.nseindia.in/corporate/SUNDREXOILIPO_11122026194002_Reg_30.pdf"
+          },
+          {
+            "development": {
+              "economic_development": "SMR Automotive (Langfang) Co., Ltd. completed the acquisition of a 64.76% equity stake in Shenzhen Autocruis Technology Co., Ltd. via subscription to newly issued shares on December 11, 2026. A subsequent equity buy-back by Autocruis is planned, which would increase SMR Langfang's stake to 67.78%.",
+              "effective_dates_as_reported": [
+                "2026-12-11"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "SMR Langfang has now completed aforesaid acquisition of Autocruis on December 11, 2026.",
+                  "source_id": "prospective-source-b80af3663185aad76289b532"
+                },
+                {
+                  "page": 1,
+                  "quote": "acquiring 64.76% equity stake (on a fully diluted basis) in Shenzhen Autocruis Technology Co., Ltd.",
+                  "source_id": "prospective-source-b80af3663185aad76289b532"
+                }
+              ],
+              "geographies": [
+                "People’s Republic of China"
+              ],
+              "industries": [
+                "Automotive",
+                "Automotive vision and camera-based systems"
+              ],
+              "previously_known_or_anticipated": "The acquisition was initially announced on June 17, 2026, and referenced in a disclosure on August 17, 2026.",
+              "products": [
+                "Camera Monitoring Systems",
+                "Full Digital Mirror systems",
+                "surround-view systems",
+                "Driver Monitoring System",
+                "Digital Video Recorder"
+              ],
+              "status": "reported_development",
+              "title": "Completion of Acquisition of Shenzhen Autocruis Technology Co., Ltd. by SMR Automotive (Langfang) Co., Ltd.",
+              "unknowns": []
+            },
+            "event_id": "999fafb2b683de78d4b75b38178df8adc089ce565d60ef6b76a70f1e84f6d13e",
+            "interpretation": "Mechanism-matched prior development; event identity and financial comparability remain provisional",
+            "mechanism_bucket": "acquisition_merger",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "mechanism_matched_lexical_similarity_not_calibrated_forecast",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "HDFCLIFE-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T13:42:54+00:00",
+            "retrieval_score": 0.0975609756097561,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-b80af3663185aad76289b532",
+            "source_sha256": "edc6be96b674a2185567b7bafcc33334d3324e379e349d71c42a01fa6406973a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_1385_WebXMLFile_20261211_191253771.xml"
+          },
+          {
+            "development": {
+              "economic_development": "Acquisition of remaining equity shares in step down subsidiaries to make them wholly owned subsidiaries.",
+              "effective_dates_as_reported": [
+                "December 10, 2026"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "has completed the acquisition of 8,00,83,333 equity shares",
+                  "source_id": "prospective-source-d9787c1c54d3069f916914af"
+                }
+              ],
+              "geographies": [
+                "India",
+                "Thane"
+              ],
+              "industries": [
+                "Real Estate Development"
+              ],
+              "previously_known_or_anticipated": "previously known",
+              "products": [
+                "equity shares",
+                "Kalpataru Parkcity Project"
+              ],
+              "status": "implementation",
+              "title": "Acquisition of shares of Agile Real Estate Private Limited and Agile Real Estate Dev Private Limited",
+              "unknowns": []
+            },
+            "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+            "interpretation": "Mechanism-matched prior development; event identity and financial comparability remain provisional",
+            "mechanism_bucket": "acquisition_merger",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "mechanism_matched_lexical_similarity_not_calibrated_forecast",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "HDFCLIFE-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T12:58:58+00:00",
+            "retrieval_score": 0.08571428571428572,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-d9787c1c54d3069f916914af",
+            "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf"
+          }
+        ],
+        "id": "2614d2e6dbeb8af61fb088d236f6fe5e4819dc1b6b8544926b7d0780036a0411",
+        "independent_reasoning_accuracy": null,
+        "independently_verified": false,
+        "knowledge_cutoff": "2026-12-12T06:22:56.247004+00:00",
+        "market_reaction_probability": null,
+        "news_company_mentions": [
+          {
+            "company_name": "HDFC Life Insurance Company Limited",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "Acquisition of equity shares of HDFC Life Insurance Company Limited",
+              "source_id": "prospective-source-c51d5071af3ef14602dbb0ed"
+            }
+          },
+          {
+            "company_name": "ICICI Prudential Mutual Fund",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "IRDAI Approval - Acquisition of equity shares of HDFC Life Insurance Company Limited by \nICICI Prudential Mutual Fund",
+              "source_id": "prospective-source-c51d5071af3ef14602dbb0ed"
+            }
+          }
+        ],
+        "real_trading": false,
+        "reasoning": {
+          "abstention_reason": null,
+          "evidence_limits": [
+            "No disclosed transaction value or total monetary consideration provided.",
+            "Approval represents a regulatory ceiling (up to 9.95%), not a guaranteed purchase amount or confirmed execution.",
+            "Specific mutual fund schemes participating in the acquisition remain unknown."
+          ],
+          "hypotheses": [
+            {
+              "assumptions": [
+                "Regulatory approval facilitates potential future equity purchases by ICICI Prudential Mutual Fund.",
+                "The mutual fund may exercise the approved acquisition limit within the six-month window."
+              ],
+              "company_id": "HDFCLIFE",
+              "connection_claim_ids": [
+                "0480a3247324114a177fdf8fd86b65c24a3f9df2002eeca0646afa05a9382131"
+              ],
+              "counterarguments": [
+                "Regulatory approval does not mandate an actual purchase of shares.",
+                "Market conditions or investment strategies may limit the fund from reaching the 9.95% threshold."
+              ],
+              "direction": "undetermined",
+              "materiality": "undetermined",
+              "materiality_basis": null,
+              "mechanism": "The IRDAI approval grants the fund a regulatory pathway to acquire up to 9.95% of HDFC Life's paid-up equity share capital, creating an administrative capability that did not exist prior to the December 11, 2026, letter.",
+              "unknowns": [
+                "Total financial consideration",
+                "Actual quantity of shares to be purchased",
+                "Execution schedule within the six-month validity period"
+              ]
+            }
+          ]
+        },
+        "reasoning_call_id": "602062771d574afe8144cd7ac7651fc8",
+        "reasoning_input_claim_ids": [
+          "0480a3247324114a177fdf8fd86b65c24a3f9df2002eeca0646afa05a9382131",
+          "90c70a392a3af9b26da8c018d0324d856a9e070c1af35885a4be87bea7fff988",
+          "89cb2da35b1f4fd47e2dbf3be162adedb6d315ec77394594c87fc21e822d6a3f",
+          "f5c05cc5a70b0a30ed963517da5da9763ca90056c2d92965d6b4739b4dd7bfd3",
+          "09593d4ccc16bfd0ed7107f9a8c3895fccc38c996ac440ed6246607ec495ed37",
+          "ee8f849a2197486964441d954e039502683613bb26634b6793ed59f4e061e86e",
+          "8cd3cbcd59079c22ecd8d5e6fab1d981e33bf3497ae40811e9f0fc4401151fde",
+          "afe8e41168488d866ea9b069b9dbcf881869a17b0bae50a4668e687e7d8a6e62",
+          "849d7f4695d9cdc2d4f5caef84bd4a7ae043066ed7e0e38da9e4e9a8ca8ae79e",
+          "2a687551aea7b90f1bd0f72f354ebe74b54064b73a1810236cd479e3ab1431e9"
+        ],
+        "reasoning_origin": "generative_model",
+        "resolution": {
+          "action": "expanded_retained_source_and_narrowed_analysis",
+          "attempt_limit": 1,
+          "evidence_actions": [
+            {
+              "action": "expanded_original_source_reinspection",
+              "fresh_network_acquisition": false,
+              "selected_blocks": [
+                1
+              ],
+              "source_id": "prospective-source-c51d5071af3ef14602dbb0ed",
+              "source_sha256": "028a30df4aad00b245f1a262c7bc6cb14014322e557f85e555419b9b55b85499"
+            },
+            {
+              "action": "reused_existing_issuer_claims_after_ontology_checks",
+              "no_extraction_request": true
+            }
+          ],
+          "evidence_known_as_of": "2026-12-12T06:22:56.247004+00:00",
+          "not_a_backdated_historical_prediction": true,
+          "parent_assessment_id": "57c6dc817ffd79c2dc0c78f98e6c92421ddd21ec5400252ac8e1fa17b5213f63",
+          "prior_analysis_id": "35c308035f1d9f09c34bab84eff03d5b97fb3d909914c7f906a8df482cc2babc"
+        },
+        "retrieval": {
+          "claims": [
+            {
+              "call_id": "deterministic-fast-fact",
+              "company_id": "HDFCLIFE",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "ecurity Code: 540777 Dear Sir/ Madam, Sub: IRDAI Approval - Acquisition of equity shares of HDFC Life Insurance Company Limited by ICICI Prudential Mutual Fund through its various Schemes We wish to inform that the Insurance Regulatory and Development Authority of India (IRDAI), vide",
+                "source_id": "prospective-source-c51d5071af3ef14602dbb0ed"
+              },
+              "evidence_tier": "C",
+              "id": "0480a3247324114a177fdf8fd86b65c24a3f9df2002eeca0646afa05a9382131",
+              "independently_verified": false,
+              "known_from": "2026-12-12T06:16:38+00:00",
+              "object": "Acquisition disclosure",
+              "quantity_as_reported": null,
+              "relationship": "agreed_to_acquire",
+              "retrieval_score": 2.357142857142857,
+              "scope": "official disclosure",
+              "source_id": "prospective-source-c51d5071af3ef14602dbb0ed",
+              "source_sha256": "028a30df4aad00b245f1a262c7bc6cb14014322e557f85e555419b9b55b85499",
+              "source_url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+              "status": "deterministic_fast_fact_quote_not_llm_verified",
+              "subject": "HDFC Life Insurance Company Limited"
+            },
+            {
+              "call_id": "ad4c7ac8eb5e44cb96a4d27e0a22045b",
+              "company_id": "DISCOVERED_ac8d346d7538",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 4,
+                "quote": "15.21,60,915 Equity Shares of Rs. 1/- each",
+                "source_id": "prospective-source-1e3618524fec7c5955dfd2e6"
+              },
+              "evidence_tier": "C",
+              "id": "90c70a392a3af9b26da8c018d0324d856a9e070c1af35885a4be87bea7fff988",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:13:18+00:00",
+              "object": "Kapston Services Limited",
+              "quantity_as_reported": "15.21,60,915",
+              "relationship": "reports_financial",
+              "retrieval_score": 0.17857142857142858,
+              "scope": "Total equity share capital",
+              "source_id": "prospective-source-1e3618524fec7c5955dfd2e6",
+              "source_sha256": "75c0d8c4700dd8c8d1dfc336ab393435c96c6610977d6d07c73f4483a41f9ebe",
+              "source_url": "https://nsearchives.nseindia.in/corporate/KAPSTON_11122026194305_KSL_REG_29_2_.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Kapston Services Limited"
+            },
+            {
+              "call_id": "9155db8841d54abd97b79073bfa1882b",
+              "company_id": "DISCOVERED_ac8d346d7538",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 2,
+                "quote": "we have sold in total 3,43,638 equity shares (0.23%) of Kapston Services Limited on December 10, 2026 in the open market.",
+                "source_id": "prospective-source-2a06595230d3e9a574fa58c9"
+              },
+              "evidence_tier": "C",
+              "id": "89cb2da35b1f4fd47e2dbf3be162adedb6d315ec77394594c87fc21e822d6a3f",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:11:15+00:00",
+              "object": "Kapston Services Limited",
+              "quantity_as_reported": "3,43,638",
+              "relationship": "reports_financial",
+              "retrieval_score": 0.15151515151515152,
+              "scope": "equity shares sold by promoter",
+              "source_id": "prospective-source-2a06595230d3e9a574fa58c9",
+              "source_sha256": "b4e7e5d025b024b4128428d59191121eced71d15a7678ec02d2d6192f7a65eda",
+              "source_url": "https://nsearchives.nseindia.in/corporate/KAPSTON_11122026194053_KSL_REG_7__2_.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Srikanth Kodali"
+            },
+            {
+              "call_id": "8e1b80fb7d184654b412cf92fe93cde7",
+              "company_id": "KAPSTON",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 2,
+                "quote": "we have sold in total 3,43,638 equity shares (0.23%) of Kapston Services Limited on December 10, 2026 in the open market.",
+                "source_id": "prospective-source-2a06595230d3e9a574fa58c9"
+              },
+              "evidence_tier": "C",
+              "id": "f5c05cc5a70b0a30ed963517da5da9763ca90056c2d92965d6b4739b4dd7bfd3",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:11:15+00:00",
+              "object": "Kapston Services Limited",
+              "quantity_as_reported": "3,43,638",
+              "relationship": "sells_in",
+              "retrieval_score": 0.125,
+              "scope": "Open market",
+              "source_id": "prospective-source-2a06595230d3e9a574fa58c9",
+              "source_sha256": "b4e7e5d025b024b4128428d59191121eced71d15a7678ec02d2d6192f7a65eda",
+              "source_url": "https://nsearchives.nseindia.in/corporate/KAPSTON_11122026194053_KSL_REG_7__2_.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Srikanth Kodali"
+            },
+            {
+              "call_id": "c7ad7a0ebbf94835a8088d83d89bc8a1",
+              "company_id": "MARCO",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "PaidUpShareCapitalPostAllotmentOfSecurities [contextRef=MainD; unitRef=INR; decimals=0]: 241020020",
+                "source_id": "prospective-source-1c1f0df2cb9ba8629e119842"
+              },
+              "evidence_tier": "C",
+              "id": "09593d4ccc16bfd0ed7107f9a8c3895fccc38c996ac440ed6246607ec495ed37",
+              "independently_verified": false,
+              "known_from": "2026-12-11T15:27:04+00:00",
+              "object": "241020020 INR",
+              "quantity_as_reported": "241020020",
+              "relationship": "reports_financial",
+              "retrieval_score": 0.11764705882352941,
+              "scope": "Paid up share capital",
+              "source_id": "prospective-source-1c1f0df2cb9ba8629e119842",
+              "source_sha256": "486c64544b0b6b8a21c72b6a1623306a30b6c77c238e0fec4b0793b60d243097",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_22359_WebXMLFile_20261211_205703211.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Marco Cables & Conductors Limited"
+            },
+            {
+              "call_id": "c7ad7a0ebbf94835a8088d83d89bc8a1",
+              "company_id": "MARCO",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "PaidUpShareCapitalPreAllotmentOfSecurities [contextRef=MainD; unitRef=INR; decimals=0]: 186990000",
+                "source_id": "prospective-source-1c1f0df2cb9ba8629e119842"
+              },
+              "evidence_tier": "C",
+              "id": "ee8f849a2197486964441d954e039502683613bb26634b6793ed59f4e061e86e",
+              "independently_verified": false,
+              "known_from": "2026-12-11T15:27:04+00:00",
+              "object": "186990000 INR",
+              "quantity_as_reported": "186990000",
+              "relationship": "reports_financial",
+              "retrieval_score": 0.11764705882352941,
+              "scope": "Paid up share capital",
+              "source_id": "prospective-source-1c1f0df2cb9ba8629e119842",
+              "source_sha256": "486c64544b0b6b8a21c72b6a1623306a30b6c77c238e0fec4b0793b60d243097",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_22359_WebXMLFile_20261211_205703211.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Marco Cables & Conductors Limited"
+            },
+            {
+              "call_id": "92e0b461f0844bf486430490be8c64ae",
+              "company_id": "DISCOVERED_716b6a15e9cc",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "which has become effective from the date of listing of the equity shares of the Company on the Stock Exchanges, i.e., 11th December, 2026.",
+                "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5"
+              },
+              "evidence_tier": "C",
+              "id": "8cd3cbcd59079c22ecd8d5e6fab1d981e33bf3497ae40811e9f0fc4401151fde",
+              "independently_verified": false,
+              "known_from": "2026-12-11T13:52:47+00:00",
+              "object": "BSE Limited and National Stock Exchange of India Limited",
+              "quantity_as_reported": null,
+              "relationship": "sells_in",
+              "retrieval_score": 0.1111111111111111,
+              "scope": "Equity Shares",
+              "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5",
+              "source_sha256": "1a3797eeb99f5b2f968b3b35cf55803c352fa74721e0b03f01591e90af2f6268",
+              "source_url": "https://nsearchives.nseindia.in/corporate/TMC1234_11122026192224_Code_for_Fair_Disclosure_Intimation-sign.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "TMC Transformers (India) Limited"
+            },
+            {
+              "call_id": "8728cd91488f46bfbf13d112e47c298c",
+              "company_id": "SOCL",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Mr. Mahesh Sonthalia, forming part of the Promoter Group of the Company, has acquired 3,200 (Three Thousand Two Hundred) equity shares of the Company",
+                "source_id": "prospective-source-1c846ef755c5d67ab140f805"
+              },
+              "evidence_tier": "C",
+              "id": "afe8e41168488d866ea9b069b9dbcf881869a17b0bae50a4668e687e7d8a6e62",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:10:08+00:00",
+              "object": "3,200 equity shares of the Company",
+              "quantity_as_reported": "3,200",
+              "relationship": "reports_financial",
+              "retrieval_score": 0.1111111111111111,
+              "scope": "equity shares acquisition",
+              "source_id": "prospective-source-1c846ef755c5d67ab140f805",
+              "source_sha256": "e77848ece7279bcb3d96b279d028eb82fef665234b9be22df8230c63803b78d1",
+              "source_url": "https://nsearchives.nseindia.in/corporate/SUNDREXOILIPO_11122026194002_Reg_30.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Mr. Mahesh Sonthalia"
+            },
+            {
+              "call_id": "e9ee239bdfd4497b8f2a5b90ae20fb80",
+              "company_id": "DISCOVERED_bfcb689cf956",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Consequent to the aforesaid acquisitions, KPL now holds 100% of the equity share capital of AREPL and AREDPL.",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af"
+              },
+              "evidence_tier": "C",
+              "id": "849d7f4695d9cdc2d4f5caef84bd4a7ae043066ed7e0e38da9e4e9a8ca8ae79e",
+              "independently_verified": false,
+              "known_from": "2026-12-11T12:58:58+00:00",
+              "object": "Agile Real Estate Private Limited",
+              "quantity_as_reported": "100%",
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.10256410256410256,
+              "scope": "equity share capital",
+              "source_id": "prospective-source-d9787c1c54d3069f916914af",
+              "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Kalpataru Properties Limited"
+            },
+            {
+              "call_id": "e9ee239bdfd4497b8f2a5b90ae20fb80",
+              "company_id": "DISCOVERED_bfcb689cf956",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Consequent to the aforesaid acquisitions, KPL now holds 100% of the equity share capital of AREPL and AREDPL.",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af"
+              },
+              "evidence_tier": "C",
+              "id": "2a687551aea7b90f1bd0f72f354ebe74b54064b73a1810236cd479e3ab1431e9",
+              "independently_verified": false,
+              "known_from": "2026-12-11T12:58:58+00:00",
+              "object": "Agile Real Estate Dev Private Limited",
+              "quantity_as_reported": "100%",
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.1,
+              "scope": "equity share capital",
+              "source_id": "prospective-source-d9787c1c54d3069f916914af",
+              "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Kalpataru Properties Limited"
+            }
+          ],
+          "excluded": {
+            "future": 0,
+            "ontology_conflict": 16,
+            "stale": 44,
+            "unknown_date": 0
+          },
+          "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+          "maximum_age_days": 730,
+          "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+          "public_at": "2026-12-12T06:22:56.247004+00:00"
+        }
+      },
+      "investigation_reason": "research_candidate",
+      "hypotheses_count": 1,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Narrow conclusion retained",
+        "step": 5,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "history",
+        "state": "completed",
+        "elapsed_seconds": 892.883541,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 87,
+        "blockers": [],
+        "detail": "Retrieving prior developments and observed outcomes",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T06:21:51.862475+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T06:21:51.928099+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T06:22:16.739716+00:00"
+          },
+          {
+            "detail": "Checking source support, financial scope and counterarguments",
+            "phase": "critique",
+            "started_at": "2026-12-12T06:22:27.952438+00:00"
+          },
+          {
+            "detail": "Retrieving prior developments and observed outcomes",
+            "phase": "history",
+            "started_at": "2026-12-12T06:22:36.329482+00:00"
+          }
+        ],
+        "correction_attempted": true,
+        "correction_state": "completed"
+      }
+    },
+    {
+      "acquired_at": "2026-12-12T06:15:08.454982+00:00",
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Dynamic Services &amp; Security Limited | DYNAMIC</b>\nunclassified · 12 Dec 2026 · 11:41 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19963_WebXMLFile_20261212_114154184.xml\">View official source</a>",
+      "description": "Dynamic Services & Security Limited has informed the Exchange about Awarding of order(s)/contract(s)-(Sub-para 4-Para B) |SUBJECT: Awarding of order(s)/contract(s)-(Sub-para 4-Para B)",
+      "document_source_id": "prospective-source-ce5547d2fea7a1ebf5397e64",
+      "fast_fact": null,
+      "feed_source_sha256": "88d90467cd1c2892e46273add653cbdd5d58771d2bb342889218487b4ad56f23",
+      "id": "2c8307df80e40762788e4c36476d3906d76358b2e84aca0ee606d9d50f8d101f",
+      "identity": "146ae79bf8036e329acd0b48955d3c2b574b3f97f245ca5dca814cc86a44cbe7",
+      "importance": {
+        "assessed_at": "2026-12-12T06:19:58.038997+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "DYNAMIC",
+          "company_key": "INE0DZ701010",
+          "exchange": "NSE",
+          "instrument_token": "6079",
+          "isin": "INE0DZ701010",
+          "name": "Dynamic Services & Security Limited",
+          "source_sha256": "ee4fb8c19927368160f2365c1082b59042be19544753a0c7c3db6f8571694db2",
+          "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "DYNAMIC"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v2",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 11:41:55",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T06:11:55+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE0DZ701010",
+        "exchange": "NSE",
+        "instrument_token": "6079",
+        "isin": "INE0DZ701010",
+        "name": "Dynamic Services & Security Limited",
+        "source_sha256": "ee4fb8c19927368160f2365c1082b59042be19544753a0c7c3db6f8571694db2",
+        "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "DYNAMIC"
+      },
+      "source_sha256": "5f022747ce08e5d4ec35ad4306e3ec13d37ab79bdec9c3278544608eae224265",
+      "status": "retained_no_fast_alert",
+      "title": "Dynamic Services & Security Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19963_WebXMLFile_20261212_114154184.xml",
+      "company_name": "Dynamic Services & Security Limited",
+      "ticker": "DYNAMIC",
+      "company_key": "INE0DZ701010",
+      "headline": "Contract Award to Subsidiary The Bharat Battery Mfg Co Private Limited",
+      "category": "order",
+      "routine": false,
+      "research_status": "hypothesis",
+      "fundamental_direction": "potentially_positive",
+      "significance": "undetermined",
+      "why_it_matters": "The wholly owned subsidiary, The Bharat Battery Mfg Co Private Limited, received a work order valued at Rs. 26,86,270.00 from the PCMM Office, North Central Railway, for the supply of lead acid batteries.",
+      "risks": [
+        "The order value is for the subsidiary, and its direct impact on the parent company's consolidated financials is not quantified due to missing parent revenue data."
+      ],
+      "analysis": {
+        "analysis_mode": "prospective_revision",
+        "classification_call_id": "e6e59c0f05ad43da82363d9f762a2993",
+        "created_at": "2026-12-12T06:19:53.448481+00:00",
+        "development": {
+          "economic_development": "The Bharat Battery Mfg Co Private Limited, a wholly owned subsidiary of Dynamic Services & Security Limited, received a work order valued at Rs. 26,86,270.00 from the PCMM Office, North Central Railway, for the supply of lead acid batteries.",
+          "effective_dates_as_reported": [
+            "2027-03-01 to 2027-04-30",
+            "2027-07-01 to 2027-08-31"
+          ],
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "THE BHARAT BATTERY MFG CO PRIVATE LIMITED, wholly owned subsidiary of the Company has recently received work order from PCMM OFFICE, GM BUILDING COMPLEX, NCR HQ SUBEDARGANJ, ALLAHABAD for Supply of LEAD ACID BATTERY",
+              "source_id": "prospective-source-2c73d93eb844adfde4f902ed"
+            },
+            {
+              "page": 2,
+              "quote": "Broad consideration or size of the order(s) / contract(s) Rs. 26,86,270.00",
+              "source_id": "prospective-source-2c73d93eb844adfde4f902ed"
+            }
+          ],
+          "geographies": [
+            "India"
+          ],
+          "industries": [
+            "Battery Manufacturing"
+          ],
+          "previously_known_or_anticipated": "None",
+          "products": [
+            "Lead acid battery consisting of 55 nos of cells 2 volts each, 40 AH-LM"
+          ],
+          "status": "reported_development",
+          "title": "Contract Award to Subsidiary The Bharat Battery Mfg Co Private Limited",
+          "unknowns": []
+        },
+        "event_source": {
+          "location_kind": "xml_fact_projection_v1_block",
+          "public_at": "2026-12-12T06:11:55+00:00",
+          "publication_status": "source_or_archive_bound_not_independent_review",
+          "selected_pages_or_blocks": [
+            1
+          ],
+          "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+          "source_id": "prospective-source-ce5547d2fea7a1ebf5397e64",
+          "source_sha256": "5f022747ce08e5d4ec35ad4306e3ec13d37ab79bdec9c3278544608eae224265",
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19963_WebXMLFile_20261212_114154184.xml",
+          "total_pages_or_blocks": 1
+        },
+        "evidence_refresh_requests": [],
+        "external_delivery": false,
+        "financial_review": {
+          "findings": [
+            "The Bharat Battery Mfg Co Private Limited is a wholly owned subsidiary of Dynamic Services & Security Limited.",
+            "The subsidiary received a work order from the PCMM Office, North Central Railway, for the supply of lead acid batteries.",
+            "The order value is Rs. 26,86,270.00.",
+            "The transaction status is explicitly reported as a new award.",
+            "Delivery schedules are between 2027-03-01 to 2027-04-30 and 2027-07-01 to 2027-08-31."
+          ],
+          "missing_inputs": [
+            "Parent company financial denominators such as total annual revenue for materiality assessment.",
+            "Subsidiary cost structures and profit margins for net earnings impact assessment."
+          ],
+          "quantitative_impact_available": false,
+          "unsupported_or_overstated_claims": []
+        },
+        "financial_review_call_id": "6bb958c5ff854931ab183444b9d22e87",
+        "financial_review_error": null,
+        "financial_review_failure": null,
+        "financial_review_status": "completed",
+        "historical_market_comparables": [],
+        "historical_memory_candidates": [
+          {
+            "development": {
+              "economic_development": "The order is valued at Rs. 26,86,270.00. Execution is scheduled in two tranches: March 1, 2027 to April 30, 2027, and July 1, 2027 to August 31, 2027.",
+              "effective_dates_as_reported": [
+                "2027-03-01 to 2027-04-30",
+                "2027-07-01 to 2027-08-31"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "THE BHARAT BATTERY MFG CO PRIVATE LIMITED, wholly owned subsidiary of the Company has recently received work order from PCMM OFFICE",
+                  "source_id": "prospective-source-2c73d93eb844adfde4f902ed"
+                },
+                {
+                  "page": 2,
+                  "quote": "The delivery schedule is from 1. 01.03.2027 to 30.04.2027 2. 01.07.2027 to 31.08.2027",
+                  "source_id": "prospective-source-2c73d93eb844adfde4f902ed"
+                },
+                {
+                  "page": 2,
+                  "quote": "Broad consideration or size of the order(s) / contract(s) Rs. 26,86,270.00",
+                  "source_id": "prospective-source-2c73d93eb844adfde4f902ed"
+                }
+              ],
+              "geographies": [
+                "Allahabad",
+                "India"
+              ],
+              "industries": [
+                "Manufacturing"
+              ],
+              "previously_known_or_anticipated": "None",
+              "products": [
+                "LEAD ACID BATTERY"
+              ],
+              "status": "reported_development",
+              "title": "Work Order Receipt by The Bharat Battery Mfg Co Private Limited",
+              "unknowns": []
+            },
+            "event_id": "dcba9bb563e0eba60ee3a498bc1553201c6aecd11e7aca7bc0cd4ce60f3692b4",
+            "interpretation": "Mechanism-matched prior development; event identity and financial comparability remain provisional",
+            "mechanism_bucket": "order_or_ppa",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "mechanism_matched_lexical_similarity_not_calibrated_forecast",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "DYNAMIC-SM"
+              }
+            ],
+            "public_at": "2026-12-12T06:07:44+00:00",
+            "retrieval_score": 0.13513513513513514,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-2c73d93eb844adfde4f902ed",
+            "source_sha256": "38440e9b902eef8c36022fb99e85b8407ca81cc4cbc503415d1c5223182ee016",
+            "source_url": "https://nsearchives.nseindia.in/corporate/DYNAMIC_12122026113721_Intimation_Bharat_Battery_12_Dec.pdf"
+          }
+        ],
+        "id": "3c6f0940c416329dbca385216a199bc78ba4cacf60f33488447b5f2234c0d320",
+        "independent_reasoning_accuracy": null,
+        "independently_verified": false,
+        "knowledge_cutoff": "2026-12-12T06:19:28.881202+00:00",
+        "market_reaction_probability": null,
+        "news_company_mentions": [
+          {
+            "company_name": "Dynamic Services & Security Limited",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "NameOfTheCompany [contextRef=MainI]: Dynamic Services & Security Limited",
+              "source_id": "prospective-source-ce5547d2fea7a1ebf5397e64"
+            }
+          },
+          {
+            "company_name": "THE BHARAT BATTERY MFG CO PRIVATE LIMITED",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "NameOfTheEntityToWhichOrdersOrContractsIsAwarded [contextRef=I_AwardingOfOrdersOrContractsMember]: THE BHARAT BATTERY MFG CO PRIVATE LIMITED",
+              "source_id": "prospective-source-ce5547d2fea7a1ebf5397e64"
+            }
+          }
+        ],
+        "real_trading": false,
+        "reasoning": {
+          "abstention_reason": null,
+          "evidence_limits": [
+            "Missing parent company revenue for materiality assessment.",
+            "Missing subsidiary cost structure for profit impact assessment."
+          ],
+          "hypotheses": [
+            {
+              "assumptions": [
+                "The Bharat Battery Mfg Co Private Limited is a wholly owned subsidiary of Dynamic Services & Security Limited.",
+                "The contract is for the supply of lead acid batteries consisting of 55 cells, 2 volts each, 40 AH-LM."
+              ],
+              "company_id": "DYNAMIC",
+              "connection_claim_ids": [
+                "3e3fe71703e243d6fd2c0c2d08b3f5ce6c151e2f2d835f7bf24547c00bc0c9fe"
+              ],
+              "counterarguments": [
+                "The order value is for the subsidiary, and its direct impact on the parent company's consolidated financials is not quantified due to missing parent revenue data."
+              ],
+              "direction": "potentially_positive",
+              "materiality": "undetermined",
+              "materiality_basis": null,
+              "mechanism": "The wholly owned subsidiary, The Bharat Battery Mfg Co Private Limited, received a work order valued at Rs. 26,86,270.00 from the PCMM Office, North Central Railway, for the supply of lead acid batteries.",
+              "unknowns": [
+                "Total annual revenue for Dynamic Services & Security Limited to determine materiality.",
+                "Profit margins for the subsidiary to assess economic impact."
+              ]
+            }
+          ]
+        },
+        "reasoning_call_id": "cb25a85aec584cad90025c58c667491c",
+        "reasoning_input_claim_ids": [
+          "3e3fe71703e243d6fd2c0c2d08b3f5ce6c151e2f2d835f7bf24547c00bc0c9fe",
+          "8e174d0e4a70be01448cb8eec5e3eb1b5c7affd69c321054ccc10c61d3cb951e",
+          "6ea356c6b0abd66781a42d7d11cb25f93e1eec724eba4bfadc66965e51fa9dc8",
+          "20491fe1014bd4a8ee5a4e9f6ca76177e5d12ed04bef493367de7e79dbb52dbc",
+          "829c8803780ddac245db433b0292a14cfd4baa00b157b8c6d131fedcc836232c",
+          "b5ca0e987acd50ad8ad7ef89d4f3429fc0534366d914f0801a3372db12bab7df",
+          "fe4d0512b43a53548df51a9ee9a65c9ffc4b5b337e8b99f72405596295a41e16",
+          "51508135b865725612d92fccb312d0085b9a0d83d47d79a42e65c21a369b20e2"
+        ],
+        "reasoning_origin": "generative_model",
+        "resolution": {
+          "action": "expanded_retained_source_and_narrowed_analysis",
+          "attempt_limit": 1,
+          "evidence_actions": [
+            {
+              "action": "expanded_original_source_reinspection",
+              "fresh_network_acquisition": false,
+              "selected_blocks": [
+                1
+              ],
+              "source_id": "prospective-source-ce5547d2fea7a1ebf5397e64",
+              "source_sha256": "5f022747ce08e5d4ec35ad4306e3ec13d37ab79bdec9c3278544608eae224265"
+            },
+            {
+              "action": "related_official_disclosure",
+              "fresh_network_acquisition": false,
+              "public_at": "2026-12-12T06:07:44+00:00",
+              "source_id": "prospective-source-2c73d93eb844adfde4f902ed",
+              "source_url": "https://nsearchives.nseindia.in/corporate/DYNAMIC_12122026113721_Intimation_Bharat_Battery_12_Dec.pdf"
+            },
+            {
+              "action": "reused_existing_issuer_claims_after_ontology_checks",
+              "no_extraction_request": true
+            }
+          ],
+          "evidence_known_as_of": "2026-12-12T06:19:28.881202+00:00",
+          "not_a_backdated_historical_prediction": true,
+          "parent_assessment_id": "9d168cd328ddf8db2201a2d308bf6500e3d1c807dd0405abba9a82cf91ecba62",
+          "prior_analysis_id": "9aace51f4b5376934a410b2958425260ed078e59961c836ee84243ec5bb8fdfe"
+        },
+        "retrieval": {
+          "claims": [
+            {
+              "call_id": "deterministic-fast-fact",
+              "company_id": "DYNAMIC",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "PRIVATE LIMITED, wholly owned subsidiary of the Company has recently received work order from PCMM OFFICE, GM BUILDING COMPLEX, NCR HQ SUBEDARGANJ, ALLAHABAD for Supply of LEAD ACID BATTERY CONSISTING OF 55 NOS OF CELLs 2 VOLTS EACH, 40 AH-LM, AS PER RDSO SPECIFICATION NO. RDSO/PE/SPEC/TL/0040-2003[REV.-2]",
+                "source_id": "prospective-source-2c73d93eb844adfde4f902ed"
+              },
+              "evidence_tier": "C",
+              "id": "3e3fe71703e243d6fd2c0c2d08b3f5ce6c151e2f2d835f7bf24547c00bc0c9fe",
+              "independently_verified": false,
+              "known_from": "2026-12-12T06:07:44+00:00",
+              "object": "Confirmed order disclosure",
+              "quantity_as_reported": null,
+              "relationship": "has_demand_driver",
+              "retrieval_score": 2.4375,
+              "scope": "official disclosure",
+              "source_id": "prospective-source-2c73d93eb844adfde4f902ed",
+              "source_sha256": "38440e9b902eef8c36022fb99e85b8407ca81cc4cbc503415d1c5223182ee016",
+              "source_url": "https://nsearchives.nseindia.in/corporate/DYNAMIC_12122026113721_Intimation_Bharat_Battery_12_Dec.pdf",
+              "status": "deterministic_fast_fact_quote_not_llm_verified",
+              "subject": "Dynamic Services & Security Limited"
+            },
+            {
+              "call_id": "871e3dfa54a14aadabf393bc95b38b05",
+              "company_id": "DYNAMIC",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "THE BHARAT BATTERY MFG CO PRIVATE LIMITED",
+                "source_id": "prospective-source-ce5547d2fea7a1ebf5397e64"
+              },
+              "evidence_tier": "C",
+              "id": "8e174d0e4a70be01448cb8eec5e3eb1b5c7affd69c321054ccc10c61d3cb951e",
+              "independently_verified": false,
+              "known_from": "2026-12-12T06:11:55+00:00",
+              "object": "THE BHARAT BATTERY MFG CO PRIVATE LIMITED",
+              "quantity_as_reported": null,
+              "relationship": "supplies_to",
+              "retrieval_score": 2.2,
+              "scope": "Corporate Business",
+              "source_id": "prospective-source-ce5547d2fea7a1ebf5397e64",
+              "source_sha256": "5f022747ce08e5d4ec35ad4306e3ec13d37ab79bdec9c3278544608eae224265",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19963_WebXMLFile_20261212_114154184.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Dynamic Services & Security Limited"
+            },
+            {
+              "call_id": "13f222cc2c5645f88141ec4c8e94f02d",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited",
+                "source_id": "prospective-source-020517c8d23216f54a2209be"
+              },
+              "evidence_tier": "C",
+              "id": "6ea356c6b0abd66781a42d7d11cb25f93e1eec724eba4bfadc66965e51fa9dc8",
+              "independently_verified": false,
+              "known_from": "2026-12-11T17:04:27+00:00",
+              "object": "Juniper Green Gamma Two Private Limited",
+              "quantity_as_reported": null,
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.10526315789473684,
+              "scope": "wholly owned subsidiary",
+              "source_id": "prospective-source-020517c8d23216f54a2209be",
+              "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Energy Limited"
+            },
+            {
+              "call_id": "e9ee239bdfd4497b8f2a5b90ae20fb80",
+              "company_id": "DISCOVERED_bfcb689cf956",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Kalpataru Properties Limited (“KPL”), a wholly owned subsidiary of the Company, has completed the acquisition of 8,00,83,333 equity shares having a face value of Rs. 10 each, constituting 16.67% of equity share capital of Agile Real Estate Private Limited (“AREPL”)",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af"
+              },
+              "evidence_tier": "C",
+              "id": "20491fe1014bd4a8ee5a4e9f6ca76177e5d12ed04bef493367de7e79dbb52dbc",
+              "independently_verified": false,
+              "known_from": "2026-12-11T12:58:58+00:00",
+              "object": "Agile Real Estate Private Limited",
+              "quantity_as_reported": "16.67%",
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.10204081632653061,
+              "scope": "equity share capital",
+              "source_id": "prospective-source-d9787c1c54d3069f916914af",
+              "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Kalpataru Properties Limited"
+            },
+            {
+              "call_id": "deterministic-fast-fact",
+              "company_id": "BHEL",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": ", Nigeria (b) Signiﬁcant terms and condiƟons of order(s)/ contract(s) awarded in brief Contract Agreement signed on 11th December 2026 for Design, Manufacturing, Supply and Supervision of ErecƟon & Commissioning of 9 Nos. Gas Turbine Generator Package for their FerƟlizer Projects in Nigeria & Ethiopia (c)",
+                "source_id": "prospective-source-135fdef0ea94a25b1afed486"
+              },
+              "evidence_tier": "C",
+              "id": "829c8803780ddac245db433b0292a14cfd4baa00b157b8c6d131fedcc836232c",
+              "independently_verified": false,
+              "known_from": "2026-12-11T09:52:03+00:00",
+              "object": "Confirmed order disclosure",
+              "quantity_as_reported": null,
+              "relationship": "has_demand_driver",
+              "retrieval_score": 0.09523809523809523,
+              "scope": "official disclosure",
+              "source_id": "prospective-source-135fdef0ea94a25b1afed486",
+              "source_sha256": "95f9124fa7fe0c34b6d57af8a9703b4530c27dab52ef095489369f5232202b4d",
+              "source_url": "https://nsearchives.nseindia.in/corporate/BHEL_11122026152149_order-io-nigeria11122026.pdf",
+              "status": "deterministic_fast_fact_quote_not_llm_verified",
+              "subject": "Bharat Heavy Electricals Limited"
+            },
+            {
+              "call_id": "75e704670d034a049dbc752a7328b2dd",
+              "company_id": "KALPATARU",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Kalpataru Properties Limited (“KPL”), a wholly owned subsidiary of the Company, has completed the acquisition of 8,00,83,333 equity shares having a face value of Rs. 10 each, constituting 16.67% of equity share capital of Agile Real Estate Private Limited (“AREPL”) and 12,284 equity shares of face value of Rs. 10 each, constituting 16.67 % of equity share capital of Agile Real Estate Dev Private Limited (“AREDPL”), both being step down subsidiaries of the Company.",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af"
+              },
+              "evidence_tier": "C",
+              "id": "b5ca0e987acd50ad8ad7ef89d4f3429fc0534366d914f0801a3372db12bab7df",
+              "independently_verified": false,
+              "known_from": "2026-12-11T12:58:58+00:00",
+              "object": "Agile Real Estate Private Limited",
+              "quantity_as_reported": "16.67%",
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.08928571428571429,
+              "scope": "equity share capital",
+              "source_id": "prospective-source-d9787c1c54d3069f916914af",
+              "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Kalpataru Properties Limited"
+            },
+            {
+              "call_id": "75e704670d034a049dbc752a7328b2dd",
+              "company_id": "KALPATARU",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Kalpataru Properties Limited (“KPL”), a wholly owned subsidiary of the Company, has completed the acquisition of 8,00,83,333 equity shares having a face value of Rs. 10 each, constituting 16.67% of equity share capital of Agile Real Estate Private Limited (“AREPL”) and 12,284 equity shares of face value of Rs. 10 each, constituting 16.67 % of equity share capital of Agile Real Estate Dev Private Limited (“AREDPL”), both being step down subsidiaries of the Company.",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af"
+              },
+              "evidence_tier": "C",
+              "id": "fe4d0512b43a53548df51a9ee9a65c9ffc4b5b337e8b99f72405596295a41e16",
+              "independently_verified": false,
+              "known_from": "2026-12-11T12:58:58+00:00",
+              "object": "Agile Real Estate Dev Private Limited",
+              "quantity_as_reported": "16.67%",
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.08928571428571429,
+              "scope": "equity share capital",
+              "source_id": "prospective-source-d9787c1c54d3069f916914af",
+              "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Kalpataru Properties Limited"
+            },
+            {
+              "call_id": "21411692ca7d446699fc7de58d03b697",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries detailed herein below, has commissioned 26.4 MW wind capacity",
+                "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+              },
+              "evidence_tier": "C",
+              "id": "51508135b865725612d92fccb312d0085b9a0d83d47d79a42e65c21a369b20e2",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:56:50+00:00",
+              "object": "Juniper Green ETA Five Private Limited",
+              "quantity_as_reported": null,
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 0.0851063829787234,
+              "scope": "Juniper Green Energy Limited and subsidiaries",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Energy Limited"
+            }
+          ],
+          "excluded": {
+            "future": 0,
+            "ontology_conflict": 16,
+            "stale": 44,
+            "unknown_date": 0
+          },
+          "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+          "maximum_age_days": 730,
+          "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+          "public_at": "2026-12-12T06:19:28.881202+00:00"
+        }
+      },
+      "investigation_reason": "research_candidate",
+      "hypotheses_count": 1,
+      "useful_hypothesis": true,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Reviewed provisional hypothesis",
+        "step": 5,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "history",
+        "state": "completed",
+        "elapsed_seconds": 1182.128406,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 87,
+        "blockers": [],
+        "detail": "Retrieving prior developments and observed outcomes",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T06:17:19.311706+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T06:17:19.843522+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T06:17:31.707444+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T06:17:36.590351+00:00"
+          },
+          {
+            "detail": "Checking source support, financial scope and counterarguments",
+            "phase": "critique",
+            "started_at": "2026-12-12T06:17:49.645257+00:00"
+          },
+          {
+            "detail": "Retrieving prior developments and observed outcomes",
+            "phase": "history",
+            "started_at": "2026-12-12T06:18:49.759692+00:00"
+          }
+        ],
+        "correction_attempted": true,
+        "correction_state": "completed"
+      }
+    }
+  ],
+  "predictions_validated": false,
+  "real_trading": false
+}

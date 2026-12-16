@@ -1,0 +1,23 @@
+{
+  "controls": {
+    "alert_preference": "highly_selective",
+    "collectors": true,
+    "daily_alert_limit": 20,
+    "delivery_spacing_seconds": 60,
+    "historical": true,
+    "level1": false,
+    "level2": true,
+    "level3": false,
+    "live_capacity_reserve_fraction": 0.25,
+    "max_alert_age_hours": 24,
+    "min_order_cr": 100,
+    "research": true,
+    "telegram": true
+  },
+  "delivery_receipt_count": 9,
+  "receipt_status_counts": {
+    "sent": 9
+  },
+  "telegram_hold": true,
+  "audit_authorized_actual_message": false
+}

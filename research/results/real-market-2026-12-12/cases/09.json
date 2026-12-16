@@ -1,0 +1,204 @@
+{
+  "case_id": "09",
+  "started_at": "2026-12-12T08:06:54.589182+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "09",
+    "test_category": "acquisition",
+    "title": "AXISCADES Technologies Limited",
+    "description": "Acquisition AXISCADES Technologies Limited has informed the Exchange about Acquisition",
+    "url": "https://nsearchives.nseindia.in/corporate/AXISCADES_01122026121807_IncorporationFrance_01122026.pdf",
+    "public_at": "2026-12-01T06:51:19+00:00",
+    "publication_basis": "publisher_feed_assertion_not_independently_verified",
+    "provider": "nse",
+    "publisher_symbol": "AXISCADES",
+    "publisher_record": {
+      "an_dt": "01-Dec-2026 12:21:19",
+      "attFilePath": null,
+      "attFileSize": "200.82 KB",
+      "attchmntFile": "https://nsearchives.nseindia.in/corporate/AXISCADES_01122026121807_IncorporationFrance_01122026.pdf",
+      "attchmntText": "AXISCADES Technologies Limited has informed the Exchange about Acquisition",
+      "bflag": null,
+      "csvName": null,
+      "desc": "Acquisition",
+      "difference": "00:00:01",
+      "dt": "01122026122119",
+      "exchdisstime": "01-Dec-2026 12:21:20",
+      "fileSize": "200.82 KB",
+      "hasXbrl": true,
+      "nasUploadFlag": null,
+      "objUploadFlag": null,
+      "old_new": null,
+      "orgid": null,
+      "seq_id": "106875236",
+      "smIndustry": null,
+      "sm_isin": "INE555B01013",
+      "sm_name": "AXISCADES Technologies Limited",
+      "sort_date": "2026-12-01 12:21:19",
+      "symbol": "AXISCADES"
+    },
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\09.pdf",
+    "source_sha256": "87a519d502aa8b279a6a25ce76c05e28ea42c9279dd8c0502e2d52a2c8278c09",
+    "content_type": "application/pdf",
+    "acquisition_origin": "fresh_public_HTTP_acquisition",
+    "acquired_at": "2026-12-12T07:59:01.114460+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-09-87a519d502aa8b279a6a",
+    "source_sha256": "87a519d502aa8b279a6a25ce76c05e28ea42c9279dd8c0502e2d52a2c8278c09",
+    "source_url": "https://nsearchives.nseindia.in/corporate/AXISCADES_01122026121807_IncorporationFrance_01122026.pdf",
+    "public_at": "2026-12-01T06:51:19+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "pdf_page",
+    "total_pages_or_blocks": 1,
+    "selected_pages_or_blocks": [
+      1
+    ],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": [
+      {
+        "page": 1,
+        "text": " \nAXISCADES Technologies Limited \n(formerly AXISCADES Engineering Technologies Limited) \nCIN No.: L72200KA1990PLC084435 \n \nReg. Office: Block C, Second Floor, Kirloskar Business Park, Bengaluru -560024, Karnataka, INDIA \nPh: +91 80 4193 9000 | Fax: +91 80 4193 9099 | Email: info@axiscades.com | www.axiscades.com \nDecember 01, 2026 \nThe Manager  \n \n \n \n \nListing Department \nDppt. Of Corporate Services  \n \n \nNational Stock Exchange of India Limited \nBSE Limited \n \n \n \n \n \nExchange Plaza, 5 Floor, Plot C/1, G Block \nPhirozee Jeejeebhoy Tower, Dalal Street \n \nBandra – Kurla Complex, Bandra(E), \nMumbai 400 001 \n \n \n \n \nMumbai 400 051 \nBSE Scrip Code: 532395 \n \n \n \nNSE Symbol: AXISCADES \n \n \n \n \n \n \n \nDear Sir, \nSub: Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure \nRequirements) Regulations, 2015 – Incorporation of a Subsidiary \nFurther to our intimation dated June 12, 2026 and pursuant to the provisions of Regulation 30 \nof the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 (“Listing \nRegulations”) read with Schedule III of the Listing Regulations, AXISCADES Technologies \nLimited (“Company”), hereby informs the Stock Exchanges that Ulosia Holding AG, wholly-\nowned subsidiary of the Company, has incorporated a wholly owned subsidiary, namely, \n“Akkodis AXISCADES Aerospace Engineering” in France on November 30, 2026. \n \nKindly take the above information on record. \n \nYours truly, \nFor AXISCADES Technologies Limited  \n \n \nSonal Dudani \nCompany Secretary & Compliance Officer \nSonal \nDudani\nDigitally signed by \nSonal Dudani \nDate: 2026.12.01 \n12:12:08 +05'30'\n"
+      }
+    ]
+  },
+  "relevance": "investigate",
+  "failure": {
+    "kind": "citation_validation_failed",
+    "retryable": false,
+    "http_status": 200,
+    "model": "gemini-3-flash-preview",
+    "message": "Citation is not an exact span in the supplied source/page",
+    "not_before_epoch": null
+  },
+  "frozen_at": "2026-12-12T08:07:27.614157+00:00",
+  "processing_seconds": 33.025,
+  "provider_requests": 2,
+  "model_attempts": [
+    {
+      "id": "f0b77cffbcc344758084e608de986ec4",
+      "created_at": "2026-12-12T08:07:07.193438+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062827.1565666
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062827.1565666
+        }
+      ],
+      "task_id": "32894f9cbbd242fc38fab902a5f5886529eec974dc938db904ae834560947d8e",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 6264,
+      "request_sha256": "3f611be2add7c74a849fad97bd22643b1b9cfa177ea65c16ae8051480aebd681",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1043,
+        "candidatesTokenCount": 663,
+        "totalTokenCount": 1706,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1043
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Citation is not an exact span in the supplied source/page",
+      "failure_kind": "citation_validation_failed",
+      "validation_result": "rejected",
+      "latency_seconds": 2.218
+    },
+    {
+      "id": "b7f507456d6d4493a021e1fd986f476c",
+      "created_at": "2026-12-12T08:07:11.194067+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062827.1565666
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062827.1565666
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "citation_validation_failed",
+          "attempt_id": "f0b77cffbcc344758084e608de986ec4",
+          "not_before_epoch": 1797062859.4434354
+        }
+      ],
+      "task_id": "32894f9cbbd242fc38fab902a5f5886529eec974dc938db904ae834560947d8e",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 6264,
+      "request_sha256": "3f611be2add7c74a849fad97bd22643b1b9cfa177ea65c16ae8051480aebd681",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1043,
+        "candidatesTokenCount": 447,
+        "totalTokenCount": 4862,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1043
+          }
+        ],
+        "thoughtsTokenCount": 3372,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3-flash-preview",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Citation is not an exact span in the supplied source/page",
+      "failure_kind": "citation_validation_failed",
+      "validation_result": "rejected",
+      "latency_seconds": 16.354,
+      "task": "BatchInterpretation"
+    }
+  ]
+}

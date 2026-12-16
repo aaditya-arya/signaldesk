@@ -1,0 +1,44 @@
+{
+  "case_id": "05",
+  "started_at": "2026-12-12T08:04:49.714946+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "05",
+    "test_category": "commodity_pricing",
+    "title": "Domestic Natural Gas Price for December 2026",
+    "description": "PPAC monthly domestic natural gas pricing notification.",
+    "url": "https://ppac.gov.in/download.php?file=importantnews/1796060435_Dom_Gas_price_Dec_2026.pdf",
+    "public_at": "2026-11-30T18:29:59+00:00",
+    "publication_basis": "document date 30 Nov 2026; date-only bound, upload timing not independently archived",
+    "provider": "government",
+    "pre_acquired_file": "commodity.pdf",
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\05.pdf",
+    "source_sha256": "73a30c14f7ed9dc4376b24c8ff5bdd6ffc4893eff932e65a2f1c80dc0a34d5b8",
+    "content_type": "application/pdf",
+    "acquisition_origin": "fresh_public_HTTP_acquisition_stored_before_manifest",
+    "acquired_at": "2026-12-12T07:58:20.047931+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-05-73a30c14f7ed9dc4376b",
+    "source_sha256": "73a30c14f7ed9dc4376b24c8ff5bdd6ffc4893eff932e65a2f1c80dc0a34d5b8",
+    "source_url": "https://ppac.gov.in/download.php?file=importantnews/1796060435_Dom_Gas_price_Dec_2026.pdf",
+    "public_at": "2026-11-30T18:29:59+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "pdf_page",
+    "total_pages_or_blocks": 1,
+    "selected_pages_or_blocks": [],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": []
+  },
+  "relevance": "investigate_uncertain",
+  "failure": {
+    "kind": "invalid_schema",
+    "retryable": false,
+    "message": "No extractable source text; existing pipeline has no OCR stage for this scanned document"
+  },
+  "frozen_at": "2026-12-12T08:04:55.333119+00:00",
+  "processing_seconds": 5.618,
+  "provider_requests": 0,
+  "model_attempts": []
+}

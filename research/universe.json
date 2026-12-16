@@ -1,0 +1,19 @@
+{
+  "version": "epc-research-v1",
+  "start": "2021-12-09", "end": "2026-12-08", "candidate_target": 1000,
+  "classification": "Research universe, not investment recommendations. Segment membership is provisional; diversified EPC is not a direct T&D peer.",
+  "companies": [
+    {"id":"KEC","symbol":"KEC-EQ","name":"KEC International","segment":"transmission_diversified_epc","archive":"https://www.kecrpg.com/stock-exchange-intimations"},
+    {"id":"KPIL","symbol":"KPIL-EQ","name":"Kalpataru Projects International","segment":"transmission_diversified_epc","archive":"https://www.kalpataruprojects.com/news-media"},
+    {"id":"SKIPPER","symbol":"SKIPPER-EQ","name":"Skipper","segment":"transmission_manufacturing_epc","archive":"https://www.skipperlimited.com/investor-relations/investor-presentation/investor-presentation/15/68"},
+    {"id":"TECHNOE","symbol":"TECHNOE-EQ","name":"Techno Electric & Engineering","segment":"power_epc","archive":"https://www.techno.co.in/"},
+    {"id":"BAJEL","symbol":"BAJEL-EQ","name":"Bajel Projects","segment":"transmission_epc","archive":"https://www.bajelprojects.com/"},
+    {"id":"TRANSRAILL","symbol":"TRANSRAILL-EQ","name":"Transrail Lighting","segment":"transmission_manufacturing_epc","archive":"https://transrail.in/investors/investor-corner/press-releases/"},
+    {"id":"POWERMECH","symbol":"POWERMECH-EQ","name":"Power Mech Projects","segment":"power_diversified_epc","archive":"https://powermechprojects.com/"},
+    {"id":"NCC","symbol":"NCC-EQ","name":"NCC","segment":"diversified_epc","archive":"https://www.ncclimited.com/"},
+    {"id":"HGINFRA","symbol":"HGINFRA-EQ","name":"HG Infra Engineering","segment":"transport_epc","archive":"https://www.hginfra.com/"},
+    {"id":"PNCINFRA","symbol":"PNCINFRA-EQ","name":"PNC Infratech","segment":"transport_epc","archive":"https://www.pncinfratech.com/"},
+    {"id":"IRCON","symbol":"IRCON-EQ","name":"Ircon International","segment":"railway_epc","archive":"https://www.ircon.org/"},
+    {"id":"LT","symbol":"LT-EQ","name":"Larsen & Toubro","segment":"diversified_epc","archive":"https://www.larsentoubro.com/pressreleases/"}
+  ]
+}

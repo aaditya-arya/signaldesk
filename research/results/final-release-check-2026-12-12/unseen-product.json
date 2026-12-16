@@ -1,0 +1,56 @@
+{
+  "source": "Real newly acquired HAVELLS segment disclosure",
+  "product_query": "Cables",
+  "directory_leads": [
+    {
+      "ticker": "DCG",
+      "name": "DCG Cables & Wires Limited",
+      "isin": "INE0S8401018",
+      "company_key": "INE0S8401018",
+      "exchange": "NSE",
+      "match_score": 1,
+      "status": "official_security_directory_product_name_match"
+    },
+    {
+      "ticker": "DYCL",
+      "name": "Dynamic Cables Limited",
+      "isin": "INE600Y01019",
+      "company_key": "INE600Y01019",
+      "exchange": "NSE",
+      "match_score": 1,
+      "status": "official_security_directory_product_name_match"
+    },
+    {
+      "ticker": "FINCABLES",
+      "name": "Finolex Cables Limited",
+      "isin": "INE235A01022",
+      "company_key": "INE235A01022",
+      "exchange": "NSE",
+      "match_score": 1,
+      "status": "official_security_directory_product_name_match"
+    }
+  ],
+  "claims_are_not_hypotheses": true,
+  "acquisition": {
+    "company_id": "DCG",
+    "status": "no_xbrl_facts_extracted",
+    "documents": [],
+    "facts": [],
+    "segment_claims": [],
+    "requests": 2
+  },
+  "seconds": 5.297899899989716,
+  "retrieval": {
+    "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+    "claims": [],
+    "excluded": {
+      "unknown_date": 0,
+      "future": 0,
+      "stale": 0,
+      "ontology_conflict": 0
+    },
+    "public_at": "2026-12-12T05:04:45.811114+00:00",
+    "maximum_age_days": 730,
+    "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure."
+  }
+}

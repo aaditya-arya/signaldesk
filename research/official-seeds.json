@@ -1,0 +1,11 @@
+{
+  "selection": "Small manually discovered official-source coverage supplement, selected by issuer/event type without using market outcomes. Not an exhaustive history or a representative evaluation sample.",
+  "documents": [
+    {"company":"POWERMECH","title":"Receipt of order from BHEL","url":"https://nsearchives.nseindia.com/corporate/POWERMECH_25022025124101_Order.pdf"},
+    {"company":"NCC","title":"Receipt of Letter of Award from MMRDA","url":"https://ncclimited.com/announcements-disclosures/2025/Reg_30_LoA.pdf"},
+    {"company":"HGINFRA","title":"Receipt of Letter of Award from Military Engineer Services","url":"https://nsearchives.nseindia.com/corporate/HGINFRA_05082025160847_INTIMATION.pdf"},
+    {"company":"PNCINFRA","title":"Receipt of Letter of Acceptance from South Eastern Coalfields","url":"https://nsearchives.nseindia.com/corporate/PNCINFRA_01082025152405_receiptofloa01082025.pdf"},
+    {"company":"IRCON","title":"Receipt of Letter of Award from Petronet LNG","url":"https://nsearchives.nseindia.com/corporate/IRCON_18102025113922_STX_Intimation_Letter-1.pdf"},
+    {"company":"LT","title":"L&T Wins Orders (large) for Power Transmission & Distribution","url":"https://www.larsentoubro.com/media/cpxg0uzh/2025-03-03-lt-wins-orders-large-for-power-transmission-distribution-business.pdf"}
+  ]
+}

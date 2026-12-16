@@ -1,0 +1,1583 @@
+{
+  "started_at": "2026-12-15T13:46:33.184296+00:00",
+  "reference_frozen_at": "2026-12-15T13:45:24.639877+00:00",
+  "cases": [
+    {
+      "id": "AG01",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "publication_at": "2026-10-28T18:00:00+00:00",
+      "publication_date": "2026-10-28",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "affected_volume": null,
+        "assets": [
+          "gold",
+          "silver"
+        ],
+        "counterargument": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+        "direction": "mixed",
+        "duration": null,
+        "facility": null,
+        "fact": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+        "family": "fomc_decision",
+        "headline": "Federal Reserve issues FOMC statement",
+        "horizon": "immediate",
+        "international_lng_direction": null,
+        "mechanism": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+        "operating_state": null,
+        "urgency": "scheduled"
+      },
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:33.277424+00:00",
+        "description": "Federal Reserve issues FOMC statement",
+        "feed_sha256": "f961fb1bd10efc00f462fd18500752481eba956cdc410ccd05b92fe1d90da68d",
+        "feed_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+        "id": "ada8f416991e4ada15460ec0a0f171c00cbb2de1841bb1a13f391cc1d71abbff",
+        "interpretation": {
+          "affected_volume": null,
+          "assets": [
+            "gold",
+            "silver"
+          ],
+          "counterargument": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+          "direction": "mixed",
+          "duration": null,
+          "facility": null,
+          "fact": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+          "family": "fomc_decision",
+          "headline": "Federal Reserve issues FOMC statement",
+          "horizon": "immediate",
+          "international_lng_direction": null,
+          "mechanism": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+          "operating_state": null,
+          "urgency": "scheduled"
+        },
+        "occurrence_at": null,
+        "public_date": "2026-10-28",
+        "published_at": "2026-10-28T18:00:00+00:00",
+        "publisher": "fed",
+        "source_sha256": "dd07f62b2e29a639310b532d1af8141b898cf017b3cad57bcdbc72e1e54fb546",
+        "title": "Federal Reserve issues FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "verification": "official_publisher_detail"
+      },
+      "decisions": [
+        {
+          "asset": "gold",
+          "key": "news:ada8f416991e4ada15460ec0a0f171c00cbb2de1841bb1a13f391cc1d71abbff",
+          "as_of": "2026-10-28T18:00:00+00:00",
+          "title": "Federal Reserve issues FOMC statement",
+          "facts": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+          "why": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+          "gaps": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+          "received_at": "2026-12-15T13:46:33.277424+00:00",
+          "time_label": "Published (source)",
+          "observation_date": null,
+          "direction": "mixed",
+          "links": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+          ],
+          "importance": "watch",
+          "benchmark": "COMEX gold",
+          "family": "fomc_decision",
+          "horizon": "immediate",
+          "evidence_confidence": "official_publisher_detail",
+          "urgency": "scheduled",
+          "magnitude": 0,
+          "explanation": "Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.",
+          "news_id": "ada8f416991e4ada15460ec0a0f171c00cbb2de1841bb1a13f391cc1d71abbff",
+          "facility": null,
+          "operating_state": null,
+          "international_lng_direction": null
+        },
+        {
+          "asset": "silver",
+          "key": "news:ada8f416991e4ada15460ec0a0f171c00cbb2de1841bb1a13f391cc1d71abbff",
+          "as_of": "2026-10-28T18:00:00+00:00",
+          "title": "Federal Reserve issues FOMC statement",
+          "facts": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+          "why": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+          "gaps": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+          "received_at": "2026-12-15T13:46:33.277424+00:00",
+          "time_label": "Published (source)",
+          "observation_date": null,
+          "direction": "mixed",
+          "links": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+          ],
+          "importance": "watch",
+          "benchmark": "COMEX silver",
+          "family": "fomc_decision",
+          "horizon": "immediate",
+          "evidence_confidence": "official_publisher_detail",
+          "urgency": "scheduled",
+          "magnitude": 0,
+          "explanation": "Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.",
+          "news_id": "ada8f416991e4ada15460ec0a0f171c00cbb2de1841bb1a13f391cc1d71abbff",
+          "facility": null,
+          "operating_state": null,
+          "international_lng_direction": null
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Gold</b>\n🟡 <b>Federal Reserve issues FOMC statement</b>\nCOMEX gold\n<b>Published (source)</b> · 28 Oct 2026 · 11:30:00 PM IST\n\nThe Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve&#x27;s dual mandate.\n\n<b>Why it matters</b>\nThe policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.\n\n<b>Watch</b> · Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm\">Source 1</a>",
+        "<b>Commodity · Silver</b>\n🟡 <b>Federal Reserve issues FOMC statement</b>\nCOMEX silver\n<b>Published (source)</b> · 28 Oct 2026 · 11:30:00 PM IST\n\nThe Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve&#x27;s dual mandate.\n\n<b>Why it matters</b>\nThe policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.\n\n<b>Watch</b> · Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm\">Source 1</a>"
+      ],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:33.274366+00:00",
+        "last_success_at": "2026-12-15T13:46:34.548272+00:00",
+        "next_poll_epoch": 1797342694.548303,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 15,
+          "processed": 15
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 1.386647
+    },
+    {
+      "id": "AG02",
+      "source_url": "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/",
+      "publication_at": null,
+      "publication_date": "2026-11-12",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": false,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "classification": "BLOCKED",
+      "runtime_output": null,
+      "blocker": "No installed commodity collector/interpretation adapter for silverinstitute",
+      "processing_seconds": 0.086002
+    },
+    {
+      "id": "AU01",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "publication_at": "2026-12-09T19:00:00+00:00",
+      "publication_date": "2026-12-09",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "affected_volume": null,
+        "assets": [
+          "gold",
+          "silver"
+        ],
+        "counterargument": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+        "direction": "potentially_negative",
+        "duration": null,
+        "facility": null,
+        "fact": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
+        "family": "fomc_decision",
+        "headline": "Federal Reserve issues FOMC statement",
+        "horizon": "immediate",
+        "international_lng_direction": null,
+        "mechanism": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+        "operating_state": null,
+        "urgency": "scheduled"
+      },
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:34.751849+00:00",
+        "description": "Federal Reserve issues FOMC statement",
+        "feed_sha256": "f961fb1bd10efc00f462fd18500752481eba956cdc410ccd05b92fe1d90da68d",
+        "feed_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+        "id": "de63c10a8f6a7385e5d1383ba3505bb893b6f8c1fcd328faf2987fa6c5072db4",
+        "interpretation": {
+          "affected_volume": null,
+          "assets": [
+            "gold",
+            "silver"
+          ],
+          "counterargument": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+          "direction": "potentially_negative",
+          "duration": null,
+          "facility": null,
+          "fact": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
+          "family": "fomc_decision",
+          "headline": "Federal Reserve issues FOMC statement",
+          "horizon": "immediate",
+          "international_lng_direction": null,
+          "mechanism": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+          "operating_state": null,
+          "urgency": "scheduled"
+        },
+        "occurrence_at": null,
+        "public_date": "2026-12-09",
+        "published_at": "2026-12-09T19:00:00+00:00",
+        "publisher": "fed",
+        "source_sha256": "c8db9edcfea9faad5f06330e4e268c1e356e58599ad140408420e491de0b32fc",
+        "title": "Federal Reserve issues FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "verification": "official_publisher_detail"
+      },
+      "decisions": [
+        {
+          "asset": "gold",
+          "key": "news:de63c10a8f6a7385e5d1383ba3505bb893b6f8c1fcd328faf2987fa6c5072db4",
+          "as_of": "2026-12-09T19:00:00+00:00",
+          "title": "Federal Reserve issues FOMC statement",
+          "facts": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
+          "why": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+          "gaps": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+          "received_at": "2026-12-15T13:46:34.751849+00:00",
+          "time_label": "Published (source)",
+          "observation_date": null,
+          "direction": "potentially_negative",
+          "links": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ],
+          "importance": "watch",
+          "benchmark": "COMEX gold",
+          "family": "fomc_decision",
+          "horizon": "immediate",
+          "evidence_confidence": "official_publisher_detail",
+          "urgency": "scheduled",
+          "magnitude": 0,
+          "explanation": "Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.",
+          "news_id": "de63c10a8f6a7385e5d1383ba3505bb893b6f8c1fcd328faf2987fa6c5072db4",
+          "facility": null,
+          "operating_state": null,
+          "international_lng_direction": null
+        },
+        {
+          "asset": "silver",
+          "key": "news:de63c10a8f6a7385e5d1383ba3505bb893b6f8c1fcd328faf2987fa6c5072db4",
+          "as_of": "2026-12-09T19:00:00+00:00",
+          "title": "Federal Reserve issues FOMC statement",
+          "facts": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
+          "why": "The policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.",
+          "gaps": "Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.",
+          "received_at": "2026-12-15T13:46:34.751849+00:00",
+          "time_label": "Published (source)",
+          "observation_date": null,
+          "direction": "potentially_negative",
+          "links": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ],
+          "importance": "watch",
+          "benchmark": "COMEX silver",
+          "family": "fomc_decision",
+          "horizon": "immediate",
+          "evidence_confidence": "official_publisher_detail",
+          "urgency": "scheduled",
+          "magnitude": 0,
+          "explanation": "Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.",
+          "news_id": "de63c10a8f6a7385e5d1383ba3505bb893b6f8c1fcd328faf2987fa6c5072db4",
+          "facility": null,
+          "operating_state": null,
+          "international_lng_direction": null
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Gold</b>\n🔴 <b>Federal Reserve issues FOMC statement</b>\nCOMEX gold\n<b>Published (source)</b> · 10 Dec 2026 · 12:30:00 AM IST\n\nThe Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve&#x27;s dual mandate.\n\n<b>Why it matters</b>\nThe policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.\n\n<b>Watch</b> · Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm\">Source 1</a>",
+        "<b>Commodity · Silver</b>\n🔴 <b>Federal Reserve issues FOMC statement</b>\nCOMEX silver\n<b>Published (source)</b> · 10 Dec 2026 · 12:30:00 AM IST\n\nThe Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve&#x27;s dual mandate.\n\n<b>Why it matters</b>\nThe policy decision can change rate expectations, real yields and the dollar. Silver also depends on industrial demand.\n\n<b>Watch</b> · Market expectations at release and the subsequent dollar and real-yield response are needed to judge the incremental impact.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm\">Source 1</a>"
+      ],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:34.749074+00:00",
+        "last_success_at": "2026-12-15T13:46:35.348876+00:00",
+        "next_poll_epoch": 1797342695.348908,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 15,
+          "processed": 15
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 0.713334
+    },
+    {
+      "id": "AU02",
+      "source_url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "publication_at": "2026-12-10T13:30:00+00:00",
+      "publication_date": "2026-12-10",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": false,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "classification": "BLOCKED",
+      "runtime_output": null,
+      "blocker": "Original public source access failed",
+      "source_failure": {
+        "http_status": 403,
+        "error_type": "HTTPError"
+      },
+      "processing_seconds": 0.074464
+    },
+    {
+      "id": "CL01",
+      "source_url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "publication_at": "2026-12-09T10:30:00-05:00",
+      "publication_date": "2026-12-09",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "acquired_at": "2026-12-15T13:06:21.932638+00:00",
+        "balance": {
+          "distillates": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Distillate Fuel Oil  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 112703.0
+          },
+          "distillates_supplied": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Distillate Fuel Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3152.0
+          },
+          "exports": {
+            "change": null,
+            "name": "Weekly U.S. Exports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3538.0
+          },
+          "gasoline": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Total Gasoline  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 223235.0
+          },
+          "gasoline_supplied": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Finished Motor Gasoline  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 8559.0
+          },
+          "imports": {
+            "change": null,
+            "name": "Weekly U.S. Imports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 6444.0
+          },
+          "production": {
+            "change": null,
+            "name": "Weekly U.S. Field Production of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 14215.0
+          },
+          "refinery_crude_input": {
+            "change": null,
+            "name": "Weekly U.S. Refiner Net Input of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 17442.0
+          },
+          "spr": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Crude Oil in SPR  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 267072.0
+          }
+        },
+        "details": {
+          "WCREXUS2": {
+            "change": null,
+            "name": "Weekly U.S. Exports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3538.0
+          },
+          "WCRFPUS2": {
+            "change": null,
+            "name": "Weekly U.S. Field Production of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 14215.0
+          },
+          "WCRIMUS2": {
+            "change": null,
+            "name": "Weekly U.S. Imports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 6444.0
+          },
+          "WCRRIUS2": {
+            "change": null,
+            "name": "Weekly U.S. Refiner Net Input of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 17442.0
+          },
+          "WCSSTUS1": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Crude Oil in SPR  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 267072.0
+          },
+          "WDISTUS1": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Distillate Fuel Oil  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 112703.0
+          },
+          "WDIUPUS2": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Distillate Fuel Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3152.0
+          },
+          "WGFUPUS2": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Finished Motor Gasoline  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 8559.0
+          },
+          "WGTSTUS1": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Total Gasoline  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 223235.0
+          }
+        },
+        "net_change_million_bbl": 2.361,
+        "next_release": {
+          "basis": "official_standard_schedule",
+          "date_eastern": "2026-12-16",
+          "label": "EIA crude oil inventories",
+          "scheduled_at": "2026-12-16T10:30:00-05:00",
+          "scheduled_at_ist": "2026-12-16T21:00:00+05:30",
+          "source_url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+        },
+        "previous_million_bbl": 422.194,
+        "release_date": "2026-12-09",
+        "release_time_basis": "official_standard_schedule",
+        "scheduled_at": "2026-12-09T10:30:00-05:00",
+        "seasonal_sample_years": 5,
+        "seasonal_typical_change_million_bbl": -1.812,
+        "source_sha256": "35d06b92d1e635bb1e8543270717d2768ff331b7dd165d72e86894d0b57aa3d5",
+        "source_url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+        "stock_million_bbl": 424.555,
+        "week_ending": "2026-12-04"
+      },
+      "decisions": [
+        {
+          "asset": "crude_oil",
+          "key": "inventory:2026-12-04",
+          "as_of": "2026-12-09T10:30:00-05:00",
+          "title": "EIA petroleum balance",
+          "facts": "US commercial crude stocks changed +2.36 million barrels to 424.56 million. Same-week historical median -1.81 million.",
+          "why": "Crude stocks reflect the balance of production, trade and refinery runs.",
+          "gaps": "Trade timing, refinery demand and implied product supplied can explain different parts of the balance. Consensus is required to measure an expectations surprise.",
+          "received_at": "2026-12-15T13:06:21.932638+00:00",
+          "time_label": "Scheduled release (EIA)",
+          "observation_date": null,
+          "direction": "potentially_negative",
+          "links": [
+            "https://ir.eia.gov/wpsr/psw01.2.csv",
+            "https://ir.eia.gov/wpsr/psw00.csv"
+          ],
+          "importance": "watch",
+          "benchmark": "NYMEX WTI",
+          "family": "inventory",
+          "horizon": "short",
+          "evidence_confidence": "official_seasonal_comparison",
+          "urgency": "scheduled",
+          "magnitude": 4.173,
+          "explanation": "Seasonal deviation assessed alongside gasoline and distillate inventory direction."
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Crude Oil</b>\n🔴 <b>EIA petroleum balance</b>\nNYMEX WTI\n<b>Scheduled release (EIA)</b> · 09 Dec 2026 · 09:00:00 PM IST\n\nUS commercial crude stocks changed +2.36 million barrels to 424.56 million. Same-week historical median -1.81 million.\n\n<b>Why it matters</b>\nCrude stocks reflect the balance of production, trade and refinery runs.\n\n<b>Watch</b> · Trade timing, refinery demand and implied product supplied can explain different parts of the balance. Consensus is required to measure an expectations surprise.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://ir.eia.gov/wpsr/psw01.2.csv\">Source 1</a> · <a href=\"https://ir.eia.gov/wpsr/psw00.csv\">Source 2</a>"
+      ],
+      "alert_decision": "watch_no_captured_consensus_and_missing_prior_product_comparisons",
+      "processing_seconds": 0.079672
+    },
+    {
+      "id": "CL02",
+      "source_url": "https://ofac.treasury.gov/recent-actions/20261208",
+      "publication_at": null,
+      "publication_date": "2026-12-08",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "affected_volume": null,
+        "assets": [
+          "crude_oil"
+        ],
+        "counterargument": "Physical output, cargo volumes, timing and substitute supply still need evidence.",
+        "direction": "uncertain",
+        "duration": null,
+        "facility": null,
+        "fact": "HAO FAN (H7CZ3) Crude Oil Tanker Nicaragua flag; Secondary sanctions risk: See Section 2 of E.O.",
+        "family": "energy_sanctions",
+        "headline": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+        "horizon": "short",
+        "international_lng_direction": null,
+        "mechanism": "Oil-related licences or restrictions can change which transactions, shipping services or buyers are permitted.",
+        "operating_state": null,
+        "urgency": "watch"
+      },
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:35.635329+00:00",
+        "description": "",
+        "feed_sha256": "070ba1a7536348b45c9dbd5129d4311abb092d8b9b813623a761b5412bab3d24",
+        "feed_url": "https://ofac.treasury.gov/recent-actions",
+        "id": "d9312be3b9687802be0469c805652b40b8fe295b01ef27839d3b1980226f16b9",
+        "interpretation": {
+          "affected_volume": null,
+          "assets": [
+            "crude_oil"
+          ],
+          "counterargument": "Physical output, cargo volumes, timing and substitute supply still need evidence.",
+          "direction": "uncertain",
+          "duration": null,
+          "facility": null,
+          "fact": "HAO FAN (H7CZ3) Crude Oil Tanker Nicaragua flag; Secondary sanctions risk: See Section 2 of E.O.",
+          "family": "energy_sanctions",
+          "headline": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+          "horizon": "short",
+          "international_lng_direction": null,
+          "mechanism": "Oil-related licences or restrictions can change which transactions, shipping services or buyers are permitted.",
+          "operating_state": null,
+          "urgency": "watch"
+        },
+        "occurrence_at": null,
+        "public_date": "2026-12-08",
+        "published_at": null,
+        "publisher": "ofac",
+        "source_sha256": "951357d22e48a073cc753bc74d8812248e74e3f611058f5d7bb470c00af65a3d",
+        "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+        "url": "https://ofac.treasury.gov/recent-actions/20261208",
+        "verification": "official_publisher_detail"
+      },
+      "decisions": [
+        {
+          "asset": "crude_oil",
+          "key": "news:d9312be3b9687802be0469c805652b40b8fe295b01ef27839d3b1980226f16b9",
+          "as_of": null,
+          "title": "Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals",
+          "facts": "HAO FAN (H7CZ3) Crude Oil Tanker Nicaragua flag; Secondary sanctions risk: See Section 2 of E.O.",
+          "why": "Oil-related licences or restrictions can change which transactions, shipping services or buyers are permitted.",
+          "gaps": "Physical output, cargo volumes, timing and substitute supply still need evidence.",
+          "received_at": "2026-12-15T13:46:35.635329+00:00",
+          "time_label": "Published (source)",
+          "observation_date": "2026-12-08",
+          "direction": "uncertain",
+          "links": [
+            "https://ofac.treasury.gov/recent-actions/20261208"
+          ],
+          "importance": "watch",
+          "benchmark": "NYMEX WTI",
+          "family": "energy_sanctions",
+          "horizon": "short",
+          "evidence_confidence": "official_publisher_detail",
+          "urgency": "watch",
+          "magnitude": 0,
+          "explanation": "Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.",
+          "news_id": "d9312be3b9687802be0469c805652b40b8fe295b01ef27839d3b1980226f16b9",
+          "facility": null,
+          "operating_state": null,
+          "international_lng_direction": null
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Crude Oil</b>\n⚪ <b>Iran-related Designations; Counter Terrorism Designations and Designation Removal; Counter Narcotics and Russia-related Designations Removals</b>\nNYMEX WTI\n<b>Data date</b> · 2026-12-08 (publication time unavailable)\n\nHAO FAN (H7CZ3) Crude Oil Tanker Nicaragua flag; Secondary sanctions risk: See Section 2 of E.O.\n\n<b>Why it matters</b>\nOil-related licences or restrictions can change which transactions, shipping services or buyers are permitted.\n\n<b>Watch</b> · Physical output, cargo volumes, timing and substitute supply still need evidence.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://ofac.treasury.gov/recent-actions/20261208\">Source 1</a>"
+      ],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:35.631949+00:00",
+        "last_success_at": "2026-12-15T13:46:36.515680+00:00",
+        "next_poll_epoch": 1797342696.515711,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 10,
+          "processed": 7
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 1.007299
+    },
+    {
+      "id": "CL03",
+      "source_url": "https://ofac.treasury.gov/recent-actions/20261214",
+      "publication_at": null,
+      "publication_date": "2026-12-14",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": null,
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:36.641156+00:00",
+        "description": "",
+        "feed_sha256": "070ba1a7536348b45c9dbd5129d4311abb092d8b9b813623a761b5412bab3d24",
+        "feed_url": "https://ofac.treasury.gov/recent-actions",
+        "id": "2ecc6eb9f6cdb76d06b137c25e5f01188bbc16023628666e21f9553fccd7e79d",
+        "interpretation": null,
+        "occurrence_at": null,
+        "public_date": "2026-12-14",
+        "published_at": null,
+        "publisher": "ofac",
+        "source_sha256": "4c27e3d5fccfa75c6be0a8927256d79ad9de384b89f3e9c1745dc9d57e77a2f0",
+        "title": "Issuance of Amended Russia-related General Licenses and Frequently Asked Questions; Publication of OFAC/OFSI Joint Blog Post",
+        "url": "https://ofac.treasury.gov/recent-actions/20261214",
+        "verification": "official_publisher_detail"
+      },
+      "decisions": [],
+      "previews": [],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:36.638109+00:00",
+        "last_success_at": "2026-12-15T13:46:37.158544+00:00",
+        "next_poll_epoch": 1797342697.158574,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 10,
+          "processed": 7
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 0.6387
+    },
+    {
+      "id": "CL04",
+      "source_url": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "publication_at": null,
+      "publication_date": "2026-11-29",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": false,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "classification": "BLOCKED",
+      "runtime_output": null,
+      "blocker": "No installed commodity collector/interpretation adapter for opec",
+      "processing_seconds": 0.070272
+    },
+    {
+      "id": "NG01",
+      "source_url": "https://freeportlng.com/files/docs/FINAL-Press-Release-June-8-incident-update.pdf",
+      "publication_at": null,
+      "publication_date": "2022-06-14",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": false,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": null,
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:37.352653+00:00",
+        "description": "",
+        "feed_sha256": "9103e14a5dfefab79dbcc4f924a4a6d961087374e5bdb306d4dbfeecb60ae95d",
+        "feed_url": "https://freeportlng.com/contact-media/newsroom",
+        "id": "45185b0fc2222fa05a30f92b6baa4c0fdaea421b871e28fe8a721610729e8bb8",
+        "interpretation": null,
+        "occurrence_at": null,
+        "public_date": "2022-06-14",
+        "published_at": null,
+        "publisher": "freeport",
+        "source_sha256": "9103e14a5dfefab79dbcc4f924a4a6d961087374e5bdb306d4dbfeecb60ae95d",
+        "title": "FREEPORT LNG PROVIDES UPDATE ON JUNE 8 INCIDENT AT ITS LIQUEFACTION SITE",
+        "url": "https://freeportlng.com/files/docs/FINAL-Press-Release-June-8-incident-update.pdf",
+        "verification": "official_publisher_index"
+      },
+      "decisions": [],
+      "previews": [],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:37.349115+00:00",
+        "last_success_at": "2026-12-15T13:46:37.897189+00:00",
+        "next_poll_epoch": 1797342997.897224,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 12,
+          "processed": 12
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 0.68039
+    },
+    {
+      "id": "NG02",
+      "source_url": "https://freeportlng.com/files/docs/FINAL-Train-1-Restart-Approval-Press-Release.pdf",
+      "publication_at": null,
+      "publication_date": "2023-03-08",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": false,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": null,
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:38.034627+00:00",
+        "description": "",
+        "feed_sha256": "9103e14a5dfefab79dbcc4f924a4a6d961087374e5bdb306d4dbfeecb60ae95d",
+        "feed_url": "https://freeportlng.com/contact-media/newsroom",
+        "id": "38788ebdc6485997342d52e9996aff09f4b3f856276bcedf38756ff14b681ff9",
+        "interpretation": null,
+        "occurrence_at": null,
+        "public_date": "2023-03-08",
+        "published_at": null,
+        "publisher": "freeport",
+        "source_sha256": "9103e14a5dfefab79dbcc4f924a4a6d961087374e5bdb306d4dbfeecb60ae95d",
+        "title": "FREEPORT LNG RECEIVES REGULATORY APPROVAL FOR RESTART OF FINAL LIQUEFACTION TRAIN",
+        "url": "https://freeportlng.com/files/docs/FINAL-Train-1-Restart-Approval-Press-Release.pdf",
+        "verification": "official_publisher_index"
+      },
+      "decisions": [],
+      "previews": [],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:38.031336+00:00",
+        "last_success_at": "2026-12-15T13:46:38.259587+00:00",
+        "next_poll_epoch": 1797342998.259618,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 12,
+          "processed": 12
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 0.343675
+    },
+    {
+      "id": "NG03",
+      "source_url": "https://freeportlng.com/files/docs/052125-Final-Freeport-LNG-Tank-3-Service-Restoration-Press-Release.pdf",
+      "publication_at": null,
+      "publication_date": "2025-05-21",
+      "publication_basis": "date_only",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "affected_volume": null,
+        "assets": [
+          "natural_gas"
+        ],
+        "counterargument": "The announcement gives no measured change in feedgas, exports or liquefaction output.",
+        "direction": "uncertain",
+        "duration": null,
+        "facility": "freeport_lng",
+        "fact": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+        "family": "lng_storage_restoration",
+        "headline": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+        "horizon": "short",
+        "international_lng_direction": null,
+        "mechanism": "Restored LNG storage can improve terminal operating flexibility and cargo scheduling.",
+        "operating_state": null,
+        "urgency": "watch"
+      },
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:38.396887+00:00",
+        "description": "",
+        "feed_sha256": "9103e14a5dfefab79dbcc4f924a4a6d961087374e5bdb306d4dbfeecb60ae95d",
+        "feed_url": "https://freeportlng.com/contact-media/newsroom",
+        "id": "89256cf6a3668ee292d0f005c5fe1069830a5bb5b7c88423d2455a851905d57d",
+        "interpretation": {
+          "affected_volume": null,
+          "assets": [
+            "natural_gas"
+          ],
+          "counterargument": "The announcement gives no measured change in feedgas, exports or liquefaction output.",
+          "direction": "uncertain",
+          "duration": null,
+          "facility": "freeport_lng",
+          "fact": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+          "family": "lng_storage_restoration",
+          "headline": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+          "horizon": "short",
+          "international_lng_direction": null,
+          "mechanism": "Restored LNG storage can improve terminal operating flexibility and cargo scheduling.",
+          "operating_state": null,
+          "urgency": "watch"
+        },
+        "occurrence_at": null,
+        "public_date": "2025-05-21",
+        "published_at": null,
+        "publisher": "freeport",
+        "source_sha256": "c49d4b627e7f5410c2a7a3ea50bb16c701593f049f3962410f9dab10af0b65ae",
+        "title": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+        "url": "https://freeportlng.com/files/docs/052125-Final-Freeport-LNG-Tank-3-Service-Restoration-Press-Release.pdf",
+        "verification": "official_publisher_detail"
+      },
+      "decisions": [
+        {
+          "asset": "natural_gas",
+          "key": "news:89256cf6a3668ee292d0f005c5fe1069830a5bb5b7c88423d2455a851905d57d",
+          "as_of": null,
+          "title": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+          "facts": "FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK",
+          "why": "Restored LNG storage can improve terminal operating flexibility and cargo scheduling.",
+          "gaps": "The announcement gives no measured change in feedgas, exports or liquefaction output.",
+          "received_at": "2026-12-15T13:46:38.396887+00:00",
+          "time_label": "Published (source)",
+          "observation_date": "2025-05-21",
+          "direction": "uncertain",
+          "links": [
+            "https://freeportlng.com/files/docs/052125-Final-Freeport-LNG-Tank-3-Service-Restoration-Press-Release.pdf"
+          ],
+          "importance": "watch",
+          "benchmark": "NYMEX Henry Hub",
+          "family": "lng_storage_restoration",
+          "horizon": "short",
+          "evidence_confidence": "official_publisher_detail",
+          "urgency": "watch",
+          "magnitude": 0,
+          "explanation": "Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.",
+          "news_id": "89256cf6a3668ee292d0f005c5fe1069830a5bb5b7c88423d2455a851905d57d",
+          "facility": "freeport_lng",
+          "operating_state": null,
+          "international_lng_direction": null
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Natural Gas</b>\n⚪ <b>FREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK</b>\nNYMEX Henry Hub\n<b>Data date</b> · 2025-05-21 (publication time unavailable)\n\nFREEPORT LNG RESTORES SERVICE TO ITS THIRD LNG STORAGE TANK\n\n<b>Why it matters</b>\nRestored LNG storage can improve terminal operating flexibility and cargo scheduling.\n\n<b>Watch</b> · The announcement gives no measured change in feedgas, exports or liquefaction output.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://freeportlng.com/files/docs/052125-Final-Freeport-LNG-Tank-3-Service-Restoration-Press-Release.pdf\">Source 1</a>"
+      ],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:38.394505+00:00",
+        "last_success_at": "2026-12-15T13:46:38.610825+00:00",
+        "next_poll_epoch": 1797342998.610856,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 12,
+          "processed": 12
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 0.350551
+    },
+    {
+      "id": "NG04",
+      "source_url": "https://ir.eia.gov/ngs/wngsr.csv",
+      "publication_at": "2026-12-10T10:30:00-05:00",
+      "publication_date": "2026-12-10",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": {
+        "status": "No comparable retrieval invoked by inventory path"
+      },
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "week_ending": "2026-12-04",
+        "released_at": "2026-12-10T10:30:00-05:00",
+        "published_next_date": "2026-12-17",
+        "unit": "Bcf",
+        "region": "US Lower 48",
+        "working_gas_bcf": 3811,
+        "previous_working_gas_bcf": 3834,
+        "net_change_bcf": -23,
+        "implied_flow_bcf": -23,
+        "year_ago_bcf": 3771,
+        "five_year_average_bcf": 3642,
+        "source_url": "https://ir.eia.gov/ngs/wngsr.csv",
+        "source_sha256": "fd3e41238d47aa680d3b3196dda97398d66749bccf43cd0149ec1f70c2a0c4e4",
+        "acquired_at": "2026-12-15T06:51:20.372653+00:00",
+        "surprise": {
+          "status": "pre_release_consensus_missing",
+          "surprise_bcf": null,
+          "inventory_signal": null
+        }
+      },
+      "decisions": [
+        {
+          "asset": "natural_gas",
+          "key": "storage:2026-12-04",
+          "as_of": "2026-12-10T10:30:00-05:00",
+          "title": "EIA storage release",
+          "facts": "US Lower 48 storage changed -23 Bcf to 3,811 Bcf for the week ending 2026-12-04. Stocks are +4.6% relative to the five-year average.",
+          "why": "The withdrawal or injection changes available inventoried gas.",
+          "gaps": "Pre-release market consensus is unavailable. Forecasts and five-year averages are separate comparisons.",
+          "received_at": "2026-12-15T06:51:20.372653+00:00",
+          "time_label": "Published (EIA)",
+          "observation_date": null,
+          "direction": "uncertain",
+          "links": [
+            "https://ir.eia.gov/ngs/wngsr.csv"
+          ],
+          "importance": "context",
+          "benchmark": "NYMEX Henry Hub",
+          "family": "storage",
+          "horizon": "short",
+          "evidence_confidence": "official_observation",
+          "urgency": "routine",
+          "magnitude": 0,
+          "explanation": "No eligible market consensus for this release."
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Natural Gas</b>\n⚪ <b>EIA storage release</b>\nNYMEX Henry Hub\n<b>Published (EIA)</b> · 10 Dec 2026 · 09:00:00 PM IST\n\nUS Lower 48 storage changed -23 Bcf to 3,811 Bcf for the week ending 2026-12-04. Stocks are +4.6% relative to the five-year average.\n\n<b>Why it matters</b>\nThe withdrawal or injection changes available inventoried gas.\n\n<b>Watch</b> · Pre-release market consensus is unavailable. Forecasts and five-year averages are separate comparisons.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://ir.eia.gov/ngs/wngsr.csv\">Source 1</a>"
+      ],
+      "alert_decision": "context_only_no_captured_pre_release_consensus",
+      "processing_seconds": 0.159607
+    },
+    {
+      "id": "NG05",
+      "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+      "publication_at": "2026-12-15T06:00:00+00:00",
+      "publication_date": "2026-12-15",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "model": "gfs_global",
+        "common_dates": [
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "previous_issued_at": "2026-12-15T00:00:00+00:00",
+        "latest_issued_at": "2026-12-15T06:00:00+00:00",
+        "latest_acquired_at": "2026-12-15T13:06:14.867264+00:00",
+        "latest_source": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+        "previous_source": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+        "weighting": "One city grid per U.S. Census division, weighted by 2020 division population.",
+        "weighting_source": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html",
+        "sampling_version": "census_divisions_2020_v1",
+        "forecast_kind": "deterministic",
+        "daily": {
+          "2026-12-16": {
+            "hdd": {
+              "previous": 23.3,
+              "latest": 23.401
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-17": {
+            "hdd": {
+              "previous": 23.531,
+              "latest": 23.41
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-18": {
+            "hdd": {
+              "previous": 22.613,
+              "latest": 22.955
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-19": {
+            "hdd": {
+              "previous": 22.551,
+              "latest": 23.278
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-20": {
+            "hdd": {
+              "previous": 20.232,
+              "latest": 21.136
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-21": {
+            "hdd": {
+              "previous": 18.197,
+              "latest": 18.286
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-22": {
+            "hdd": {
+              "previous": 18.712,
+              "latest": 17.282
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-23": {
+            "hdd": {
+              "previous": 19.029,
+              "latest": 19.212
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-24": {
+            "hdd": {
+              "previous": 20.196,
+              "latest": 21.9
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-25": {
+            "hdd": {
+              "previous": 23.912,
+              "latest": 27.975
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-26": {
+            "hdd": {
+              "previous": 22.489,
+              "latest": 26.81
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-27": {
+            "hdd": {
+              "previous": 23.607,
+              "latest": 22.646
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-28": {
+            "hdd": {
+              "previous": 28.127,
+              "latest": 21.168
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-29": {
+            "hdd": {
+              "previous": 26.383,
+              "latest": 25.879
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-30": {
+            "hdd": {
+              "previous": 27.354,
+              "latest": 23.901
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          }
+        },
+        "hdd": {
+          "previous": 340.23,
+          "latest": 339.24,
+          "change": -0.99,
+          "change_pct": -0.29
+        },
+        "cdd": {
+          "previous": 0.0,
+          "latest": 0.0,
+          "change": 0.0,
+          "change_pct": null
+        }
+      },
+      "decisions": [
+        {
+          "asset": "natural_gas",
+          "key": "weather:2026-12-16:5:hdd:potentially_positive",
+          "as_of": "2026-12-15T06:00:00+00:00",
+          "title": "US heating forecast revision",
+          "facts": "Days 6–10 (2026-12-21 to 2026-12-25 UTC), population-weighted where available. GFS 100.0 → 104.7 HDD (+4.6, +4.6%).",
+          "why": "The revised window points to higher potential heating demand.",
+          "gaps": "Deterministic forecasts and a regional grid proxy. Verify subsequent runs, inventories and actual gas use.",
+          "received_at": "2026-12-15T13:06:14.867264+00:00",
+          "time_label": "Forecast run (UTC converted to IST)",
+          "observation_date": null,
+          "direction": "potentially_positive",
+          "links": [
+            "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384"
+          ],
+          "importance": "watch",
+          "benchmark": "NYMEX Henry Hub",
+          "family": "weather",
+          "horizon": "short",
+          "evidence_confidence": "single_deterministic_run",
+          "urgency": "routine",
+          "magnitude": 4.609000000000009,
+          "explanation": "Forecast-window significance considers lead time, degree days, relative revision, model agreement and storage tightness.",
+          "forecast_evidence": [
+            {
+              "model": "gfs_global",
+              "previous": 100.04599999999999,
+              "latest": 104.655,
+              "change": 4.609000000000009,
+              "percent_change": 4.606880834815994,
+              "dates": [
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25"
+              ]
+            }
+          ]
+        },
+        {
+          "asset": "natural_gas",
+          "key": "weather:2026-12-16:10:hdd:potentially_negative",
+          "as_of": "2026-12-15T06:00:00+00:00",
+          "title": "US heating forecast revision",
+          "facts": "Days 11–15 (2026-12-26 to 2026-12-30 UTC), population-weighted where available. GFS 128.0 → 120.4 HDD (-7.6, -5.9%).",
+          "why": "The revised window points to lower potential heating demand.",
+          "gaps": "Deterministic forecasts and a regional grid proxy. Verify subsequent runs, inventories and actual gas use.",
+          "received_at": "2026-12-15T13:06:14.867264+00:00",
+          "time_label": "Forecast run (UTC converted to IST)",
+          "observation_date": null,
+          "direction": "potentially_negative",
+          "links": [
+            "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384"
+          ],
+          "importance": "watch",
+          "benchmark": "NYMEX Henry Hub",
+          "family": "weather",
+          "horizon": "medium",
+          "evidence_confidence": "single_deterministic_run",
+          "urgency": "routine",
+          "magnitude": -7.555999999999997,
+          "explanation": "Forecast-window significance considers lead time, degree days, relative revision, model agreement and storage tightness.",
+          "forecast_evidence": [
+            {
+              "model": "gfs_global",
+              "previous": 127.96,
+              "latest": 120.404,
+              "change": -7.555999999999997,
+              "percent_change": -5.904970303219755,
+              "dates": [
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30"
+              ]
+            }
+          ]
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Natural Gas</b>\n🟢 <b>US heating forecast revision</b>\nNYMEX Henry Hub\n<b>Forecast run (UTC converted to IST)</b> · 15 Dec 2026 · 11:30:00 AM IST\n\nDays 6–10 (2026-12-21 to 2026-12-25 UTC), population-weighted where available. GFS 100.0 → 104.7 HDD (+4.6, +4.6%).\n\n<b>Why it matters</b>\nThe revised window points to higher potential heating demand.\n\n<b>Watch</b> · Deterministic forecasts and a regional grid proxy. Verify subsequent runs, inventories and actual gas use.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&amp;longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&amp;models=gfs_global&amp;run=2026-12-15T06%3A00&amp;timezone=GMT&amp;hourly=temperature_2m&amp;temperature_unit=fahrenheit&amp;forecast_hours=384\">Source 1</a>",
+        "<b>Commodity · Natural Gas</b>\n🔴 <b>US heating forecast revision</b>\nNYMEX Henry Hub\n<b>Forecast run (UTC converted to IST)</b> · 15 Dec 2026 · 11:30:00 AM IST\n\nDays 11–15 (2026-12-26 to 2026-12-30 UTC), population-weighted where available. GFS 128.0 → 120.4 HDD (-7.6, -5.9%).\n\n<b>Why it matters</b>\nThe revised window points to lower potential heating demand.\n\n<b>Watch</b> · Deterministic forecasts and a regional grid proxy. Verify subsequent runs, inventories and actual gas use.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&amp;longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&amp;models=gfs_global&amp;run=2026-12-15T06%3A00&amp;timezone=GMT&amp;hourly=temperature_2m&amp;temperature_unit=fahrenheit&amp;forecast_hours=384\">Source 1</a>"
+      ],
+      "alert_decision": "watch_or_no_change",
+      "source_timing_limitation": "Runs were received after issue. Replay never claims an issue-time prospective forecast observation.",
+      "processing_seconds": 0.118329
+    },
+    {
+      "id": "NG06",
+      "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+      "publication_at": "2026-12-15T00:00:00+00:00",
+      "publication_date": "2026-12-15",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": {
+        "model": "ecmwf_ifs025",
+        "common_dates": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "previous_issued_at": "2026-12-14T12:00:00+00:00",
+        "latest_issued_at": "2026-12-15T00:00:00+00:00",
+        "latest_acquired_at": "2026-12-15T13:06:14.813118+00:00",
+        "latest_source": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+        "previous_source": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-14T12%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+        "weighting": "One city grid per U.S. Census division, weighted by 2020 division population.",
+        "weighting_source": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html",
+        "sampling_version": "census_divisions_2020_v1",
+        "forecast_kind": "deterministic",
+        "daily": {
+          "2026-12-15": {
+            "hdd": {
+              "previous": 21.424,
+              "latest": 20.811
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-16": {
+            "hdd": {
+              "previous": 26.127,
+              "latest": 26.162
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-17": {
+            "hdd": {
+              "previous": 27.621,
+              "latest": 27.479
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-18": {
+            "hdd": {
+              "previous": 27.688,
+              "latest": 27.666
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-19": {
+            "hdd": {
+              "previous": 28.023,
+              "latest": 28.494
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-20": {
+            "hdd": {
+              "previous": 25.523,
+              "latest": 25.666
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-21": {
+            "hdd": {
+              "previous": 21.727,
+              "latest": 21.499
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-22": {
+            "hdd": {
+              "previous": 19.737,
+              "latest": 19.719
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-23": {
+            "hdd": {
+              "previous": 18.55,
+              "latest": 19.859
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-24": {
+            "hdd": {
+              "previous": 23.885,
+              "latest": 24.828
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-25": {
+            "hdd": {
+              "previous": 28.111,
+              "latest": 28.714
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-26": {
+            "hdd": {
+              "previous": 27.945,
+              "latest": 33.106
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-27": {
+            "hdd": {
+              "previous": 26.817,
+              "latest": 30.516
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          },
+          "2026-12-28": {
+            "hdd": {
+              "previous": 26.272,
+              "latest": 26.285
+            },
+            "cdd": {
+              "previous": 0.0,
+              "latest": 0.0
+            }
+          }
+        },
+        "hdd": {
+          "previous": 349.45,
+          "latest": 360.8,
+          "change": 11.35,
+          "change_pct": 3.25
+        },
+        "cdd": {
+          "previous": 0.0,
+          "latest": 0.0,
+          "change": 0.0,
+          "change_pct": null
+        }
+      },
+      "decisions": [
+        {
+          "asset": "natural_gas",
+          "key": "weather:2026-12-15:5:hdd:potentially_positive",
+          "as_of": "2026-12-15T00:00:00+00:00",
+          "title": "US heating forecast revision",
+          "facts": "Days 6–10 (2026-12-20 to 2026-12-24 UTC), population-weighted where available. ECMWF 109.4 → 111.6 HDD (+2.1, +2.0%).",
+          "why": "The revised window points to higher potential heating demand.",
+          "gaps": "Deterministic forecasts and a regional grid proxy. Verify subsequent runs, inventories and actual gas use.",
+          "received_at": "2026-12-15T13:06:14.813118+00:00",
+          "time_label": "Forecast run (UTC converted to IST)",
+          "observation_date": null,
+          "direction": "potentially_positive",
+          "links": [
+            "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360"
+          ],
+          "importance": "watch",
+          "benchmark": "NYMEX Henry Hub",
+          "family": "weather",
+          "horizon": "short",
+          "evidence_confidence": "single_deterministic_run",
+          "urgency": "routine",
+          "magnitude": 2.149000000000001,
+          "explanation": "Forecast-window significance considers lead time, degree days, relative revision, model agreement and storage tightness.",
+          "forecast_evidence": [
+            {
+              "model": "ecmwf_ifs025",
+              "previous": 109.422,
+              "latest": 111.571,
+              "change": 2.149000000000001,
+              "percent_change": 1.963956060024493,
+              "dates": [
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24"
+              ]
+            }
+          ]
+        }
+      ],
+      "previews": [
+        "<b>Commodity · Natural Gas</b>\n🟢 <b>US heating forecast revision</b>\nNYMEX Henry Hub\n<b>Forecast run (UTC converted to IST)</b> · 15 Dec 2026 · 05:30:00 AM IST\n\nDays 6–10 (2026-12-20 to 2026-12-24 UTC), population-weighted where available. ECMWF 109.4 → 111.6 HDD (+2.1, +2.0%).\n\n<b>Why it matters</b>\nThe revised window points to higher potential heating demand.\n\n<b>Watch</b> · Deterministic forecasts and a regional grid proxy. Verify subsequent runs, inventories and actual gas use.\n\n<i>Official data checks · No AI</i>\n<a href=\"https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&amp;longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&amp;models=ecmwf_ifs025&amp;run=2026-12-15T00%3A00&amp;timezone=GMT&amp;hourly=temperature_2m&amp;temperature_unit=fahrenheit&amp;forecast_hours=360\">Source 1</a>"
+      ],
+      "alert_decision": "watch_or_no_change",
+      "source_timing_limitation": "Runs were received after issue. Replay never claims an issue-time prospective forecast observation.",
+      "processing_seconds": 0.086019
+    },
+    {
+      "id": "NG07",
+      "source_url": "https://lngir.cheniere.com/news-events/press-releases/detail/354/cheniere-announces-positive-final-investment-decision-on",
+      "publication_at": "2026-11-30T13:30:00+00:00",
+      "publication_date": "2026-11-30",
+      "publication_basis": "publisher timestamp",
+      "prior_engine_exposure": true,
+      "reference_sha256": "e4d388d2ca93eb1e0cd1198ede10ac0fd194578e1f8f3c28b1a5df927ef6a315",
+      "model_requests": 0,
+      "models": [],
+      "historical_comparables": [],
+      "observed_returns_revealed_to_runtime": false,
+      "delivery": "dry_run_no_send",
+      "assessment_kind": "retrospective_original_byte_replay_not_prospective",
+      "runtime_output": null,
+      "collected_entry": {
+        "acquired_at": "2026-12-15T13:46:39.124349+00:00",
+        "description": "Announcing positive Final Investment Decision on Phase 1 of the SPL Expansion Project, adding 6.5 - 7.0 million tonnes per annum of LNG…",
+        "feed_sha256": "e6e6c06c319717d7d65fb7e29f0f7fb88addc8d73197638d53eb1aa35eb84631",
+        "feed_url": "https://lngir.cheniere.com/news-events/press-releases/rss",
+        "id": "80d8734a9e62b4c36686dbf05f7bda36f4d58578bd61b08d094048925d82ed27",
+        "interpretation": null,
+        "occurrence_at": null,
+        "public_date": "2026-11-30",
+        "published_at": "2026-11-30T13:30:00+00:00",
+        "publisher": "cheniere",
+        "source_sha256": "e60d98aa544eecb894a91cae0b3a56a5be646c55d8582369227a1aa6eafd533b",
+        "title": "Cheniere Announces Positive Final Investment Decision on the First Phase of the SPL Expansion Project and Provides Updated Company Outlook",
+        "url": "https://lngir.cheniere.com/news-events/press-releases/detail/354/cheniere-announces-positive-final-investment-decision-on",
+        "verification": "official_publisher_detail"
+      },
+      "decisions": [],
+      "previews": [],
+      "source_state": {
+        "last_attempt_at": "2026-12-15T13:46:39.105525+00:00",
+        "last_success_at": "2026-12-15T13:46:39.505358+00:00",
+        "next_poll_epoch": 1797342999.505389,
+        "source_status": "acquired",
+        "summary": {
+          "detail_unavailable": 0,
+          "discovered": 10,
+          "processed": 10
+        }
+      },
+      "alert_decision": "suppressed_historical_or_insufficient_importance",
+      "source_input_limitation": "Replay preserves feed assertions. Document detail is acquired only when the installed collector selects it.",
+      "processing_seconds": 0.517229
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "reference_id": "f8769fe358720ccfd643bb95eb80a53fa9a8b61203cfe1625e281364ea6ea140",
+  "call_id": "c8f34b6f0ce74b9b97965161d65bcc5d",
+  "output": {
+    "items": [
+      {
+        "case_id": "epc-document-KEC-a153a670bf03d89738d8",
+        "company_names": [
+          "KEC International Ltd.",
+          "Power Grid Corporation of India Limited"
+        ],
+        "fundamental_direction": "potentially_positive",
+        "materiality": "undetermined",
+        "mechanism": "Securing significant turnkey orders for transmission lines and substations directly increases the company's order book and provides visibility for future revenue in the T&D segment.",
+        "counterarguments": [
+          "Potential execution delays inherent in large-scale infrastructure projects",
+          "Price volatility in raw materials like steel and aluminum for transmission lines"
+        ],
+        "unknowns": [
+          "Exact project commencement and completion schedules",
+          "Project-specific EBITDA margins",
+          "Impact of these orders on the overall consolidated order backlog"
+        ],
+        "evidence": [
+          {
+            "source_id": "epc-document-KEC-a153a670bf03d89738d8",
+            "page": 1,
+            "quote": "New Orders worth Rs. 1,704 Crores"
+          }
+        ],
+        "abstain": false,
+        "market_reaction_probability": null
+      }
+    ]
+  },
+  "evaluated_at": "2026-12-11T10:57:30.300035+00:00"
+}

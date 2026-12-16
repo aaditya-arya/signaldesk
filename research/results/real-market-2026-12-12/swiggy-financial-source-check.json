@@ -1,0 +1,23 @@
+{
+  "url": "https://nsearchives.nseindia.in/corporate/SWIGGY_22102026154451_SE_intimation_Financials_Signed.pdf",
+  "bytes": 15526027,
+  "pages": 15,
+  "hits": [
+    {
+      "page": 5,
+      "excerpts": [
+        "er expenses \nAdvertising and sales promotion \n1,298 \n1,160 \n1,039 \n2,458 \n2,075 \n4,207 \nDelivery and related charges \n1,895 \n1,750 \n1,426 \n3,645 \n2,739 \n5,849 \nOthers \n1,029 \n915 \n862 \n1,944 \n1,678 \n3,445 \nTotal expenses \n8,703 \n7,813 \n6,711 \n16,516 \n12,955 \n27,701 \nIll \nLoss before share of loss of"
+      ]
+    }
+  ],
+  "acquisition": [
+    {
+      "url": "https://nsearchives.nseindia.in/corporate/SWIGGY_22102026154451_SE_intimation_Financials_Signed.pdf",
+      "status": "acquired",
+      "sha256": "1be581d7b5b52b5005a88dd4b6e6f953a2a85ddd656cd3afecbcaaeac66bea59",
+      "reused": false
+    }
+  ],
+  "used_by_runtime_before_freeze": false,
+  "purpose": "independent source check after assessment freeze; never supplied as expected answer"
+}

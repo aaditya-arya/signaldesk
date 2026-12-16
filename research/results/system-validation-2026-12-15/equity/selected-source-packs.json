@@ -1,0 +1,1688 @@
+[
+  {
+    "case_id": "E01",
+    "event": {
+      "acquired_at": "2026-12-15T10:56:34.967857+00:00",
+      "acquisition_delay_seconds": 4263.967857,
+      "catalyst": {
+        "advanced": true,
+        "evidence": {
+          "publication_basis": "publisher_feed_assertion_not_independently_verified",
+          "published_at": "2026-12-15T09:45:31+00:00",
+          "quote": ", Bandra (E), Mumbai 400 051 Attn: Listing Compliance Dept. Sub.: E To E Transportation Infrastructure Limited has been declared the lowest bidder (L1) by East Central Railway Ref: NSE – E2ERAIL / ISIN - INE1CEJ01017 Dear Sir / Madam, It is hereby informed that E To E Transp",
+          "source_id": "prospective-source-6ee9c2a6d7a1d27a91a1040d",
+          "source_sha256": "878e6a313996e80058df2ea050cdd8b4431e802a508930a657bec839695ac314",
+          "source_url": "https://nsearchives.nseindia.in/corporate/ETOETRANS_15122026151133_L1_SE_Intimation_Lowest_Bidder_L1_ECR_SPJ.pdf"
+        },
+        "id": "77fd1986f588c704aabf0ca342ce6e5f1a1da8b1ac2e2a08939322c9ecb42c83",
+        "reference": null,
+        "stage": "lowest_bidder",
+        "status": "pending"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>E To E Transportation Infrastructure Limited | E2ERAIL</b>\nunclassified\nPublished: 15 Dec 2026 · 03:15 PM IST\nPublication basis: publisher feed assertion not independently verified\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nHistorical research pending.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/ETOETRANS_15122026151133_L1_SE_Intimation_Lowest_Bidder_L1_ECR_SPJ.pdf\">View official source</a>",
+      "description": "E To E Transportation Infrastructure Limited has informed the Exchange regarding 'E To E Transportation Infrastructure Limited has been declared the lowest bidder (L1) by East Central Railway'. |SUBJECT: Updates",
+      "document_acquired_at": "2026-12-15T11:08:05.013051+00:00",
+      "document_source_id": "prospective-source-6ee9c2a6d7a1d27a91a1040d",
+      "fast_fact": null,
+      "feed_source_sha256": "868ea959601cc944c248ad82a22fd1a46441d5acca907fa6415269bee3e0e0ad",
+      "id": "e3416218da0355dc7ea76b490c088b0fd9a44e2bb785cada2d1450c8855a2efd",
+      "identity": "6e5f516c738fcfbe4ec5ff88bd9c63fba2fa46c255c02b9911d5712018d73ade",
+      "importance": {
+        "assessed_at": "2026-12-15T11:08:06.599459+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "E2ERAIL",
+          "company_key": "INE1CEJ01017",
+          "exchange": "NSE",
+          "instrument_token": "760531",
+          "isin": "INE1CEJ01017",
+          "name": "E To E Transportation Infrastructure Limited",
+          "source_sha256": "e3c8dfa7ecc44d29446a3cd6b21cec41c3e9be6772040aae363368798225e3d6",
+          "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "E2ERAIL"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T11:08:06.796096+00:00",
+      "original_published_at": "2026-12-15T09:45:31+00:00",
+      "provider": "nse",
+      "publication_assertion": "15-Dec-2026 15:15:31",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T09:45:31+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE1CEJ01017",
+        "exchange": "NSE",
+        "instrument_token": "760531",
+        "isin": "INE1CEJ01017",
+        "name": "E To E Transportation Infrastructure Limited",
+        "source_sha256": "e3c8dfa7ecc44d29446a3cd6b21cec41c3e9be6772040aae363368798225e3d6",
+        "source_url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "E2ERAIL"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "878e6a313996e80058df2ea050cdd8b4431e802a508930a657bec839695ac314",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "E To E Transportation Infrastructure Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/ETOETRANS_15122026151133_L1_SE_Intimation_Lowest_Bidder_L1_ECR_SPJ.pdf"
+    },
+    "source_id": "prospective-source-6ee9c2a6d7a1d27a91a1040d",
+    "source_sha256": "878e6a313996e80058df2ea050cdd8b4431e802a508930a657bec839695ac314",
+    "pack": {
+      "source_id": "prospective-source-6ee9c2a6d7a1d27a91a1040d",
+      "source_sha256": "878e6a313996e80058df2ea050cdd8b4431e802a508930a657bec839695ac314",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ETOETRANS_15122026151133_L1_SE_Intimation_Lowest_Bidder_L1_ECR_SPJ.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T09:45:31+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 2,
+      "selected_pages_or_blocks": [
+        1,
+        2
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "     \n                                                                                                         \n \n                                                               \nE TO E TRANSPORTATION INFRASTRUCTURE LIMITED \n10th Floor, Sattva Galleria, Survey Nos. 19/2 and 20/1, Bellary Road, Byatarayanapura, Bangalore North, Karnataka, India, 560092.                                              \nMSME – REG ID: UDYAM-KR-03-0046748 CIN- L45201KA2010PLC052810 \n +91 80 4931 1999 \n www.etoerail.com E-mail ID: marketing@etoerail.com \n \n \nREF:E2ERAIL:STATUT:LODR:2026 \n \n \n \n \n             15th December 2026 \n \nTo, \nNational Stock Exchange of India Ltd. (“NSE Emerge”)  \nExchange Plaza, 5th floor, Plot No. C/1,  \nG Block Bandra-Kurla Complex,  \nBandra (E), Mumbai 400 051 \n \nAttn: Listing Compliance Dept. \n \nSub.: E To E Transportation Infrastructure Limited has been declared the lowest bidder (L1) by East Central \nRailway \n \nRef: NSE – E2ERAIL / ISIN - INE1CEJ01017 \n  \n \nDear Sir / Madam, \n \nIt is hereby informed that E To E Transportation Infrastructure Limited has been declared as the lowest bidder \n(L1) by East Central Railway, for works including Design, Manufacturing, Supply, Installation, Testing and \nCommissioning of Distributed Electronic Interlocking System (Indoor & Outdoor) (One centralized + Two end \ncabins) along with Telecom works at Sitamarhi, Riga, Raxaul and Narkatiyaganj Stations in SPJ Division of East \nCentral Railway. \n \nThe details are provided in Annexure A. The work under reference is in the normal course of business of the \nCompany. \n \nKindly take the above information on record. \n \nThanking you. \n \nYours faithfully, \n \nFor E To E Transportation Infrastructure Limited \n \n \n \n \nSrilakshmi Surendran  \nCompany Secretary and Compliance Officer \nMembership No. A26728 \n \nEncl. a/a \n \n \n \nSRILAKSHMI \nSURENDRAN\nDigitally signed by \nSRILAKSHMI \nSURENDRAN \nDate: 2026.12.15 \n14:58:24 +05'30'\n"
+        },
+        {
+          "page": 2,
+          "text": "     \n                                                                                                         \n \n                                                               \nE TO E TRANSPORTATION INFRASTRUCTURE LIMITED \n10th Floor, Sattva Galleria, Survey Nos. 19/2 and 20/1, Bellary Road, Byatarayanapura, Bangalore North, Karnataka, India, 560092.                                              \nMSME – REG ID: UDYAM-KR-03-0046748 CIN- L45201KA2010PLC052810 \n +91 80 4931 1999 \n www.etoerail.com E-mail ID: marketing@etoerail.com \n \n \nANNEXURE A \n \nS No \nParticulars \nDetails \n1. \nName of the entity awarding the \norder(s)/contract(s); \nSamastipur Division, East Central Railway \n2. \nSignificant terms and conditions of \norder(s)/contract(s) \nawarded \nin \nbrief; \nDesign, Manufacturing, Supply, Installation, Testing \nand \nCommissioning \nof \nDistributed \nElectronic \nInterlocking System (Indoor & Outdoor) (One \ncentralized + Two end cabins) along with Telecom \nworks at Sitamarhi, Riga, Raxaul and Narkatiyaganj \nStations in SPJ Division of East Central Railway. \n3. \nWhether order(s) / contract(s) have \nbeen \nawarded \nby \ndomestic/ \ninternational entity; \nDomestic entity (Indian Railways – ECR) \n4. \nNature of order(s) / contract(s); \nWorks Contract - Design, Manufacturing, Supply, \nInstallation, Testing and Commissioning of Distributed \nElectronic Interlocking System (Indoor & Outdoor) \n(One centralized + Two end cabins) along with Telecom \nworks at Sitamarhi, Riga, Raxaul and Narkatiyaganj \nStations in SPJ Division of East Central Railway. \n5. \nWhether domestic or international \nDomestic \n6. \nTime \nperiod \nby \nwhich \nthe \norder(s)/contract(s) \nis \nto \nbe \nexecuted; \n36 months from the date of LOA \n7. \nBroad consideration or size of the \norder(s)/contract(s); \n₹59,88,14,297.13 (Rupees Fifty-Nine Crores, Eighty-\nEight Lakhs, Fourteen Thousand and Two hundred and \nNinety-Seven Rupee, Thirteen Paise Only) \n8. \nWhether the promoter/ promoter \ngroup / group companies have any \ninterest in the entity that awarded \nthe order(s)/contract(s)? If yes, \nnature of interest and details \nthereof; \nNo interest – ECR is a government entity under Ministry \nof Railways \n9. \nWhether the order(s)/contract(s) \nwould fall within related party \ntransactions? If yes, whether the \nsame is done at “arm’s length”. \nNo – ECR is not a related party. \n \n \n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "pending",
+      null
+    ]
+  },
+  {
+    "case_id": "E02",
+    "event": {
+      "acquired_at": "2026-12-15T13:37:21.347069+00:00",
+      "acquisition_delay_seconds": 195.347069,
+      "catalyst": {
+        "advanced": true,
+        "evidence": {
+          "publication_basis": "publisher_feed_assertion_not_independently_verified",
+          "published_at": "2026-12-15T13:34:06+00:00",
+          "quote": "ing Regulations, we wish to inform you that our wholly owned subsidiary i.e., Saatvik Cleantech EPC Private Limited has received and accepted an Work Order, under a Framework EPC Sub-Contract Agreement, from a leading renewable energy player for grid-connected solar photovoltaic",
+          "source_id": "prospective-source-bcfa68f7f50a621af39e7dc6",
+          "source_sha256": "ec6d0c13169df2753594f45a71b8894d7c7f2141707609b44c68b948644572f0",
+          "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/54fcfa1a-78e6-40fc-a02d-f7d3bd17b092.pdf"
+        },
+        "id": "279b64b577130499f13924119fca59e778ba1d842497f192e751a8659d1c0ae3",
+        "reference": null,
+        "stage": "awarded",
+        "status": "confirmed"
+      },
+      "corrected_preview_html": "🟢 <b>Saatvik Green Energy Limited | SAATVIKGL</b>\nOrder win · potentially positive fundamental impact\n<b>Published (BSE feed)</b> · 15 Dec 2026 · 07:04:06 PM IST\n\n<b>What happened</b>\nThe company disclosed a confirmed order.\n\n<b>Why it matters</b>\nThe development changes the disclosed contract pipeline. Financial magnitude and profitability require further context.\n\n<b>Watch</b> · Contract profitability, execution timing and payment terms may limit the eventual financial benefit.\n\n<i>Local preview only</i> · Confirmed contract retained for event-specific economics; no mandatory order/revenue percentage applies.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.bseindia.com/xml-data/corpfiling/AttachLive/54fcfa1a-78e6-40fc-a02d-f7d3bd17b092.pdf\">View official source</a>",
+      "description": "Receipt of Order",
+      "document_acquired_at": "2026-12-15T13:37:44.835180+00:00",
+      "document_source_id": "prospective-source-bcfa68f7f50a621af39e7dc6",
+      "fast_fact": {
+        "annual_revenue_cr": null,
+        "category": "Confirmed order disclosure",
+        "company_name": "Saatvik Green Energy Ltd (544526)",
+        "financial_materiality": "undetermined",
+        "fundamental_direction": "undetermined",
+        "market_reaction_probability": null,
+        "order_revenue_ratio_pct": null,
+        "order_value_cr": null,
+        "source_id": "prospective-source-bcfa68f7f50a621af39e7dc6",
+        "source_quote": "olly owned subsidiary i.e., Saatvik Cleantech EPC Private Limited has received and accepted an Work Order, under a Framework EPC Sub-Contract Agreement, from a leading renewable energy player for grid-connected solar photovoltaic (PV) power projects having an aggregate capacity of up to 100 MW (AC) in the S",
+        "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/54fcfa1a-78e6-40fc-a02d-f7d3bd17b092.pdf",
+        "summary": "The company disclosed a confirmed order.",
+        "verification": "official source acquired; deterministic extraction; not independent financial review"
+      },
+      "feed_source_sha256": "d0556e17fbf4d5d4d350605aa3d6601308278f37b4a2f6224302820a31985e11",
+      "id": "a478f0c46fe9b72da028a6b933df54e8a59a33ee72c53b088948f46a4598d23c",
+      "identity": "88889d33f7eb1df537de3e4a26d970dc86bf9a465a4bfb0b617b366c9e4cd73f",
+      "importance": {
+        "assessed_at": "2026-12-15T13:37:45.076064+00:00",
+        "decision": "investigate",
+        "direction": "potentially_positive",
+        "event_type": "order_win",
+        "evidence": [
+          {
+            "quote": "olly owned subsidiary i.e., Saatvik Cleantech EPC Private Limited has received and accepted an Work Order, under a Framework EPC Sub-Contract Agreement, from a leading renewable energy player for grid-connected solar photovoltaic (PV) power projects having an aggregate capacity of up to 100 MW (AC) in the S",
+            "source_id": "prospective-source-bcfa68f7f50a621af39e7dc6"
+          }
+        ],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "SAATVIKGL",
+          "company_key": "INE13B501022",
+          "exchange": "BSE",
+          "instrument_token": "544526",
+          "isin": "INE13B501022",
+          "name": "Saatvik Green Energy Limited",
+          "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+          "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+          "status": "official_security_directory",
+          "ticker": "SAATVIKGL"
+        },
+        "market_reaction_probability": null,
+        "novelty": "apparently_new",
+        "preference": "highly_selective",
+        "reason": "Confirmed contract retained for event-specific economics; no mandatory order/revenue percentage applies.",
+        "risks": [
+          "Contract profitability, execution timing and payment terms may limit the eventual financial benefit."
+        ],
+        "unknowns": [
+          "Comparable annual revenue or an unambiguous attributable order value remains unknown; no ratio or earnings impact is assumed."
+        ],
+        "version": "economic-importance-v5",
+        "what_happened": "The company disclosed a confirmed order.",
+        "why_it_matters": "The development changes the disclosed contract pipeline. Financial magnitude and profitability require further context."
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:37:45.177075+00:00",
+      "original_published_at": "2026-12-15T13:34:06+00:00",
+      "provider": "bse",
+      "publication_assertion": "15-Dec-2026 19:04:06",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:34:06+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE13B501022",
+        "exchange": "BSE",
+        "instrument_token": "544526",
+        "isin": "INE13B501022",
+        "name": "Saatvik Green Energy Limited",
+        "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "status": "official_security_directory",
+        "ticker": "SAATVIKGL"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "ec6d0c13169df2753594f45a71b8894d7c7f2141707609b44c68b948644572f0",
+      "status": "index_lead_not_verified_event",
+      "ticker": "544526",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Saatvik Green Energy Ltd (544526)",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/54fcfa1a-78e6-40fc-a02d-f7d3bd17b092.pdf"
+    },
+    "source_id": "prospective-source-bcfa68f7f50a621af39e7dc6",
+    "source_sha256": "ec6d0c13169df2753594f45a71b8894d7c7f2141707609b44c68b948644572f0",
+    "pack": {
+      "source_id": "prospective-source-bcfa68f7f50a621af39e7dc6",
+      "source_sha256": "ec6d0c13169df2753594f45a71b8894d7c7f2141707609b44c68b948644572f0",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/54fcfa1a-78e6-40fc-a02d-f7d3bd17b092.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:34:06+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 2,
+      "selected_pages_or_blocks": [
+        1,
+        2
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": " \nSaatvik Green Energy Limited \n(a Saatvik Group Company) \nCorporate Office: Tower A, IFFCO Complex, Plot No. 3, Institutional Area, Sector 32, Gurugram, Haryana- 122001,  \nTel.: 1800-547-1151 | W.: www.saatvikgroup.com | E.: info@saatvikgroup.com| CIN: L40106HR2015PLC075578 \nRegistered Office: Village Dubli, V.P.O. Bihta, Tehsil Ambala, Haryana- 133101, India \n \nRef.: SGEL/SE/2026-27/74 \nDecember 15, 2026  \n \nTo,  \nTo,  \nListing Department  \nListing Department  \nBSE Limited  \nNational Stock Exchange of India Limited  \nPhiroze Jeejeebhoy Towers, Dalal Street  \nExchange Plaza, C-1, Block G, Bandra Kurla  \nMumbai – 400001 \nComplex Bandra (E), Mumbai – 400 051 \n \n \nScrip Code: 544526 \nSymbol: SAATVIKGL \n \nDear Sir/Madam, \n \nSub: Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure \nRequirements) Regulation, 2015 (“SEBI Listing Regulations”). \n \nPursuant to the provisions of Regulation 30 of the SEBI Listing Regulations, we wish to inform you \nthat our wholly owned subsidiary i.e., Saatvik Cleantech EPC Private Limited has received and accepted \nan Work Order, under a Framework EPC Sub-Contract Agreement, from a leading renewable energy \nplayer for grid-connected solar photovoltaic (PV) power projects having an aggregate capacity of up to \n100 MW (AC) in the State of Maharashtra. \nDetails as required under the SEBI Listing Regulations read with the SEBI Master Circular \nHO/49/14/14(7)2025-CFD-POD2/I/3762/2026 dated January 30, 2026 as amended from time to time, \nare provided in Annexure A to this letter. \n \nThe above information is also being available on the website of the Company https://saatvikgroup.com/ \n \nYou are requested to kindly take the above information on your record. \n \n \n \n \n \nThanking you,  \n \nFor Saatvik Green Energy Limited \n \n \n \nJyoti Verma \nCompany Secretary & Compliance Officer \n \nEnc.: a/a \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nJYOTI \nVERMA\nDigitally signed \nby JYOTI VERMA \nDate: 2026.12.15 \n18:57:35 +05'30'\n"
+        },
+        {
+          "page": 2,
+          "text": " \nSaatvik Green Energy Limited \n(a Saatvik Group Company) \nCorporate Office: Tower A, IFFCO Complex, Plot No. 3, Institutional Area, Sector 32, Gurugram, Haryana- 122001,  \nTel.: 1800-547-1151 | W.: www.saatvikgroup.com | E.: info@saatvikgroup.com| CIN: L40106HR2015PLC075578 \nRegistered Office: Village Dubli, V.P.O. Bihta, Tehsil Ambala, Haryana- 133101, India \n \nAnnexure A \n \nSr. No. \nParticulars \nDetails \n1 \nName \nof \nthe \nentity \nawarding \nthe \norder(s)/contract(s) \n \nReceived \norder \nfrom \nleading \nrenewable energy player \n2 \nSignificant \nterms \nand \nconditions \nof \norder(s)/contract(s) awarded, in brief \n \nDesign, Engineering, Procurement, \nSupply, Testing Commissioning of \nsolar project (Turnkey EPC Project )  \n3 \nWhether order(s) / contract(s) have been awarded \nby domestic/ international entity \n \nDomestic \n4 \nNature of order(s)/contract(s) \n \nCommercial \n5 \nTime period if any, associated with the \norder(s)/contract(s) \n \nThe order will be executed from 12 \nmonths from the Notice to proceed \n(NTP) approximately January 31, \n2028. \n6 \nBroad commercial consideration or size of the \norder(s)/contract(s) \n \nWork Order having an aggregate \ncapacity of up to 100 MW (AC) have \nbeen received and accepted by \nSaatvik \nCleantech \nEPC \nPrivate \nLimited, Wholly owned Subsidiary \nof the Company . \n \n7 \nWhether the promoter/ promoter group / group \ncompanies have any interest in the entity that \nawarded the order(s)/contract(s)? If yes, nature of \ninterest and details thereof. \n \nNo \n8 \nWhether the order(s)/contract(s) would fall \nwithin related party transactions? If yes, whether \nthe same is done at “arm’s length” \n \nNo \n \n \n \n \n \n \n \n \n \n \n \n \n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "pending",
+      "deferred"
+    ]
+  },
+  {
+    "case_id": "E03",
+    "event": {
+      "acquired_at": "2026-12-15T12:18:09.878421+00:00",
+      "acquisition_delay_seconds": 102.878421,
+      "corrected_preview_html": "🔴 <b>Ashiana Ispat Ltd (513401)</b>\nInsolvency or debt event · potentially negative fundamental impact\n<b>Published (BSE feed)</b> · 15 Dec 2026 · 05:46:27 PM IST\n\n<b>What happened</b>\nThe official filing discloses insolvency or debt-resolution proceedings.\n\n<b>Why it matters</b>\nInsolvency proceedings affect solvency, creditor claims, and equity continuity.\n\n<i>Local preview only</i> · Insolvency proceeding identified; verify claim size, debtor/creditor role, and order text.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.bseindia.com/xml-data/corpfiling/AttachLive/dcf5937f-6b4f-4676-bbff-992a4115eb8b.pdf\">View official source</a>",
+      "description": "Submission of the Unaudited Financial Results (standalone) for the Quarter and Half -year ended 30th September 2026 along with the Limited review Report",
+      "document_acquired_at": "2026-12-15T12:18:47.023056+00:00",
+      "document_source_id": "prospective-source-971533a03fa737a327f06045",
+      "fast_fact": {
+        "annual_revenue_cr": null,
+        "category": "Financial results disclosure",
+        "company_name": "Ashiana Ispat Ltd (513401)",
+        "financial_materiality": "undetermined",
+        "fundamental_direction": "undetermined",
+        "market_reaction_probability": null,
+        "order_revenue_ratio_pct": null,
+        "order_value_cr": null,
+        "source_id": "prospective-source-971533a03fa737a327f06045",
+        "source_quote": "ber, 2026 — Submission of the Unaudited Financial Results (Standalone) for the quarter and half-year ended 30th September, 2026 along with the Limited Review Report under Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 Ref: (i) Our",
+        "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dcf5937f-6b4f-4676-bbff-992a4115eb8b.pdf",
+        "summary": "The company published financial results.",
+        "verification": "official source acquired; deterministic extraction; not independent financial review"
+      },
+      "feed_source_sha256": "cdd8500a5935765cfdcbc28eba3c4de4e4b0b328c96deb1d024ed9c134d8cf63",
+      "id": "159057a59cef35844b43c8d23a4daddef166129e619177d5abd1dc0aaf8c81a0",
+      "identity": "ed2ca2131c0df129a0109b6cf03775c773f842fd57441fc046102f7a4b03322e",
+      "importance": {
+        "assessed_at": "2026-12-15T12:18:48.197400+00:00",
+        "decision": "investigate",
+        "direction": "potentially_negative",
+        "event_type": "insolvency_or_debt_event",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "he Board of Directors under the provisions of the Insolvency and Bankruptcy Code, 2016, has today, i.c. Tuesday, 15th December, 2026, considered. taken on record and approved the Unaudited Financial Results (St",
+            "source_id": "prospective-source-971533a03fa737a327f06045"
+          }
+        ],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": null,
+          "name": "Ashiana Ispat Ltd (513401)",
+          "status": "unresolved_listed_identity",
+          "ticker": null
+        },
+        "market_reaction_probability": null,
+        "novelty": "solvency_proceeding_update",
+        "preference": "highly_selective",
+        "reason": "Insolvency proceeding identified; verify claim size, debtor/creditor role, and order text.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "The official filing discloses insolvency or debt-resolution proceedings.",
+        "why_it_matters": "Insolvency proceedings affect solvency, creditor claims, and equity continuity."
+      },
+      "initial_analysis_completed_at": "2026-12-15T12:18:48.315241+00:00",
+      "original_published_at": "2026-12-15T12:16:27+00:00",
+      "provider": "bse",
+      "publication_assertion": "15-Dec-2026 17:46:27",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T12:16:27+00:00",
+      "screen_status": "investigate",
+      "source_authority": "official_source",
+      "source_sha256": "b4a9f04f768a92f4b028ad134706ca95c3e39700abcc182087422c195ac8a0bc",
+      "status": "index_lead_not_verified_event",
+      "ticker": "513401",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Ashiana Ispat Ltd (513401)",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dcf5937f-6b4f-4676-bbff-992a4115eb8b.pdf"
+    },
+    "source_id": "prospective-source-971533a03fa737a327f06045",
+    "source_sha256": "b4a9f04f768a92f4b028ad134706ca95c3e39700abcc182087422c195ac8a0bc",
+    "pack": {
+      "source_id": "prospective-source-971533a03fa737a327f06045",
+      "source_sha256": "b4a9f04f768a92f4b028ad134706ca95c3e39700abcc182087422c195ac8a0bc",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dcf5937f-6b4f-4676-bbff-992a4115eb8b.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T12:16:27+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 11,
+      "selected_pages_or_blocks": [
+        1,
+        9,
+        2,
+        3,
+        11
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Date: 15.12.2026 \nTo, \nThe General Manager \nDepartment of Corporate Services — Listing \nBSE Limited \nPhiroze Jeejeebhoy Towers, Dalal Street \nMumbai — 400 001 \nScrip Code: 513401 \nSub: Outcome of the meeting of the Interim Resolution Professional held on 15th December, 2026 — \nSubmission of the Unaudited Financial Results (Standalone) for the quarter and half-year ended \n30th September, 2026 along with the Limited Review Report under Regulation 33 of the SEBI \n(Listing Obligations and Disclosure Requirements) Regulations, 2015 \nRef: (i) Our intimation dated 14.11.2026 regarding deferment of consideration of the financial \nresults; and (ii) our intimation dated 12.12.2026 under, Regulation 29(1)(a) of the SEBI (LODR) \nRegulations, 2015 \nDear Sir/Madam, \nIn continuation of our intimations cited above, and pursuant to Regulations 30 and 33 and other applicable \nprovisions of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 (\"Listing \nRegulations\"), we wish to inform you that the Interim Resolution Professional (\"IRP \"), exercising the \npowers of the Board of Directors under the provisions of the Insolvency and Bankruptcy Code, 2016, has \ntoday, i.c. Tuesday, 15th December, 2026, considered. taken on record and approved the Unaudited \nFinancial Results (Standalone) of the Company for the quarter and half-year ended 30th September, 2026. \nAccordingly, we enclose herewith the following: \n(i) \nUnaudited Financial Results (Standalone) of the Company for the quarter and half-year ended \n30th September, 2026, together with the Statement of Assets and Liabilities as at 30th September, \n2026 and the Statement of Cash Flows for the half-year ended 30th September, 2026; and \n(i) \n Limited Review Report dated 15.12.2026 issued by the Statutory Auditors of the Company, M/s \nKhiwani Sood & Associates, Chartered Accountants (FRN: 040433N), on the aforesaid results. \nWe further wish to inform you that the Statutory Auditors have issued a Disclaimer of Conclusion in \ntheir Limited Review Report on the aforesaid results. The basis for the said Disclaimer of Conclusion is \nset out in paragraph 3 of the Limited Review Report enclosed herewith. \nThe Company is undergoing the Corporate Insolvency Resolution Process (\"CIRP\") pursuant to the order \ndated 03.07.2026 passed by the Hon'ble National Company Law Tribunal, Jaipur Bench, in CP (IB) No. \n"
+        },
+        {
+          "page": 9,
+          "text": "0 \n1 \nPlace: \nDate: \nNotes: \nThese results have boen taken on record and approved by the Interim Resolution Professional 'IRP*) \n/ Resolution Prafessional \"R*) on 08.12.2026 solely for statutory comglance \nander Regulation 33 of the SEBI {Lsting Oblgations and Disclosure Requiremients) Regulations, 2015 (*Usting Regulations*) in exereise of the powers of the Board of Directors. \nUnder Regulation 15(2A) and (28) of the Listing Regulations, the role of the B0ard and its Committces I dlscharged by the IRP/RP; no Board or Audit Commitee meeting has boen \nheld since 03.07.2026. The Statutory Auditors have carried out a limited review under Regulation \n33, The results \nure prepered in accordance \nwith Ing AS notified under Soction \n133 of the Companios \nAct, 2013, The Company operates In \na single segment, \"Iron \n& Steel\", \nBy order dated 03.07.2026 in CP No. (18)-25/9/JPR/2025, the Hon'ble NCLT, Jaipur Bench adritted 3 Section 9 18 application filed by Mani Mahesh Ispat Private Limited for \n573,66 lakh, declared  moratorium under Section 14, and appolnted Mr. Prashant Agarwal 2s IRP. The Boarc's powers stand suspended and are exercised by the IRP/RP under \nSections 17 and 23 of the IBC. Commencement of CIRP on 03.07.2025 is a non-adjusting event under Ind AS 10 for the pre-CIRP period. The suspended Board's appesl was ot \nallowed by the Hon'ble NCLAT on 28,08.2026; ts further appeal (SLP N, 13083 of 2026) is pending before the Hon'ble Supreme Court (nex! tentative hearing on 04.01.2027; status \nquo order dated 05.10.2026). Trading In the Company's shares remains suspended by BSE. The Company Secretary resigned \nw.2.1. 30.09.2026. The 34th AGM for FY 2025-26 I convened for 20.12.2026 \nFigures up to 02.07.2026 and carrled-forward balances are based on financial statements, books, and information provided by the erstwhile/suspended managerment and CFO \nunder Sections 18 and 19 of the IAC, relled upon by the IRP/AP In good falth as true and correct as stated by them. Specificaly, Fied Assets (310,84 lakh), Inventories (%1,790.29 \nlakh), and Debtors (%4,967.74 lakh) are based solely on books/nformation furnished by the suspended management; vide email dated 12.09.2026 In response 1o the IRP's asset.- \ndetalls request, the suspended management/CFO Informed the IRP that o building s owned, no plant and machinery Is svalable, no physical inventory Is available, and the only \nixed/financial \nasset avalable s a Kotak Fixed Deposit \nof “X1.57 lakh (plus minor movable assats]. Under Section 233 \nof the 18C, the IRP/RP signs without personal labilty and coes \not vouich for physical existence. accuracy, or ore-CIRP balances, \nClaims recelved and provisionally admitted as on 03.07.2026 comprise Financial reditors of 751,00 lakh and Operational Creditors of 2516.80 lakh {total X1,567.80 lakn); a rlated: \nparty claim of 1,000.00 lakh hos not been provisionaly admitted. The CoC was constituted on 27.08.2026 and met on 31.08.2026 and 24.09.2026. Provisionally adritted claims \nare not adjusted In books; variances will be accounted for upon settlemant or under an approved resolution plan. Unadrmitted csims are disciosed as contingent labiltes. CIRP \ncosts of 24.03 Iakh up 10 30,09.2026 were placed before tha CoC for ratfication. Registered valuers have been appolnted under CIRP Rogulation 27. The 160-cay CIRP period ends \non or about 30.12.2026, \n‘The Company is under CIRP pursuant to the NCLT order dated 03.07.2026, with Board pawwers exercised by the IRP/RP under Section 17 of the IBC. Four conditions cast doubt or \ngoing concern: (2) production assets were sold In October 2025; (b) operations have been suspended since April 2026 ue to the trademark Injunction; (c) bank/NBFC foans of \n1,631.52 Iokh are classified as NPA; and [d) the Company s In CIRP. Mitigating factors Include pendency of SLP No. 13083 of 2025 before the Hon'ble Supreme Court, promoter \nsettlement talks with creditors toward 3 potential Section 12A withdrawal (requiring 90% CoC voting share and NCLT approval under Regulation 30A; no application \nyet fld), and \nthe 1BC's objective of resolution s 3 golng concern with no iquidation order passed, Hence, the results are prepared on a golng-concarn basis, subject to outcomes outside the \nCompany's control. \nNo interest has been recognized/acerued on borrowings from baniks and NBFCs (including NPA loans of £1,431.52 lakh) for the quarter and half-year ended 30.09.2026. Recovery s \nbarted by the Section 14 moratorium, elaims are admitted only a5 on the Insolvency Commencement Date (03.07.2026), and amounts payable wil be decided by an approved \nresolution plan. \nQualifications In the Auditors' Report dated 30.06.2026 on FY 202526 remain apen: (o) Balance confirmations ramain pending for payables of %4,404.69 Iakh (<7,828.49 lakh as at \n31.03.2026), recelvables of %4,967.74 lakh (313,143.13 Iakh \nas at 31.03.2026), supplier \nadvances of £3,459.51 Iakh (X3,440.05 lakh as at 31.03.2026], and non-bark/NBFC unsecured loans of 242,50 lokh (131933 Iakh 95 3t $1.03.2026). Clalms filed In CINP replace \nconfirmations for creditors. (b) Suppfier advances of %3,459.51 lakh are pending balance confirmation and are under review by the IRP/RP under Section 25(21() and CIRP \nRegulation 354 for avoidable transactions under Sections 43, 45, 50, and 66 of the IBC. () Inventory of 31,750.29 lakh (booked a5 held at third-perty locations) is unverfed, and \nthe suspended management/CFO Informed the IRP on 12.09.2026 that o physicalinventary Is available, Consequential adjustments/write-offs will be made upon completicn of \nverification and transaction review. \nBy interim order dated 10.04.2026 In CS (COMM) 120/2025, the Hon'ble Delh High Courtrestrained use of the trademark *AL KAMOHENU GOLD\" (sppeal pending). Other pending \nmatters are: (a) allegation of fraud by Kotak Mahindra Bank [denied by suspended management); (b) S81 complaints regarding proposed preferentia allotment (stated by \nsuspended managament to be setled); (c) possibie penalties under Sections 73 to 764 of the Companies Act, 2013 on deemed deposts; and (d) three creditors' NCLT petitons for \n1,350.51 lakh as per books s at 30.09.2026 (ane admitted \no 03.07.2026; others stayed by the Section 14 moratoriurm). \nDues of State Bank of India were settied under \na one-tima sattlamant and pald \nin FY 2025- \n26, Loans of R1,431.52 lakh from other banks and NBFC sre classified 2 NPA and are belng dealt with n the CIRP. \nNo related perty transaction has been ontered Into after 03.07.2025 without prior CoC approval (Section 28(1)f) o the IBC). The disclosure under Regulation 23(9) of the Listing \nRegulations for the half-yoar i being fled with BSE. \nThese results may require adjustment \non the following events, whose ffect cannot be determined at present: \n{a) comletion of the verfcation of claims; \n(0] the review of transactions; \n{c)the inventory verificatior; \n{d)a resolution pian \nor an order \nof iguidation; \ne) the outcome of the proceedings before the Hon'ble Supreme Court. \nThe Chlef Financial Offcer hus certified these results under Regulation 33(2}(a) of the Usting Regulations. The resuts are avallable at www.ashianaispat.in and www.bseind \nFigures are rounded off 1o the nesrest lakh, and provious period figures have been rogrouped wherever nacessary. \nAddltionsl Note From Suspended Director O June 2026, the Company becarne aware of an alleged unauthorized appropriation of it inventory by Mr. Navnitya prakash Goyal. The \nInventory was situsted at the Company's former premises at PIot No. A-1116, RICO Industril Avea, Phose I, Bhiwadl, Rojosthan, which was transferred/ sold along with related \nassets pursuant to a settlement with State Banik of India to M/s Escort Steels and Power Umited, an entity owned by Navnitya Prakash Goyal, while the Company retalned \n‘awnership of the Inventory stored therein. On the Insstence of Mr. Goyal, the Iaventory was shifted to another preises at F-82, Karoll Industial Area, Khushkhers, Rajasthan \n‘owned by M/s Yoga Sales Corporation. The Company later discovered that tha sald premises were oso controlled by Navnitya Prakash Goyal. \nUpon discovery, the Company Initiated @ physical verification of the Inventory, whereln the authorised person was ot allowed to physically vrify the Inygnt \ncomplaint with the relevant authoriies. The Management beflves that Mr. Goyal and enthtes under his control haye unlowfully taken possession of the InydG) \nThe Management further belicves that the clams asserted by Mr. Goyal have already been setted and that the Company \nhas a vald legal fght over the \n02,26 \n0 \nNborwrtl, Chonred \ns k-0 \n= \nSUCPENDED DIRECTORIS ' ettt \nssoton st moosconr v \n"
+        },
+        {
+          "page": 2,
+          "text": "25/9/JPR/2025. Accordingly, the powers of the Board of Directors stand suspended and are being \nexercised by the IRP, and in terms of Regulation 15(2A) and 15(2B) of the Listing Regulations, the roles \nand responsibilities of the Board of Directors and its Committees, including the Audit Committee, are \nbeing discharged by the IRP. \nThe Company regrets that the financial results for the quarter and half-year ended 30th September, 2026 \narc being submitted after the timeline specified under Regulation 33(3)(a) of the Listing Regulations, \nowing to the delay in completion of the Limited Review, as intimated vide our letter dated 14.11.2026. \nThe aforesaid results are also being made available on the website of the Company at \nwww.ashianaispat.in. \nThe meeting of the IRP/RP for consideration and approval of the aforesaid results commenced at 05:00 \nhrs and concluded at 05:30 hrs. \nKindly take the above information on record. \nThanking you, \nYours faithfully, \nFor Ashiana Ispat Limited \n(A Company undergoing Corporate Insolvency Resolution Process) \nShakti Sharma \nChief Financial Officer \nAuthorized by the Interim Resolution Professional / Resolution Professional \nIFor and on behalf of \nMr. Prashant Agarwal \nInterim Resolution Professional / Resolution Professional \nIBBI Reg. No. IBBI/IPA-001/IP-P00053/2017-18/10127 \nEncl.: As above \n"
+        },
+        {
+          "page": 3,
+          "text": "KHIWANI SOOD & ASSOCIATES \nCHARTERED ACCOUNTANTS \nited Review Report on the Unaudited Standalone Financial Results of Ashiana Ispat \nited for the quarter and half-year ended 30 September 2026, pursuant to Regulation 33 \nof the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as \namended \nTo, \nThe Interim Resolution Professional \nAshiana Ispat Limited \n(A company under Corporate Insolvency Resolution Process under the Insolvency and \nBankruptcy Code, 2016) \n1. We were engaged to review the accompanying Statement of Unaudited Standalone \nFinancial Results of Ashiana Ispat Limited (\"the Company\") for the quarter and half-year \nended 30 September 2026 (\"the Statement\"), submitted pursuant to Regulation 33 of the \nSEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended. \nThe Hon'ble NCLT, Jaipur Bench, by its order dated 3 July 2026 in CP (IB) No. \n25/9/JPR/2025, admitted the application filed by Mani Mahesh Ispat Private Limited under \nSection 9 of the Insolvency and Bankruptcy Code, 2016 (\"the Code\"), initiated the \nCorporate Insolvency Resolution Process, declared a moratorium under Section 14 and \nappointed Adv. (FCA) Prashant Agrawal (IBBI Registration No. IBBI/IPA-001/IP- \nP00053/2017-18/10127) as Interim Resolution Professional (\"IRP\"). Accordingly, the \npowers of the Board of Directors stand suspended and are exercised by the IRP under \nSection 17 of the Code. The Statement is the responsibility of the Company's \nmanagement. It has been prepared in accordance with Ind AS 34, \"Interim Financial \nReporting\", prescribed under Section 133 of the Companies Act, 2013, and other \naccounting principles generally accepted in India. As stated in Note 1 to the statement, \nthe same was approved by the IRP on 8 December 2026. \nThe Standard on Review Engagements (SRE) 2410 “Review of Interim Financial \nInformation Performed by the Independent Auditor of the Entity”, issued by the Institute \nof Chartered Accountants of India, requires that we plan and perform the review \nto obtain \nmoderate assurance as to whether the financial statements are free of material \nmisstatement. A review is limited primarily to inquiries of company personnel and \nanalytical procedure applied to financial data and thus provides less assurance than an \naudit. We have not performed an audit and accordingly, we do not express an audit \nopinion. \nBecause of the matters described in the paragraph 3 below, we were not able to obtain \nsufficient appropriate evidence to provide a basis for conclusion on the statement and \nhence we do not express a conclusion on the results. \nBasis for Disclaimer of Conclusion \na) Information not provided: We requested from the Company, on multiple occasions, \nthe information and explanations \nwe required for our review, and followed up with several \nreminders. As at the date of this report, the Company has not provided the information \nand explanations in respect of the pending queries, including “Balance confirmations, \nTN \nE \n3\\ \ni \nS \nDelhi : 23/26, Unit No. 3 & 4, 2nd Floor, East Patel Nagar, New Delhi-110 008 \nGurugram : 575, Sector-31, Gurugram, Haryana - 122003 \nE-mail : info@khiwani.com, Website : www.khiwani.com, Ph.: +91 11 42481491, 25758388 \n"
+        },
+        {
+          "page": 11,
+          "text": "ASHIANA ISPAT LIMITED \nCIN L27107RJ1992PLCO06611 \nSTATEMENT OF CASH FLOW FOR TIHE YEAR YEAR ENDED 30th SEP 2026 \nAll amounts in 3 In Lakhs, unless otherwise stated \nParticulars \n[A] CASHFLOW FROM OPERATING ACTIVITIES \nProfit before tax from continuing operation \nYear ended \n30.09.2026 Vi \nended 31.03,2026) \n(781.89) \n4335.69 \nAdjustment For :- \nDepresiation and amortsation expenses \n116 \n872 \nFinance Cost \n9533 \n185,93 \nInterestIncome. \no1 \n(24.50) \nGratity Expenses \n453 \n1187 \nMotual fund \n0395) \nIncome on setlement of Loan \n= \n(12631) \nLoss/ Profit on Sale of Property/Plant, investment \n098 \n(3.465.71) \nSundry Balance written off \ng \nOperating Profit Before Working Capital Changes \n(679.90) \n92534 \nWorking capital adjustments :- \n(increase) / Decrease in trade receivables \n1233615 \n(14,565.25) \n(increase) / Decrease in Other Asseis \n5409 \n9.3 \n(increase) / Decrease in Inventories \n- \n517.64 \nIncrease \n/ (Decrease) in trade payables \n1237929 \n1487391 \nIncrease \n/ (Decrease) in Other Liabilties \n2905 \n18241 \nIncrease \n/ (Decrease) in Provisions (Excluding current tax provision) \n857 \nCash flow from Operating activites \n(706.57) \n194,48 \nIncome Tax Paid for carlcr year! others \n183.53) \nNet Cash From Operating Activifies \n(70657 \n1,759.95. \n[B) CASH FLOW FROM \nINVESTING \nES \nPurchase Of Property, plant and cquipment \n©.14) \n15.38) \nSale of Property, plant and equipment \n- \n431211 \nReceipt of Mutul fund. \n- \n14.00 \nInterest received \n001 \n2450 \nProceed of Fixed deposits with Bank \n668.04 \n(66961 \nNet (Cash Used) in Investing Activities \n667.90 \n3,665.62 \n[C] \n CASH FLOW FROM FINANCING ACTIVITIES \nFinance Cost Paid \ns \n4249 \n(13287) \nProceeds \n/ (Repayment ) from long term borrowings \n- \n- \nProceeds \n/ (Repayment) from short term borrowings \n21.10) \n(5,28285) \nNet (Cash Used) / Generated in Financing Activities \n1539 \n(541572 \nNet Increase/ (Decrease) In Cash and Cash Equivalents \n@an \n985 \nOpening balance cash and cash equvalents \n2.9 \n1414 \nClosing balance of cash and eash equivients \n07 \n2.9 \nCash and Cash Equivalents included in the cash flow statement comprisc the following: \nCash in Hand \n- \n319 \nBalance with banks: \nIn Current Accounts \non \n2080 \nThese results have been taken on record and approved by the Interim Resolution Professionel (“IRP\") on 27-11- \n- \n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "failed",
+      "deferred"
+    ]
+  },
+  {
+    "case_id": "E04",
+    "event": {
+      "acquired_at": "2026-12-15T12:49:50.413952+00:00",
+      "acquisition_delay_seconds": 531.413952,
+      "corrected_preview_html": "⚪ <b>Le Travenues Technology Limited | IXIGO</b>\nUnclassified · uncertain fundamental impact\n<b>Published (NSE feed)</b> · 15 Dec 2026 · 06:10:59 PM IST\n\n<b>What happened</b>\nExact document duplicate; retained under its own source link.\n\n<i>Local preview only</i> · Exact document duplicate; retained under its own source link.\n\n<i>Source checks · No AI</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/IXIGO_15122026181044_Announcement_Reg_30_Freshbus_15122026.pdf\">View official source</a>",
+      "description": "Le Travenues Technology Limited has informed the Exchange about Sale of remaining stake in Freshbus Private Limited |SUBJECT: Sale or disposal",
+      "document_acquired_at": "2026-12-15T12:51:59.330474+00:00",
+      "document_source_id": "prospective-source-00c4a48e7124c120fd271f32",
+      "fast_fact": null,
+      "feed_source_sha256": "bee6ea2daf42c2bf288d97e1fda03c22ba7b96abdbf68a2ad326ee44e0aa2510",
+      "id": "bf4617944d09ae82bbb9bf3b94c701b0b45eac4f38ae1732ed8941ca9be558a7",
+      "identity": "3ad9be0ec9045960981af5e237702e1d37836df07d09db434c1ecdaef2299749",
+      "importance": {
+        "assessed_at": "2026-12-15T12:52:12.135667+00:00",
+        "decision": "suppress",
+        "direction": "uncertain",
+        "duplicate_of": "6ee68f12647ba9f3a1a43025ce6d32283a4de17244a17be90518c83e0f262962",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {
+          "annual_revenue_cr": 1228.039,
+          "revenue_evidence": {
+            "basis": "consolidated",
+            "company": "IXIGO",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 1,228.04 crore",
+            "evidence_tier": "B",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "id": "e041345dfc5343f07b6b789d68af7127b6a3c9860deb4f55986e85c0d430ce05",
+            "independently_verified": false,
+            "metric": "annual_revenue_cr",
+            "period_days": 365,
+            "period_end": "2026-03-31",
+            "period_start": "2025-04-01",
+            "public_at": "2026-05-21T16:10:01+00:00",
+            "raw_value_str": "1,22,803.90",
+            "source_id": "nse-ixbrl-5ed53aaacee874ccdade83ee",
+            "source_sha256": "5ed53aaacee874ccdade83ee9ebbdfa66b08ae66fcd12d468d21c5e82543e78a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159949_21052026214001_iXBRL_WEB.html",
+            "unit": "INR_crore",
+            "value": 1228.039
+          },
+          "scope": "consolidated",
+          "verification": "source_span_checked_provisional_not_independent"
+        },
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "IXIGO",
+          "company_key": "INE0HV901016",
+          "exchange": "NSE",
+          "instrument_token": "24067",
+          "isin": "INE0HV901016",
+          "name": "Le Travenues Technology Limited",
+          "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "IXIGO"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Exact document duplicate; retained under its own source link.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T12:52:12.261342+00:00",
+      "original_published_at": "2026-12-15T12:40:59+00:00",
+      "provider": "nse",
+      "publication_assertion": "15-Dec-2026 18:10:59",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T12:40:59+00:00",
+      "screen_status": "investigate_uncertain",
+      "security_identity": {
+        "company_key": "INE0HV901016",
+        "exchange": "NSE",
+        "instrument_token": "24067",
+        "isin": "INE0HV901016",
+        "name": "Le Travenues Technology Limited",
+        "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "IXIGO"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "72d70619c2201a0a12f8d0c2082671e0af0f04e1fde70f0eaa8db8257ffaed64",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Le Travenues Technology Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/IXIGO_15122026181044_Announcement_Reg_30_Freshbus_15122026.pdf"
+    },
+    "source_id": "prospective-source-00c4a48e7124c120fd271f32",
+    "source_sha256": "72d70619c2201a0a12f8d0c2082671e0af0f04e1fde70f0eaa8db8257ffaed64",
+    "pack": {
+      "source_id": "prospective-source-00c4a48e7124c120fd271f32",
+      "source_sha256": "72d70619c2201a0a12f8d0c2082671e0af0f04e1fde70f0eaa8db8257ffaed64",
+      "source_url": "https://nsearchives.nseindia.in/corporate/IXIGO_15122026181044_Announcement_Reg_30_Freshbus_15122026.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T12:40:59+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 4,
+      "selected_pages_or_blocks": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": " \n \nDecember 15, 2026                                                                       LTTL/L&S/2026-27/12/07 \n \nTo, \nThe Listing Department, \nNational Stock Exchange of India Limited, \nExchange Plaza, C-1, Block G, \nBandra Kurla Complex, \nBandra (E), Mumbai - 400 051 \nMaharashtra, India  \n \nThe Listing Department, \nBSE Limited, \nPhiroze Jeejeebhoy Towers, \nDalal Street,  \nMumbai - 400 001 \nMaharashtra, India \nDear Sir/Madam, \n \nSub : \nAnnouncement under Regulation 30 of the SEBI (Listing Obligations and \nDisclosure Requirements) Regulations, 2015 - Sale of remaining stake in \nFreshbus Private Limited \nRef \n: \nLe Travenues Technology Limited (ISIN: INE0HV901016) \n \nNSE Symbol: IXIGO and BSE Scrip Code: 544192  \n \nIn compliance with Regulation 30 and other applicable provisions of the SEBI (Listing \nObligations and Disclosure Requirements) Regulations, 2015, as amended (the “SEBI \nListing Regulations”), we wish to inform you that Le Travenues Technology Limited  \n(the “Company”) has entered into a Share Purchase Agreement dated December 15, 2026 \nwith Twelve Stone LLP and Freshbus Private Limited (“Freshbus”) for the sale of its entire \nremaining shareholding in Freshbus. Pursuant to the said agreement, the Company has \nagreed to sell all its remaining 21,994 Compulsorily Convertible Preference Shares and 1 \nEquity Share, representing 6.96% of share capital of Freshbus on a fully diluted basis, to \nTwelve Stone LLP at ₹6,283 per share, for an aggregate cash consideration of \n₹13,81,94,585. \n \nThe Company had invested in Freshbus pursuant to an Investment and Shareholders’ \nAgreement dated October 28, 2022, under which it acquired 68,258 Compulsorily \nConvertible Preference Shares and 1 Equity Share at a price of ₹2,344 per share. \nSubsequently, as disclosed to the stock exchanges vide letter number LTTL/L&S/2025-\n26/08/12 dated August 13, 2026, the Company sold 46,264 Compulsorily Convertible \nPreference Shares to Twelve Stone LLP. \n \nThe requisite details pursuant to Regulation 30 of the SEBI Listing Regulations read with \nSEBI Master Circular No. HO/49/14/14(7)2025-CFD-POD2/I/3762/2026, updated up to \nJanuary 30, 2026, are set out in the Annexure. \n \nThis announcement will also be available on the website of the Company at \nhttps://investors.ixigo.com/.   \n \n \n \n \n"
+        },
+        {
+          "page": 3,
+          "text": " \n \nAnnexure \n \nRequisite details pursuant to Regulation 30 of the SEBI Listing Regulations read \nwith SEBI Master Circular No. HO/49/14/14(7)2025-CFD-POD2/I/3762/2026 \n \nS. No. \nDisclosures \nParticulars  \na) \nThe amount and percentage of the \nturnover or revenue or income and \nnet worth contributed by such unit or \ndivision or undertaking or subsidiary \nor associate company of the listed \nentity during the last financial year; \n \nFreshbus Private Limited ceased to be \nan associate company of the Company \nwith effect from August 13, 2026. \nHowever, during the last financial year \nended March 31, 2026, Freshbus was an \nassociate company, and the relevant \ndetails are as follows: \n \nIncome/ (Loss): (₹11.22 crore) being \nshare of loss of associate company \naccounted for in the audited \nconsolidated financial statements as of \nMarch 31, 2026. \n \nNet worth: It contributed ₹18.87 crore \nas investment in associate accounted \nfor in consolidated financial statements \nconstituting 0.96% of the net worth as \nper the audited consolidated financial \nstatements as of March 31, 2026. \n \nb) \nDate on which the agreement for \nsale has been entered into; \n \nDecember 15, 2026 \nc) \nThe expected date of completion of \nsale/disposal; \n \nOn or before December 21, 2026 \nd) \nConsideration received from such \nsale/disposal; \n \nCash consideration of ₹138,194,585 for \nsale of 21,994 Compulsorily Convertible \nPreference Shares and 1 Equity Share \nat a price of ₹6,283 per share. \n \ne) \nBrief details of buyers and whether \nany of the buyers belong to the \npromoter/promoter group/group \ncompanies. If yes, details thereof; \n \nTwelve Stone LLP (LLPIN: ACV-1977) \nhaving its registered office at Flat No. \n402, P. No. - 57, 58, Bhagya Nagar \nColony, \nKukatpally, \nTirumalagiri, \nHyderabad - 500 072, Telangana, India, \nan entity whose Designated Partners are \nMr. Sudhakar Reddy Chirra, Founder \nand Managing Director of Freshbus \nPrivate Limited, and Ms. Sasya Chirra.   \n \n"
+        },
+        {
+          "page": 4,
+          "text": " \n \nS. No. \nDisclosures \nParticulars  \nLe Travenues Technology Limited is a \nprofessionally managed company and \ndoes not have any identifiable promoter \nor promoter group under the SEBI (Issue \nof Capital and Disclosure Requirements) \nRegulations, 2018 and the Companies \nAct, 2013. Further, none of the other \ngroup companies has any interest in the \ntransaction. \n \nf) \nWhether the transaction would fall \nwithin related party transactions. If \nyes, whether the same is done at \n“arm’s length”; \n \nNo, the transaction does not fall within \nthe purview of related party transactions.  \n \ng) \nWhether the sale, lease or disposal of \nthe \nundertaking \nis \noutside \nthe \nScheme of Arrangement. If yes, \ndetails \nof \nthe \nsame, \nincluding \ncompliance with Regulation 37A of \nLODR Regulations; \n \nNot applicable \nh) \nAdditionally, in case of a slump sale, \nindicative disclosures provided for \namalgamation/merger shall be \ndisclosed by the listed entity with \nrespect to such slump sale. \n \nNot applicable \n \n \n \n"
+        },
+        {
+          "page": 2,
+          "text": " \n \n \nYou are requested to kindly take the above information on record. \n \nThank you, \n \nFor Le Travenues Technology Limited \n \n \nSuresh Kumar Bhutani \n(Group General Counsel, Company Secretary & Compliance Officer) \nSURESH KUMAR \nBHUTANI\nDigitally signed by \nSURESH KUMAR BHUTANI \nDate: 2026.12.15 17:43:00 \n+05'30'\n"
+        }
+      ]
+    },
+    "prior_deep_state": null
+  },
+  {
+    "case_id": "E05",
+    "event": {
+      "acquired_at": "2026-12-15T10:56:34.967857+00:00",
+      "acquisition_delay_seconds": 5624.967857,
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Vishnu Chemicals Limited | VISHNU</b>\nunclassified\nPublished: 15 Dec 2026 · 02:52 PM IST\nPublication basis: publisher feed assertion not independently verified\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nHistorical research pending.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_11596_WebXMLFile_20261215_145249068.xml\">View official source</a>",
+      "description": "VISHNU CHEMICALS LIMITED has informed the Exchange regarding Other Restructuring |SUBJECT: Other Restructuring-XBRL",
+      "document_acquired_at": "2026-12-15T11:11:28.545868+00:00",
+      "document_source_id": "prospective-source-ad07a72b06bfcb0bfa05c549",
+      "fast_fact": null,
+      "feed_source_sha256": "868ea959601cc944c248ad82a22fd1a46441d5acca907fa6415269bee3e0e0ad",
+      "id": "287e8cd93adb4cf4138806a0a14189aa1abe70d411232ca84c5d53abbeec7f2c",
+      "identity": "6e6dbb693473e33e73e9b10df199e16e05fdc50fbfa8fd12583018f7dc836a7a",
+      "importance": {
+        "assessed_at": "2026-12-15T11:11:30.381396+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "VISHNU",
+          "company_key": "INE270I01022",
+          "exchange": "NSE",
+          "instrument_token": "6908",
+          "isin": "INE270I01022",
+          "name": "Vishnu Chemicals Limited",
+          "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "VISHNU"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T11:11:30.520369+00:00",
+      "original_published_at": "2026-12-15T09:22:50+00:00",
+      "provider": "nse",
+      "publication_assertion": "15-Dec-2026 14:52:50",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T09:22:50+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE270I01022",
+        "exchange": "NSE",
+        "instrument_token": "6908",
+        "isin": "INE270I01022",
+        "name": "Vishnu Chemicals Limited",
+        "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "VISHNU"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "48e1aada49fdca1429632aab3392a27ac23222622460401af3405c28163dc6b1",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Vishnu Chemicals Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_11596_WebXMLFile_20261215_145249068.xml"
+    },
+    "source_id": "prospective-source-ad07a72b06bfcb0bfa05c549",
+    "source_sha256": "48e1aada49fdca1429632aab3392a27ac23222622460401af3405c28163dc6b1",
+    "pack": {
+      "source_id": "prospective-source-ad07a72b06bfcb0bfa05c549",
+      "source_sha256": "48e1aada49fdca1429632aab3392a27ac23222622460401af3405c28163dc6b1",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_11596_WebXMLFile_20261215_145249068.xml",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T09:22:50+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "xml_fact_projection_v1_block",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "ScripCode [contextRef=OneI]: 516072\nNameOfTheCompany [contextRef=OneI]: VISHNU CHEMICALS LIMITED\nNSESymbol [contextRef=OneI]: VISHNU\nMSEISymbol [contextRef=OneI]: NOTLISTED\nISIN [contextRef=OneI]: INE270I01022\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Other Restructuring\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: false\nDateOfOccurrenceOfEvent [contextRef=OneI]: 2026-12-15\nTimeOfOccurrenceOfEvent [contextRef=OneD]: 11:20:00\nDateOfReport [contextRef=OneI]: 2026-12-15\nDetailsAndReasonsForOtherRestructuring [contextRef=OneI]: VISHNU INTERNATIONAL TRADING FZE, a wholly owned subsidiary of Vishnu Chemicals Limited situated in Dubai, United Arab Emirates, has been voluntarily wound up and dissolved upon completion of the applicable formalities with Jebel Ali Free Zone (JAFZA).\nQuantitativeEffectOfOtherRestructuring [contextRef=OneI]: Nil\nQualitativeEffectOfOtherRestructuring [contextRef=OneI]: Nil\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingRestructuring [contextRef=OneD]: false\nBriefDetailsOfChangeInShareholdingPatternOfAllEntitiesForOtherRestructuring [contextRef=OneI]: Nil"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "pending",
+      null
+    ]
+  },
+  {
+    "case_id": "E06",
+    "event": {
+      "acquired_at": "2026-12-15T13:16:39.203035+00:00",
+      "acquisition_delay_seconds": 144.203035,
+      "corrected_preview_html": "⚪ <b>ASIT C.MEHTA FINANCIAL SERVICE | ASITCFIN</b>\nUnclassified · uncertain fundamental impact\n<b>Published (BSE feed)</b> · 15 Dec 2026 · 06:44:15 PM IST\n\n<b>What happened</b>\nEconomic significance has not been established.\n\n<i>Local preview only</i> · Economic significance has not been established.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.bseindia.com/xml-data/corpfiling/AttachLive/828acca5-7c9a-4e88-8d45-063f583bbc37.pdf\">View official source</a>",
+      "description": "Pursuant of Regulation 30 and other applicable provisions, if any, of the SEBI ( Listing obligation and Disclosure Requirements) Regulation, 2015 (\" Listing Regulation\"), read with Para A of Part A of Schedule III of the Listing Regulations, it is hereby informed that the company has fully redeemed the Outstanding Non-Convertible Debentures(\" NCDs\"), on maturity along with accrued Interest thereon, as per the terms of NCDs.",
+      "document_acquired_at": "2026-12-15T13:16:51.019077+00:00",
+      "document_source_id": "prospective-source-98f01dc477c92e9423760de3",
+      "fast_fact": null,
+      "feed_source_sha256": "a9678ba524a590349f52499084b3b9158d4562370a24c1f7c617eeb6d56df718",
+      "id": "38e4aec0d8baa2793c6a8672e45edb73783db034623dc13d6209390cde7d916f",
+      "identity": "4ed1b91cc60f90fe21ce35d0beaa7ae4f10827022c28350e4b895e6707b3f3f9",
+      "importance": {
+        "assessed_at": "2026-12-15T13:16:51.241152+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "ASITCFIN",
+          "company_key": "INE041B01014",
+          "exchange": "BSE",
+          "instrument_token": "530723",
+          "isin": "INE041B01014",
+          "name": "ASIT C.MEHTA FINANCIAL SERVICE",
+          "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+          "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+          "status": "official_security_directory",
+          "ticker": "ASITCFIN"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:16:51.303991+00:00",
+      "original_published_at": "2026-12-15T13:14:15+00:00",
+      "provider": "bse",
+      "publication_assertion": "15-Dec-2026 18:44:15",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:14:15+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE041B01014",
+        "exchange": "BSE",
+        "instrument_token": "530723",
+        "isin": "INE041B01014",
+        "name": "ASIT C.MEHTA FINANCIAL SERVICE",
+        "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "status": "official_security_directory",
+        "ticker": "ASITCFIN"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "53a826a77ea449621da4a5bca689d470fe7dccde1299a21a9923cc1523e07915",
+      "status": "index_lead_not_verified_event",
+      "ticker": "530723",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Asit C Mehta Financial Services Ltd (530723)",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/828acca5-7c9a-4e88-8d45-063f583bbc37.pdf"
+    },
+    "source_id": "prospective-source-98f01dc477c92e9423760de3",
+    "source_sha256": "53a826a77ea449621da4a5bca689d470fe7dccde1299a21a9923cc1523e07915",
+    "pack": {
+      "source_id": "prospective-source-98f01dc477c92e9423760de3",
+      "source_sha256": "53a826a77ea449621da4a5bca689d470fe7dccde1299a21a9923cc1523e07915",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/828acca5-7c9a-4e88-8d45-063f583bbc37.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:14:15+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "ASIT C MEHTA FINANCIAL SERVICES LTD. \nRegistered Office: 'Pantomath Nucleus House', Saki Vihar Road, Andheri (East), Mumbai 400072, Maharashtra, INDIA \nTel.: 022 - 61325757 I 28583333 • Email Id: investorgrievance@acmfsl.co.in \nWebsite: www.acmfsl.com • CIN: L65900MH1984PLC091326 \n \nDecember 15, 2026 \nTo, \nBSE Limited, \nCorporate Relationship Department, \nPhiroze Jeejeebhoy Towers \nDalal Street, Mumbai 400001 \n \nScrip code: 530723  \nISIN: INE041B01014 \n \nMadam/Sir, \n \nSub.: \nUpdate on Redemption of 10.5% Non-Convertible Debentures  \n \n \nRef.: \nRegulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015  \n \nPursuant to Regulation 30 and other applicable provisions, if any, of the SEBI (Listing Obligations and \nDisclosure Requirements) Regulations, 2015 (“Listing Regulations”), read with Para A of Part A of \nSchedule III of the Listing Regulations, it is hereby informed that the Company has fully redeemed the \noutstanding Non-Convertible Debentures (“NCDs”), on maturity along with accrued interest thereon, \nas per the terms of NCDs. \n \nWe request you to take the aforesaid on record. \n \nThanking you  \nFor Asit C Mehta Financial Services Limited \n \n \n \n \nAnkit Kumar Jain \nCompany Secretary & Compliance Officer  \n \nEnclosed: As Above  \nAnkit \nKumar \nJain\nDigitally signed \nby Ankit Kumar \nJain \nDate: 2026.12.15 \n18:31:58 +05'30'\n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "completed",
+      "retain_critique_flagged"
+    ]
+  },
+  {
+    "case_id": "E07",
+    "event": {
+      "acquired_at": "2026-12-15T13:35:44.363565+00:00",
+      "acquisition_delay_seconds": 27.363565,
+      "corrected_preview_html": "⚪ <b>Krishival Foods Limited | KRISHIVAL</b>\nUnclassified · uncertain fundamental impact\n<b>Published (NSE feed)</b> · 15 Dec 2026 · 07:05:17 PM IST\n\n<b>What happened</b>\nThe company published an acquisition-related disclosure.\n\n<i>Local preview only</i> · Economic significance has not been established.\n\n<i>Source checks · No AI</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_20442_WebXMLFile_20261215_190516259.xml\">View official source</a>",
+      "description": "Krishival Foods Ltd has informed the Exchange regarding Acquisition (including agreement to acquire) |SUBJECT: Acquisition (including agreement to acquire)-XBRL",
+      "document_acquired_at": "2026-12-15T13:35:59.420853+00:00",
+      "document_source_id": "prospective-source-e88ce52b15ede6e6d7cca4b1",
+      "fast_fact": {
+        "annual_revenue_cr": null,
+        "category": "Acquisition disclosure",
+        "company_name": "Krishival Foods Limited",
+        "financial_materiality": "undetermined",
+        "fundamental_direction": "undetermined",
+        "market_reaction_probability": null,
+        "order_revenue_ratio_pct": null,
+        "order_value_cr": null,
+        "source_id": "prospective-source-e88ce52b15ede6e6d7cca4b1",
+        "source_quote": "entPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire) WhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true DateOfBoardMeeting [contextRef=OneI]: 2026-12-15 EndTimeOfBoardMeeting [contextRef=OneD]: 18:45:",
+        "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_20442_WebXMLFile_20261215_190516259.xml",
+        "summary": "The company published an acquisition-related disclosure.",
+        "verification": "official source acquired; deterministic extraction; not independent financial review"
+      },
+      "feed_source_sha256": "8af02d35cbf73958000a01b813306e9ae9fa72fb1661da4f279b61e0ecb29244",
+      "id": "a2de68446b40f81de6a7ed7a527269664654254a0491cf9616be8b2d3ac353ba",
+      "identity": "fb6d2f07b082b0ca9bea20415f74775ceba573baeaa592b2cfec1f3927df514c",
+      "importance": {
+        "assessed_at": "2026-12-15T13:36:00.317752+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "KRISHIVAL",
+          "company_key": "INE0GGO01015",
+          "exchange": "NSE",
+          "instrument_token": "756782",
+          "isin": "INE0GGO01015",
+          "name": "Krishival Foods Limited",
+          "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "KRISHIVAL"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "The company published an acquisition-related disclosure.",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:36:00.495007+00:00",
+      "original_published_at": "2026-12-15T13:35:17+00:00",
+      "provider": "nse",
+      "publication_assertion": "15-Dec-2026 19:05:17",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:35:17+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE0GGO01015",
+        "exchange": "NSE",
+        "instrument_token": "756782",
+        "isin": "INE0GGO01015",
+        "name": "Krishival Foods Limited",
+        "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "KRISHIVAL"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "01d1a526442448d2559366abd1d869f07974a50e623f93cf1eff6cf8621958a5",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Krishival Foods Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_20442_WebXMLFile_20261215_190516259.xml"
+    },
+    "source_id": "prospective-source-e88ce52b15ede6e6d7cca4b1",
+    "source_sha256": "01d1a526442448d2559366abd1d869f07974a50e623f93cf1eff6cf8621958a5",
+    "pack": {
+      "source_id": "prospective-source-e88ce52b15ede6e6d7cca4b1",
+      "source_sha256": "01d1a526442448d2559366abd1d869f07974a50e623f93cf1eff6cf8621958a5",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_20442_WebXMLFile_20261215_190516259.xml",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:35:17+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "xml_fact_projection_v1_block",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "ScripCode [contextRef=OneI]: 544416\nNameOfTheCompany [contextRef=OneI]: Krishival Foods Ltd\nNSESymbol [contextRef=OneI]: KRISHIVAL\nMSEISymbol [contextRef=OneI]: NOTLISTED\nISIN [contextRef=OneI]: INE0GGO01015\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-15\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:45:00\nDateOfReport [contextRef=OneI]: 2026-12-15\nNameOfAcquirer [contextRef=OneI]: Krishival Foods Limited\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Others\nDetailsOfOtherRelationWithTheListedEntity [contextRef=OneI]: Others\nNameOfTheTargetEntity [contextRef=OneI]: M/s Shasta NutriFoods\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 18200000\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -400000\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 35100000\nOtherFinancialParameterOfTargetEntity [contextRef=OneI]: NA\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: Packaged Food products and food processing regarding nut butter, spreads, chikki and other food products.\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: The proposed acquisition is aimed at strengthening Krishival Foods healthy snacks portfolio by entering the high growth nut butter and spread segment and offering an attractive proposition for convenient, nutritious and protein rich snacking. The acquisition is expected to create business synergies, provide opportunities for growth and contribute to the long-term business objectives of the Company.\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: No\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The proposed effective date under the deeds is December 30, 2026.\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-6]: 26000000\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash consideration\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-6]: 26000000\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\nPercentageOfControlAcquired [contextRef=OneI; unitRef=pure; decimals=INF]: 0.9999\nPercentageOfAdditionalSharesAcquiredIfExistingHoldingPersists [contextRef=OneI; unitRef=pure; decimals=INF]: 0\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: M/s Shasta NutriFoods is a partnership firm constituted on December 18, 2021, with its registered address at Ranjangaon Industrial Area, Taluka Shirur, Pune, Maharashtra, India. The firm manufactures and deals in food products including products under the brand “Beeza” such as Creamy Pistachio Spread, Pistachio Kunafa Spread, Almond Butter, Cashew Butter, Peanut Butter, Chikki etc.\nDateOfIncorporationForAcquisitionEvent [contextRef=OneI]: 2021-12-18\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 18200000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 21100000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-5]: 6300000\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India\nAnyOtherBriefSignificantInformationForTheAcquisition [contextRef=OneI]: No"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "completed",
+      "retain_pending_critique"
+    ]
+  },
+  {
+    "case_id": "E08",
+    "event": {
+      "acquired_at": "2026-12-15T13:35:44.363565+00:00",
+      "acquisition_delay_seconds": 112.363565,
+      "corrected_preview_html": "⚪ <b>Atal Realtech Limited | ATALREAL</b>\nUnclassified · uncertain fundamental impact\n<b>Published (NSE feed)</b> · 15 Dec 2026 · 07:03:52 PM IST\n\n<b>What happened</b>\nExact document duplicate; retained under its own source link.\n\n<i>Local preview only</i> · Exact document duplicate; retained under its own source link.\n\n<i>Source checks · No AI</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/ATALREAL_15122026190208_ARL_Infomerics_Rating.pdf\">View official source</a>",
+      "description": "Atal Realtech Limited has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
+      "document_acquired_at": "2026-12-15T13:36:13.183724+00:00",
+      "document_source_id": "prospective-source-3fa1e35698f6b847ca162fc9",
+      "fast_fact": null,
+      "feed_source_sha256": "8af02d35cbf73958000a01b813306e9ae9fa72fb1661da4f279b61e0ecb29244",
+      "id": "8e183105fee31cf06534c27f3b887939b34d5b0667904e3203a0dc6e4576764e",
+      "identity": "54cc200d58304977f26bae6ecca1ebbe641ba3f2319fd6f9c5b67653527baa08",
+      "importance": {
+        "assessed_at": "2026-12-15T13:36:14.067437+00:00",
+        "decision": "suppress",
+        "direction": "uncertain",
+        "duplicate_of": "aba3a5745261bfc94b0630e19401a7d5ec9ea99b57c15f80906bba0be1c3e4c2",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "ATALREAL",
+          "company_key": "INE0ALR01029",
+          "exchange": "NSE",
+          "instrument_token": "15649",
+          "isin": "INE0ALR01029",
+          "name": "Atal Realtech Limited",
+          "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "ATALREAL"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Exact document duplicate; retained under its own source link.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:36:14.255747+00:00",
+      "original_published_at": "2026-12-15T13:33:52+00:00",
+      "provider": "nse",
+      "publication_assertion": "15-Dec-2026 19:03:52",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:33:52+00:00",
+      "screen_status": "investigate_uncertain",
+      "security_identity": {
+        "company_key": "INE0ALR01029",
+        "exchange": "NSE",
+        "instrument_token": "15649",
+        "isin": "INE0ALR01029",
+        "name": "Atal Realtech Limited",
+        "source_sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "ATALREAL"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "a238993fd119da1e710a7ffd064d130fcfa0e70ee7b8e990497057091024f919",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Atal Realtech Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/ATALREAL_15122026190208_ARL_Infomerics_Rating.pdf"
+    },
+    "source_id": "prospective-source-3fa1e35698f6b847ca162fc9",
+    "source_sha256": "a238993fd119da1e710a7ffd064d130fcfa0e70ee7b8e990497057091024f919",
+    "pack": {
+      "source_id": "prospective-source-3fa1e35698f6b847ca162fc9",
+      "source_sha256": "a238993fd119da1e710a7ffd064d130fcfa0e70ee7b8e990497057091024f919",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ATALREAL_15122026190208_ARL_Infomerics_Rating.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:33:52+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "                                                                         CIN: L45400MH2012PLC234941                     \n \n \n \n \n \n \n \n \n \n \n \n \nDate – 15/12/2026 \n \nTo, \nNational Stock Exchange of India Limited  \n \nBSE Limited \nExchange Plaza, 5th Floor, \n \n \n \n \n25th Floor, Phiroz \nPlot No. C/1, G Block,  \n \n \n \n \nJeejeebhoy Towers,  \nBandra Kurla Complex, Bandra (East)  \n \n \nDalal Street, Fort, \nMumbai – 400051 \n \n \n \n \n \nMumbai - 400001 \nSymbol: ATALREAL \n \n \n \n \n \nScript Code: 543911 \n \nSubject: Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 (“SEBI Listing Regulations”). \n \nDear Sir/Madam, \n \nPursuant to Regulation 30 of the SEBI Listing Regulations, we wish to inform that Infomerics \nValuation and Rating Limited (“INFOMERICS”), a SEBI registered Credit Rating Agency, vide \nits letter dated 11th December, 2026, has upgraded the rating of bank facilities of the company \nto IVR BBB-/ Stable & IVR A3 Stable for Long Term Rating and Short Term Rating respectively. \n \nThe details of the rating assigned by INFOMERICS are as under: \n \nCredit Rating \nAgency\nInstrument / Facility \nRating \nRating action \nINFOMERICS \nBank facilities \nLong Term Rating \nIVR BBB-/ Stable\nRating upgraded \nINFOMERICS \nBank facilities \nShort Term Rating \nIVR A3  \nRating upgraded \n \nKindly take the same on record. \n \nThanking You,  \n \nYours Faithfully,  \n \nFOR ATAL REALTECH LIMITED \n \n \n \nMr. Vijaygopal Parasram Atal \nManaging Director  \nDIN: 00126667 \n \nPlace: Nashik \n \n \n \n \n0253-2993859 \n \n \nOffice No. B 406, Third Floor, ABH Capital, OPP. Ramayan Bunglow, Sharanpur Road, Near Rajiv \nGandhi Bhavan, Nashik, Maharashtra, India, 422005 \nVIJAYGOPAL \nPARASRAM ATAL\nDigitally signed by \nVIJAYGOPAL PARASRAM \nATAL \nDate: 2026.12.15 18:42:03 \n+05'30'\n"
+        }
+      ]
+    },
+    "prior_deep_state": null
+  },
+  {
+    "case_id": "E09",
+    "event": {
+      "acquired_at": "2026-12-14T14:12:16.816035+00:00",
+      "acquisition_delay_seconds": 49.816035,
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>POTENTIALLY NEGATIVE FUNDAMENTAL CATALYST</b>\n<b>Shrenik Limited | SHRENIK</b>\ninsolvency or debt event\nPublished: 14 Dec 2026 · 07:41 PM IST\nPublication basis: publisher feed assertion not independently verified\n\n<b>What happened?</b>\nThe official filing discloses insolvency or debt-resolution proceedings.\n\n<b>Why it matters</b>\nInsolvency proceedings affect solvency, creditor claims, and equity continuity.\n\n<b>Historical intelligence</b>\nHistorical research pending.\n\n<i>Local preview only · Not eligible for delivery</i>\nInsolvency proceeding identified; verify claim size, debtor/creditor role, and order text.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/SHRENIK_14122026194048_Disclosure_of_the_Fifth_CoC_Meeting.pdf\">View official source</a>",
+      "description": "Shrenik Limited has informed the Exchange about Prior Intimation of the 5th (Fifth) Meeting of the Committee of Creditors (CoC) of Shrenik Limited (In CIRP). |SUBJECT: Corporate Insolvency Resolution Process",
+      "document_acquired_at": "2026-12-14T14:12:22.472611+00:00",
+      "document_source_id": "prospective-source-9b5ae082c9d336b559410196",
+      "fast_fact": null,
+      "feed_source_sha256": "ff38f027d846aceaadf87f3f2c00beb09b1982711c4cdebca1b88665bcdd684d",
+      "id": "584a40b9628e70841c251616045c7203fdcadfc44104ef335c187ef4ded0976b",
+      "identity": "f83c5442f87eb143b21b2592ab4af2c5ee3f090c5a7da10fb5613a9e6b302039",
+      "importance": {
+        "assessed_at": "2026-12-14T14:12:22.820683+00:00",
+        "decision": "investigate",
+        "direction": "potentially_negative",
+        "event_type": "insolvency_or_debt_event",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "CA RAHUL NARESHBHAI SHAH Insolvency Professional IP Reg. No.: IBBI/IPA-001/IP-P-02170/2020-2021/13367 (भारतीय िदवाला और शोधन अक्षमता बोडर् के अधीन) (भारतीय िदवाला और शोधन अक्षमता बोडर् ",
+            "source_id": "prospective-source-9b5ae082c9d336b559410196"
+          }
+        ],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "SHRENIK",
+          "company_key": "INE632X01030",
+          "exchange": "NSE",
+          "instrument_token": "760252",
+          "isin": "INE632X01030",
+          "name": "Shrenik Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "SHRENIK"
+        },
+        "market_reaction_probability": null,
+        "novelty": "solvency_proceeding_update",
+        "preference": "highly_selective",
+        "reason": "Insolvency proceeding identified; verify claim size, debtor/creditor role, and order text.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "The official filing discloses insolvency or debt-resolution proceedings.",
+        "why_it_matters": "Insolvency proceedings affect solvency, creditor claims, and equity continuity."
+      },
+      "initial_analysis_completed_at": "2026-12-14T14:12:22.844278+00:00",
+      "original_published_at": "2026-12-14T14:11:27+00:00",
+      "provider": "nse",
+      "publication_assertion": "14-Dec-2026 19:41:27",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-14T14:11:27+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE632X01030",
+        "exchange": "NSE",
+        "instrument_token": "760252",
+        "isin": "INE632X01030",
+        "name": "Shrenik Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "SHRENIK"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "a2828f735058feb4b6547a457109b9b02cd71c447df159affa0598dd2b7605b4",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Shrenik Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/SHRENIK_14122026194048_Disclosure_of_the_Fifth_CoC_Meeting.pdf"
+    },
+    "source_id": "prospective-source-9b5ae082c9d336b559410196",
+    "source_sha256": "a2828f735058feb4b6547a457109b9b02cd71c447df159affa0598dd2b7605b4",
+    "pack": {
+      "source_id": "prospective-source-9b5ae082c9d336b559410196",
+      "source_sha256": "a2828f735058feb4b6547a457109b9b02cd71c447df159affa0598dd2b7605b4",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SHRENIK_14122026194048_Disclosure_of_the_Fifth_CoC_Meeting.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-14T14:11:27+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "CA RAHUL NARESHBHAI SHAH \nInsolvency Professional \nIP Reg. No.: IBBI/IPA-001/IP-P-02170/2020-2021/13367 \n                        (भारतीय िदवाला और शोधन अक्षमता बोडर् के अधीन) \n                                                             (भारतीय िदवाला और शोधन अक्षमता बोडर् के अधीन) \n                     Corr Add: Shop No 6, Samprati Residency, Opp   Paliyadnagar AMC Garden,                  \n                                          Naranpura, Ahmadabad, Gujarat- 380013 \nMobile: 9925151588| E-mail: carahulnshah@gmail.com \n \n \n \nDecember 14, 2026 \nTo,   \nThe Listing Department  \nNational Stock Exchange of India Limited \nExchange Plaza, 5th Floor, Plot No. C/1, G Block,  \nBandra Kurla Complex, Bandra (East),  \nMumbai – 400051 \nNSE Symbol: SHRENIK \nISIN: INE632X01030 \n \nRef: Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 read with sub-clause 16(g) of Para A of Part A of Schedule III of the said Regulations. \n \nSubject: Prior Intimation of the 5th (Fifth) Meeting of the Committee of Creditors (CoC) of Shrenik \nLimited (In CIRP). \n \nRespected Sir/Madam, \n \nFurther to our intimation letter dated August 5, 2026, filed with the Stock Exchange regarding the admission of \nthe petition for initiation of Corporate Insolvency Resolution Process against Shrenik Limited by the Hon'ble \nNational Company Law Tribunal, Ahmedabad Bench – Court II vide order dated July 30, 2026. \n \nIn furtherance thereof and pursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure \nRequirements) Regulations, 2015 read with sub-clause 16(g) of Para A of Part A of Schedule III, we wish to \ninform you that the 5th Meeting of the Committee of Creditors of the Company will be held as under: \n \nDay & Date: Wednesday, December 16, 2026 \nTime: 03:00 P.M. / 15:00 hours (IST) \nMode: In person (at the office of the Resolution Professional, Ahmedabad) and through Video Conferencing \n \nPlease take the above information on record. We shall keep you updated on further developments. \n \nYours faithfully, \n \nFor Shrenik Limited (In CIRP)  \n   \n \n \nCA Rahul Nareshbhai Shah  \nResolution Professional  \nIP Reg. No. IBBI/IPA-001/IP-P02170/2020-2021/13367  \nValidity of AFA till 30.06.2027  \nRegd. Address: 20 Sudershan Society,  \nPart 2, Naranpura, Ahmedabad-380013  \nEmail: carahulnshah@gmail.com | cirp.shrenik@gmail.com  \nShah Rahul \nNareshbhai\nDigitally signed by \nShah Rahul \nNareshbhai \nDate: 2026.12.14 \n19:03:01 +05'30'\n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "pending",
+      "deferred"
+    ]
+  },
+  {
+    "case_id": "E10",
+    "event": {
+      "acquired_at": "2026-12-14T14:03:11.896817+00:00",
+      "acquisition_delay_seconds": 32.896817,
+      "catalyst": {
+        "advanced": true,
+        "evidence": {
+          "publication_basis": "publisher_feed_assertion_not_independently_verified",
+          "published_at": "2026-12-14T14:02:39+00:00",
+          "quote": "at ACME Solar Holdings Limited (“ASHL”), through its wholly-owned subsidiary i.e. ACME Hybrid Urja Private Limited, has commissioned discharge Capacity of 25.59 MW / 102.36 MWh (Installed capacity: 25.59 MW / 120.36 MWh) out of 280 MW / 1120 MWh (Installed capacity: 280 MW /",
+          "source_id": "prospective-source-764eae72d104e3f99e3e788c",
+          "source_sha256": "68fb9117364d542e498fa6f76839f615aeda74dd3173205b61d733af4a9edc82",
+          "source_url": "https://nsearchives.nseindia.in/corporate/ACMECS_14122026193126_Intimation.pdf"
+        },
+        "id": "9f3784e70e34b6d1916a6829dccf8d08e7c80295b5297fd09de4417aecfd75dd",
+        "reference": null,
+        "stage": "commissioned",
+        "status": "resolved"
+      },
+      "corrected_preview_html": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Acme Solar Holdings Limited | ACMESOLAR</b>\nunclassified\nPublished: 14 Dec 2026 · 07:32 PM IST\nPublication basis: publisher feed assertion not independently verified\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nHistorical research pending.\n\n<i>Local preview only · Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/ACMECS_14122026193126_Intimation.pdf\">View official source</a>",
+      "description": "Acme Solar Holdings Limited has informed the Exchange about an update on commissioning of Battery Energy Storage Systems (BESS) Project |SUBJECT: Commencement of commercial production/operations",
+      "document_acquired_at": "2026-12-14T14:03:17.980639+00:00",
+      "document_source_id": "prospective-source-764eae72d104e3f99e3e788c",
+      "fast_fact": null,
+      "feed_source_sha256": "03e247a5f01ccf68fe44aaf0d29b08f65428e6d75280ea6a1892f38b3f480956",
+      "id": "471c9599393a467280b197f44805b808d1ab6f560d81c28d2d36f389d1ff48db",
+      "identity": "0b8ce2b36ad8de1c68f6a8177d8afe1641c6bebfa4433c55b085a4264626cba3",
+      "importance": {
+        "assessed_at": "2026-12-14T14:03:18.938701+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "ACMESOLAR",
+          "company_key": "INE622W01025",
+          "exchange": "NSE",
+          "instrument_token": "27061",
+          "isin": "INE622W01025",
+          "name": "Acme Solar Holdings Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "ACMESOLAR"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-14T14:03:18.997059+00:00",
+      "original_published_at": "2026-12-14T14:02:39+00:00",
+      "provider": "nse",
+      "publication_assertion": "14-Dec-2026 19:32:39",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-14T14:02:39+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE622W01025",
+        "exchange": "NSE",
+        "instrument_token": "27061",
+        "isin": "INE622W01025",
+        "name": "Acme Solar Holdings Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "ACMESOLAR"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "68fb9117364d542e498fa6f76839f615aeda74dd3173205b61d733af4a9edc82",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Acme Solar Holdings Limited",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://nsearchives.nseindia.in/corporate/ACMECS_14122026193126_Intimation.pdf"
+    },
+    "source_id": "prospective-source-764eae72d104e3f99e3e788c",
+    "source_sha256": "68fb9117364d542e498fa6f76839f615aeda74dd3173205b61d733af4a9edc82",
+    "pack": {
+      "source_id": "prospective-source-764eae72d104e3f99e3e788c",
+      "source_sha256": "68fb9117364d542e498fa6f76839f615aeda74dd3173205b61d733af4a9edc82",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ACMECS_14122026193126_Intimation.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-14T14:02:39+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": " \nLeading Through Innovation \n \nACME Solar Holdings Limited \nCIN: L35105HR2015PLC102129 \nCorporate Office: 4th, 6th to 8th Floor, Block A1, DLF World Tech Park, DLF IT SEZ Silokhera, Sector 30, Gurugram, Haryana 122001 India \nTel: +91-124-4507100 Fax: +91-124-7117001 \nRegd. Office: Plot No .152, Sector-44, Gurugram 122002, Haryana, India \nTel: +91-124-7117000 Fax: +91-124-7117001  \nEmail: cs.acme@acme.in; Website: www.acmesolar.in \n \nDecember 14, 2026 \n \n \n \n \n \nTo \n \nTo \nBSE Limited \n \nNational Stock Exchange of India Ltd \nCorporate Relationship Dept., \n \nCorporate Relationship Dept., \nPhiroze Jeejeebhoy Towers, \n \nExchange Plaza, Plot No. C/1, G Block, \nDalal Street, Mumbai 400001 \n \nBandra-Kurla Complex, \n \n \nBandra (East), Mumbai 400 051 \n \n \n \nScrip Code: 544283 \n \nSymbol: ACMESOLAR \n \n \n \n \nReference: Regulation 30 of the Securities and Exchange Board of India (Listing \nObligations and Disclosure Requirements) Regulations, 2015 \n \nSubject: \nUpdate on commissioning of Battery Energy Storage Systems \n(BESS) Project \n \nDear Sir/Madam, \n  \nIn continuation to our intimation dated November 26, 2026 we wish to inform that \nACME Solar Holdings Limited (“ASHL”), through its wholly-owned subsidiary i.e. \nACME Hybrid Urja Private Limited, has commissioned discharge Capacity of 25.59 \nMW / 102.36 MWh (Installed capacity: 25.59 MW / 120.36 MWh) out of 280 MW \n/ 1120 MWh (Installed capacity: 280 MW / 1316 MWh) of the Battery Energy \nStorage System (BESS) component of the NHPC FDRE Power Project located at \nVillage-Mehar Nagar, Tehsil-Pokaran, District-Jaisalmer, Rajasthan on December \n14, 2026. At present, only the BESS component of the project has been \ncommissioned. The Commercial operation date (COD) for the same shall be \nDecember 16, 2026. \n \nWith this, ACME Hybrid Urja Private Limited has achieved cumulative \ncommissioned capacity of 89.37 MW / 357.48 MWh (Installed Capacity 89.37 MW \n/ 420.36 MWh) of the BESS component. Power purchase agreement (PPA) for this \nproject has been signed with NHPC Limited. \n \nYou are requested to take the same on your record. \n \nThanking you, \n \nFor ACME Solar Holdings Limited \n \n \nRajesh Sodhi \nCompany Secretary and Compliance Officer \n \nRAJESH \nSODHI\nDigitally signed by RAJESH \nSODHI \nDate: 2026.12.14 19:15:44 \n+05'30'\n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "pending",
+      "deferred"
+    ]
+  },
+  {
+    "case_id": "E11",
+    "event": {
+      "acquired_at": "2026-12-15T13:26:55.001293+00:00",
+      "acquisition_delay_seconds": 273.001293,
+      "corrected_preview_html": "⚪ <b>XCHANGING SOLUTIONS LTD. | XCHANGING</b>\nUnclassified · uncertain fundamental impact\n<b>Published (BSE feed)</b> · 15 Dec 2026 · 06:52:22 PM IST\n\n<b>What happened</b>\nExact document duplicate; retained under its own source link.\n\n<i>Local preview only</i> · Exact document duplicate; retained under its own source link.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.bseindia.com/xml-data/corpfiling/AttachLive/1d151ccb-9588-46f7-bc51-d8d02992d5e2.pdf\">View official source</a>",
+      "description": "Update on pending litigation",
+      "document_acquired_at": "2026-12-15T13:27:11.140428+00:00",
+      "document_source_id": "prospective-source-775b3efe163e955ecffa7c02",
+      "fast_fact": null,
+      "feed_source_sha256": "aaf49067511f75859a2d94b9deff104c44c99f0db896b86bb563a567e8c8fda1",
+      "id": "1b5d35713d7037bd23314bbabe2360a3019f9e09e2aafe039e29aeab7941ed5f",
+      "identity": "f95d9b73f3fd1753bf7c7203638cff5db7d6a6a3a937573691626b628c28fdd0",
+      "importance": {
+        "assessed_at": "2026-12-15T13:27:11.412967+00:00",
+        "decision": "suppress",
+        "direction": "uncertain",
+        "duplicate_of": "cf20d0555bf33e05558b60b1c12b3073c5889a52f01af95d6a97d618ef6189cb",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {
+          "annual_revenue_cr": 202.92,
+          "revenue_evidence": {
+            "basis": "consolidated",
+            "company": "XCHANGING",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 202.92 crore",
+            "evidence_tier": "B",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "id": "8997b53703d4d72f5f3968db37dd94ee51264e2f41bb005741b61ee3460d52c4",
+            "independently_verified": false,
+            "metric": "annual_revenue_cr",
+            "period_days": 365,
+            "period_end": "2026-03-31",
+            "period_start": "2025-04-01",
+            "public_at": "2026-05-21T13:28:22+00:00",
+            "raw_value_str": "20,292.00",
+            "source_id": "nse-ixbrl-6fc667c3831fbc9bb2188e9c",
+            "source_sha256": "6fc667c3831fbc9bb2188e9c1e6b55e857386e8313d34ddf1b1cee0f75f5ec2f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159784_21052026185826_iXBRL_WEB.html",
+            "unit": "INR_crore",
+            "value": 202.92
+          },
+          "scope": "consolidated",
+          "verification": "source_span_checked_provisional_not_independent"
+        },
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "XCHANGING",
+          "company_key": "INE692G01013",
+          "exchange": "BSE",
+          "instrument_token": "532616",
+          "isin": "INE692G01013",
+          "name": "XCHANGING SOLUTIONS LTD.",
+          "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+          "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+          "status": "official_security_directory",
+          "ticker": "XCHANGING"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Exact document duplicate; retained under its own source link.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:27:11.462668+00:00",
+      "original_published_at": "2026-12-15T13:22:22+00:00",
+      "provider": "bse",
+      "publication_assertion": "15-Dec-2026 18:52:22",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:22:22+00:00",
+      "screen_status": "investigate_uncertain",
+      "security_identity": {
+        "company_key": "INE692G01013",
+        "exchange": "BSE",
+        "instrument_token": "532616",
+        "isin": "INE692G01013",
+        "name": "XCHANGING SOLUTIONS LTD.",
+        "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "status": "official_security_directory",
+        "ticker": "XCHANGING"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "baa6b9bf93342cd6e9c8e350bda063a53d43ee4411b6e000dc3fc6009c5e590c",
+      "status": "index_lead_not_verified_event",
+      "ticker": "532616",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Xchanging Solutions Ltd (532616)",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1d151ccb-9588-46f7-bc51-d8d02992d5e2.pdf"
+    },
+    "source_id": "prospective-source-775b3efe163e955ecffa7c02",
+    "source_sha256": "baa6b9bf93342cd6e9c8e350bda063a53d43ee4411b6e000dc3fc6009c5e590c",
+    "pack": {
+      "source_id": "prospective-source-775b3efe163e955ecffa7c02",
+      "source_sha256": "baa6b9bf93342cd6e9c8e350bda063a53d43ee4411b6e000dc3fc6009c5e590c",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1d151ccb-9588-46f7-bc51-d8d02992d5e2.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:22:22+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 2,
+      "selected_pages_or_blocks": [
+        1,
+        2
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": " \n \nXchanging Solutions Limited, a DXC Technology Company \nCIN: L72200KA2002PLC030072 \nRegistered Office: 6th Floor, Wing-E, Prestige Lakeshore Drive, Building 10, Amani Bellandur \nKhane Village, Varthur Hobli, Mahadevapura Zone, Ward No.150,  \nBengaluru, Karnataka 560103, India \nT : +91 80 6972 9602, W: www.dxc.com/xsl , E: xchangingcompliance@dxc.com \nDXC Sensitivity: Public \n \nXSL/SE/2026-27/37 \n     \n \n \n    \n \n \n \n      \nDecember 15, 2026 \n \nThe Secretary \nListing Department \nBSE Limited \nPJ Towers, Dalal Street, \nMumbai - 400 001 \nScript Code: 532616 \nThe Secretary \nListing Department \nNational Stock Exchange of India Limited Exchange \nPlaza, 5th Floor, Plot No. C/1, G Block, Bandra \nKurla Complex, Bandra (East), Mumbai 400051 \nScript Code: XCHANGING \n \nSub: Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements \nRegulations, 2015 (“SEBI Listing Regulations”) \n \nDear Sir/Madam, \n \nIn furtherance to our letter XSL/SE/2026-27/37 dated December 2, 2026, and pursuant to Regulation 30 read \nwith Para A of Part A of Schedule III of the SEBI Listing Regulations, we wish to inform you that the Company \nhas received a Notice of Demand dated December 14, 2026, issued by the Income Tax Department, under \nSection 156 of the Income-tax Act, 1961, in respect of Assessment Year 2023–24, raising a demand of \n₹1,05,570/- (Rupees One Lakh Five Thousand Five Hundred and Seventy Only). \n \nThe said demand arises pursuant to the order dated December 1, 2026, passed by the Deputy Commissioner of \nIncome Tax, Transfer Pricing, Bengaluru, giving effect to the directions issued by the Dispute Resolution Panel-\n2, Bengaluru, under Section 144C(5) of the Income-tax Act, 1961. \n \nThe required information, in compliance with the clause 20 of Para A of Part A of Schedule III of the SEBI \nListing Regulations, is enclosed herewith as Annexure - A. \n \nThis is for your information and records.  \n \nThanking You, \n \nYours Sincerely, \nFor Xchanging Solutions Limited \n \n          \n \nRadhika Khurana \nCompany Secretary & Compliance Officer \n \nEncl: As above \n \n \nRADHIKA \nKHURANA\nDigitally signed by \nRADHIKA \nKHURANA \nDate: 2026.12.15 \n18:26:26 +05'30'\n"
+        },
+        {
+          "page": 2,
+          "text": " \n \nXchanging Solutions Limited, a DXC Technology Company \nCIN: L72200KA2002PLC030072 \nRegistered Office: 6th Floor, Wing-E, Prestige Lakeshore Drive, Building 10, Amani Bellandur \nKhane Village, Varthur Hobli, Mahadevapura Zone, Ward No.150,  \nBengaluru, Karnataka 560103, India \nT : +91 80 6972 9602, W: www.dxc.com/xsl , E: xchangingcompliance@dxc.com \nDXC Sensitivity: Public \n \nAnnexure - A \n \nDetails as required under Regulation 30 read with Clause 20 of Para A of Part A of Schedule III of the SEBI \nListing Regulations read with SEBI master circular HO/49/14/14(7)2025-CFD-POD2/I/3762/2026 dated \nJanuary 30, 2026 \n \nSl. No. Particulars \nInformation \na. \nName of the Authority \nIncome Tax Authority \nb. \nnature and details of the action(s) \ntaken, or order(s) passed; \nThe Company has received a Notice of Demand dated December \n14, 2026, under Section 156 of the Income-tax Act, 1961 (“the \nAct”), raising a demand of ₹1,05,570/- (Rupees One Lakh Five \nThousand Five Hundred and Seventy Only) for Assessment Year \n2023–24.  \nc. \ndate of receipt of direction or order, \nincluding any ad-interim or interim \norders, or any other communication \nfrom the authority; \nDecember 14, 2026 \nd. \ndetails \nof \nthe \nviolation(s)/contravention(s) \ncommitted \nor \nalleged \nto \nbe \ncommitted \nThe Company has received a Notice of Demand dated December \n14, 2026, issued by the Assessment Unit, Income Tax Department, \nunder Section 156 of the Income-tax Act, 1961, for Assessment \nYear 2023–24, raising a demand of ₹1,05,570/-. The demand arises \npursuant to the order dated December 1, 2026, passed by the \nDeputy Commissioner of Income Tax, Transfer Pricing, \nBengaluru, giving effect to the directions of the Hon’ble Dispute \nResolution Panel-2, Bengaluru, under Section 144C(5) of the Act, \nwhereby the transfer pricing adjustment of ₹23,85,05,477/- \nrelating to interest on interest-free loans to Associated Enterprises \nwas deleted, reducing the aggregate transfer pricing adjustment \nfrom ₹23,88,45,660/- to ₹3,40,183/-, pertaining to interest on \ndelayed receivables. \ne. \nimpact on financial, operation or \nother activities of the listed entity, \nquantifiable in monetary terms to the \nextent possible. \nThe demand raised by the Income Tax Department amounts to Rs. \n1,05,570/- (Rupees One Lakh Five Thousand Five Hundred and \nSeventy Only). The demand is not expected to have any material \nimpact on the financial, operational or other activities of the \nCompany. \n \n \n \n \n \n \n \n"
+        }
+      ]
+    },
+    "prior_deep_state": null
+  },
+  {
+    "case_id": "E12",
+    "event": {
+      "acquired_at": "2026-12-15T13:26:55.001293+00:00",
+      "acquisition_delay_seconds": 243.001293,
+      "corrected_preview_html": "⚪ <b>Dev Accelerator Limited | DEVX</b>\nUnclassified · uncertain fundamental impact\n<b>Published (BSE feed)</b> · 15 Dec 2026 · 06:52:52 PM IST\n\n<b>What happened</b>\nEconomic significance has not been established.\n\n<i>Local preview only</i> · Economic significance has not been established.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.bseindia.com/xml-data/corpfiling/AttachLive/6C2F7D41_2901_45F9_A415_C87CDD15FAF0_185244.pdf\">View official source</a>",
+      "description": "The Exchange has received the Disclosures of reasons for encumbrance by promoter of listed companies under Reg. 31(1) read with Regulation 28(3) of SEBI (SAST) Regulations, 2011 on December 15, 2026 for Parth Shah, Rushit Shah & Umesh Uttamchandani",
+      "document_acquired_at": "2026-12-15T13:26:58.674537+00:00",
+      "document_source_id": "prospective-source-c453a9cd0b886bb183932b54",
+      "fast_fact": null,
+      "feed_source_sha256": "aaf49067511f75859a2d94b9deff104c44c99f0db896b86bb563a567e8c8fda1",
+      "id": "963f1e0818cf4a5337bbf32200d8bb44e851d51e6433bfb9c26d2aa2acfd27d1",
+      "identity": "b832c351501c80571d37ee2f43f4642f3aae7a23863c3d7f3ab4fd03ffa34849",
+      "importance": {
+        "assessed_at": "2026-12-15T13:26:59.197364+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "DEVX",
+          "company_key": "INE0VOV01021",
+          "exchange": "BSE",
+          "instrument_token": "544513",
+          "isin": "INE0VOV01021",
+          "name": "Dev Accelerator Limited",
+          "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+          "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+          "status": "official_security_directory",
+          "ticker": "DEVX"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:26:59.275972+00:00",
+      "original_published_at": "2026-12-15T13:22:52+00:00",
+      "provider": "bse",
+      "publication_assertion": "15-Dec-2026 18:52:52",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:22:52+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE0VOV01021",
+        "exchange": "BSE",
+        "instrument_token": "544513",
+        "isin": "INE0VOV01021",
+        "name": "Dev Accelerator Limited",
+        "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "status": "official_security_directory",
+        "ticker": "DEVX"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "86429814d04655c6b1ee9e6dc78af79f2609d196e0f578c27b086b8ac9683a44",
+      "status": "index_lead_not_verified_event",
+      "ticker": "544513",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Dev Accelerator Ltd (544513)",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6C2F7D41_2901_45F9_A415_C87CDD15FAF0_185244.pdf"
+    },
+    "source_id": "prospective-source-c453a9cd0b886bb183932b54",
+    "source_sha256": "86429814d04655c6b1ee9e6dc78af79f2609d196e0f578c27b086b8ac9683a44",
+    "pack": {
+      "source_id": "prospective-source-c453a9cd0b886bb183932b54",
+      "source_sha256": "86429814d04655c6b1ee9e6dc78af79f2609d196e0f578c27b086b8ac9683a44",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6C2F7D41_2901_45F9_A415_C87CDD15FAF0_185244.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:22:52+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 8,
+      "selected_pages_or_blocks": [
+        1,
+        5,
+        8,
+        2,
+        3
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": " \nDate: December 15, 2026 \n \nBSE Limited \nPhiroze Jeejeebhoy Towers, \nDalal Street, Fort  \nMumbai – 400 001 \nE-mail: corp.relations@bseindia.com \n \nNational Stock Exchange of India Limited \nExchange Plaza, \nBandra-Kurla-Complex, Bandra (East)  \nMumbai – 400 051 \nEmail: takeover@nse.co.in \n \nDev Accelerator Limited \nC-01, The First Commercial Complex,  \nbehind Keshavbaug Party Plot,  \nVastrapur, Ahmedabad, Gujarat -380015, India \nE-mail: compliance@devx.work  \n \n \nDear Sir/Madam, \n \nSubject:  Disclosure under Regulation 31 of the Securities and Exchange Board of India \n(Substantial Acquisition of Shares and Takeovers) Regulations, 2011 (“Takeover \nRegulations”). \n \nThis disclosure is being made by Parth Shah (“Guarantor 1”), Rushit Shah (“Guarantor 2”) \nand Umesh Uttamchandani (“Guarantor 3” together with the Guarantor 1 and the Guarantor \n2, the “Guarantors”) in relation to the creation of an encumbrance (as defined under Chapter \nV of the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011 (“Takeover \nRegulations”) over equity shares of Dev Accelerator Limited (“DAL” or the “Company”) held \nby the Guarantors, in connection with issue of up to 50,000 (Fifty Thousand) senior, listed, \nsecured, rated, redeemable, taxable, transferable, non-convertible debentures of face value \nRs. 10,000 (Rupees Ten Thousand Only) each, aggregating up to Rs. 50,00,00,000 (Rupees \nFifty Crores Only) issued by the Company, on a private placement basis, inter alia under the \nterms of: (i) a debenture trust deed dated December 11, 2026 executed between DAL and \nCatalyst Trusteeship Limited (“Debenture Trustee”) (“Debenture Trust Deed”); and (ii) a \ndeed of personal guarantee dated December 11, 2026 executed by the Guarantors in favour \nof the Debenture Trustee (“Deed of Personal Guarantee”). \n \nPursuant to the Deed of Personal Guarantee and the Debenture Trust Deed, inter alia: (i) the \nGuarantors shall not, at any time prior to the Final Redemption Date: (A) reduce their \ncollective shareholding in the Company such that the aggregate shareholding of the \nGuarantors in the Company falls below 19% (nineteen percent) of the total issued and paid-\nup share capital of the Company (on a fully diluted basis); or (B) cease to hold executive \npositions and directorships in the Company; and (ii) DAL may not undertake any \namalgamation, demerger, merger, consolidation or corporate reconstruction, spin-off, \nreorganisation, restructuring or implement any transaction or action of a similar nature, \nwithout the prior written consent of the Debenture Trustee; (collectively, the \n“Encumbrance”). \n \nGiven the nature of the obligations and covenants undertaken by the Guarantors under the \nDeed of Personal Guarantee and the Debenture Trust Deed, the Encumbrance is likely to fall \nwithin the definition of the term ‘encumbrance’ provided under Chapter V of the Takeover \nRegulations, which extends to any covenant, transaction, condition or arrangement, \nincluding non-disposal undertakings and covenants restricting the disposal of, or control \nover, shares, having an economic effect similar to security. \n"
+        },
+        {
+          "page": 5,
+          "text": "Anjani \nInfrastructure \nPrivate Limited \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \nM N Shah Capital Services \nPrivate Limited \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \nDev \nInfo-Tech \nNorth \nAmerica Limited \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \n- \nDynamics Stars LLC \n \n \n \n \n \n \n \n \n \n \n \n \n \nTotal (Refer to Note 2) \n3,65,35,180 \n37.29 \n- \n- \n- \n- \n- \n- \n1,87,50,000 \n19.14 \n- \n1,87,50,000 \n19.14 \nNotes:  \nNote 1: This disclosure is being made by Parth Shah (“Guarantor 1”), Rushit Shah (“Guarantor 2”) and Umesh Uttamchandani (“Guarantor 3” together with the Guarantor 1 and the Guarantor 2, the “Guarantors”) in relation to the creation of an encumbrance \n(as defined under Chapter V of the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011 (“Takeover Regulations”) over equity shares of Dev Accelerator Limited (“DAL” or the “Company”) held by the Guarantors, in connection with issue of \nup to 50,000 (Fifty Thousand) senior, listed, secured, rated, redeemable, taxable, transferable, non-convertible debentures of face value Rs. 10,000 (Rupees Ten Thousand Only) each, aggregating up to Rs.50,00,00,000 (Rupees Fifty Crore Only) issued by the \nCompany, on a private placement basis, inter alia under the terms of: (i) a debenture trust deed dated December 11, 2026 executed between DAL and Catalyst Trusteeship Limited (“Debenture Trustee”) (“Debenture Trust Deed”); and (ii) a deed of personal \nguarantee dated December 11, 2026 executed by the Guarantors in favour of the Debenture Trustee (“Deed of Personal Guarantee”). \n \nPursuant to the Deed of Personal Guarantee and the Debenture Trust Deed, inter alia: (i) the Guarantors shall not, at any time prior to the Final Redemption Date: (A) reduce their collective shareholding in the Company such that the aggregate shareholding \nof the Guarantors in the Company falls below 19% (nineteen percent) of the total issued and paid-up share capital of the Company (on a fully diluted basis); or (B) cease to hold executive positions and directorships in the Company; and (ii) DAL may not \nundertake any amalgamation, demerger, merger, consolidation or corporate reconstruction, spin-off, reorganisation, restructuring or implement any transaction or action of a similar nature, without the prior written consent of the Debenture Trustee; \n(collectively, the “Encumbrance”). \n \nGiven the nature of the obligations and covenants undertaken by the Guarantors under the Deed of Personal Guarantee and the Debenture Trust Deed, the Encumbrance is likely to fall within the definition of the term ‘encumbrance’ provided under Chapter V \nof the Takeover Regulations, which extends to any covenant, transaction, condition or arrangement, including non-disposal undertakings and covenants restricting the disposal of, or control over, shares, having an economic effect similar to security. \n \nFor completeness, it is clarified that no pledge has been created by the Guarantors over the equity shares held by them in DAL under the Debenture Trust Deed or the Deed of Personal Guarantee, as on the date of this disclosure. \n \nNote 2: The shares of DAL held by the Guarantors are also subject to an encumbrance in favour of Catalyst Trusteeship Limited pursuant to: (i) a debenture trust deed dated July 31, 2026 executed between DAL and Catalyst Trusteeship Limited; and (ii) a deed \nof personal guarantee dated July 31, 2026 executed by the Guarantors in favour of the Debenture Trustee, for which disclosures have been filed on August 4, 2026. The 61,98,880 shares shown under ‘Promoter holding already encumbered’ are as per such \ndisclosures, computed on the Guarantors’ shareholding at that time. The Guarantors have since been allotted additional equity shares of DAL on exercise of warrants, and the other details in this disclosure are computed on the Guarantors’ current shareholding. \n \nSignature of the Guarantors \n \n \n____________________________ \nParth Shah  \nChairman and Whole Time Director \nDIN: 07496443 \n \n \n____________________________ \nRushit Shah  \nWhole Time Director \nDIN: 07496984 \n \n \n \n____________________________ \nUmesh Uttamchandani \nManaging Director \nUttamchandani \nUmesh \nSatishkumar\nDigitally signed by Uttamchandani Umesh Satishkumar \nDN: c=IN, o=Personal, title=7355, \npseudonym=03d6fca36e954a9b8a2d6c42f91e3c10, \n2.5.4.20=c6bff0b3292715053a63e31e63a788940c5d9bb\n4c3f1b6aa650be46ba5f42548, postalCode=380058, \nst=Gujarat, \nserialNumber=57385bd20abae2840d018ecfc2ddf9e1ee\na88698cfd387c3bade1965a263dc98, cn=Uttamchandani \nUmesh Satishkumar \nDate: 2026.12.15 18:00:28 +05'30'\nRUSHIT \nSHARDULKUMAR \nSHAH\nDigitally signed by RUSHIT SHARDULKUMAR SHAH \nDN: c=IN, postalCode=384002, st=GUJARAT, street=40 ,SAGAR SARITA SOCIETY ,MAHESANA,384002, \nl=MAHESANA, o=Personal, \nserialNumber=d947ac92072900ca896dadfb0eaa055192dbe28f93c99236ab741abf39ab4555, \npseudonym=9247d839dc4c45ebafead8a489b27231, \n2.5.4.20=841fe5ca0c9ddeac295a5ce1b7eceb4b6aac288836f0ab54f5e215ef803d32a9, \nemail=RUSHIT.SHAH@DEVX.WORK, cn=RUSHIT SHARDULKUMAR SHAH \nDate: 2026.12.15 18:20:51 +05'30'\nSHAH PARTH \nNAIMESHBHAI\nDigitally signed by SHAH PARTH NAIMESHBHAI \nDN: c=IN, postalCode=382470, st=GUJARAT, street=B 1004 CARMEL, GODREJ \nGARDEN CITY ,JAGATPUR ,AHMEDABAD,JAGATPUR ,382470, l=AHMEDABAD, \no=Personal, \nserialNumber=6429a73cfcd176e5fcea8b382b36a0ca8833b772a10d95c18940ea\n0f36c7a149, pseudonym=cc15adea228241598b070650ea68e20b, \n2.5.4.20=9b846d5716cfad1f22089d0f086a11eb80982ef7f6e392ca77c04c3d6e2\n5aa3d, email=PARTH.SHAH@DEVX.WORK, cn=SHAH PARTH NAIMESHBHAI \nDate: 2026.12.15 18:23:26 +05'30'\n"
+        },
+        {
+          "page": 8,
+          "text": "Notes:  \nNote 1: This disclosure is being made by Parth Shah (“Guarantor 1”), Rushit Shah (“Guarantor 2”) and Umesh Uttamchandani (“Guarantor 3” together with the Guarantor 1 and the Guarantor 2, the “Guarantors”) in relation to the creation of an encumbrance \n(as defined under Chapter V of the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011 (“Takeover Regulations”) over equity shares of Dev Accelerator Limited (“DAL” or the “Company”) held by the Guarantors, in connection with issue of \nup to 50,000 (Fifty Thousand) senior, listed, secured, rated, redeemable, taxable, transferable, non-convertible debentures of face value Rs. 10,000 (Rupees Ten Thousand Only) each, aggregating up to Rs.50,00,00,000 (Rupees Fifty Crore Only) issued by the \nCompany, on a private placement basis, inter alia under the terms of: (i) a debenture trust deed dated December 11, 2026 executed between DAL and Catalyst Trusteeship Limited (“Debenture Trustee”) (“Debenture Trust Deed”); and (ii) a deed of personal \nguarantee dated December 11, 2026 executed by the Guarantors in favour of the Debenture Trustee (“Deed of Personal Guarantee”). \n \nPursuant to the Deed of Personal Guarantee and the Debenture Trust Deed, inter alia: (i) the Guarantors shall not, at any time prior to the Final Redemption Date: (A) reduce their collective shareholding in the Company such that the aggregate shareholding \nof the Guarantors in the Company falls below 19% (nineteen percent) of the total issued and paid-up share capital of the Company (on a fully diluted basis); or (B) cease to hold executive positions and directorships in the Company; and (ii) DAL may not \nundertake any amalgamation, demerger, merger, consolidation or corporate reconstruction, spin-off, reorganisation, restructuring or implement any transaction or action of a similar nature, without the prior written consent of the Debenture Trustee; \n(collectively, the “Encumbrance”). \n \nGiven the nature of the obligations and covenants undertaken by the Guarantors under the Deed of Personal Guarantee and the Debenture Trust Deed, the Encumbrance is likely to fall within the definition of the term ‘encumbrance’ provided under Chapter V \nof the Takeover Regulations, which extends to any covenant, transaction, condition or arrangement, including non-disposal undertakings and covenants restricting the disposal of, or control over, shares, having an economic effect similar to security. \n \nFor completeness, it is clarified that no pledge has been created by the Guarantors over the equity shares held by them in DAL under the Debenture Trust Deed or the Deed of Personal Guarantee, as on the date of this disclosure. \n \nNote 2: The shares of DAL held by the Guarantors are also subject to an encumbrance in favour of Catalyst Trusteeship Limited pursuant to: (i) a debenture trust deed dated July 31, 2026 executed between DAL and Catalyst Trusteeship Limited; and (ii) a deed \nof personal guarantee dated July 31, 2026 executed by the Guarantors in favour of the Debenture Trustee, for which disclosures have been filed on August 4, 2026. The 61,98,880 shares shown under ‘Promoter holding already encumbered’ are as per such \ndisclosures, computed on the Guarantors’ shareholding at that time. The Guarantors have since been allotted additional equity shares of DAL on exercise of warrants, and the other details in this disclosure are computed on the Guarantors’ current shareholding. \n \n \n \nSignature of the Guarantors \n \n \n____________________________ \nParth Shah  \nChairman and Whole Time Director \nDIN: 07496443 \n \n \n____________________________ \nRushit Shah  \nWhole Time Director \nDIN: 07496984 \n \n \n____________________________ \nUmesh Uttamchandani \nManaging Director \nDIN: 07496423 \n \nDate: December 15, 2026  \nRUSHIT \nSHARDULKUMAR \nSHAH\nDigitally signed by RUSHIT SHARDULKUMAR SHAH \nDN: c=IN, postalCode=384002, st=GUJARAT, street=40 ,SAGAR SARITA \nSOCIETY ,MAHESANA,384002, l=MAHESANA, o=Personal, \nserialNumber=d947ac92072900ca896dadfb0eaa055192dbe28f93c992\n36ab741abf39ab4555, \npseudonym=9247d839dc4c45ebafead8a489b27231, \n2.5.4.20=841fe5ca0c9ddeac295a5ce1b7eceb4b6aac288836f0ab54f5e2\n15ef803d32a9, email=RUSHIT.SHAH@DEVX.WORK, cn=RUSHIT \nSHARDULKUMAR SHAH \nDate: 2026.12.15 18:21:23 +05'30'\nUttamchandani \nUmesh Satishkumar\nDigitally signed by Uttamchandani Umesh Satishkumar \nDN: c=IN, o=Personal, title=7355, \npseudonym=03d6fca36e954a9b8a2d6c42f91e3c10, \n2.5.4.20=c6bff0b3292715053a63e31e63a788940c5d9bb4c3f1b6aa650be46ba5f4\n2548, postalCode=380058, st=Gujarat, \nserialNumber=57385bd20abae2840d018ecfc2ddf9e1eea88698cfd387c3bade196\n5a263dc98, cn=Uttamchandani Umesh Satishkumar \nDate: 2026.12.15 18:22:15 +05'30'\nSHAH PARTH \nNAIMESHBHAI\nDigitally signed by SHAH PARTH NAIMESHBHAI \nDN: c=IN, postalCode=382470, st=GUJARAT, street=B 1004 CARMEL, GODREJ \nGARDEN CITY ,JAGATPUR ,AHMEDABAD,JAGATPUR ,382470, l=AHMEDABAD, \no=Personal, \nserialNumber=6429a73cfcd176e5fcea8b382b36a0ca8833b772a10d95c18940e\na0f36c7a149, pseudonym=cc15adea228241598b070650ea68e20b, \n2.5.4.20=9b846d5716cfad1f22089d0f086a11eb80982ef7f6e392ca77c04c3d6e2\n5aa3d, email=PARTH.SHAH@DEVX.WORK, cn=SHAH PARTH NAIMESHBHAI \nDate: 2026.12.15 18:23:53 +05'30'\n"
+        },
+        {
+          "page": 2,
+          "text": " \n \nThe enclosed disclosure is being made under Regulation 31 read with Securities and Exchange \nBoard of India's Master circular dated February 16, 2023, bearing reference no. \nSEBI/HO/CFD/PoD-1/P/CIR/2023/31 in relation to the above considering the definition of the \nterm \"encumbrance\" for the purposes of Chapter V of the Takeover Regulations. \n \nYours faithfully, \n \nSignature of the Guarantors \n \n \n____________________________ \nParth Shah  \nChairman and Whole Time Director \nDIN: 07496443 \n \n \n____________________________ \nRushit Shah  \nWhole Time Director \nDIN: 07496984 \n \n \n____________________________ \nUmesh Uttamchandani  \nManaging Director \nDIN: 07496423 \n \nEncl.: a/a  \n \n \n \nUttamchandani \nUmesh Satishkumar\nDigitally signed by Uttamchandani Umesh Satishkumar \nDN: c=IN, o=Personal, title=7355, \npseudonym=03d6fca36e954a9b8a2d6c42f91e3c10, \n2.5.4.20=c6bff0b3292715053a63e31e63a788940c5d9bb4c3f1b6aa650\nbe46ba5f42548, postalCode=380058, st=Gujarat, \nserialNumber=57385bd20abae2840d018ecfc2ddf9e1eea88698cfd387\nc3bade1965a263dc98, cn=Uttamchandani Umesh Satishkumar \nDate: 2026.12.15 18:00:03 +05'30'\nRUSHIT \nSHARDULKUMAR \nSHAH\nDigitally signed by RUSHIT SHARDULKUMAR SHAH \nDN: c=IN, postalCode=384002, st=GUJARAT, street=40 ,SAGAR \nSARITA SOCIETY ,MAHESANA,384002, l=MAHESANA, o=Personal, \nserialNumber=d947ac92072900ca896dadfb0eaa055192dbe28f93c99\n236ab741abf39ab4555, \npseudonym=9247d839dc4c45ebafead8a489b27231, \n2.5.4.20=841fe5ca0c9ddeac295a5ce1b7eceb4b6aac288836f0ab54f5e\n215ef803d32a9, email=RUSHIT.SHAH@DEVX.WORK, cn=RUSHIT \nSHARDULKUMAR SHAH \nDate: 2026.12.15 18:20:25 +05'30'\nSHAH PARTH \nNAIMESHBHAI\nDigitally signed by SHAH PARTH NAIMESHBHAI \nDN: c=IN, postalCode=382470, st=GUJARAT, street=B 1004 CARMEL, GODREJ \nGARDEN CITY ,JAGATPUR ,AHMEDABAD,JAGATPUR ,382470, l=AHMEDABAD, \no=Personal, \nserialNumber=6429a73cfcd176e5fcea8b382b36a0ca8833b772a10d95c1894\n0ea0f36c7a149, pseudonym=cc15adea228241598b070650ea68e20b, \n2.5.4.20=9b846d5716cfad1f22089d0f086a11eb80982ef7f6e392ca77c04c3d6\ne25aa3d, email=PARTH.SHAH@DEVX.WORK, cn=SHAH PARTH NAIMESHBHAI \nDate: 2026.12.15 18:22:58 +05'30'\n"
+        },
+        {
+          "page": 3,
+          "text": "ANNEXURE – 1  \n \nDisclosure by the Promoters to the Stock Exchanges and to the Target Company for encumbrance of shares/invocation of encumbrance/release of encumbrance, in terms of Regulations 31(1) and 31(2) of SEBI (Substantial Acquisition of Shares and \nTakeovers) Regulations, 2011 \nName of the Target Company (TC) \nDev Accelerator Limited \nNames of the stock exchanges where the equity shares of the target company are listed \nBSE Limited and National Stock Exchange of India Limited \nDate of reporting \nDecember 15, 2026 \nNames of the promoters or PAC on whose shares encumbrance has been created/ released/ invoked \n1. \nMr. Parth Shah \n2. \nMr. Rushit Shah \n3. \nMr. Umesh Uttamchandani \nDetails of the creation of encumbrance:  \nName of the promoter(s) \nor PACs with him* \nPromoter holding in the \ntarget company (1) \nPromoter holding \nalready encumbered (2) \nDetails of events pertaining to encumbrance  \n(3) \nPost event holding of \nencumbered shares \n{creation [(2)+(3)]/release \n[(2)-(3)]/invocation [(1)-(3)]} \nNumber \n% of total \nshare \ncapital \nNumber \n% of total \nshare \ncapital \nType of event \n(creation / \nrelease / \ninvocation) \nDate of \ncreation/ \nrelease/ \ninvocation of \nencumbrance \nType of encumbrance \n(pledge/ lien/ non \ndisposal \nundertaking/ others) \nReasons for \nencumbrance** \nNumber \n% of \nshare \ncapital \nName of the \nentity in whose \nfavour shares \nencumbered \n*** \nNumber \n% of \ntotal \nshare \ncapital \nMr. Parth Shah \n73,09,990 \n7.46 \n61,98,880 \n6.33 \nCreation of \nencumbrance \n  \nDecember 11, \n2026 (date of \nexecution of the \nDeed of Personal \nGuarantee and \nthe Debenture \nTrust Deed) \n(Please refer to \nNote 1 below) \nOthers \n(Please refer to the \nNote 1 below) \nPlease refer to \nthe Note 1 \nbelow \n 62,50,000 \n(Please refer to the \nNote 1 below) \n6.38 \nCatalyst \nTrusteeship \nLimited, the \nDebenture \nTrustee acting for \nthe benefit of the \nDebenture \nHolders \n(Please refer to \nthe Note 1 below) \nand Debenture \nHolder namely \nIndel Money \nLi"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "failed",
+      "deferred"
+    ]
+  },
+  {
+    "case_id": "E13",
+    "event": {
+      "acquired_at": "2026-12-15T13:37:21.347069+00:00",
+      "acquisition_delay_seconds": 77.347069,
+      "corrected_preview_html": "⚪ <b>Lohia Corp Limited | LCL</b>\nUnclassified · uncertain fundamental impact\n<b>Published (BSE feed)</b> · 15 Dec 2026 · 07:06:04 PM IST\n\n<b>What happened</b>\nEconomic significance has not been established.\n\n<i>Local preview only</i> · Economic significance has not been established.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.bseindia.com/xml-data/corpfiling/AttachLive/08293382-6e0f-41c6-aba0-9953fcff4268.pdf\">View official source</a>",
+      "description": "Update on Investors/Analysts Visit to Company''s Manufacturing Facilities at Kanpur, Uttar Pradesh",
+      "document_acquired_at": "2026-12-15T13:37:24.338807+00:00",
+      "document_source_id": "prospective-source-28ba6c5c9f6f3f1531706646",
+      "fast_fact": null,
+      "feed_source_sha256": "d0556e17fbf4d5d4d350605aa3d6601308278f37b4a2f6224302820a31985e11",
+      "id": "a390be6c559f26a64257d12f41707540411df042e54c062e48deb367a649fee3",
+      "identity": "f56b2637e40f262234b955fb8fa55276ef8784328a8cc2821eabbb00d7e00b32",
+      "importance": {
+        "assessed_at": "2026-12-15T13:37:24.702127+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "LCL",
+          "company_key": "INE0QJW01029",
+          "exchange": "BSE",
+          "instrument_token": "544839",
+          "isin": "INE0QJW01029",
+          "name": "Lohia Corp Limited",
+          "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+          "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+          "status": "official_security_directory",
+          "ticker": "LCL"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:37:24.800234+00:00",
+      "original_published_at": "2026-12-15T13:36:04+00:00",
+      "provider": "bse",
+      "publication_assertion": "15-Dec-2026 19:06:04",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "publication_upper_bound_at": null,
+      "published_at": "2026-12-15T13:36:04+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE0QJW01029",
+        "exchange": "BSE",
+        "instrument_token": "544839",
+        "isin": "INE0QJW01029",
+        "name": "Lohia Corp Limited",
+        "source_sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "status": "official_security_directory",
+        "ticker": "LCL"
+      },
+      "source_authority": "official_source",
+      "source_sha256": "9ec4bb1ca47e50f56afb663913283ddbf70203b006a96f2597eb84ec7f34e09f",
+      "status": "index_lead_not_verified_event",
+      "ticker": "544839",
+      "timestamp_verification_status": "publisher_timestamp_assertion",
+      "title": "Lohia Corp Ltd (544839)",
+      "updated_assertion": "",
+      "updated_at": null,
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/08293382-6e0f-41c6-aba0-9953fcff4268.pdf"
+    },
+    "source_id": "prospective-source-28ba6c5c9f6f3f1531706646",
+    "source_sha256": "9ec4bb1ca47e50f56afb663913283ddbf70203b006a96f2597eb84ec7f34e09f",
+    "pack": {
+      "source_id": "prospective-source-28ba6c5c9f6f3f1531706646",
+      "source_sha256": "9ec4bb1ca47e50f56afb663913283ddbf70203b006a96f2597eb84ec7f34e09f",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/08293382-6e0f-41c6-aba0-9953fcff4268.pdf",
+      "html_extraction_version": null,
+      "public_at": "2026-12-15T13:36:04+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "pdf_page",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": " \n \n \n \n    \nLohia Corp Limited                                                                                                                                                                                                                                          \nRegd. Off.: D-3/A, Panki Industrial Estate, Kanpur - 208 022, India | T: +91 512 2246500 | M: +91 9936294101 | E: Isl@lohiagroup.com \nHO: Lohia Industrial Complex, Chaubepur, Kanpur - 209 203, India | T: +91 512 2593100 | M: +91 9936294000  \n \nSales Offices in India:  \nAhmedabad | Bengaluru | Delhi | Kolkata      \n    Overseas Offices/Associates:  \n    Bangkok | Burlington – NC | Dubai | Itajai-Brazil         \n   www.lohiagroup.com \n   CIN: L28261UP2023PLC183476 \n \n \n \nDecember 15, 2026 \n \nTo \nNational Stock Exchange of India Limited \nExchange Plaza, C-1, Block G,  \nBandra Kurla Complex, \nBandra (East), Mumbai - 400 051 \nTrading Symbol: LCL \nTo  \nBSE Limited  \nPhiroze Jeejeebhoy Towers  \nDalal Street,  \nMumbai - 400 001 \n \nScrip Code: 544839 \n \nDear Sir/Madam, \n \nSub: Update on Investors/Analysts Visit to the Company's Manufacturing Facility(ies) at Kanpur, Uttar \nPradesh \n \nIn continuation of our earlier intimation dated December 02, 2026, regarding the scheduled physical plant visit of \nInvestors/Analysts at the Company's manufacturing facilities located at Kanpur, Uttar Pradesh, we wish to inform \nyou that the said visit was successfully conducted on December 15, 2026. \n \nWe further confirm that no unpublished price-sensitive information was shared or discussed during the course of \nthe visit. \n \nYou are requested to kindly take the above information on record. \n \nSincerely, \n \nfor Lohia Corp Limited \n \n \n_______________ \nShikha Srivastava \nCompany Secretary & Compliance Officer      \n \n \nSHIKHA \nSRIVASTAVA\nDigitally signed by \nSHIKHA SRIVASTAVA \nDate: 2026.12.15 \n18:48:53 +05'30'\n"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "completed",
+      "retain_critique_flagged"
+    ]
+  },
+  {
+    "case_id": "E14",
+    "event": {
+      "acquired_at": "2026-12-15T13:33:27.658268+00:00",
+      "acquisition_delay_seconds": 207.658268,
+      "corrected_preview_html": "⚪ <b>CCI approves acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities</b>\nUnclassified · uncertain fundamental impact\n<b>Published (publisher document)</b> · 15 Dec 2026 · 07:00:00 PM IST\n\n<b>What happened</b>\nThe company published an acquisition-related disclosure.\n\n<i>Local preview only</i> · Economic significance has not been established.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349972&amp;lang=2\">View official source</a>",
+      "description": "CCI approves acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities",
+      "document_acquired_at": "2026-12-15T13:33:33.278567+00:00",
+      "document_source_id": "prospective-source-902737b894c1bcde4033745a",
+      "fast_fact": {
+        "annual_revenue_cr": null,
+        "category": "Acquisition disclosure",
+        "company_name": "CCI approves acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities",
+        "financial_materiality": "undetermined",
+        "fundamental_direction": "undetermined",
+        "market_reaction_probability": null,
+        "order_revenue_ratio_pct": null,
+        "order_value_cr": null,
+        "source_id": "prospective-source-902737b894c1bcde4033745a",
+        "source_quote": "The Competition Commission of India (CCI) approved the acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities . The proposed transaction involves acquisition by NB Holdings Corporation ( Acquirer ) of up to 4",
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349972&lang=2",
+        "summary": "The company published an acquisition-related disclosure.",
+        "verification": "official source acquired; deterministic extraction; not independent financial review"
+      },
+      "feed_source_sha256": "7981cf5dc1c67c95cdddaf2d85c900ccb96fbfcdd56da7f4fb472ef6930719e1",
+      "id": "e39c9931b9d6b2d020b0cca5f4d156b00e5a17e66180ab7e1e7d6018caea27d0",
+      "identity": "78cb8d0950eb3677438ee75e66fcf120501852e9840672951fce64a3921ec728",
+      "importance": {
+        "assessed_at": "2026-12-15T13:33:35.255786+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": null,
+          "name": "CCI approves acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities",
+          "status": "unresolved_listed_identity",
+          "ticker": null
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "The company published an acquisition-related disclosure.",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:33:35.373167+00:00",
+      "original_published_at": "2026-12-15T13:30:00+00:00",
+      "provider": "pib",
+      "publication_assertion": "Posted on: 15 Dec 2026",
+      "publication_basis": "publisher_document_timestamp",
+      "publication_upper_bound_at": "2026-12-15T13:33:33.278567+00:00",
+      "published_at": "2026-12-15T13:30:00+00:00",
+      "screen_status": "awaiting_publication_evidence",
+      "source_authority": "official_source",
+      "source_sha256": "7905a7fcb4ff57b69c6d6155d70ddb98537d8e56ad5aaa2ad2ffcf8e47befdd5",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_document_timestamp",
+      "title": "CCI approves acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities",
+      "updated_at": null,
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349972&lang=2"
+    },
+    "source_id": "prospective-source-902737b894c1bcde4033745a",
+    "source_sha256": "7905a7fcb4ff57b69c6d6155d70ddb98537d8e56ad5aaa2ad2ffcf8e47befdd5",
+    "pack": {
+      "source_id": "prospective-source-902737b894c1bcde4033745a",
+      "source_sha256": "7905a7fcb4ff57b69c6d6155d70ddb98537d8e56ad5aaa2ad2ffcf8e47befdd5",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349972&lang=2",
+      "html_extraction_version": 2,
+      "public_at": "2026-12-15T13:30:00+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "html_text_block",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "The Competition Commission of India (CCI) approved the acquisition by NB Holdings Corporation of up to 49.90% shareholding in Jio Credit Limited by way of subscription to securities . The proposed transaction involves acquisition by NB Holdings Corporation ( Acquirer ) of up to 49.90% shareholding in Jio Credit Limited ( Target ) (on a fully diluted basis) by way of subscription to certain securities. The Acquirer is a holding company within the Bank of America group and does not have any business activities in India directly. The Bank of America group, through its subsidiaries, provides a range of banking and financial services worldwide and in India. The Target is a non-banking financial company housed under Jio Financial Services Group. It provides credit solutions primarily across retail segments, prioritising financial access with transparent pricing, modular tenors and flexible repayment schedules. Detailed order of the CCI will follow. ***** KT/KMN/VP"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "failed",
+      "deferred"
+    ]
+  },
+  {
+    "case_id": "E15",
+    "event": {
+      "acquired_at": "2026-12-15T13:33:27.658268+00:00",
+      "acquisition_delay_seconds": 207.658268,
+      "corrected_preview_html": "⚪ <b>CCI approves acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and </b>\nUnclassified · uncertain fundamental impact\n<b>Published (publisher document)</b> · 15 Dec 2026 · 07:00:00 PM IST\n\n<b>What happened</b>\nThe company published an acquisition-related disclosure.\n\n<i>Local preview only</i> · Economic significance has not been established.\n\n<i>Source checks · No AI</i>\n<a href=\"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349971&amp;lang=2\">View official source</a>",
+      "description": "CCI approves acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and Agastya Capital India Growth Fund and other related transactions",
+      "document_acquired_at": "2026-12-15T13:33:34.880156+00:00",
+      "document_source_id": "prospective-source-3bc0d0ce6a72d29baed0c05c",
+      "fast_fact": {
+        "annual_revenue_cr": null,
+        "category": "Acquisition disclosure",
+        "company_name": "CCI approves acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and Agastya Capital India Growth Fund and other related transactions",
+        "financial_materiality": "undetermined",
+        "fundamental_direction": "undetermined",
+        "market_reaction_probability": null,
+        "order_revenue_ratio_pct": null,
+        "order_value_cr": null,
+        "source_id": "prospective-source-3bc0d0ce6a72d29baed0c05c",
+        "source_quote": "The Competition Commission of India (CCI) approved the acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and Agastya Capital India Growth Fund and other related transactions. The proposed combinati",
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349971&lang=2",
+        "summary": "The company published an acquisition-related disclosure.",
+        "verification": "official source acquired; deterministic extraction; not independent financial review"
+      },
+      "feed_source_sha256": "7981cf5dc1c67c95cdddaf2d85c900ccb96fbfcdd56da7f4fb472ef6930719e1",
+      "id": "0f6b2821fa50298e45fb3efd717e640dcce1600a70ba1bfecb7711cdf7064bbb",
+      "identity": "36089b494ecb1ecd7f9ff4f422112899a2a1a96b5465a0744a66cfcf41c43df8",
+      "importance": {
+        "assessed_at": "2026-12-15T13:33:37.439300+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": null,
+          "name": "CCI approves acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and Agastya Capital India Growth Fund and other related transactions",
+          "status": "unresolved_listed_identity",
+          "ticker": null
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v5",
+        "what_happened": "The company published an acquisition-related disclosure.",
+        "why_it_matters": ""
+      },
+      "initial_analysis_completed_at": "2026-12-15T13:33:37.538752+00:00",
+      "original_published_at": "2026-12-15T13:30:00+00:00",
+      "provider": "pib",
+      "publication_assertion": "Posted on: 15 Dec 2026",
+      "publication_basis": "publisher_document_timestamp",
+      "publication_upper_bound_at": "2026-12-15T13:33:34.880156+00:00",
+      "published_at": "2026-12-15T13:30:00+00:00",
+      "screen_status": "awaiting_publication_evidence",
+      "source_authority": "official_source",
+      "source_sha256": "8f7ffc31b629bc8d38185229265a2554ce59702ba833fc87562c2fa5f3b20157",
+      "status": "index_lead_not_verified_event",
+      "timestamp_verification_status": "publisher_document_timestamp",
+      "title": "CCI approves acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and Agastya Capital India Growth Fund and other related transactions",
+      "updated_at": null,
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349971&lang=2"
+    },
+    "source_id": "prospective-source-3bc0d0ce6a72d29baed0c05c",
+    "source_sha256": "8f7ffc31b629bc8d38185229265a2554ce59702ba833fc87562c2fa5f3b20157",
+    "pack": {
+      "source_id": "prospective-source-3bc0d0ce6a72d29baed0c05c",
+      "source_sha256": "8f7ffc31b629bc8d38185229265a2554ce59702ba833fc87562c2fa5f3b20157",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349971&lang=2",
+      "html_extraction_version": 2,
+      "public_at": "2026-12-15T13:30:00+00:00",
+      "publication_status": "source_or_archive_bound_not_independent_review",
+      "location_kind": "html_text_block",
+      "total_pages_or_blocks": 1,
+      "selected_pages_or_blocks": [
+        1
+      ],
+      "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+      "pages": [
+        {
+          "page": 1,
+          "text": "The Competition Commission of India (CCI) approved the acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. and JU Agri Sciences Pvt. Ltd. by Novo Holdings A/S and Agastya Capital India Growth Fund and other related transactions. The proposed combination involves the acquisition of certain shareholding of Tropical Agro System India (Private) Ltd. ( TAS ) and JU Agri Sciences Pvt. Ltd. (JU and TAS are collectively referred to as ‘Targets’ ) by Novo Holdings A/S ( NH ) and Agastya Capital India Growth Fund, a scheme of Agastya Capital India Trust ( Agastya ), along with certain ancillary transactions involving existing shareholders of the Targets. NH is a holding and investment company that is responsible for managing the assets and the wealth of the Novo Nordisk Foundation, one of the world’s largest enterprise foundations. Affirma Group is an independent private capital investment platform with operations across Asia, the Middle East and Africa. In India, investment activities are undertaken through Affirma Investment Manager (i.e. Affirma Capital Investment Adviser India Pvt. Ltd.), which acts as the investment manager and sponsor of Agastya. Mr. Vedant Jhaver, Navabharat Marketing & Trade Ltd., Southern Group Industries Pvt. Ltd., Mr. Vijay Kishan Jhaver, Bengal Floritech LLP, Mrs. Madhu Jhaver, Srikishan Vijaykishan HUF are existing shareholders of the Targets. The Targets are engaged in the provision of agrochemicals including insecticides, herbicide, fungicide, chemical fertilizers, plant nutrition products (organic fertilisers, biofertilisers, biostimulants, and plant growth regulators), decomposers, etc. Detailed order of the CCI will follow. ***** KT/KMN/VP"
+        }
+      ]
+    },
+    "prior_deep_state": [
+      "completed",
+      "retain_critique_flagged"
+    ]
+  }
+]

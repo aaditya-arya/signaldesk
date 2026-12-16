@@ -1,0 +1,819 @@
+{
+  "prepared_at": "2026-12-15T13:43:42.076181+00:00",
+  "cases": [
+    {
+      "id": "AG01",
+      "publisher": "fed",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "public_date": "2026-10-28",
+      "published_at": "2026-10-28T18:00:00+00:00",
+      "prior_engine_receipt": true,
+      "reference_acquired_at": "2026-12-15T13:43:36.992383+00:00",
+      "acquisition": "explicit_retained_original",
+      "original_acquired_at": "2026-12-15T13:06:19.294579+00:00",
+      "sha256": "dd07f62b2e29a639310b532d1af8141b898cf017b3cad57bcdbc72e1e54fb546",
+      "content_type": "text/html",
+      "text_path": "sources/AG01.txt"
+    },
+    {
+      "id": "AG02",
+      "publisher": "silverinstitute",
+      "url": "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/",
+      "public_date": "2026-11-12",
+      "published_at": null,
+      "prior_engine_receipt": false,
+      "reference_acquired_at": "2026-12-15T13:43:37.110425+00:00",
+      "acquisition": "fresh_public_original",
+      "source_acquisition_seconds": 2.974,
+      "sha256": "20084c56662c4a649bce15852344849f718bb302c5a3dc730a12c950b8193e30",
+      "content_type": "text/html",
+      "text_path": "sources/AG02.txt"
+    },
+    {
+      "id": "AU01",
+      "publisher": "fed",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "public_date": "2026-12-09",
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "prior_engine_receipt": true,
+      "reference_acquired_at": "2026-12-15T13:43:36.609387+00:00",
+      "acquisition": "explicit_retained_original",
+      "original_acquired_at": "2026-12-15T13:06:15.603355+00:00",
+      "sha256": "c8db9edcfea9faad5f06330e4e268c1e356e58599ad140408420e491de0b32fc",
+      "content_type": "text/html",
+      "text_path": "sources/AU01.txt"
+    },
+    {
+      "id": "AU02",
+      "publisher": "bls",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "public_date": "2026-12-10",
+      "published_at": "2026-12-10T13:30:00+00:00",
+      "prior_engine_receipt": false,
+      "reference_acquired_at": "2026-12-15T13:43:36.886763+00:00",
+      "acquisition": "blocked",
+      "error_type": "HTTPError",
+      "http_status": 403
+    },
+    {
+      "id": "CL01",
+      "publisher": "eia_petroleum",
+      "url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "public_date": "2026-12-09",
+      "published_at": "2026-12-09T10:30:00-05:00",
+      "prior_engine_receipt": true,
+      "acquisition": "explicit_retained_original",
+      "sha256": "35d06b92d1e635bb1e8543270717d2768ff331b7dd165d72e86894d0b57aa3d5",
+      "oil": {
+        "acquired_at": "2026-12-15T13:06:21.932638+00:00",
+        "balance": {
+          "distillates": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Distillate Fuel Oil  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 112703.0
+          },
+          "distillates_supplied": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Distillate Fuel Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3152.0
+          },
+          "exports": {
+            "change": null,
+            "name": "Weekly U.S. Exports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3538.0
+          },
+          "gasoline": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Total Gasoline  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 223235.0
+          },
+          "gasoline_supplied": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Finished Motor Gasoline  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 8559.0
+          },
+          "imports": {
+            "change": null,
+            "name": "Weekly U.S. Imports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 6444.0
+          },
+          "production": {
+            "change": null,
+            "name": "Weekly U.S. Field Production of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 14215.0
+          },
+          "refinery_crude_input": {
+            "change": null,
+            "name": "Weekly U.S. Refiner Net Input of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 17442.0
+          },
+          "spr": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Crude Oil in SPR  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 267072.0
+          }
+        },
+        "details": {
+          "WCREXUS2": {
+            "change": null,
+            "name": "Weekly U.S. Exports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3538.0
+          },
+          "WCRFPUS2": {
+            "change": null,
+            "name": "Weekly U.S. Field Production of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 14215.0
+          },
+          "WCRIMUS2": {
+            "change": null,
+            "name": "Weekly U.S. Imports of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 6444.0
+          },
+          "WCRRIUS2": {
+            "change": null,
+            "name": "Weekly U.S. Refiner Net Input of Crude Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 17442.0
+          },
+          "WCSSTUS1": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Crude Oil in SPR  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 267072.0
+          },
+          "WDISTUS1": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Distillate Fuel Oil  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 112703.0
+          },
+          "WDIUPUS2": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Distillate Fuel Oil  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 3152.0
+          },
+          "WGFUPUS2": {
+            "change": null,
+            "name": "Weekly U.S. Product Supplied of Finished Motor Gasoline  (thousand barrels per day)",
+            "previous": null,
+            "unit": "thousand barrels per day",
+            "value": 8559.0
+          },
+          "WGTSTUS1": {
+            "change": null,
+            "name": "Weekly U.S. Ending Stocks of Total Gasoline  (thousand barrels)",
+            "previous": null,
+            "unit": "thousand barrels",
+            "value": 223235.0
+          }
+        },
+        "net_change_million_bbl": 2.361,
+        "next_release": {
+          "basis": "official_standard_schedule",
+          "date_eastern": "2026-12-16",
+          "label": "EIA crude oil inventories",
+          "scheduled_at": "2026-12-16T10:30:00-05:00",
+          "scheduled_at_ist": "2026-12-16T21:00:00+05:30",
+          "source_url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+        },
+        "previous_million_bbl": 422.194,
+        "release_date": "2026-12-09",
+        "release_time_basis": "official_standard_schedule",
+        "scheduled_at": "2026-12-09T10:30:00-05:00",
+        "seasonal_sample_years": 5,
+        "seasonal_typical_change_million_bbl": -1.812,
+        "source_sha256": "35d06b92d1e635bb1e8543270717d2768ff331b7dd165d72e86894d0b57aa3d5",
+        "source_url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+        "stock_million_bbl": 424.555,
+        "week_ending": "2026-12-04"
+      }
+    },
+    {
+      "id": "CL02",
+      "publisher": "ofac",
+      "url": "https://ofac.treasury.gov/recent-actions/20261208",
+      "public_date": "2026-12-08",
+      "published_at": null,
+      "prior_engine_receipt": true,
+      "reference_acquired_at": "2026-12-15T13:43:36.058329+00:00",
+      "acquisition": "explicit_retained_original",
+      "original_acquired_at": "2026-12-15T13:06:27.868083+00:00",
+      "sha256": "951357d22e48a073cc753bc74d8812248e74e3f611058f5d7bb470c00af65a3d",
+      "content_type": "text/html",
+      "text_path": "sources/CL02.txt"
+    },
+    {
+      "id": "CL03",
+      "publisher": "ofac",
+      "url": "https://ofac.treasury.gov/recent-actions/20261214",
+      "public_date": "2026-12-14",
+      "published_at": null,
+      "prior_engine_receipt": true,
+      "reference_acquired_at": "2026-12-15T13:43:36.542507+00:00",
+      "acquisition": "explicit_retained_original",
+      "original_acquired_at": "2026-12-15T13:06:19.119687+00:00",
+      "sha256": "4c27e3d5fccfa75c6be0a8927256d79ad9de384b89f3e9c1745dc9d57e77a2f0",
+      "content_type": "text/html",
+      "text_path": "sources/CL03.txt"
+    },
+    {
+      "id": "CL04",
+      "publisher": "opec",
+      "url": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "public_date": "2026-11-29",
+      "published_at": null,
+      "prior_engine_receipt": false,
+      "reference_acquired_at": "2026-12-15T13:43:36.542932+00:00",
+      "acquisition": "fresh_public_original",
+      "source_acquisition_seconds": 1.009,
+      "sha256": "eb9dfe28b41aaf636e07a7e85e80b4d47231aaf76b4a6ae67a9e1cef6f4d06cd",
+      "content_type": "text/html",
+      "text_path": "sources/CL04.txt"
+    },
+    {
+      "id": "NG01",
+      "publisher": "freeport",
+      "url": "https://freeportlng.com/files/docs/FINAL-Press-Release-June-8-incident-update.pdf",
+      "public_date": "2022-06-14",
+      "published_at": null,
+      "prior_engine_receipt": false,
+      "reference_acquired_at": "2026-12-15T13:43:35.544659+00:00",
+      "acquisition": "fresh_public_original",
+      "source_acquisition_seconds": 6.481,
+      "sha256": "282b2eac4f1363547e5730300d463b306ab624a3e83717e08e43b3528eebe2c1",
+      "content_type": "application/pdf",
+      "text_path": "sources/NG01.txt"
+    },
+    {
+      "id": "NG02",
+      "publisher": "freeport",
+      "url": "https://freeportlng.com/files/docs/FINAL-Train-1-Restart-Approval-Press-Release.pdf",
+      "public_date": "2023-03-08",
+      "published_at": null,
+      "prior_engine_receipt": false,
+      "reference_acquired_at": "2026-12-15T13:43:35.613346+00:00",
+      "acquisition": "fresh_public_original",
+      "source_acquisition_seconds": 3.987,
+      "sha256": "e2520c3a17d8a429e87bcd3b5349ea266ffea0e57c7d93d75e5b84534d11914e",
+      "content_type": "application/pdf",
+      "text_path": "sources/NG02.txt"
+    },
+    {
+      "id": "NG03",
+      "publisher": "freeport",
+      "url": "https://freeportlng.com/files/docs/052125-Final-Freeport-LNG-Tank-3-Service-Restoration-Press-Release.pdf",
+      "public_date": "2025-05-21",
+      "published_at": null,
+      "prior_engine_receipt": true,
+      "reference_acquired_at": "2026-12-15T13:43:35.612384+00:00",
+      "acquisition": "explicit_retained_original",
+      "original_acquired_at": "2026-12-15T13:06:20.315380+00:00",
+      "sha256": "c49d4b627e7f5410c2a7a3ea50bb16c701593f049f3962410f9dab10af0b65ae",
+      "content_type": "application/pdf",
+      "text_path": "sources/NG03.txt"
+    },
+    {
+      "id": "NG04",
+      "publisher": "eia",
+      "url": "https://ir.eia.gov/ngs/wngsr.csv",
+      "public_date": "2026-12-10",
+      "published_at": "2026-12-10T10:30:00-05:00",
+      "prior_engine_receipt": true,
+      "acquisition": "explicit_retained_original",
+      "sha256": "fd3e41238d47aa680d3b3196dda97398d66749bccf43cd0149ec1f70c2a0c4e4",
+      "report": {
+        "acquired_at": "2026-12-15T06:51:20.372653+00:00",
+        "five_year_average_bcf": 3642,
+        "implied_flow_bcf": -23,
+        "net_change_bcf": -23,
+        "previous_working_gas_bcf": 3834,
+        "published_next_date": "2026-12-17",
+        "region": "US Lower 48",
+        "released_at": "2026-12-10T10:30:00-05:00",
+        "source_sha256": "fd3e41238d47aa680d3b3196dda97398d66749bccf43cd0149ec1f70c2a0c4e4",
+        "source_url": "https://ir.eia.gov/ngs/wngsr.csv",
+        "unit": "Bcf",
+        "week_ending": "2026-12-04",
+        "working_gas_bcf": 3811,
+        "year_ago_bcf": 3771
+      }
+    },
+    {
+      "id": "NG05",
+      "publisher": "weather",
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+      "public_date": "2026-12-15",
+      "published_at": "2026-12-15T06:00:00+00:00",
+      "prior_engine_receipt": true,
+      "acquisition": "explicit_retained_original",
+      "runs": [
+        {
+          "acquired_at": "2026-12-15T13:06:14.867264+00:00",
+          "days": {
+            "2026-12-16": {
+              "cdd": 0.0,
+              "hdd": 23.401
+            },
+            "2026-12-17": {
+              "cdd": 0.0,
+              "hdd": 23.41
+            },
+            "2026-12-18": {
+              "cdd": 0.0,
+              "hdd": 22.955
+            },
+            "2026-12-19": {
+              "cdd": 0.0,
+              "hdd": 23.278
+            },
+            "2026-12-20": {
+              "cdd": 0.0,
+              "hdd": 21.136
+            },
+            "2026-12-21": {
+              "cdd": 0.0,
+              "hdd": 18.286
+            },
+            "2026-12-22": {
+              "cdd": 0.0,
+              "hdd": 17.282
+            },
+            "2026-12-23": {
+              "cdd": 0.0,
+              "hdd": 19.212
+            },
+            "2026-12-24": {
+              "cdd": 0.0,
+              "hdd": 21.9
+            },
+            "2026-12-25": {
+              "cdd": 0.0,
+              "hdd": 27.975
+            },
+            "2026-12-26": {
+              "cdd": 0.0,
+              "hdd": 26.81
+            },
+            "2026-12-27": {
+              "cdd": 0.0,
+              "hdd": 22.646
+            },
+            "2026-12-28": {
+              "cdd": 0.0,
+              "hdd": 21.168
+            },
+            "2026-12-29": {
+              "cdd": 0.0,
+              "hdd": 25.879
+            },
+            "2026-12-30": {
+              "cdd": 0.0,
+              "hdd": 23.901
+            }
+          },
+          "forecast_kind": "deterministic",
+          "grid": [
+            [
+              42.349503,
+              -71.015625
+            ],
+            [
+              40.006516,
+              -75.11719
+            ],
+            [
+              41.880905,
+              -87.65625
+            ],
+            [
+              41.64659,
+              -93.63281
+            ],
+            [
+              33.797592,
+              -84.375
+            ],
+            [
+              36.14058,
+              -86.83594
+            ],
+            [
+              32.743248,
+              -96.796875
+            ],
+            [
+              39.7722,
+              -105.0
+            ],
+            [
+              38.600723,
+              -121.52344
+            ]
+          ],
+          "issued_at": "2026-12-15T06:00:00+00:00",
+          "model": "gfs_global",
+          "sampling_version": "census_divisions_2020_v1",
+          "source_sha256": "60eb49e05e98a92afbc625ce6b1a42b7e2209a0ba986340b8c390d611f9b4833",
+          "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+          "weighting": "One city grid per U.S. Census division, weighted by 2020 division population.",
+          "weighting_source": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html"
+        },
+        {
+          "acquired_at": "2026-12-15T13:06:12.788255+00:00",
+          "days": {
+            "2026-12-15": {
+              "cdd": 0.0,
+              "hdd": 19.052
+            },
+            "2026-12-16": {
+              "cdd": 0.0,
+              "hdd": 23.3
+            },
+            "2026-12-17": {
+              "cdd": 0.0,
+              "hdd": 23.531
+            },
+            "2026-12-18": {
+              "cdd": 0.0,
+              "hdd": 22.613
+            },
+            "2026-12-19": {
+              "cdd": 0.0,
+              "hdd": 22.551
+            },
+            "2026-12-20": {
+              "cdd": 0.0,
+              "hdd": 20.232
+            },
+            "2026-12-21": {
+              "cdd": 0.0,
+              "hdd": 18.197
+            },
+            "2026-12-22": {
+              "cdd": 0.0,
+              "hdd": 18.712
+            },
+            "2026-12-23": {
+              "cdd": 0.0,
+              "hdd": 19.029
+            },
+            "2026-12-24": {
+              "cdd": 0.0,
+              "hdd": 20.196
+            },
+            "2026-12-25": {
+              "cdd": 0.0,
+              "hdd": 23.912
+            },
+            "2026-12-26": {
+              "cdd": 0.0,
+              "hdd": 22.489
+            },
+            "2026-12-27": {
+              "cdd": 0.0,
+              "hdd": 23.607
+            },
+            "2026-12-28": {
+              "cdd": 0.0,
+              "hdd": 28.127
+            },
+            "2026-12-29": {
+              "cdd": 0.0,
+              "hdd": 26.383
+            },
+            "2026-12-30": {
+              "cdd": 0.0,
+              "hdd": 27.354
+            }
+          },
+          "forecast_kind": "deterministic",
+          "grid": [
+            [
+              42.349503,
+              -71.015625
+            ],
+            [
+              40.006516,
+              -75.11719
+            ],
+            [
+              41.880905,
+              -87.65625
+            ],
+            [
+              41.64659,
+              -93.63281
+            ],
+            [
+              33.797592,
+              -84.375
+            ],
+            [
+              36.14058,
+              -86.83594
+            ],
+            [
+              32.743248,
+              -96.796875
+            ],
+            [
+              39.7722,
+              -105.0
+            ],
+            [
+              38.600723,
+              -121.52344
+            ]
+          ],
+          "issued_at": "2026-12-15T00:00:00+00:00",
+          "model": "gfs_global",
+          "sampling_version": "census_divisions_2020_v1",
+          "source_sha256": "2cb256b25be137243d42d39fa7a36c864657eaa30dc78eb66f8a106672e833ce",
+          "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+          "weighting": "One city grid per U.S. Census division, weighted by 2020 division population.",
+          "weighting_source": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html"
+        }
+      ],
+      "sha256s": [
+        "60eb49e05e98a92afbc625ce6b1a42b7e2209a0ba986340b8c390d611f9b4833",
+        "2cb256b25be137243d42d39fa7a36c864657eaa30dc78eb66f8a106672e833ce"
+      ]
+    },
+    {
+      "id": "NG06",
+      "publisher": "weather",
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+      "public_date": "2026-12-15",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "prior_engine_receipt": true,
+      "acquisition": "explicit_retained_original",
+      "runs": [
+        {
+          "acquired_at": "2026-12-15T13:06:14.813118+00:00",
+          "days": {
+            "2026-12-15": {
+              "cdd": 0.0,
+              "hdd": 20.811
+            },
+            "2026-12-16": {
+              "cdd": 0.0,
+              "hdd": 26.162
+            },
+            "2026-12-17": {
+              "cdd": 0.0,
+              "hdd": 27.479
+            },
+            "2026-12-18": {
+              "cdd": 0.0,
+              "hdd": 27.666
+            },
+            "2026-12-19": {
+              "cdd": 0.0,
+              "hdd": 28.494
+            },
+            "2026-12-20": {
+              "cdd": 0.0,
+              "hdd": 25.666
+            },
+            "2026-12-21": {
+              "cdd": 0.0,
+              "hdd": 21.499
+            },
+            "2026-12-22": {
+              "cdd": 0.0,
+              "hdd": 19.719
+            },
+            "2026-12-23": {
+              "cdd": 0.0,
+              "hdd": 19.859
+            },
+            "2026-12-24": {
+              "cdd": 0.0,
+              "hdd": 24.828
+            },
+            "2026-12-25": {
+              "cdd": 0.0,
+              "hdd": 28.714
+            },
+            "2026-12-26": {
+              "cdd": 0.0,
+              "hdd": 33.106
+            },
+            "2026-12-27": {
+              "cdd": 0.0,
+              "hdd": 30.516
+            },
+            "2026-12-28": {
+              "cdd": 0.0,
+              "hdd": 26.285
+            },
+            "2026-12-29": {
+              "cdd": 0.0,
+              "hdd": 24.181
+            }
+          },
+          "forecast_kind": "deterministic",
+          "grid": [
+            [
+              42.25,
+              -71.0
+            ],
+            [
+              40.0,
+              -75.25
+            ],
+            [
+              42.0,
+              -87.75
+            ],
+            [
+              41.5,
+              -93.5
+            ],
+            [
+              33.75,
+              -84.5
+            ],
+            [
+              36.25,
+              -86.75
+            ],
+            [
+              32.75,
+              -96.75
+            ],
+            [
+              39.75,
+              -105.0
+            ],
+            [
+              38.5,
+              -121.5
+            ]
+          ],
+          "issued_at": "2026-12-15T00:00:00+00:00",
+          "model": "ecmwf_ifs025",
+          "sampling_version": "census_divisions_2020_v1",
+          "source_sha256": "7a1f6214fb10598d89a29d054472e63b0fa93ad1e2ffe10e7c9a2087b2d04599",
+          "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+          "weighting": "One city grid per U.S. Census division, weighted by 2020 division population.",
+          "weighting_source": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html"
+        },
+        {
+          "acquired_at": "2026-12-15T13:06:12.806652+00:00",
+          "days": {
+            "2026-12-15": {
+              "cdd": 0.0,
+              "hdd": 21.424
+            },
+            "2026-12-16": {
+              "cdd": 0.0,
+              "hdd": 26.127
+            },
+            "2026-12-17": {
+              "cdd": 0.0,
+              "hdd": 27.621
+            },
+            "2026-12-18": {
+              "cdd": 0.0,
+              "hdd": 27.688
+            },
+            "2026-12-19": {
+              "cdd": 0.0,
+              "hdd": 28.023
+            },
+            "2026-12-20": {
+              "cdd": 0.0,
+              "hdd": 25.523
+            },
+            "2026-12-21": {
+              "cdd": 0.0,
+              "hdd": 21.727
+            },
+            "2026-12-22": {
+              "cdd": 0.0,
+              "hdd": 19.737
+            },
+            "2026-12-23": {
+              "cdd": 0.0,
+              "hdd": 18.55
+            },
+            "2026-12-24": {
+              "cdd": 0.0,
+              "hdd": 23.885
+            },
+            "2026-12-25": {
+              "cdd": 0.0,
+              "hdd": 28.111
+            },
+            "2026-12-26": {
+              "cdd": 0.0,
+              "hdd": 27.945
+            },
+            "2026-12-27": {
+              "cdd": 0.0,
+              "hdd": 26.817
+            },
+            "2026-12-28": {
+              "cdd": 0.0,
+              "hdd": 26.272
+            }
+          },
+          "forecast_kind": "deterministic",
+          "grid": [
+            [
+              42.25,
+              -71.0
+            ],
+            [
+              40.0,
+              -75.25
+            ],
+            [
+              42.0,
+              -87.75
+            ],
+            [
+              41.5,
+              -93.5
+            ],
+            [
+              33.75,
+              -84.5
+            ],
+            [
+              36.25,
+              -86.75
+            ],
+            [
+              32.75,
+              -96.75
+            ],
+            [
+              39.75,
+              -105.0
+            ],
+            [
+              38.5,
+              -121.5
+            ]
+          ],
+          "issued_at": "2026-12-14T12:00:00+00:00",
+          "model": "ecmwf_ifs025",
+          "sampling_version": "census_divisions_2020_v1",
+          "source_sha256": "d08c6652c7993c31f341aba4fc7f78efe8803c3251366848d1665f9087c72a1a",
+          "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-14T12%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+          "weighting": "One city grid per U.S. Census division, weighted by 2020 division population.",
+          "weighting_source": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html"
+        }
+      ],
+      "sha256s": [
+        "7a1f6214fb10598d89a29d054472e63b0fa93ad1e2ffe10e7c9a2087b2d04599",
+        "d08c6652c7993c31f341aba4fc7f78efe8803c3251366848d1665f9087c72a1a"
+      ]
+    },
+    {
+      "id": "NG07",
+      "publisher": "cheniere",
+      "url": "https://lngir.cheniere.com/news-events/press-releases/detail/354/cheniere-announces-positive-final-investment-decision-on",
+      "public_date": "2026-11-30",
+      "published_at": "2026-11-30T13:30:00+00:00",
+      "prior_engine_receipt": true,
+      "reference_acquired_at": "2026-12-15T13:43:35.603846+00:00",
+      "acquisition": "explicit_retained_original",
+      "original_acquired_at": "2026-12-15T13:06:18.473274+00:00",
+      "sha256": "e60d98aa544eecb894a91cae0b3a56a5be646c55d8582369227a1aa6eafd533b",
+      "content_type": "text/html",
+      "text_path": "sources/NG07.txt"
+    }
+  ]
+}

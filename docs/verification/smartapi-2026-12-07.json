@@ -1,0 +1,116 @@
+{
+  "checked_at": "2026-12-08T19:43:08.539829+05:30",
+  "paper_mode": true,
+  "checks": [
+    {
+      "instrument": {
+        "symbol": "RVNL-EQ",
+        "name": "RVNL",
+        "token": "9552",
+        "exch_seg": "NSE",
+        "instrumenttype": ""
+      },
+      "interval": "FIVE_MINUTE",
+      "rows": 75,
+      "first": "2026-12-07T09:15:00+05:30",
+      "last": "2026-12-07T15:25:00+05:30",
+      "from": "2026-12-07T09:15:00+05:30",
+      "to": "2026-12-07T15:30:00+05:30",
+      "ohlcv_valid": true,
+      "status": "ok"
+    },
+    {
+      "instrument": {
+        "symbol": "RVNL-EQ",
+        "name": "RVNL",
+        "token": "9552",
+        "exch_seg": "NSE",
+        "instrumenttype": ""
+      },
+      "interval": "ONE_DAY",
+      "rows": 2,
+      "first": "2026-12-07T00:00:00+05:30",
+      "last": "2026-12-08T00:00:00+05:30",
+      "from": "2026-12-07T00:00:00+05:30",
+      "to": "2026-12-08T00:00:00+05:30",
+      "ohlcv_valid": true,
+      "status": "ok"
+    },
+    {
+      "instrument": {
+        "symbol": "Nifty 50",
+        "name": "NIFTY",
+        "token": "99926000",
+        "exch_seg": "NSE",
+        "instrumenttype": "AMXIDX"
+      },
+      "interval": "FIVE_MINUTE",
+      "rows": 75,
+      "first": "2026-12-07T09:15:00+05:30",
+      "last": "2026-12-07T15:25:00+05:30",
+      "from": "2026-12-07T09:15:00+05:30",
+      "to": "2026-12-07T15:30:00+05:30",
+      "ohlcv_valid": true,
+      "status": "ok"
+    },
+    {
+      "instrument": {
+        "symbol": "Nifty 50",
+        "name": "NIFTY",
+        "token": "99926000",
+        "exch_seg": "NSE",
+        "instrumenttype": "AMXIDX"
+      },
+      "interval": "ONE_DAY",
+      "rows": 2,
+      "first": "2026-12-07T00:00:00+05:30",
+      "last": "2026-12-08T00:00:00+05:30",
+      "from": "2026-12-07T00:00:00+05:30",
+      "to": "2026-12-08T00:00:00+05:30",
+      "ohlcv_valid": true,
+      "status": "ok"
+    },
+    {
+      "instrument": {
+        "symbol": "Nifty Infra",
+        "name": "NIFTY INFRA",
+        "token": "99926019",
+        "exch_seg": "NSE",
+        "instrumenttype": "AMXIDX"
+      },
+      "interval": "FIVE_MINUTE",
+      "rows": 75,
+      "first": "2026-12-07T09:15:00+05:30",
+      "last": "2026-12-07T15:25:00+05:30",
+      "from": "2026-12-07T09:15:00+05:30",
+      "to": "2026-12-07T15:30:00+05:30",
+      "ohlcv_valid": true,
+      "status": "ok"
+    },
+    {
+      "instrument": {
+        "symbol": "Nifty Infra",
+        "name": "NIFTY INFRA",
+        "token": "99926019",
+        "exch_seg": "NSE",
+        "instrumenttype": "AMXIDX"
+      },
+      "interval": "ONE_DAY",
+      "rows": 2,
+      "first": "2026-12-07T00:00:00+05:30",
+      "last": "2026-12-08T00:00:00+05:30",
+      "from": "2026-12-07T00:00:00+05:30",
+      "to": "2026-12-08T00:00:00+05:30",
+      "ohlcv_valid": true,
+      "status": "ok"
+    }
+  ],
+  "adjustment_status": "unverified",
+  "archive_depth": "not established; request windows are not retention guarantees",
+  "master": {
+    "status": "ok",
+    "rows": 167281,
+    "source": "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
+  },
+  "login": "ok"
+}

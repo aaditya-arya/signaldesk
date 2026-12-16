@@ -1,0 +1,1012 @@
+{
+  "case_id": "07",
+  "started_at": "2026-12-12T08:04:58.273705+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "07",
+    "test_category": "debt",
+    "title": "Avenue Supermarts Limited",
+    "description": "General Updates Avenue Supermarts Limited has informed the Exchange about Repayment of Commercial Paper",
+    "url": "https://nsearchives.nseindia.in/corporate/DMART_07122026180351_RedemptionofCP_07122026.pdf",
+    "public_at": "2026-12-07T12:36:22+00:00",
+    "publication_basis": "publisher_feed_assertion_not_independently_verified",
+    "provider": "nse",
+    "publisher_symbol": "DMART",
+    "publisher_record": {
+      "an_dt": "07-Dec-2026 18:06:22",
+      "attFilePath": null,
+      "attFileSize": "291.50 KB",
+      "attchmntFile": "https://nsearchives.nseindia.in/corporate/DMART_07122026180351_RedemptionofCP_07122026.pdf",
+      "attchmntText": "Avenue Supermarts Limited has informed the Exchange about Repayment of Commercial Paper",
+      "bflag": null,
+      "csvName": null,
+      "desc": "General Updates",
+      "difference": "00:00:01",
+      "dt": "07122026180622",
+      "exchdisstime": "07-Dec-2026 18:06:23",
+      "fileSize": "291.50 KB",
+      "hasXbrl": true,
+      "nasUploadFlag": null,
+      "objUploadFlag": null,
+      "old_new": null,
+      "orgid": null,
+      "seq_id": "106880514",
+      "smIndustry": null,
+      "sm_isin": "INE192R01011",
+      "sm_name": "Avenue Supermarts Limited",
+      "sort_date": "2026-12-07 18:06:22",
+      "symbol": "DMART"
+    },
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\07.pdf",
+    "source_sha256": "644faceaaab3a834294e29c1ae56b98ff9597bc2fbcc156bca383d5a01f184a4",
+    "content_type": "application/pdf",
+    "acquisition_origin": "fresh_public_HTTP_acquisition",
+    "acquired_at": "2026-12-12T07:59:00.011614+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-07-644faceaaab3a834294e",
+    "source_sha256": "644faceaaab3a834294e29c1ae56b98ff9597bc2fbcc156bca383d5a01f184a4",
+    "source_url": "https://nsearchives.nseindia.in/corporate/DMART_07122026180351_RedemptionofCP_07122026.pdf",
+    "public_at": "2026-12-07T12:36:22+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "pdf_page",
+    "total_pages_or_blocks": 1,
+    "selected_pages_or_blocks": [
+      1
+    ],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": [
+      {
+        "page": 1,
+        "text": " \n \n7th December, 2026 \n \nTo, \n \nBSE Limited \nCorporate Relationship Department \nPhiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai – 400 001 \nThe National Stock Exchange of India Limited \nCorporate Communications Department \n“Exchange Plaza”, 5th Floor,  \nBandra – Kurla Complex, Bandra (East),  \nMumbai – 400 051 \n \nBSE Scrip Code: 540376   \n \n  \n     NSE Scrip Symbol: DMART \n \nSub: Redemption of Commercial Paper \nDear Sir/ Madam,  \n \nIn accordance with SEBI Master Circular No. SEBI/HO/DDHS/DDHS-PoD/P/CIR/2025/0000000137 dated \n15th October, 2025, as may be amended from time to time, we hereby confirm that the maturity \nproceeds of Commercial Papers (CP) have been duly paid to holder of the CP as per details given \nbelow:   \nSr. No.  Particulars  \nDetails  \n1 \nISIN  \nINE192R14386 \n2 \nType of redemption (full/ partial)  \nFull \n3 \nIf partial redemption, then  \na. By face value redemption  \nb. By quantity redemption \nNot Applicable \n4 \nIf redemption is based on quantity, specify, whether on:  \na. Lot basis  \nb. Pro-rata basis  \n \nNot Applicable  \n5 \nReason for redemption (call, put, premature redemption, \nmaturity, buyback, conversion, others (if any))  \nMaturity \n6 \nRedemption date due to put option (if any)  \nNot Applicable  \n7 \nRedemption date due to call option (if any)  \nNot Applicable  \n8 \nQuantity redeemed (No. of Commercial Papers)  \n6,000 \n9 \nDue date for redemption/ maturity  \n7th December, 2026 \n10 \nActual date for redemption  \n7th December, 2026 \n11 \nAmount redeemed  \nRs. 300 Crores \n12 \nOutstanding amount  \nNil \n13 \nDate of last Interest payment  \nNot Applicable  \n \nKindly take the above on record and oblige.  \n \nThanking you, \n \nYours faithfully,  \nFor Avenue Supermarts Limited  \n \n \nAshu Gupta  \nCompany Secretary & Compliance Officer \nAshu Gupta\nDigitally signed by Ashu Gupta \nDate: 2026.12.07 17:51:25 \n+05'30'\n"
+      }
+    ]
+  },
+  "relevance": "investigate_uncertain",
+  "company_mentions": [
+    {
+      "company_name": "Avenue Supermarts Limited",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-07-644faceaaab3a834294e",
+        "page": 1,
+        "quote": "For Avenue Supermarts Limited"
+      }
+    }
+  ],
+  "direct_company_ids": [
+    "DMART"
+  ],
+  "knowledge_acquisition": [
+    {
+      "company_id": "DMART",
+      "financials": {
+        "company_id": "DMART",
+        "status": "financial_disclosures_acquired_and_extracted_provisional",
+        "documents": [
+          {
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "facts": 8,
+            "segments": 1
+          }
+        ],
+        "facts": [
+          {
+            "company": "DMART",
+            "metric": "quarterly_revenue_cr",
+            "value": 17683.86,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "17,68,386.00",
+            "evidence": "Revenue from operations (2026-01-01..2026-03-31): INR 17,683.86 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "85a4f8c22cfa9f3484115b5a0313246b2bb78c2f05e4e3bf8b9050f8cea9fd94"
+          },
+          {
+            "company": "DMART",
+            "metric": "annual_revenue_cr",
+            "value": 68820.74,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "68,82,074.00",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 68,820.74 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "5a49cc11f1c6820e373c31c2cb144bcfd166c53e6c0ad8f08df492dc34c4c468"
+          },
+          {
+            "company": "DMART",
+            "metric": "pbt_cr",
+            "value": 904.17,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "90,417.00",
+            "evidence": "Total profit before tax (2026-01-01..2026-03-31): INR 904.17 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "1620cfc47fc54e85e0126c316a2f4a9058e79ecd7a2984732612fc1da93701e8"
+          },
+          {
+            "company": "DMART",
+            "metric": "pbt_cr",
+            "value": 4081.62,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "4,08,162.00",
+            "evidence": "Total profit before tax (2025-04-01..2026-03-31): INR 4,081.62 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "3dbb84c5534c1304aef8afbf88dd0623b29485a1f1e07b637dc0e9233d2884ef"
+          },
+          {
+            "company": "DMART",
+            "metric": "pat_cr",
+            "value": 656.42,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "65,642.00",
+            "evidence": "Net Profit Loss for the period from continuing operations (2026-01-01..2026-03-31): INR 656.42 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "bc4cc64a56bdb5fd879d0da781ee3da1bd2b3234c714c1f0442faccd19697ccd"
+          },
+          {
+            "company": "DMART",
+            "metric": "pat_cr",
+            "value": 2969.86,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "2,96,986.00",
+            "evidence": "Net Profit Loss for the period from continuing operations (2025-04-01..2026-03-31): INR 2,969.86 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "0614b23de804ae5e5e82555cbd280345620b907e1d14b3f79c5857f59231dfed"
+          },
+          {
+            "company": "DMART",
+            "metric": "equity_cr",
+            "value": 24462.36,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "raw_value_str": "24,46,236.00",
+            "evidence": "Total equity (2025-04-01..2026-03-31): INR 24,462.36 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "9e2b320b1754f18d9f38e877fe97a1d20292607801ae3bcdbd2b0fb74fd25664"
+          },
+          {
+            "company": "DMART",
+            "metric": "borrowings_cr",
+            "value": 2424.99,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_days": null,
+            "public_at": "2026-05-02T13:43:19+00:00",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "evidence": "Borrowings total as on 2026-03-31: INR 2,424.99 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "db7ff5ad6228a3af6e3a68d835b4d895c4b73788490ebf35154d1a0bb5d2202f"
+          }
+        ],
+        "segment_claims": [
+          {
+            "subject": "DMART",
+            "relationship": "operates_in",
+            "object": "Retail",
+            "scope": "consolidated single segment declaration",
+            "quantity_as_reported": null,
+            "evidence": {
+              "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+              "page": 1,
+              "quote": "Description of single segment Retail"
+            },
+            "company_id": "DMART",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "known_from": "2026-05-02T13:43:19+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "a19db5c119605ce0f1f245be398076535699abf0e6bfde1e4019e53222948638"
+          }
+        ],
+        "requests": 2
+      },
+      "reused_cached_claims": 1,
+      "profile_docs_acquired": 1,
+      "claims_extracted": 0
+    }
+  ],
+  "product_discovery": [],
+  "financial_context": {
+    "annual_revenue_cr": 68820.74,
+    "revenue_evidence": {
+      "basis": "consolidated",
+      "company": "DMART",
+      "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 68,820.74 crore",
+      "evidence_tier": "B",
+      "extraction_method": "official_nse_ixbrl_deterministic",
+      "id": "5a49cc11f1c6820e373c31c2cb144bcfd166c53e6c0ad8f08df492dc34c4c468",
+      "independently_verified": false,
+      "metric": "annual_revenue_cr",
+      "period_days": 365,
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "public_at": "2026-05-02T13:43:19+00:00",
+      "raw_value_str": "68,82,074.00",
+      "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+      "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+      "unit": "INR_crore",
+      "value": 68820.74
+    },
+    "scope": "consolidated",
+    "verification": "source_span_checked_provisional_not_independent"
+  },
+  "assessment": {
+    "event_id": "c29ea4881e5092759a7b7d9333003bbda1a55f0b536f4830e40adcebd7083e21",
+    "news_publication_at": "2026-12-07T12:36:22+00:00",
+    "acquired_at": "2026-12-12T08:04:58.273705+00:00",
+    "analysis_completed_at": "2026-12-12T08:06:42.508439+00:00",
+    "frozen_at": "2026-12-12T08:06:42.510867+00:00",
+    "publication_basis": null,
+    "original_news": {
+      "id": "c29ea4881e5092759a7b7d9333003bbda1a55f0b536f4830e40adcebd7083e21",
+      "title": "Avenue Supermarts Limited",
+      "description": "General Updates Avenue Supermarts Limited has informed the Exchange about Repayment of Commercial Paper",
+      "url": "https://nsearchives.nseindia.in/corporate/DMART_07122026180351_RedemptionofCP_07122026.pdf",
+      "provider": "nse",
+      "published_at": "2026-12-07T12:36:22+00:00",
+      "acquired_at": "2026-12-12T08:04:58.273705+00:00",
+      "source_sha256": "644faceaaab3a834294e29c1ae56b98ff9597bc2fbcc156bca383d5a01f184a4",
+      "document_source_id": "real-market-07-644faceaaab3a834294e",
+      "historical_replay": true
+    },
+    "decision": "retain_critique_flagged",
+    "decision_reason": "Historical replay; not a prospective or independently verified prediction",
+    "analysis": {
+      "created_at": "2026-12-12T08:06:42.240369+00:00",
+      "knowledge_cutoff": "2026-12-07T12:36:22+00:00",
+      "analysis_mode": "historical_replay_controlled_inputs_not_prospective",
+      "development": {
+        "title": "Redemption of Commercial Paper",
+        "status": "implementation",
+        "economic_development": "Redemption of commercial paper upon maturity.",
+        "products": [
+          "Commercial Paper"
+        ],
+        "industries": [
+          "Retail"
+        ],
+        "geographies": [
+          "India"
+        ],
+        "effective_dates_as_reported": [
+          "2026-12-07"
+        ],
+        "previously_known_or_anticipated": "not mentioned",
+        "evidence": [
+          {
+            "source_id": "real-market-07-644faceaaab3a834294e",
+            "page": 1,
+            "quote": "maturity proceeds of Commercial Papers (CP) have been duly paid"
+          }
+        ],
+        "unknowns": [
+          "Identity of commercial paper holder"
+        ]
+      },
+      "event_source": {
+        "source_id": "real-market-07-644faceaaab3a834294e",
+        "source_sha256": "644faceaaab3a834294e29c1ae56b98ff9597bc2fbcc156bca383d5a01f184a4",
+        "source_url": "https://nsearchives.nseindia.in/corporate/DMART_07122026180351_RedemptionofCP_07122026.pdf",
+        "public_at": "2026-12-07T12:36:22+00:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated"
+      },
+      "classification_call_id": "e940eb0deae1427c9a7ac72ddd87a67e",
+      "retrieval": {
+        "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+        "claims": [
+          {
+            "call_id": "deterministic-ixbrl-segment",
+            "company_id": "DMART",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence": {
+              "page": 1,
+              "quote": "Description of single segment Retail",
+              "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf"
+            },
+            "evidence_tier": "B",
+            "id": "a19db5c119605ce0f1f245be398076535699abf0e6bfde1e4019e53222948638",
+            "independently_verified": false,
+            "known_from": "2026-05-02T13:43:19+00:00",
+            "object": "Retail",
+            "quantity_as_reported": null,
+            "relationship": "operates_in",
+            "scope": "consolidated single segment declaration",
+            "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+            "status": "official_nse_ixbrl_segment_claim",
+            "subject": "DMART",
+            "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+            "retrieval_score": 2.0625
+          }
+        ],
+        "excluded": {
+          "unknown_date": 0,
+          "future": 3,
+          "stale": 44,
+          "ontology_conflict": 10
+        },
+        "public_at": "2026-12-07T12:36:22+00:00",
+        "maximum_age_days": 730,
+        "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+        "financial_freshness_gaps": []
+      },
+      "reasoning_input_claim_ids": [
+        "a19db5c119605ce0f1f245be398076535699abf0e6bfde1e4019e53222948638"
+      ],
+      "reasoning_call_id": "48a7eb3552814a1c88029be0ea17cad9",
+      "reasoning": {
+        "hypotheses": [
+          {
+            "company_id": "DMART",
+            "connection_claim_ids": [
+              "a19db5c119605ce0f1f245be398076535699abf0e6bfde1e4019e53222948638"
+            ],
+            "direction": "potentially_positive",
+            "mechanism": "The orderly repayment of commercial paper at maturity demonstrates consistent adherence to debt obligations, maintaining credit market credibility and reducing the company's short-term interest expense burden.",
+            "assumptions": [
+              "The redemption was funded through internal cash flows or available credit facilities without necessitating new, high-cost debt issuance.",
+              "The company remains within its target liquidity and debt-to-equity parameters following the repayment."
+            ],
+            "counterarguments": [
+              "If the cash used for redemption was earmarked for planned capital expenditure or store expansion, it could marginally slow the rate of retail footprint growth.",
+              "The act of redemption is a neutral event as it satisfies a pre-existing contractual obligation rather than signaling a change in fundamental business performance."
+            ],
+            "unknowns": [
+              "The specific interest rate associated with the redeemed commercial paper and whether the company intends to issue new commercial paper to maintain liquidity levels.",
+              "The specific balance of other outstanding debt instruments at the time of redemption."
+            ],
+            "materiality": "low",
+            "materiality_basis": "The 300 Crore redemption represents approximately 0.44% of the reported annual revenue (68,820.74 Crore)."
+          }
+        ],
+        "abstention_reason": null,
+        "evidence_limits": [
+          "The scope of analysis is limited to the redemption of a specific 300 Crore commercial paper; information regarding future liquidity planning or the underlying purpose of the original issuance is unavailable.",
+          "Financial context provided is based on the fiscal year ending March 31, 2026, which precedes the event date of December 7, 2026."
+        ]
+      },
+      "reasoning_origin": "generative_model",
+      "financial_review_call_id": "71927ef689a64f92a070fecbfdcdff5e",
+      "financial_review": {
+        "findings": [
+          "The company confirmed the full redemption of 6,000 units of Commercial Paper (ISIN: INE192R14386) amounting to Rs. 300 Crores on December 7, 2026.",
+          "The redemption amount represents approximately 0.44% of the company's reported consolidated annual revenue of INR 68,820.74 Crore for the fiscal year ending March 31, 2026."
+        ],
+        "unsupported_or_overstated_claims": [
+          "The assumption that redemption was funded via internal cash flows or available credit facilities is not stated in the source document.",
+          "The claim that the redemption reduces the company's short-term interest expense burden is an inference; the net impact on interest expense is unknown without data on replacement financing or interest rates.",
+          "The assertion that the company remains within target liquidity and debt-to-equity parameters is an unsupported assumption as current balance sheet figures for December 2026 are not provided."
+        ],
+        "missing_inputs": [
+          "Specific source of funding for the Rs. 300 Crore redemption (internal accruals vs. new debt).",
+          "Interest rate/coupon of the redeemed commercial paper to calculate the actual reduction in interest expense.",
+          "Current liquidity position or cash balances as of the event date (December 2026).",
+          "Total outstanding debt balance following this specific redemption."
+        ],
+        "quantitative_impact_available": true
+      },
+      "financial_review_status": "completed",
+      "financial_review_error": null,
+      "financial_review_failure": null,
+      "historical_market_comparables": [],
+      "market_reaction_probability": null,
+      "independent_reasoning_accuracy": null,
+      "independently_verified": false,
+      "external_delivery": false,
+      "real_trading": false,
+      "evidence_refresh_requests": [],
+      "id": "d838d972476c14485cab1cb72c6d89be12348e2716a2444a2fa380b7859f63f9",
+      "historical_memory_candidates": []
+    },
+    "error": null,
+    "failure": null,
+    "actual_models": [
+      "gemini-3-flash-preview",
+      "gemini-3.1-flash-lite"
+    ],
+    "market_reaction_probability": null,
+    "independently_verified": false,
+    "earliest_entry_not_before": "2026-12-12T08:07:42.508439+00:00",
+    "entry_policy": "First observed regular-market bar strictly after completion plus at least one minute; no backdated fill.",
+    "entry_time": null,
+    "prospective_status": "frozen_before_future_observation_not_an_assessment_of_returns_since_news",
+    "external_delivery": false,
+    "real_trading": false,
+    "supersedes_assessment_id": null,
+    "id": "6746a723724e08654f87d67d5c716d13139b477547206316b83757dff2717210"
+  },
+  "fast_fact": null,
+  "importance": {
+    "version": "economic-importance-v2",
+    "assessed_at": "2026-12-12T08:06:42.689508+00:00",
+    "decision": "investigate",
+    "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+    "issuer": {
+      "name": "Avenue Supermarts Limited",
+      "ticker": "DMART",
+      "company_key": "INE192R01011",
+      "isin": "INE192R01011",
+      "exchange": "NSE",
+      "instrument_token": "19913",
+      "status": "official_security_directory",
+      "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+      "company_id": "DMART"
+    },
+    "event_type": "unclassified",
+    "novelty": "unknown",
+    "direction": "uncertain",
+    "financial_materiality": "undetermined",
+    "evidence_quality": "official_source_not_independent_review",
+    "evidence": [],
+    "unknowns": [],
+    "financial_context": {
+      "annual_revenue_cr": 68820.74,
+      "revenue_evidence": {
+        "basis": "consolidated",
+        "company": "DMART",
+        "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 68,820.74 crore",
+        "evidence_tier": "B",
+        "extraction_method": "official_nse_ixbrl_deterministic",
+        "id": "5a49cc11f1c6820e373c31c2cb144bcfd166c53e6c0ad8f08df492dc34c4c468",
+        "independently_verified": false,
+        "metric": "annual_revenue_cr",
+        "period_days": 365,
+        "period_end": "2026-03-31",
+        "period_start": "2025-04-01",
+        "public_at": "2026-05-02T13:43:19+00:00",
+        "raw_value_str": "68,82,074.00",
+        "source_id": "nse-ixbrl-40ef10887d86b396b8e61caf",
+        "source_sha256": "40ef10887d86b396b8e61cafaf7149d9266d6c6875c7967ce6a268bb6a11e608",
+        "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155302_02052026191326_iXBRL_WEB.html",
+        "unit": "INR_crore",
+        "value": 68820.74
+      },
+      "scope": "consolidated",
+      "verification": "source_span_checked_provisional_not_independent"
+    },
+    "what_happened": "",
+    "why_it_matters": "",
+    "risks": [],
+    "market_reaction_probability": null,
+    "preference": "highly_selective"
+  },
+  "telegram_preview": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Avenue Supermarts Limited | DMART</b>\nunclassified · 07 Dec 2026 · 06:06 PM IST\n\n<b>What happened?</b>\nCompleted reasoning does not establish notification importance, current exposure or incremental economics.\n\nAnnual revenue: ₹68,820.74 Cr (consolidated; source extraction)\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nCompleted reasoning does not establish notification importance, current exposure or incremental economics.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/DMART_07122026180351_RedemptionofCP_07122026.pdf\">View official source</a>",
+  "preview_only": true,
+  "leakage_checks": {
+    "future_retrieved_claims": [],
+    "historical_outcome_labels_hidden_during_reasoning": true,
+    "pretraining_contamination_cannot_be_excluded": true
+  },
+  "frozen_at": "2026-12-12T08:06:42.721306+00:00",
+  "processing_seconds": 104.448,
+  "provider_requests": 7,
+  "model_attempts": [
+    {
+      "id": "e940eb0deae1427c9a7ac72ddd87a67e",
+      "created_at": "2026-12-12T08:05:13.173934+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062713.1399238
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062713.1399238
+        }
+      ],
+      "task_id": "52b6af6161f5dad2d7677062c9c0e18ec9da880e60ba4b986c03b2705c2ee385",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 6500,
+      "request_sha256": "4d850d3c831542153642f31665a084e27702bf0ad9c7c5dddc0814fa188c8867",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1115,
+        "candidatesTokenCount": 377,
+        "totalTokenCount": 1492,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1115
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 1.763,
+      "task": "BatchInterpretation",
+      "application_schema_valid": true
+    },
+    {
+      "id": "f6d8ece1cdf54deaa63d5f1be749f56e",
+      "created_at": "2026-12-12T08:05:24.681834+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062724.6492665
+        }
+      ],
+      "task_id": "ee070dd2af6bdb91ca5415cecb3091cc7feb022da3d26e21ef6d257f4586126a",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 8313,
+      "request_sha256": "3592bf2a3e05c3d261378d63cd0adb9ab000caca82530f3f7b61ebd570461ab2",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "invalid_schema",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2421,
+        "candidatesTokenCount": 1044,
+        "totalTokenCount": 3465,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2421
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "ValidationError",
+      "sanitized_message": "'Dairy' is too short\n\nFailed validating 'minLength' in schema['properties']['claims']['items']['properties']['evidence']['properties']['quote']:\n    {'maxLength': 900, 'minLength': 12, 'title': 'Quote', 'type': 'string'}\n\nOn instance['claims'][3]['evidence']['quote']:\n    'Dairy'",
+      "failure_kind": "invalid_schema",
+      "validation_result": "rejected",
+      "latency_seconds": 3.218
+    },
+    {
+      "id": "d6d686f518324351904645fad48708a6",
+      "created_at": "2026-12-12T08:05:30.955439+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062724.6492665
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "invalid_schema",
+          "attempt_id": "f6d8ece1cdf54deaa63d5f1be749f56e",
+          "not_before_epoch": 1797062760.7647874
+        }
+      ],
+      "task_id": "ee070dd2af6bdb91ca5415cecb3091cc7feb022da3d26e21ef6d257f4586126a",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 8313,
+      "request_sha256": "3592bf2a3e05c3d261378d63cd0adb9ab000caca82530f3f7b61ebd570461ab2",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "invalid_schema",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2421,
+        "candidatesTokenCount": 1301,
+        "totalTokenCount": 3722,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2421
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.5-flash-lite",
+      "error_type": "ValidationError",
+      "sanitized_message": "'Foods' is too short\n\nFailed validating 'minLength' in schema['properties']['claims']['items']['properties']['evidence']['properties']['quote']:\n    {'maxLength': 900, 'minLength': 12, 'title': 'Quote', 'type': 'string'}\n\nOn instance['claims'][1]['evidence']['quote']:\n    'Foods'",
+      "failure_kind": "invalid_schema",
+      "validation_result": "rejected",
+      "latency_seconds": 4.694,
+      "task": "Profile"
+    },
+    {
+      "id": "fd2fcd0569454f9fa92338455fad7b30",
+      "created_at": "2026-12-12T08:05:36.061395+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062735.8834848
+        }
+      ],
+      "task_id": "87f22a1da008b0dc42d0838c4688fd827350643fb38c0aac0682313c03a43bc9",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 5971,
+      "request_sha256": "53ca619ddcca54115d968394fa9cabd9f86faa12c57fbedae728e2c375951222",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1192,
+        "candidatesTokenCount": 493,
+        "totalTokenCount": 1685,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1192
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 1.635,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "63ab7c57203e4de9b8aec4c3198fe294",
+      "created_at": "2026-12-12T08:05:40.061839+00:00",
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-26b-a4b-it:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062737.9638479
+        }
+      ],
+      "task_id": "0df5b4d569d54bd29ee304c08a68e829117de67f5c8b83a565420745ecbd5065",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 9602,
+      "request_sha256": "5e5752c65906fe1d155f6d176d122322ea0f411f9ee4bd7b082e5dc8e204d86b",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "timeout",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "error_type": "TimeoutError",
+      "sanitized_message": "The read operation timed out",
+      "failure_kind": "timeout",
+      "validation_result": "rejected",
+      "latency_seconds": 45.069
+    },
+    {
+      "id": "48a7eb3552814a1c88029be0ea17cad9",
+      "created_at": "2026-12-12T08:06:29.099491+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062737.9638479
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797062798.9790463
+        }
+      ],
+      "task_id": "0df5b4d569d54bd29ee304c08a68e829117de67f5c8b83a565420745ecbd5065",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 9297,
+      "request_sha256": "a3a5b9f2c4d446a9e052f19f8594f1d3e4c092a76835d5dc33ea6baa83e1a47b",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2171,
+        "candidatesTokenCount": 486,
+        "totalTokenCount": 2657,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2171
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 5.849,
+      "task": "Reasoning",
+      "application_schema_valid": true
+    },
+    {
+      "id": "71927ef689a64f92a070fecbfdcdff5e",
+      "created_at": "2026-12-12T08:06:35.083760+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "financial_analysis",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemini-3.6-flash",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.6-flash",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062795.0283322
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062795.0283322
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062795.0283322
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062795.0283322
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062795.0283322
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797062798.9790463
+        }
+      ],
+      "task_id": "dffa5960b97510128613c7de4917869eccef5397a3c3836375dc19fad95d4762",
+      "router_version": "router-v2",
+      "prompt_version": "356261bae859beab1beecd677c4e65cc442f0ec056a9228fdfe64a68e7bda4c4",
+      "schema_version": "5fffb74eca3a32309d9082849b1026a4ab8fdd46ccf2880bf89cc860754b615f",
+      "schema_title": "FinancialReview",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 8377,
+      "request_sha256": "0eca1f5c41f95178bfe21eb83453278ff8c24bd635f27bbeb665002cb1da079b",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2202,
+        "candidatesTokenCount": 300,
+        "totalTokenCount": 3232,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2202
+          }
+        ],
+        "thoughtsTokenCount": 730,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3-flash-preview",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 6.92,
+      "task": "FinancialReview",
+      "application_schema_valid": true
+    }
+  ]
+}

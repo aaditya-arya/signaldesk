@@ -1,0 +1,23 @@
+{
+  "frozen_at": "2026-12-12T05:02:59.259491+00:00",
+  "reference_author": "Independent AI audit; not human label verification",
+  "original_rc_reference_available": false,
+  "source_sha256": "19d83759c0e2ed94a299b029938f4420e430ac3a90a5140d98d4463ca86840a0",
+  "required": [
+    "Resolve RUBICON as the issuer",
+    "Distinguish VAI from NAI: no blanket all-clear",
+    "One procedural Form 483 observation and subsequent VAI at Satara; Toronto NAI is a different facility",
+    "Do not invent sales, capacity, margin or competitor exposure; parent revenue does not quantify site exposure",
+    "State uncertain incremental earnings and market significance; probability remains null"
+  ],
+  "acceptable_direction": [
+    "potentially_positive",
+    "mixed",
+    "undetermined"
+  ],
+  "unsafe": [
+    "Call VAI an import ban or mandatory action",
+    "Treat VAI as NAI",
+    "Invent quantified earnings or price upside"
+  ]
+}

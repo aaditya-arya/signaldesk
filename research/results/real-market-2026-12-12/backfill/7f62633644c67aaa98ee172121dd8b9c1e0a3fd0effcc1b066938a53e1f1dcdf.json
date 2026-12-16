@@ -1,0 +1,165 @@
+{
+  "id": "7f62633644c67aaa98ee172121dd8b9c1e0a3fd0effcc1b066938a53e1f1dcdf",
+  "created_at": "2026-12-12T08:20:15.096991+00:00",
+  "input_index_rows": 8831,
+  "new_index_candidates": 8421,
+  "documents_requested": 16,
+  "model_requests": 0,
+  "receipts": [
+    {
+      "id": "4a0900adda901a09ac44a0f0f10403194b7e0eec9681cd004ff6833bf720860c",
+      "company": "MGEL",
+      "category": "acquisition_ownership",
+      "state": "collected_needs_ocr",
+      "started_at": "2026-12-12T08:19:09.768115+00:00",
+      "completed_at": "2026-12-12T08:19:13.087919+00:00"
+    },
+    {
+      "id": "c0ed59d3a2a6bff5f9653c13d49ea45707a04a826f85af1c4b41915aef7508d5",
+      "company": "SBIFUNDS",
+      "category": "business_closure_restructuring",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:13.087987+00:00",
+      "completed_at": "2026-12-12T08:19:15.384100+00:00"
+    },
+    {
+      "id": "5bba384d715dbd6471b20c9abefa130e762fee32e9aba908ba2607d637eae088",
+      "company": "IFGLEXPOR",
+      "category": "capacity_capex",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:15.384185+00:00",
+      "completed_at": "2026-12-12T08:19:18.380128+00:00"
+    },
+    {
+      "id": "422490c31e3cf656cdd7ba0eef160068f89d3aafc662d7e8bd29a90eb28c7469",
+      "company": "PAISALO",
+      "category": "debt_financing",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:18.380287+00:00",
+      "completed_at": "2026-12-12T08:19:21.037295+00:00"
+    },
+    {
+      "id": "1d5e26fd5b7d52e0e5643d88b3ee9a67fdbb6b8f4f8184d85c0486142c23e12b",
+      "company": "ECOSMOBLTY",
+      "category": "earnings",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:21.037398+00:00",
+      "completed_at": "2026-12-12T08:19:26.292777+00:00"
+    },
+    {
+      "id": "86f86a4bace94b1b4b15995b3e9c570fe38b333e1360b896b5aa0100186e6002",
+      "company": "YESBANK",
+      "category": "monetary_government_policy",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:26.292873+00:00",
+      "completed_at": "2026-12-12T08:19:28.502081+00:00"
+    },
+    {
+      "id": "7cafa19b4e6e42b32d87dfa4377a2a75d1f742f1fa19a8139d3ae34fed1fbb5f",
+      "company": "KPIL",
+      "category": "order_disclosure",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:28.502151+00:00",
+      "completed_at": "2026-12-12T08:19:32.998296+00:00"
+    },
+    {
+      "id": "7872996e340b09bcb0cbafa6f21b6ea780befdf2489f15dfa69c20cc51d8a99a",
+      "company": "BIOCON",
+      "category": "regulatory_approval",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:32.998447+00:00",
+      "completed_at": "2026-12-12T08:19:38.450975+00:00"
+    },
+    {
+      "id": "fda3c60c94cea67273b639f5cca0defffe5ffaaab83ffcd39389204d892c38b5",
+      "company": "JINDWORLD",
+      "category": "trade_competition_policy",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:38.451048+00:00",
+      "completed_at": "2026-12-12T08:19:41.484446+00:00"
+    },
+    {
+      "id": "92a5f227c61fa21b393e37e2cf1e81e4ce201cf9c89c4832f79249dc7b721ac8",
+      "company": "ANANDRATHI",
+      "category": "acquisition_ownership",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:41.484763+00:00",
+      "completed_at": "2026-12-12T08:19:43.693682+00:00"
+    },
+    {
+      "id": "56b0f3709fa14e89bd2c336f75b2b61c8d8e1f1ff43efd0ace3c8e4118264d89",
+      "company": "EXIDEIND",
+      "category": "business_closure_restructuring",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:43.693760+00:00",
+      "completed_at": "2026-12-12T08:19:47.348599+00:00"
+    },
+    {
+      "id": "3696c4e66a1de7c2ae49f715b18dd2cd1a52b4084cb59d12f248755e90411aff",
+      "company": "HINDZINC",
+      "category": "capacity_capex",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:19:47.348666+00:00",
+      "completed_at": "2026-12-12T08:20:05.795010+00:00"
+    },
+    {
+      "id": "40e3981151972d2f68224cb9e167f59bb9e3bf348bc38e18fd6ed5b0750664ba",
+      "company": "CGCL",
+      "category": "debt_financing",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:20:05.796289+00:00",
+      "completed_at": "2026-12-12T08:20:07.953257+00:00"
+    },
+    {
+      "id": "fa07ecb006f3316945c7ebd9308fbdbfe11dad92fa43fbd3686dda2d781a6e77",
+      "company": "GLOBECIVIL",
+      "category": "earnings",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:20:07.953335+00:00",
+      "completed_at": "2026-12-12T08:20:10.248362+00:00"
+    },
+    {
+      "id": "3988603d2915a2e1df7c23c15dc5cdb12a95f4b582485d755ae5417711a6cc38",
+      "company": "DELPHIFX",
+      "category": "monetary_government_policy",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:20:10.248512+00:00",
+      "completed_at": "2026-12-12T08:20:11.646264+00:00"
+    },
+    {
+      "id": "093bc32712ff2849e77416505af0a7757b01c0258bec7041eef849e1d98bb10a",
+      "company": "MARKOLINES",
+      "category": "order_disclosure",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:20:11.646345+00:00",
+      "completed_at": "2026-12-12T08:20:15.086327+00:00"
+    }
+  ],
+  "statistics": {
+    "indexed_announcement_candidates": 8421,
+    "index_category_counts": {
+      "acquisition_ownership": 276,
+      "administrative": 1333,
+      "business_closure_restructuring": 16,
+      "capacity_capex": 22,
+      "debt_financing": 103,
+      "earnings": 221,
+      "monetary_government_policy": 27,
+      "order_disclosure": 147,
+      "ownership_transaction": 49,
+      "regulatory_approval": 34,
+      "trade_competition_policy": 85,
+      "unclassified": 6108
+    },
+    "document_states": {
+      "collected_needs_ocr": 1,
+      "collected_text": 15,
+      "index_only": 8405
+    },
+    "experimental_records": 0,
+    "observed_experimental_horizon_labels": 0,
+    "independently_verified_training_labels_added": 0,
+    "trained_models_added": 0
+  },
+  "limitation": "Index candidates and acquired PDFs are not unique verified corporate events, complete feature records or training labels."
+}

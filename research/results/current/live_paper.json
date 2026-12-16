@@ -1,0 +1,380 @@
+{
+  "created_at": "2026-12-11T12:37:41.485689+00:00",
+  "local_urls": {
+    "http://127.0.0.1:3000/": 200,
+    "http://127.0.0.1:5173/": 200
+  },
+  "backend_pid": 23244,
+  "frontend_pid": 7292,
+  "counts": {
+    "news": 111,
+    "news_states": {
+      "deferred_relevance_uncertain": 46,
+      "filtered_administrative": 23,
+      "investigate": 5,
+      "official_news_ready": 4,
+      "quarantined_publication": 22,
+      "retained_no_fast_alert": 11
+    },
+    "jobs": [
+      {
+        "stage": "deep",
+        "state": "pending",
+        "n": 15
+      },
+      {
+        "stage": "fast",
+        "state": "completed",
+        "n": 15
+      },
+      {
+        "stage": "fast",
+        "state": "pending",
+        "n": 4
+      },
+      {
+        "stage": "fast",
+        "state": "running",
+        "n": 1
+      },
+      {
+        "stage": "historical_document",
+        "state": "completed",
+        "n": 8
+      },
+      {
+        "stage": "historical_document",
+        "state": "failed",
+        "n": 1
+      }
+    ],
+    "alerts": {
+      "sent": 5
+    }
+  },
+  "sources": {
+    "nse": {
+      "failures": 0,
+      "items": 100,
+      "last_attempt": "2026-12-11T12:37:18.456332+00:00",
+      "next_attempt_epoch": 1796992938.4563453,
+      "reason": null,
+      "source_sha256": "d6c7c971931f3d5733b80e01694f544b8c0e1b9af793342594c087e5c60f3be7",
+      "status": "acquired_index"
+    },
+    "rbi": {
+      "failures": 0,
+      "items": 10,
+      "last_attempt": "2026-12-11T12:31:07.112228+00:00",
+      "next_attempt_epoch": 1796993167.112251,
+      "reason": null,
+      "source_sha256": "af677be5f89f3324714e8e229ce4341bfbca3447d999f5ccae428a433b8324b3",
+      "status": "acquired_index"
+    },
+    "pib": {
+      "failures": 0,
+      "items": 20,
+      "last_attempt": "2026-12-11T12:31:09.892184+00:00",
+      "next_attempt_epoch": 1796993169.8921914,
+      "reason": null,
+      "source_sha256": "3973306b01b0bfcc45216c7d8b6dc10958bcddc8c7bab0d035e4261aa095b0cd",
+      "status": "acquired_index"
+    }
+  },
+  "workers": {
+    "fast": {
+      "heartbeat_at": "2026-12-11T12:37:20.018689+00:00",
+      "status": "running"
+    },
+    "collectors": {
+      "heartbeat_at": "2026-12-11T12:37:34.507676+00:00",
+      "status": "running"
+    },
+    "research": {
+      "heartbeat_at": "2026-12-11T12:37:29.624410+00:00",
+      "status": "running"
+    },
+    "delivery": {
+      "heartbeat_at": "2026-12-11T12:37:38.108109+00:00",
+      "status": "running"
+    },
+    "maintenance": {
+      "heartbeat_at": "2026-12-11T12:37:30.401789+00:00",
+      "status": "running"
+    }
+  },
+  "controls": {
+    "collectors": true,
+    "research": true,
+    "historical": true,
+    "telegram": true,
+    "level1": true,
+    "level2": true,
+    "level3": false,
+    "min_order_cr": 100,
+    "max_alert_age_hours": 24,
+    "daily_alert_limit": 20,
+    "delivery_spacing_seconds": 60,
+    "live_capacity_reserve_fraction": 0.25
+  },
+  "connectivity_messages_confirmed": 1,
+  "informational_messages_confirmed": 4,
+  "delivery_receipts": [
+    {
+      "id": 5,
+      "alert_id": "7636c9739dbd6613c7354f1b22b39d5e38543db4544e822507a91feecee88426",
+      "at": "2026-12-11T12:21:47.750868+00:00",
+      "status": "sent",
+      "payload": "{\"message_id\":88,\"status\":\"sent\"}"
+    },
+    {
+      "id": 4,
+      "alert_id": "e345a82523cbd0893915984f3156511c1b97a0d58583ad303410505aee28671a",
+      "at": "2026-12-11T12:20:46.134209+00:00",
+      "status": "sent",
+      "payload": "{\"message_id\":87,\"status\":\"sent\"}"
+    },
+    {
+      "id": 3,
+      "alert_id": "e5ee5dd7ecdd63647c6ab0ab9318c22ce5920992fb7aa142be730ee005c7f0c1",
+      "at": "2026-12-11T12:19:41.674439+00:00",
+      "status": "sent",
+      "payload": "{\"message_id\":86,\"status\":\"sent\"}"
+    },
+    {
+      "id": 2,
+      "alert_id": "6b73308a42d17c442d5a5180a3719b5f6d89a06c1e9538b4117d2a18d5aec78e",
+      "at": "2026-12-11T12:18:40.740353+00:00",
+      "status": "sent",
+      "payload": "{\"message_id\":85,\"status\":\"sent\"}"
+    },
+    {
+      "id": 1,
+      "alert_id": "01958c13577dbcac6dff8746902214f7fe6f48efdf259614a0f589737e47e34f",
+      "at": "2026-12-11T12:15:45.651538+00:00",
+      "status": "sent",
+      "payload": "{\"message_id\":84,\"status\":\"sent\"}"
+    }
+  ],
+  "delivered_alerts": [
+    {
+      "id": "7636c9739dbd6613c7354f1b22b39d5e38543db4544e822507a91feecee88426",
+      "event_id": "06f2043f2db9f8dae69c65f691d01a98395bc501b0b3a2909728ad25213d1498",
+      "level": 1,
+      "state": "sent",
+      "due": 1796992007.7332456,
+      "attempts": 1,
+      "created_at": "2026-12-11T12:19:46.911098+00:00",
+      "payload": {
+        "assessment_id": "1dc689c4d1d99cd1c5b06c9c9a1e2487eb3c3ccc2d6ec98f5fdb22351cbcd8c3",
+        "probability": null,
+        "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177",
+        "text": "SignalDesk — LEVEL 1 · OFFICIAL NEWS\nDirections under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period\nOfficial regulatory/policy release\nOfficial excerpt: ress Releases ( 293 kb ) Date : Dec 11, 2026 Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Loknete R.D. (Appa) Kshirsagar Sahakari Bank Ltd., Niphad, Tal. Niphad, Dist. Nashik – Extension of Period The Reserve Bank of India issued Di\nPublished: 2026-12-11T05:30:00+00:00\nAnnual revenue / materiality ratio: unavailable\nSource: https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64177\nInformational paper-research alert. No price prediction or investment recommendation."
+      }
+    },
+    {
+      "id": "e345a82523cbd0893915984f3156511c1b97a0d58583ad303410505aee28671a",
+      "event_id": "2afef9ee72846ad6cc814ff9119ac8b505e93277560cd975184bd14afd47f0a2",
+      "level": 1,
+      "state": "sent",
+      "due": 1796991946.1275094,
+      "attempts": 1,
+      "created_at": "2026-12-11T12:19:10.669226+00:00",
+      "payload": {
+        "assessment_id": "1a8e4f58fe893314858719124a1dec94d6f5b8e0d3bd853a11972356d3eb9584",
+        "probability": null,
+        "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181",
+        "text": "SignalDesk — LEVEL 1 · OFFICIAL NEWS\nReserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited\nOfficial regulatory/policy release\nOfficial excerpt: or non-compliance with certain provisions of directions issued by RBI on ‘Governance’. This penalty has been imposed in exercise of powers conferred on RBI under section 58G(1)(b) read with section 58B(5)(aa) of the Reserve Bank of India Act, 1934. The statutory inspection o\nPublished: 2026-12-11T12:05:00+00:00\nAnnual revenue / materiality ratio: unavailable\nSource: https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181\nInformational paper-research alert. No price prediction or investment recommendation."
+      }
+    },
+    {
+      "id": "e5ee5dd7ecdd63647c6ab0ab9318c22ce5920992fb7aa142be730ee005c7f0c1",
+      "event_id": "e280ad0cc0962f9abd4e0a92ccd2ce0123c7d59952e4af9e9cc0a5f080069efe",
+      "level": 1,
+      "state": "sent",
+      "due": 1796991881.6712134,
+      "attempts": 1,
+      "created_at": "2026-12-11T12:18:48.770058+00:00",
+      "payload": {
+        "assessment_id": "db8b4257af7feabb8de8198f36e3915e4c13f072f42fe7912c4434056165457b",
+        "probability": null,
+        "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183",
+        "text": "SignalDesk — LEVEL 1 · OFFICIAL NEWS\nReserve Bank of India imposes monetary penalty on SRG Housing Finance Limited\nOfficial regulatory/policy release\nOfficial excerpt: imited (the company) for non-compliance with directions issued by RBI on ‘Asset Classification’. This penalty has been imposed in exercise of powers conferred on RBI under section 52A of the National Housing Bank Act, 1987. The snap inspection of the company was conducted by\nPublished: 2026-12-11T12:05:00+00:00\nAnnual revenue / materiality ratio: unavailable\nSource: https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64183\nInformational paper-research alert. No price prediction or investment recommendation."
+      }
+    },
+    {
+      "id": "6b73308a42d17c442d5a5180a3719b5f6d89a06c1e9538b4117d2a18d5aec78e",
+      "event_id": "ead8c4936761379258bc7ebed35d8cb94667b3fa16732121e6fb5310c006301e",
+      "level": 1,
+      "state": "sent",
+      "due": 1796991820.735816,
+      "attempts": 1,
+      "created_at": "2026-12-11T12:18:38.939367+00:00",
+      "payload": {
+        "assessment_id": "ae8719bad97373fa876c92638e38bbe4d4bb324faf96d075ff2ce6519d3f32b4",
+        "probability": null,
+        "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184",
+        "text": "SignalDesk — LEVEL 1 · OFFICIAL NEWS\nReserve Bank of India imposes monetary penalty on Globe Fincap Limited\nOfficial regulatory/policy release\nOfficial excerpt: or non-compliance with certain provisions of directions issued by RBI on ‘Asset Classification’. This penalty has been imposed in exercise of powers conferred on RBI under section 58G(1)(b) read with section 58B(5)(aa) of the Reserve Bank of India Act, 1934. The statutory in\nPublished: 2026-12-11T12:05:00+00:00\nAnnual revenue / materiality ratio: unavailable\nSource: https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64184\nInformational paper-research alert. No price prediction or investment recommendation."
+      }
+    },
+    {
+      "id": "01958c13577dbcac6dff8746902214f7fe6f48efdf259614a0f589737e47e34f",
+      "event_id": "connectivity-test-v1",
+      "level": 0,
+      "state": "sent",
+      "due": 1796991645.647564,
+      "attempts": 1,
+      "created_at": "2026-12-11T12:15:43.540450+00:00",
+      "payload": {
+        "assessment_id": null,
+        "probability": null,
+        "source": null,
+        "text": "SignalDesk — CONNECTIVITY TEST\nLive paper-research mode is starting. Levels 1 (official news) and 2 (provisional fundamental research) are enabled. Level 3 predictions and real trading are disabled. This is a connection test, not a news alert."
+      }
+    }
+  ],
+  "pending_deep_investigations": 15,
+  "completed_deep_investigations": 0,
+  "historical_learner": {
+    "original_cohort_n": 35,
+    "expanded_complete_cohort_n": 40,
+    "added_complete_records": 5,
+    "company_counts": {
+      "KPIL": 16,
+      "KEC": 24
+    },
+    "independently_verified_labels": 0
+  },
+  "experimental_learning_status": {
+    "checked_at": "2026-12-11T12:28:33.774039+00:00",
+    "eligible_records": 40,
+    "new_eligible_records": 0,
+    "refit": false,
+    "automatic_promotion": false
+  },
+  "learning_refresh": {
+    "at": "2026-12-11T12:28:34.019413+00:00",
+    "details": "{\"checked_at\": \"2026-12-11T12:28:33.774039+00:00\", \"eligible_records\": 40, \"new_eligible_records\": 0, \"refit\": false, \"automatic_promotion\": false}\n",
+    "next_check_epoch": 1797078514.0194592,
+    "state": "checked"
+  },
+  "outcomes": {
+    "checked_at": "2026-12-11T12:15:44.440598+00:00",
+    "market_acquisition": {
+      "status": "no_identified_pending_company"
+    },
+    "next_check_epoch": 1796993144.4560592,
+    "observed": 0,
+    "tasks_checked": 0
+  },
+  "model_availability": {
+    "gemma-4-26b-a4b-it": {
+      "qualified_tasks": [],
+      "local_reserved_requests_today": 3,
+      "estimated_local_remaining_requests": 12957,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    },
+    "gemma-4-31b-it": {
+      "qualified_tasks": [],
+      "local_reserved_requests_today": 4,
+      "estimated_local_remaining_requests": 12956,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-2.5-flash-lite": {
+      "qualified_tasks": [],
+      "local_reserved_requests_today": 0,
+      "estimated_local_remaining_requests": 18,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-3-flash-preview": {
+      "qualified_tasks": [
+        "economic_reasoning",
+        "classification",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 18,
+      "estimated_local_remaining_requests": 0,
+      "not_before_epoch": 1797062400.0,
+      "reasons": [
+        "local_daily_safety_limit"
+      ],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-3.1-flash-lite": {
+      "qualified_tasks": [
+        "classification",
+        "extraction"
+      ],
+      "local_reserved_requests_today": 9,
+      "estimated_local_remaining_requests": 441,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-3.5-flash-lite": {
+      "qualified_tasks": [
+        "extraction",
+        "classification"
+      ],
+      "local_reserved_requests_today": 17,
+      "estimated_local_remaining_requests": 433,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-3.6-flash": {
+      "qualified_tasks": [
+        "economic_reasoning",
+        "financial_analysis",
+        "extraction",
+        "classification"
+      ],
+      "local_reserved_requests_today": 18,
+      "estimated_local_remaining_requests": 0,
+      "not_before_epoch": 1797062400.0,
+      "reasons": [
+        "local_daily_safety_limit"
+      ],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-3.8-flash": {
+      "qualified_tasks": [],
+      "local_reserved_requests_today": 0,
+      "estimated_local_remaining_requests": 18,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    },
+    "gemini-4-hydrogen": {
+      "qualified_tasks": [],
+      "local_reserved_requests_today": 4,
+      "estimated_local_remaining_requests": 14,
+      "not_before_epoch": 1796992661.4132445,
+      "reasons": [],
+      "provider_remaining_quota_known": false
+    }
+  },
+  "preserved_study_sha256": {
+    "research\\results\\current\\scorecard.json": "4eadce043f3140e5e25d325b11afb7004770dfb18a1ae932462502ab4d50b3d5",
+    "research\\results\\current\\experiments.json": "4e0b281577e6a0ac77eaf79c7f2de75c14f4ff8bf0b2c64bdebff1bb893e52c4",
+    "research\\results\\historical-expansion\\scorecard.json": "d0b5e9ae892f7cfead080ae8c296cade4b2f4d6a6086d4651a4074f5b9e33758",
+    "research\\results\\historical-expansion\\experiments.json": "a1bde845e524cc749af654b7e889ea12488d3c53333e016f2fae0c26e23747ae"
+  },
+  "verification": {
+    "unit_tests_run": 175,
+    "unit_tests_passed": 174,
+    "unit_tests_skipped": 1,
+    "frontend_build": "passed",
+    "restart_persistence_checked": true,
+    "headless_dashboard_render_checked": true
+  },
+  "real_trading": false,
+  "predictive_alerts": false,
+  "market_reaction_probability": null
+}

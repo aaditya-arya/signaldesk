@@ -1,0 +1,688 @@
+{
+  "case_id": "02",
+  "started_at": "2026-12-12T08:02:27.991906+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "02",
+    "test_category": "order_A",
+    "title": "Man Industries (India) Limited",
+    "description": "Bagging/Receiving of orders/contracts Man Industries (India) Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+    "url": "https://nsearchives.nseindia.in/corporate/MANINDS_02122026084810_MIIL_Order_annoucement_Rs1200_cr_02122026.pdf",
+    "public_at": "2026-12-02T03:20:56+00:00",
+    "publication_basis": "publisher_feed_assertion_not_independently_verified",
+    "provider": "nse",
+    "publisher_symbol": "MANINDS",
+    "publisher_record": {
+      "an_dt": "02-Dec-2026 08:50:56",
+      "attFilePath": null,
+      "attFileSize": "237.40 KB",
+      "attchmntFile": "https://nsearchives.nseindia.in/corporate/MANINDS_02122026084810_MIIL_Order_annoucement_Rs1200_cr_02122026.pdf",
+      "attchmntText": "Man Industries (India) Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+      "bflag": null,
+      "csvName": null,
+      "desc": "Bagging/Receiving of orders/contracts",
+      "difference": "00:00:01",
+      "dt": "02122026085056",
+      "exchdisstime": "02-Dec-2026 08:50:57",
+      "fileSize": "237.40 KB",
+      "hasXbrl": true,
+      "nasUploadFlag": null,
+      "objUploadFlag": null,
+      "old_new": null,
+      "orgid": null,
+      "seq_id": "106876246",
+      "smIndustry": "Steel And Steel Products",
+      "sm_isin": "INE993A01026",
+      "sm_name": "Man Industries (India) Limited",
+      "sort_date": "2026-12-02 08:50:56",
+      "symbol": "MANINDS"
+    },
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\02.pdf",
+    "source_sha256": "2f99478ab669078b280734b01882ceb551659ed62ccb4a593880da85eb6aa562",
+    "content_type": "application/pdf",
+    "acquisition_origin": "fresh_public_HTTP_acquisition",
+    "acquired_at": "2026-12-12T07:58:17.670715+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-02-2f99478ab669078b2807",
+    "source_sha256": "2f99478ab669078b280734b01882ceb551659ed62ccb4a593880da85eb6aa562",
+    "source_url": "https://nsearchives.nseindia.in/corporate/MANINDS_02122026084810_MIIL_Order_annoucement_Rs1200_cr_02122026.pdf",
+    "public_at": "2026-12-02T03:20:56+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "pdf_page",
+    "total_pages_or_blocks": 2,
+    "selected_pages_or_blocks": [
+      1,
+      2
+    ],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": [
+      {
+        "page": 1,
+        "text": " \n \nDecember 02, 2026 \nTo, \nTo, \nBSE Limited \nNational Stock Exchange of India Ltd \n1st Floor, New Trading Ring, \nExchange Plaza, 5th Floor, \nRotunda Building, \nPlot No. C/1, G block, \nPhiroze Jeejeebhoy Towers, \nBandra-Kurla Complex, \nDalal Street, Mumbai-400 001 \nBandra (E) Mumbai-400 051 \nScrip Code - 513269 \nScrip ID – MANINDS \nSubject: New orders of approx. Rs.1200 Crores. \nReg: Business Update pursuant to Regulation 30 of the SEBI (LODR) Regulations, 2015. \nDear Sir / Madam, \nPursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015, we are pleased to inform you that the Company has received new orders for \napprox. Rs.1200 Crores (Rupees Twelve Hundred Crores only). These orders are expected to be \ndelivered within 6 - 9 months. \n \nThe total unexecuted order book stands at approximately Rs.4500 Crores (Rupees Four Thousand Five \nHundred Crores only). \n \nThese orders reflects the robust business environment and showcases the trust of the customers they \nhave in the Company’s technological and executional capabilities. \n \nFurther, the detailed disclosure is enclosed in “Annexure – A” as required under Regulation 30 read \nwith Schedule III – Para B (4) of Part A of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 read with SEBI Circular No. SEBI/HO/CFD/CFD-PoD-1/P/CIR/2023/123 dated \nJuly 13, 2023 and SEBI Circular No. SEBI/HO/CFD/CFD-PoD-2/CIR/P/2024/185 dated December \n31, 2024. \n \nThis is for your kind information and record. \nThanking You, \nYours faithfully, \nFor Man Industries (India) Limited \n \n \nRahul Rawat \nCompany Secretary \nM. No.: A27891 \n \nEncl.: As above \n0e25e870-056\nc-4997-861f-\nf277e83ecc3a\nDigitally signed by \n0e25e870-056c-4997-8\n61f-f277e83ecc3a \nDate: 2026.12.02 \n08:34:22 +05'30'\n"
+      },
+      {
+        "page": 2,
+        "text": " \n \nAnnexure-A \n \nSr. \nParticulars \nDetails \na) \nName \nof \nthe \nentity \nawarding \nthe \norder(s)/contact(s) \nDomestic and International Customers. \nb) \nSignificant terms and conditions of order(s)/ \ncontract(s) awarded in brief \nDomestic and International Orders received \nfor Pipes. \nc) \nWhether order(s)/ contract(s) have been \nawarded by domestic/ international entity; \nDomestic and International. \nd) \nNature of order(s) / contract(s); \nSupply of various types of Pipes. \ne) \nWhether domestic or international; \nDomestic and International \nf) \nTime \nperiod by which \nthe \norder(s)/ \ncontract(s) is to be executed \nWithin 6 – 9 Months. \ng) \nBroad consideration or size of the order(s)/ \ncontract(s); \nApprox. Rs.1200 Crores. \nh) \nWhether the promoter/ promoter group / \ngroup companies have any interest in the \nentity that awarded the order(s)/ contract(s)? \nIf yes, nature of interest and details thereof; \nNo \ni) \nWhether the order(s)/ contract(s) would fall \nwithin related party transactions? \nIf yes, whether the same is done at “arm’s \nlength”. \nNo \n \n0e25e870-05\n6c-4997-861f-\nf277e83ecc3a\nDigitally signed by \n0e25e870-056c-4997-\n861f-f277e83ecc3a \nDate: 2026.12.02 \n08:34:43 +05'30'\n"
+      }
+    ]
+  },
+  "relevance": "investigate",
+  "company_mentions": [
+    {
+      "company_name": "Man Industries (India) Limited",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-02-2f99478ab669078b2807",
+        "page": 1,
+        "quote": "For Man Industries (India) Limited"
+      }
+    }
+  ],
+  "direct_company_ids": [
+    "MANINDS"
+  ],
+  "knowledge_acquisition": [
+    {
+      "company_id": "MANINDS",
+      "financials": {
+        "company_id": "MANINDS",
+        "status": "financial_disclosures_acquired_and_extracted_provisional",
+        "documents": [
+          {
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "facts": 8,
+            "segments": 1
+          }
+        ],
+        "facts": [
+          {
+            "company": "MANINDS",
+            "metric": "quarterly_revenue_cr",
+            "value": 1157.3,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "1,15,730.00",
+            "evidence": "Revenue from operations (2026-01-01..2026-03-31): INR 1,157.30 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "2c8b9ddf5b48d22364362d093f19f2275390f4c6af2e4d1496131ddb3d809cc7"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "annual_revenue_cr",
+            "value": 3563.9,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "3,56,390.00",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 3,563.90 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "f54f3cf69b6f728766aaf23feb2247054af5ed29caa8891614ff0a745fd119ae"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "pbt_cr",
+            "value": 72.97,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "7,297.00",
+            "evidence": "Total profit before tax (2026-01-01..2026-03-31): INR 72.97 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "c6d0f0ad99d9849d3675708f58dbfe1e07b2d4307f223db77d20c087742ddc21"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "pbt_cr",
+            "value": 236.94,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "23,694.00",
+            "evidence": "Total profit before tax (2025-04-01..2026-03-31): INR 236.94 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "1b1dd7dfad447be988b098f4716c77d0a76cd9b74fb47bbc27f8e919a27cfe7b"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "pat_cr",
+            "value": 50.85,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "5,085.00",
+            "evidence": "Net Profit Loss for the period from continuing operations (2026-01-01..2026-03-31): INR 50.85 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "dd048d0aa01dec1c0096fb4a7e703be4719beb14587ff448bd4a84bdd5a728a6"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "pat_cr",
+            "value": 170.48,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "17,048.00",
+            "evidence": "Net Profit Loss for the period from continuing operations (2025-04-01..2026-03-31): INR 170.48 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "9c31da38dcc47485ce4f8e3c342c60b72742ce5c023004b73ffb516d488bbe65"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "equity_cr",
+            "value": 2086.54,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "raw_value_str": "2,08,654.00",
+            "evidence": "Total equity (2025-04-01..2026-03-31): INR 2,086.54 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "be4ac947a21297358e254cbc1e67d97fe9b6a890f079a32025cd425cf53bf667"
+          },
+          {
+            "company": "MANINDS",
+            "metric": "borrowings_cr",
+            "value": 499.63,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_days": null,
+            "public_at": "2026-05-25T17:52:09+00:00",
+            "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "evidence": "Borrowings total as on 2026-03-31: INR 499.63 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "0d2639d47aa9b0e506389ebfe715bc53c54933e03fb0059e88713f77c11bf426"
+          }
+        ],
+        "segment_claims": [
+          {
+            "subject": "MANINDS",
+            "relationship": "operates_in",
+            "object": "Manufacturing",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 1,157.30 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+              "page": 1,
+              "quote": "1 Manufacturing 1,15,730.00 3,56,390.00"
+            },
+            "company_id": "MANINDS",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+            "known_from": "2026-05-25T17:52:09+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "cf3ff09d9b586d272065beb25a4c6c29dcf5ff2fbba83b9ddd23889993ed84aa"
+          }
+        ],
+        "requests": 2
+      },
+      "reused_cached_claims": 1,
+      "profile_docs_acquired": 1,
+      "claims_extracted": 0
+    }
+  ],
+  "product_discovery": [],
+  "financial_context": {
+    "annual_revenue_cr": 3563.9,
+    "revenue_evidence": {
+      "basis": "consolidated",
+      "company": "MANINDS",
+      "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 3,563.90 crore",
+      "evidence_tier": "B",
+      "extraction_method": "official_nse_ixbrl_deterministic",
+      "id": "f54f3cf69b6f728766aaf23feb2247054af5ed29caa8891614ff0a745fd119ae",
+      "independently_verified": false,
+      "metric": "annual_revenue_cr",
+      "period_days": 365,
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "public_at": "2026-05-25T17:52:09+00:00",
+      "raw_value_str": "3,56,390.00",
+      "source_id": "nse-ixbrl-ee5a469536756993406f468d",
+      "source_sha256": "ee5a469536756993406f468d503ce8813bf97b07bb8daf145340da3e9b37e39f",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161106_25052026232210_iXBRL_WEB.html",
+      "unit": "INR_crore",
+      "value": 3563.9
+    },
+    "scope": "consolidated",
+    "verification": "source_span_checked_provisional_not_independent"
+  },
+  "failure": {
+    "kind": "invalid_schema",
+    "retryable": false,
+    "message": "Source not retained"
+  },
+  "frozen_at": "2026-12-12T08:03:33.690305+00:00",
+  "processing_seconds": 65.698,
+  "provider_requests": 6,
+  "model_attempts": [
+    {
+      "id": "16b4b397f2304bbda34bc3b39d57edf2",
+      "created_at": "2026-12-12T08:02:42.316743+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062562.2924397
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062562.2924397
+        }
+      ],
+      "task_id": "6c0e3e25e8e512396adbf9df017241c39a235f037ef4445901eaee4e74a2a2d1",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 7783,
+      "request_sha256": "cec7726d97b65e18130d29bbcd47e208f3fbaaf36460bb3bc25e93e9f8147d61",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1622,
+        "candidatesTokenCount": 436,
+        "totalTokenCount": 2058,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1622
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.264,
+      "task": "BatchInterpretation",
+      "application_schema_valid": true
+    },
+    {
+      "id": "67bff7fffff4469fad794bceded3145f",
+      "created_at": "2026-12-12T08:03:09.147160+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062589.096763
+        }
+      ],
+      "task_id": "50800d8a1d802c91d88eae2c59139fa6227b419334e06bf64b7ac3b48c451095",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 8407,
+      "request_sha256": "4956359bc177499138c2add11f83bfbbc394d622fc3f5819754cba27ee9eac12",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2186,
+        "candidatesTokenCount": 1282,
+        "totalTokenCount": 3468,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2186
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Citation is not an exact span in the supplied source/page",
+      "failure_kind": "citation_validation_failed",
+      "validation_result": "rejected",
+      "latency_seconds": 3.683
+    },
+    {
+      "id": "9ea959c4756b430eaa46aae664fca198",
+      "created_at": "2026-12-12T08:03:13.147648+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062589.096763
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "citation_validation_failed",
+          "attempt_id": "67bff7fffff4469fad794bceded3145f",
+          "not_before_epoch": 1797062622.867226
+        }
+      ],
+      "task_id": "50800d8a1d802c91d88eae2c59139fa6227b419334e06bf64b7ac3b48c451095",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 8407,
+      "request_sha256": "4956359bc177499138c2add11f83bfbbc394d622fc3f5819754cba27ee9eac12",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2186,
+        "candidatesTokenCount": 915,
+        "totalTokenCount": 3101,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2186
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.5-flash-lite",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Citation is not an exact span in the supplied source/page",
+      "failure_kind": "citation_validation_failed",
+      "validation_result": "rejected",
+      "latency_seconds": 2.353,
+      "task": "Profile"
+    },
+    {
+      "id": "cf062496bc6e4ecd8c1cf140d7725a8a",
+      "created_at": "2026-12-12T08:03:17.148194+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062595.5933151
+        }
+      ],
+      "task_id": "1c40369c3bfc63fa7515f1fe0a679d8a8b546948db52f58cf2d4530056fd63a6",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 7256,
+      "request_sha256": "a1dc34ce45d58d05a7ee1f7a6fd836bb1210a3dd811dd5d0b04f1c5b94938801",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1700,
+        "candidatesTokenCount": 469,
+        "totalTokenCount": 2169,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1700
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 1.792,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "3d687241fa7c494d87bff11a16a9fe64",
+      "created_at": "2026-12-12T08:03:21.148584+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062599.0982316
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062599.0982316
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062599.0982316
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062599.0982316
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062599.0982316
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "transient_service",
+          "not_before_epoch": 1797062617.5592353
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062599.0982316
+        }
+      ],
+      "task_id": "434f50bf24ac780622206c2758af2b9a2f0a699a93388cba2353b42df96c9160",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 10779,
+      "request_sha256": "662ad250953a8296bd259ac870b30b0e13f4eba70e9ecd0e86931827c9a38484",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2738,
+        "candidatesTokenCount": 514,
+        "totalTokenCount": 3252,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2738
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.337,
+      "task": "Reasoning",
+      "application_schema_valid": true
+    },
+    {
+      "id": "85f7ba2571884d5794e434a0f0930e32",
+      "created_at": "2026-12-12T08:03:25.149052+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "financial_analysis",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemini-3.6-flash",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.6-flash",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062603.5909548
+        }
+      ],
+      "task_id": "19d8eaefadfa5c0420d32d94ea835a0a17dc88d88082b12257f16b5ef1a91d99",
+      "router_version": "router-v2",
+      "prompt_version": "356261bae859beab1beecd677c4e65cc442f0ec056a9228fdfe64a68e7bda4c4",
+      "schema_version": "5fffb74eca3a32309d9082849b1026a4ab8fdd46ccf2880bf89cc860754b615f",
+      "schema_title": "FinancialReview",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 9961,
+      "request_sha256": "aaa6d14b876676d78db0ed2b5ca9bca2480a4dc919be6040f22ef261143c2a68",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2793,
+        "candidatesTokenCount": 328,
+        "totalTokenCount": 4480,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2793
+          }
+        ],
+        "thoughtsTokenCount": 1359,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3-flash-preview",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 8.425,
+      "task": "FinancialReview",
+      "application_schema_valid": true
+    }
+  ]
+}

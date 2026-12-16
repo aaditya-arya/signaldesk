@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-12-15T13:45:59.448436+00:00",
+  "evidence_kind": "isolated fictional operational scenarios",
+  "external_messages": 0,
+  "production_positions_changed": 0,
+  "scenarios": [
+    {
+      "scenario": "Active long equity downside",
+      "status": "PASS",
+      "evidence": {
+        "dry_run_preview": "<b>Critical position risk</b>\nFICTIONAL dry-run equity-long"
+      }
+    },
+    {
+      "scenario": "Active short equity upside",
+      "status": "PASS",
+      "evidence": {
+        "dry_run_preview": "<b>Critical position risk</b>\nFICTIONAL dry-run equity-short"
+      }
+    },
+    {
+      "scenario": "Natural gas long exact contract",
+      "status": "PASS",
+      "evidence": {
+        "dry_run_alert_id": "5ee8e8cc37a2693aad850759c7c4afb94ab855bea662fa036588a5911f0f6b43",
+        "exact_expiry": "2027-01-04",
+        "contract": "fictional only"
+      }
+    },
+    {
+      "scenario": "Crude long exact contract",
+      "status": "PASS",
+      "evidence": {
+        "dry_run_alert_id": "deea6d9b738ee4dace86b0d245fe823994ec8296c074cfce1b53b6d4fde0f096",
+        "exact_expiry": "2027-01-04",
+        "contract": "fictional only"
+      }
+    },
+    {
+      "scenario": "Unresolved L1 bidder catalyst",
+      "status": "PASS",
+      "evidence": {
+        "stage": "lowest_bidder",
+        "status": "pending",
+        "revenue_confirmed": false
+      }
+    },
+    {
+      "scenario": "Final award follows the same tender",
+      "status": "PASS",
+      "evidence": {
+        "stage": "awarded",
+        "linked_to_original_bid": true
+      }
+    },
+    {
+      "scenario": "Upcoming earnings reminder",
+      "status": "PASS",
+      "evidence": {
+        "dry_run_preview": "<b>Upcoming event · FIXTURE</b>\nIn two calendar days: 2026-12-17 (IST date)\nearnings\n<a href=\"https://example.invalid/fictional\">Exchange schedule</a>"
+      }
+    },
+    {
+      "scenario": "Upcoming commodity economic release reminder",
+      "status": "FAIL",
+      "evidence": "Executable commodity_reminders handles contract expiry dates. No per-position upcoming EIA release reminder path was found.",
+      "basis": "code inspection, no synthetic delivery claimed"
+    },
+    {
+      "scenario": "Exit removes equity priority",
+      "status": "PASS",
+      "evidence": {
+        "claim_lane": 1,
+        "status": "exited"
+      }
+    }
+  ]
+}

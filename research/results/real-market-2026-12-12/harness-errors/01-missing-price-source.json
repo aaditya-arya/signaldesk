@@ -1,0 +1,866 @@
+{
+  "case_id": "01",
+  "started_at": "2026-12-12T08:00:55.679263+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "01",
+    "test_category": "business_closure",
+    "title": "Exclusive: Swiggy Instamart Plans To Exit 10 Cities Amid Business Restructuring",
+    "description": "Original publisher report; anonymous-source plans and attributed company statements require separate evidential treatment.",
+    "url": "https://inc42.com/buzz/swiggy-instamart-plans-to-exit-10-cities-amid-business-restructuring/",
+    "public_at": "2026-12-08T18:29:59+00:00",
+    "publication_basis": "conservative_end_of_publication_day_IST; HTML published 16:32:59 and modified 17:23:36 IST; archived bytes unavailable",
+    "provider": "journalism",
+    "pre_acquired_file": "swiggy-original.html",
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\01.html",
+    "source_sha256": "204ce3f899fecff9fee20ba8e8cb7c494ca4e349c3989380467d5f3d6a8e27c0",
+    "content_type": "text/html",
+    "acquisition_origin": "fresh_public_HTTP_acquisition_stored_before_manifest",
+    "acquired_at": "2026-12-12T07:58:16.792561+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-01-204ce3f899fecff9fee2",
+    "source_sha256": "204ce3f899fecff9fee20ba8e8cb7c494ca4e349c3989380467d5f3d6a8e27c0",
+    "source_url": "https://inc42.com/buzz/swiggy-instamart-plans-to-exit-10-cities-amid-business-restructuring/",
+    "public_at": "2026-12-08T18:29:59+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "html_text_block",
+    "total_pages_or_blocks": 3,
+    "selected_pages_or_blocks": [
+      1,
+      2,
+      3
+    ],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Exclusive: Swiggy Instamart Plans To Exit 10 Cities Amid Business Restructuring Skip to content MEDIA DATALABS REPORTS IRL & Events PROGRAMS INC42 PROGRAMMES D2CX GROWTH D2C founders scaling from ₹1 Cr to ₹10 Cr. Learn from India's top 1% D2C founders and experts through 40+ expert-led sessions, 1:1 mentorship and a personalised growth strategy. It closes with an in-person convocation and investor pitching. view RetailX RetailX by Inc42 is a 6-month, invite-only brand residency for the next generation of India's manufacturing, distribution and trading families. Across 25 weeks of live and hybrid learning, 21 days in person and 60+ mentors, you first strengthen your family business, then build a consumer brand on top of it. view D2CX Foundations D2CX Foundations by Inc42 is a 6-week program, with recorded masterclasses and live Q&A, for founders launching a D2C brand. Learn from India's top 1% D2C founders and experts through hands-on insights, real case studies and proven execution frameworks, from GTM and brand strategy to marketing, marketplaces and finance. view BRANDLABS ABOUT NEWS IN-DEPTH STARTUPS NEWSLETTERS INDUSTRY INDUSTRY Stay ahead with the latest news, funding, startup financials, & governments policies on the hottest tech industries in the Indian startup ecosystem. Fintech Travel Tech Electric Vehicle Health Tech Edtech IT Logistics Retail Ecommerce Startup Ecosystem Enterprise Tech Clean Tech Consumer Internet Agritech AI SHIFT Markets MORE MORE ON INC42 Get featured, partner or work with India's #1 startup media & intelligence platform and explore what else Inc42 has to offer. PARTNER WITH INC42 Startup Spotlight Advertise ABOUT INC42 About Ethics Careers Contact Us SIGN IN JOIN INC42 PLUS NOW MEDIA DATALABS REPORTS IRL & Events PROGRAMS INC42 PROGRAMMES D2CX GROWTH D2C founders scaling from ₹1 Cr to ₹10 Cr. Learn from India's top 1% D2C founders and experts through 40+ expert-led sessions, 1:1 mentorship and a personalised growth strategy. It closes with an in-person convocation and investor pitching. view RetailX RetailX by Inc42 is a 6-month, invite-only brand residency for the next generation of India's manufacturing, distribution and trading families. Across 25 weeks of live and hybrid learning, 21 days in person and 60+ mentors, you first strengthen your family business, then build a consumer brand on top of it. view D2CX Foundations D2CX Foundations by Inc42 is a 6-week program, with recorded masterclasses and live Q&A, for founders launching a D2C brand. Learn from India's top 1% D2C founders and experts through hands-on insights, real case studies and proven execution frameworks, from GTM and brand strategy to marketing, marketplaces and finance. view BRANDLABS ABOUT FOLLOW INC42 Exclusive: Swiggy Instamart Plans To Exit 10 Cities Amid Business Restructuring SHARE Share on Facebook Share on Twitter Share on Whatsapp Share on LinkedIn Share on Email Copy Link Share story [mashshare networks=\"facebook,twitter,linkedin\" services=\"3\"] Foodtech Exclusive: Swiggy Instamart Plans To Exit 10 Cities Amid Business Restructuring 08 Dec'26 | By Debarghya Sil SUMMARY Swiggy Instamart plans to exit around 10 cities, largely in Tier II and III markets, sources told Inc42. The pullback follows a wider quarterly adjusted EBITDA loss of ₹895 Cr, with the company reviewing market viability. Instamart added 69 net dark stores in Q2 FY27. The planned exits follow a restructuring affecting around 340 employees. FOLLOW US FOLLOW US Added to Saved Stories in Login VIEW SAVED STORIES Swiggy’s quick commerce arm Instamart is planning to exit around 10 cities amid efforts to rationalise its market presence and improve business viability, sources told Inc42. Most of the cities Instamart is considering exiting are Tier II and III cities, where it is reassessing demand and operational viability, the sources said. The company intends to focus on locations with stronger business potential, they added. Responding to Inc42’s queries, a Swiggy Instamart spokesperson said the company was recalibrating its presence in select smaller markets. “As part of our regular business practice, we continuously evaluate our store network and market presence to ensure optimal utilisation and long-term business viability,” the spokesperson said. “We added 69 stores in Q2 FY27, where we saw strong business potential, while recalibrating our presence in select smaller markets in line with evolving business priorities and operational considerations,” the spokesperson added. The company did not specify which cities would be affected by the recalibration. Late last month Inc42 reported that Instamart was laying off around 340 employees across its corporate and support teams. The organisational restructuring was aimed at eliminating duplication, strengthening accountability, and speeding up decision-making, sources said. Store Economics In Focus The planned exits come at a time when Instamart is under pressure to improve its unit economics and move towards profitability amid intensifying competition in the quick commerce market. In Q2 FY27, Instamart added 69 net dark stores, taking its network to 1,240 stores across 133 cities. Its gross order value (GOV) grew 16.7% QoQ to ₹9,230 Cr. However, its adjusted EBITDA loss widened to ₹895 Cr from ₹778 Cr in Q1 FY27. Its contribution margin deteriorated by 82 basis points sequentially to -1% of GOV. Swiggy attributed the contribution margin decline partly to pricing investments, changes in customer and category mix, and initial costs associated with new dark stores. At the consolidated level, Swiggy’s operating revenue rose 36.1% YoY to ₹7,571 Cr in Q2 FY27. Its net loss narrowed 15.6% from a year earlier to ₹922 Cr, but widened from ₹791 Cr in Q1 FY27. The Instamart restructuring also comes against the backdrop of a sharp decline in parent Swiggy’s share price. At 15:19 IST today, its shares were trading 0.8% lower at ₹175.60 on the BSE. The stock is down nearly 55% YTD. It"
+      },
+      {
+        "page": 2,
+        "text": " is also trading about 55% below its IPO issue price of ₹390. Despite the higher losses, Swiggy said during its Q2 results that it believed Instamart’s adjusted EBITDA losses had peaked. It projected double-digit sequential growth in net order value in Q3 FY27, alongside an improvement of around 100 basis points in adjusted EBITDA margin. Instamart competes with Blinkit, Zepto, Flipkart Minutes, and Amazon Now, among others, in the quick commerce market. Inventory Model Shift Ahead Alongside the review of its market presence, Swiggy has outlined plans to transition Instamart to an inventory-led model , under which it would own the inventory sold through the platform rather than operate solely as a marketplace for sellers. In its Q2 update, Swiggy said the transition would begin midway through Q3 FY27 and take two to three quarters to complete. The company expects inventory ownership to improve Instamart’s contribution margin by around 80 basis points once fully implemented, while giving it greater control over assortment, pricing, and product availability. Swiggy also expects the shift to shorten its working capital cycle by eight to 10 days. Latest Funding Rounds Explore More Loading Next… Share on Join Inc42+ Sign In News In Depth Startup Stories By Industry FinTech TravelTech Electric Vehicles HealthTech EdTech IT Logistics Retail Ecommerce Startup Ecosystem EnterpriseTech CleanTech Consumer Internet AgriTech Series WHAT THE FINANCIALS 30 Startups To Watch Weekly Startup Funding New Age Tech Stocks Resources Glossary Videos Inc42 Plus Inc42 Datalabs Research Reports Inc42 Courses D2CX AngelX ManagementX My Inc42 My Feed Member Library My Membership Account Setting Partner With Inc42 Inc42 Startup Spotlight Get Featured On Inc42 Contribute On Inc42 Advertise On Inc42 About Inc42 About Inc42 Contact Inc42 Careers At Inc42 Ethics @ Inc42 Legal Terms of Use Disclaimer Privacy Policy Refund Policy × Indian startup stories decoded daily. Up to 10 stories a day, at 9am. 70,000+ companies. All in the app. Track funding, investors and company financials DOWNLOAD INC42 APP Continue on Web Stories Profiles Not Finding what you are looking for? Advanced filter Trending On Inc42 News From Navi To Raphe mPhibr — Indian Startups Raised About $410 Mn This ... By Shrishti B. 12 Dec'26 8 min read News Facing WhatsApp Restrictions, Instinct Takes Its AI Assistant To Andro... By Team Inc42 12 Dec'26 3 min read Fintech [Update] InCred IPO Closes With 4.41X Oversubscription By Anne F. 11 Dec'26 2 min read In-Depth Stories In-Depth December’s New-Age Tech IPO Rush Tests Investor Appetite By Md Z. 11 Dec'26 7 min read Enterprise Tech The Year Of Neoclouds: India's Data Centre In The AI Era By Shraddha G. 11 Dec'26 9 min read In-Depth AI Acquisition Playbook: Buy Time, Talent And A Shortcut To Customers By Ankush Das 11 Dec'26 5 min read You have reached your limit of free stories Join Us In Celebrating 5 Years Of Inc42 Plus! Unlock special offers and join 10,000+ founders, investors & operators staying ahead in India’s startup economy. 3 YEAR PLAN ₹29999 ₹7999 ₹222/Month UNLOCK 73% OFF Become a member Cancel Anytime 2 YEAR PLAN ₹19999 ₹5999 ₹249/Month UNLOCK 70% OFF Become a member Cancel Anytime 1 YEAR PLAN ₹9999 ₹3499 ₹291/Month UNLOCK 65% OFF Become a member Cancel Anytime Become a member                        ₹\n                        7999 Cancel Anytime Already A Member? Sign In Here Discover Startups & Business Models Unleash your potential by exploring unlimited articles, trackers, and playbooks. Identify the\n                        hottest startup deals, supercharge your innovation projects, and stay updated with expert\n                        curation. How-To’s on Starting & Scaling Up Empower yourself with comprehensive playbooks, expert analysis, and invaluable insights. Learn\n                        to validate ideas, acquire customers, secure funding, and navigate the journey to startup\n                        success. Identify Trends & New Markets Access 75+ in-depth reports on frontier industries. Gain exclusive market intelligence,\n                        understand market landscapes, and decode emerging trends to make informed decisions. Track & Decode the Investment Landscape Stay ahead with startup and funding trackers. Analyse investment strategies, profile successful\n                        investors, and keep track of upcoming funds, accelerators, and more. Community Perks Join a community of 10,000+ leaders & operators – unlock unlimited access to Inc42 stories,\n                        videos, deals, member-only perks, and more. Unlimited\n                                    Access Unlock unlimited access to 500+ monthly new stories and Inc42’s complete archive of\n                                    40,000+ stories. Inc42 Academy Unlock unlimited access to 500+ monthly new stories and Inc42’s complete archive of\n                                    40,000+ stories. Startup Deals Over $250,000 worth deals on software & tools to help your business scale up. Member-Only\n                                    Events Network with industry leaders & operators with exclusive invites to Inc42’s\n                                    member-only virtual events Clutter-Free Experience Enjoy an ad-free and clutter-free\n                                    experience as a member, focus on\n                                    what really matters to you Support Independent\n                                    Journalism Your contribution will go on to\n                                    support and empower our unbiased\n                                    & data-driven journalism You’re in Good company Become An Inc42 Plus Member Join 1000's of entrepreneurs, business leaders & makers and stay ahead with our sharp,\n                              incisive & data-driven analysis on India’s tech and startup economy! Join Inc42 Plus Now Get Smart On FoodTech — Sign Up Free To Read This & More Unlock personalised st"
+      },
+      {
+        "page": 3,
+        "text": "ories, ad-lite reading, and exclusive newsletters on Inc42. Sign In To Inc42 Sign In To Inc42 Sign up for inc42 daily Brief Tired Of Playing Catchup On Indian Tech? Stay Ahead. Every Morning at 8 Email TAKE ME BACK TO THE ARTICLE Sign up for inc42 Weekly Brief Get The Week’s Most Consequential Developments. Sundays At 11 AM Enter Your Email TAKE ME BACK TO THE ARTICLE Stop Quoting Headlines. Go Beyond. Inc42 In-Depth is your daily 9 PM newsletter with sharp insights from India’s startup economy. Enter Your Email TAKE ME BACK TO THE ARTICLE We Get Inside VC Minds—So You Can Too. Inc42 Moneyball is your Thursday newsletter on India’s venture capital trends. 4 PM sharp. Enter Your Email TAKE ME BACK TO THE ARTICLE The Indian Startup Economy Is Going Public. Decode It First. Inc42 Markets is your weekly newsletter on tech IPOs & startup stocks. Every Sunday Enter Your Email TAKE ME BACK TO THE ARTICLE family office tracker get access to a list of 200+ family offices betting big on startups Email TAKE ME BACK TO THE ARTICLE the great indian IIT mafia Get access to a list of Alma Mater Of India's Unicorn & Soonicorn Founders Email TAKE ME BACK TO THE ARTICLE Unlock Unlimited Startup Intelligence For Free Explore 75,000+ startups, 3,500+ investors, 25,000+ funding rounds and more. Build shortlists and export them instantly. 14-day free trial Exports available No credit card Explore Datalabs TAKE ME BACK TO THE ARTICLE You're In Private Mode! want to read the full story? Login or create a free account to continue reading in private mode. REGISTER NOW LOGIN"
+      }
+    ]
+  },
+  "relevance": "investigate",
+  "company_mentions": [
+    {
+      "company_name": "Swiggy Instamart",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-01-204ce3f899fecff9fee2",
+        "page": 1,
+        "quote": "Swiggy Instamart plans to exit around 10 cities"
+      }
+    },
+    {
+      "company_name": "Swiggy",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-01-204ce3f899fecff9fee2",
+        "page": 1,
+        "quote": "Swiggy attributed the contribution margin decline"
+      }
+    }
+  ],
+  "direct_company_ids": [
+    "SWIGGY"
+  ],
+  "knowledge_acquisition": [
+    {
+      "company_id": "SWIGGY",
+      "financials": {
+        "company_id": "SWIGGY",
+        "status": "financial_disclosures_acquired_and_extracted_provisional",
+        "documents": [
+          {
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "facts": 8,
+            "segments": 5
+          }
+        ],
+        "facts": [
+          {
+            "company": "SWIGGY",
+            "metric": "quarterly_revenue_cr",
+            "value": 6383.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "6,38,300.00",
+            "evidence": "Revenue from operations (2026-01-01..2026-03-31): INR 6,383.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "11382c0cd444d60a7fc975810e982980831714f4843acfcc672f01a5394f4153"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "annual_revenue_cr",
+            "value": 23053.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "23,05,300.00",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 23,053.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "c2bc8fa2dfdf51fe93c30950eb4c13c94e889cedc56fda44fc25d340325876c7"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "pbt_cr",
+            "value": -799.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "(79,900.00)",
+            "evidence": "Total profit before tax (2026-01-01..2026-03-31): INR -799.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "8436986f7427e0d63a428bb930926b59a1edcafd405119cb75dd454c638f6c4c"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "pbt_cr",
+            "value": -4150.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "(4,15,000.00)",
+            "evidence": "Total profit before tax (2025-04-01..2026-03-31): INR -4,150.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "5611f17a054fc2fc475e5a8692d042d0818080a2c1170c2391ad68a3a7a47f4d"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "pat_cr",
+            "value": -799.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "(79,900.00)",
+            "evidence": "Net Profit Loss for the period from continuing operations (2026-01-01..2026-03-31): INR -799.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "071a3878ad83f7bc93f0d5c05a63bc604f339bf55f8acd76fca3b874d690339c"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "pat_cr",
+            "value": -4150.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "(4,15,000.00)",
+            "evidence": "Net Profit Loss for the period from continuing operations (2025-04-01..2026-03-31): INR -4,150.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "ff1775c64128860178402ee718630cae114107d39c10d36b9a5429c4826be434"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "equity_cr",
+            "value": 18314.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "raw_value_str": "18,31,400.00",
+            "evidence": "Total equity (2025-04-01..2026-03-31): INR 18,314.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "e29a17a0388679b8708cc462a0e60316e3575f1d39edeb2957c054fbd00c7a43"
+          },
+          {
+            "company": "SWIGGY",
+            "metric": "borrowings_cr",
+            "value": 100.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_days": null,
+            "public_at": "2026-05-09T06:39:11+00:00",
+            "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "evidence": "Borrowings total as on 2026-03-31: INR 100.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "a68e26ef143865634502e6a24fbcbfdccd7be2a577993025127104951aebed1d"
+          }
+        ],
+        "segment_claims": [
+          {
+            "subject": "SWIGGY",
+            "relationship": "operates_in",
+            "object": "Food Delivery",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 2,075.00 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+              "page": 1,
+              "quote": "1 Food Delivery 2,07,500.00 7,83,900.00"
+            },
+            "company_id": "SWIGGY",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "known_from": "2026-05-09T06:39:11+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "e9de1c3a255e94622e73239fefeac705f4fc58870b426aadeb75c1f52ec201ff"
+          },
+          {
+            "subject": "SWIGGY",
+            "relationship": "operates_in",
+            "object": "Out of home consumption",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 107.00 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+              "page": 1,
+              "quote": "2 Out of home consumption 10,700.00 37,500.00"
+            },
+            "company_id": "SWIGGY",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "known_from": "2026-05-09T06:39:11+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "8b8bfc89f34a0cd33e50f1d1d887708c8feef26f5784cf971b5db23fcecf62e4"
+          },
+          {
+            "subject": "SWIGGY",
+            "relationship": "operates_in",
+            "object": "Quick-commerce",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 1,057.00 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+              "page": 1,
+              "quote": "3 Quick-commerce 1,05,700.00 3,85,900.00"
+            },
+            "company_id": "SWIGGY",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "known_from": "2026-05-09T06:39:11+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "11c4ade51958b3bef168ae36aa35ff668bdf7becd421f90f82333f2a0ea00057"
+          },
+          {
+            "subject": "SWIGGY",
+            "relationship": "operates_in",
+            "object": "Supply chain and distribution",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 3,135.00 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+              "page": 1,
+              "quote": "4 Supply chain and distribution 3,13,500.00 10,93,500.00"
+            },
+            "company_id": "SWIGGY",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "known_from": "2026-05-09T06:39:11+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "5755d1b5e1c5f8d344cd1af13b43b21f0979501222216fedd1081e1b9b39a300"
+          },
+          {
+            "subject": "SWIGGY",
+            "relationship": "operates_in",
+            "object": "Platform Innovations",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 11.00 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+              "page": 1,
+              "quote": "5 Platform Innovations 1,100.00 5,200.00"
+            },
+            "company_id": "SWIGGY",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+            "known_from": "2026-05-09T06:39:11+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "cdecdaad17d5cd57e9e27e604f51805949d87f299c4fdc43ff77e51987b00eb4"
+          }
+        ],
+        "requests": 2
+      },
+      "reused_cached_claims": 5,
+      "profile_docs_acquired": 0,
+      "claims_extracted": 0
+    }
+  ],
+  "product_discovery": [],
+  "financial_context": {
+    "annual_revenue_cr": 23053.0,
+    "revenue_evidence": {
+      "basis": "consolidated",
+      "company": "SWIGGY",
+      "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 23,053.00 crore",
+      "evidence_tier": "B",
+      "extraction_method": "official_nse_ixbrl_deterministic",
+      "id": "c2bc8fa2dfdf51fe93c30950eb4c13c94e889cedc56fda44fc25d340325876c7",
+      "independently_verified": false,
+      "metric": "annual_revenue_cr",
+      "period_days": 365,
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "public_at": "2026-05-09T06:39:11+00:00",
+      "raw_value_str": "23,05,300.00",
+      "source_id": "nse-ixbrl-fec24245fb02c42b456c11c4",
+      "source_sha256": "fec24245fb02c42b456c11c4e533f4a5e8a155713127862148efec9b0da42633",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156482_09052026120912_iXBRL_WEB.html",
+      "unit": "INR_crore",
+      "value": 23053.0
+    },
+    "scope": "consolidated",
+    "verification": "source_span_checked_provisional_not_independent"
+  },
+  "failure": {
+    "kind": "invalid_schema",
+    "retryable": false,
+    "message": "Source not retained"
+  },
+  "frozen_at": "2026-12-12T08:03:08.891902+00:00",
+  "processing_seconds": 133.213,
+  "provider_requests": 8,
+  "model_attempts": [
+    {
+      "id": "4a9ffec9730542a6a9c273740fa67a75",
+      "created_at": "2026-12-12T08:01:04.001715+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062463.97026
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062463.97026
+        }
+      ],
+      "task_id": "291e1ac96153a3e348cc1858b582b860f6857ec140159e65e32bafe2fed16825",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 18425,
+      "request_sha256": "f83a7f78b4dab4fe3c6071006100964323bd5491c841f954708a9a751b7f01a4",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "invalid_schema",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 3778,
+        "candidatesTokenCount": 840,
+        "totalTokenCount": 4618,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3778
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "ValidationError",
+      "sanitized_message": "[{'company_name': 'Swiggy Instamart', 'connection': 'direct', 'evidence': {'page': 1, 'quote': 'Swiggy Instamart plans to exit around 10 cities, largely in Tier II and III', 'source_id': 'real-market-01-204ce3f899fecff9fee2'}}, {'company_name': 'Blinkit', 'connection': 'indirect', 'evidence': {'page': 2, 'quote': 'Instamart competes with Blinkit, Zepto, Flipkart Minutes, and Amazon Now', 'source_id': 'real-market-01-204ce3f899fecff9fee2'}}, {'company_name': 'Zepto', 'connection': 'indirect', 'evidence': {'page': 2, 'quote': 'Instamart competes with Blinkit, Zepto, Flipkart Minutes, and Amazon Now', 'source_id': 'real-market-01-204ce3f899fecff9fee2'}}, {'company_name': 'Flipkart Minutes', 'connection': 'indirect', 'evidence': {'page': 2, 'quote': 'Instamart competes with Blinkit, Zepto, Flipkart Minutes, and Amazon Now', 'source_id': 'real-market-01-204ce3f899fecff9fee2'}}, {'company_name': 'Amazon Now', 'connection': 'indirect', 'evidence': {'page': 2, 'quote': 'Instamart competes with",
+      "failure_kind": "invalid_schema",
+      "validation_result": "rejected",
+      "latency_seconds": 6.445
+    },
+    {
+      "id": "830b838246bf4c259a39c12bad5dc068",
+      "created_at": "2026-12-12T08:01:10.490867+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062463.97026
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062463.97026
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "invalid_schema",
+          "attempt_id": "4a9ffec9730542a6a9c273740fa67a75",
+          "not_before_epoch": 1797062500.4641068
+        }
+      ],
+      "task_id": "291e1ac96153a3e348cc1858b582b860f6857ec140159e65e32bafe2fed16825",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 18425,
+      "request_sha256": "f83a7f78b4dab4fe3c6071006100964323bd5491c841f954708a9a751b7f01a4",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "http_error",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 503,
+      "sanitized_response": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "retry_after": null,
+      "retry_delay_seconds": 0,
+      "failure_kind": "transient_service",
+      "latency_seconds": 3.708
+    },
+    {
+      "id": "2251ba90b51b48b08535a1ecf0bf02c4",
+      "created_at": "2026-12-12T08:01:18.902452+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062463.97026
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062463.97026
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "invalid_schema",
+          "attempt_id": "4a9ffec9730542a6a9c273740fa67a75",
+          "not_before_epoch": 1797062500.4641068
+        }
+      ],
+      "task_id": "291e1ac96153a3e348cc1858b582b860f6857ec140159e65e32bafe2fed16825",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 18425,
+      "request_sha256": "f83a7f78b4dab4fe3c6071006100964323bd5491c841f954708a9a751b7f01a4",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 1,
+      "attempt_index": 1,
+      "attempt_count": 2,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 3778,
+        "candidatesTokenCount": 355,
+        "totalTokenCount": 6133,
+        "cachedContentTokenCount": 1637,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3778
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1637
+          }
+        ],
+        "thoughtsTokenCount": 2000,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3-flash-preview",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 10.076,
+      "task": "BatchInterpretation",
+      "application_schema_valid": true
+    },
+    {
+      "id": "21a2cd1e76c14c87a6efe9dc86fbd88f",
+      "created_at": "2026-12-12T08:01:33.069370+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062493.0426726
+        }
+      ],
+      "task_id": "859ded1a60f81a4fe85976bd170593db5fbebb9dbc67bf3049cfa59e2b9df3b1",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 17897,
+      "request_sha256": "c420d2c64fd405f334a752c80d2bdabdcb12b39a31c6a456289a3bc795338e18",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 3856,
+        "candidatesTokenCount": 1212,
+        "totalTokenCount": 5068,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3856
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Citation is not an exact span in the supplied source/page",
+      "failure_kind": "citation_validation_failed",
+      "validation_result": "rejected",
+      "latency_seconds": 3.294
+    },
+    {
+      "id": "f4f0bf15a1734a8e9cf18bcfc3de613c",
+      "created_at": "2026-12-12T08:01:37.069832+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062493.0426726
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "citation_validation_failed",
+          "attempt_id": "21a2cd1e76c14c87a6efe9dc86fbd88f",
+          "not_before_epoch": 1797062526.384654
+        }
+      ],
+      "task_id": "859ded1a60f81a4fe85976bd170593db5fbebb9dbc67bf3049cfa59e2b9df3b1",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 17897,
+      "request_sha256": "c420d2c64fd405f334a752c80d2bdabdcb12b39a31c6a456289a3bc795338e18",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 3856,
+        "candidatesTokenCount": 663,
+        "totalTokenCount": 4519,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3856
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.5-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.683,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "07322e6b78c8412c9b1b1c4919cf20fa",
+      "created_at": "2026-12-12T08:01:41.071614+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062499.9623082
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062499.9623082
+        }
+      ],
+      "task_id": "efae3447b27930cb2c32bc66b3d8ba80b7621a58aa4d2642bb14a8576ffbb4ca",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 14052,
+      "request_sha256": "9b5dca77827916d2b471399a9d7bcc90a47451ac24603d429b4db436d8eb08d1",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "timeout",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "error_type": "TimeoutError",
+      "sanitized_message": "The read operation timed out",
+      "failure_kind": "timeout",
+      "validation_result": "rejected",
+      "latency_seconds": 45.098
+    },
+    {
+      "id": "8a8ccdc8017d4d0994ebd26ef83ab926",
+      "created_at": "2026-12-12T08:02:30.676894+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062499.9623082
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062499.9623082
+        }
+      ],
+      "task_id": "efae3447b27930cb2c32bc66b3d8ba80b7621a58aa4d2642bb14a8576ffbb4ca",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 14052,
+      "request_sha256": "9b5dca77827916d2b471399a9d7bcc90a47451ac24603d429b4db436d8eb08d1",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 1,
+      "attempt_index": 1,
+      "attempt_count": 2,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 3350,
+        "candidatesTokenCount": 347,
+        "totalTokenCount": 5540,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3350
+          }
+        ],
+        "thoughtsTokenCount": 1843,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.8-flash",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 35.106,
+      "task": "Reasoning",
+      "application_schema_valid": true
+    },
+    {
+      "id": "41190d9f8c58469fbad23eb2dab4f4b8",
+      "created_at": "2026-12-12T08:03:06.259652+00:00",
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "role": "financial_analysis",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-26b-a4b-it:generateContent",
+      "configured_primary_model": "gemini-3.6-flash",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.6-flash",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062586.0592165
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062586.0592165
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062586.0592165
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062586.0592165
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062586.0592165
+        }
+      ],
+      "task_id": "f41939335d292141d0f223050b9ec37d192afd886d2b5918c71e01eca6f7e09c",
+      "router_version": "router-v2",
+      "prompt_version": "356261bae859beab1beecd677c4e65cc442f0ec056a9228fdfe64a68e7bda4c4",
+      "schema_version": "5fffb74eca3a32309d9082849b1026a4ab8fdd46ccf2880bf89cc860754b615f",
+      "schema_title": "FinancialReview",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 12986,
+      "request_sha256": "251a301b2bc69b46211af151ccc68d2eb45856fc5aacdc5bb39fc5eeef330027",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "http_error",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 503,
+      "sanitized_response": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "retry_after": null,
+      "retry_delay_seconds": 0,
+      "failure_kind": "transient_service",
+      "latency_seconds": 0.925,
+      "task": "FinancialReview"
+    }
+  ]
+}

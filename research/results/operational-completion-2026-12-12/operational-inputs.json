@@ -1,0 +1,103 @@
+[
+  {
+    "demonstration": "A",
+    "added": true,
+    "event": {
+      "title": "Bharat Heavy Electricals Limited",
+      "description": "Bagging/Receiving of orders/contracts Bharat Heavy Electricals Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+      "url": "https://nsearchives.nseindia.in/corporate/BHEL_11122026152149_order-io-nigeria11122026.pdf",
+      "publication_assertion": "11-Dec-2026 15:22:03",
+      "id": "d6865af1b93b03111601e584666bc97c5b3ad448d67420ac038e8ee486e6052e",
+      "provider": "nse",
+      "published_at": "2026-12-11T09:52:03+00:00",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "acquired_at": "2026-12-12T06:17:49.736121+00:00",
+      "screen_status": "investigate",
+      "feed_source_sha256": "3a7dfe6941105b987118d58ecbaed05f0f3ed06ac0046541cfe7499fd3b26714",
+      "intake_origin": "bounded_official_index_operational_demonstration_no_expected_answers"
+    },
+    "already_seen_by_live_collector": false
+  },
+  {
+    "demonstration": "A",
+    "added": true,
+    "event": {
+      "title": "Railtel Corporation Of India Limited",
+      "description": "Bagging/Receiving of orders/contracts Railtel Corporation Of India Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+      "url": "https://nsearchives.nseindia.in/corporate/RAILTEL_11122026110917_Railtel_Order_Book_Company_Rep_101226.pdf",
+      "publication_assertion": "11-Dec-2026 11:09:33",
+      "id": "8c02a29c5bd414cb926845b421acf3eeaa6cec1264ef9fdd5483cde4199eb05d",
+      "provider": "nse",
+      "published_at": "2026-12-11T05:39:33+00:00",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "acquired_at": "2026-12-12T06:17:49.858260+00:00",
+      "screen_status": "investigate",
+      "feed_source_sha256": "3a7dfe6941105b987118d58ecbaed05f0f3ed06ac0046541cfe7499fd3b26714",
+      "intake_origin": "bounded_official_index_operational_demonstration_no_expected_answers"
+    },
+    "already_seen_by_live_collector": false
+  },
+  {
+    "demonstration": "C",
+    "added": true,
+    "event": {
+      "title": "Swelect Energy Systems Limited",
+      "description": "Copy of Newspaper Publication SWELECT Energy Systems Limited has informed the Exchange about Copy of Newspaper Publication regarding the Postal Ballot Notice",
+      "url": "https://nsearchives.nseindia.in/corporate/SWELECTES_11122026171053_SESL_CL_NewspaperAdvt_11122026Sd.pdf",
+      "publication_assertion": "11-Dec-2026 17:11:05",
+      "id": "138e6361228bdd6e31acf45598471c37e23da7aa15c87fea94c4970fc20c163d",
+      "provider": "nse",
+      "published_at": "2026-12-11T11:41:05+00:00",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "acquired_at": "2026-12-12T06:17:50.087291+00:00",
+      "screen_status": "filtered_administrative",
+      "feed_source_sha256": "3a7dfe6941105b987118d58ecbaed05f0f3ed06ac0046541cfe7499fd3b26714",
+      "intake_origin": "bounded_official_index_operational_demonstration_no_expected_answers"
+    },
+    "already_seen_by_live_collector": false
+  },
+  {
+    "demonstration": "B",
+    "added": true,
+    "event": {
+      "title": "Indian Railways Approves Development of LTT Coaching Terminus in Mumbai at a Cost of ₹468 Crore",
+      "description": "Indian Railways Approves Development of LTT Coaching Terminus in Mumbai at a Cost of ₹468 Crore",
+      "url": "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2347861&lang=1",
+      "publication_assertion": "Posted on: 10 Dec 2026",
+      "status": "index_lead_not_verified_event",
+      "identity": "cea9baf2cfcdbc1e721082a0913ae3cc95a45bbd948447b1f7c432c5451d9348",
+      "id": "518bce63bb5f35be6345662edcc3c16db0bff9d0867c126613b8d42e8318ecd1",
+      "provider": "pib",
+      "published_at": "2026-12-10T18:29:59+00:00",
+      "publication_basis": "official_date_only_conservative_bound",
+      "acquired_at": "2026-12-12T06:17:50.141307+00:00",
+      "screen_status": "investigate_uncertain",
+      "feed_source_sha256": "602ef65bf1e1131c93b8709662314442d66a7ffbd7a6ef188fcacdec476de1b8",
+      "intake_origin": "bounded_official_index_operational_demonstration_no_expected_answers"
+    },
+    "already_seen_by_live_collector": false
+  },
+  {
+    "demonstration": "B_primary_release",
+    "added": true,
+    "event": {
+      "title": "Indian Railways Approves Development of LTT Coaching Terminus in Mumbai at a Cost of ₹468 Crore",
+      "description": "Indian Railways Approves Development of LTT Coaching Terminus in Mumbai at a Cost of ₹468 Crore",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347861&lang=2",
+      "publication_assertion": "Posted on: 10 Dec 2026",
+      "status": "index_lead_not_verified_event",
+      "identity": "cea9baf2cfcdbc1e721082a0913ae3cc95a45bbd948447b1f7c432c5451d9348",
+      "id": "79bb5d7713c437625daea3975f277dfdab27e9c59ae4aba4d2d20546f9bbd0f8",
+      "provider": "pib",
+      "published_at": "2026-12-10T18:29:59+00:00",
+      "publication_basis": "official_date_only_conservative_bound",
+      "acquired_at": "2026-12-12T06:32:32.050902+00:00",
+      "screen_status": "investigate_uncertain",
+      "feed_source_sha256": "602ef65bf1e1131c93b8709662314442d66a7ffbd7a6ef188fcacdec476de1b8",
+      "intake_origin": "bounded_official_index_operational_demonstration_no_expected_answers",
+      "corrected_source_identity": true,
+      "corrects_event_id": "518bce63bb5f35be6345662edcc3c16db0bff9d0867c126613b8d42e8318ecd1"
+    },
+    "already_seen_by_live_collector": false
+  }
+]

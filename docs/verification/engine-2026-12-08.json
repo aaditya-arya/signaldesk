@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-08T15:01:36.059713+00:00",
+  "paper_mode": true,
+  "counts": {
+    "candles": 14331,
+    "filing_leads": 79,
+    "saved_documents": 2,
+    "price_revisions": 0,
+    "verified_outcomes": 0
+  },
+  "sources": {
+    "media_rss": "ok",
+    "nse_rss": "ok",
+    "smartapi": "ok"
+  },
+  "telegram": "bot_and_chat_verified",
+  "official_source_records": 4,
+  "raw_measured_reactions": 84,
+  "ocr_required_documents": 1,
+  "learner_status": "waiting_for_verified_outcomes",
+  "probability_available": false
+}

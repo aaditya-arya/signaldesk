@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-08",
+  "build": "passed",
+  "browser_errors": [],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "routes": 6,
+  "widths": [
+    1440,
+    1100,
+    820,
+    590,
+    390,
+    320
+  ],
+  "checks": [
+    "keyboard theme activation",
+    "reload persistence",
+    "cross-tab synchronization",
+    "mobile navigation",
+    "no horizontal page overflow",
+    "visible card captions",
+    "reduced motion",
+    "methodology dialog",
+    "empty comparable chart",
+    "paper alert preview",
+    "Canvas redraw on theme change"
+  ],
+  "paper_mode": true,
+  "counts": {
+    "candles": 14331,
+    "filing_leads": 80,
+    "saved_documents": 2,
+    "price_revisions": 0,
+    "verified_outcomes": 0
+  }
+}

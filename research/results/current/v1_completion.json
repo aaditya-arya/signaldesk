@@ -1,0 +1,2221 @@
+{
+  "started_at": "2026-12-11T16:50:33.182717+00:00",
+  "mode": "bounded_actual_correction",
+  "before": {
+    "collected": 356,
+    "documents": 70,
+    "extracted_facts": 13,
+    "completed_investigations": 21,
+    "useful_hypotheses": 0,
+    "abstentions": 8,
+    "critique_flagged": 11,
+    "pending_critique": 0,
+    "selected_alerts": 0,
+    "identified_news": 276,
+    "pending": 46,
+    "oldest_queue_seconds": 16484.960454,
+    "completed_last_hour": 12,
+    "latency": {
+      "fast": {
+        "measured_n": 17,
+        "median_seconds": 30.617266,
+        "p95_seconds": 1035.476514
+      },
+      "deep": {
+        "measured_n": 21,
+        "median_seconds": 265.101396,
+        "p95_seconds": 8682.45452
+      }
+    },
+    "useful_is_provisional_not_verified": true,
+    "corrections": {
+      "failed": 1,
+      "completed": 3
+    },
+    "stages": [
+      {
+        "key": "collected",
+        "label": "Collected",
+        "count": 356
+      },
+      {
+        "key": "documents",
+        "label": "Documents",
+        "count": 70
+      },
+      {
+        "key": "facts",
+        "label": "Facts extracted",
+        "count": 13
+      },
+      {
+        "key": "investigations",
+        "label": "Investigations completed",
+        "count": 21
+      },
+      {
+        "key": "useful",
+        "label": "Reviewed hypotheses",
+        "count": 0
+      },
+      {
+        "key": "alerts",
+        "label": "Alert eligible",
+        "count": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "company": "Entero Healthcare Solutions Limited",
+      "event_id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+      "parent_assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+      "original_critique": {
+        "findings": [
+          "The hypothesis assumes the acquisition is for expanding service footprint or diagnostic capabilities, but the evidence only confirms the acquisition occurred without stating the strategic purpose.",
+          "The hypothesis assumes the acquirer has sufficient liquidity to complete the transaction, which is not supported by any provided financial data."
+        ],
+        "missing_inputs": [
+          "Acquisition price of GenWorks Health Private Limited",
+          "Transaction terms",
+          "Revenue and profitability data for GenWorks Health Private Limited",
+          "Liquidity position and financial statements for Entero Healthcare Solutions Limited"
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "The claim that the acquisition is intended to expand 'service footprint or diagnostic capabilities' is an assumption lacking evidence.",
+          "The assumption that Entero Healthcare Solutions Limited 'possesses sufficient liquidity' is an unsupported financial inference."
+        ]
+      },
+      "original_review_status": "completed",
+      "status": "correction_completed",
+      "assessment": {
+        "event_id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+        "news_publication_at": "2026-12-11T15:53:59+00:00",
+        "acquired_at": "2026-12-11T16:19:32.085107+00:00",
+        "analysis_completed_at": "2026-12-11T16:50:53.126024+00:00",
+        "frozen_at": "2026-12-11T16:50:53.131676+00:00",
+        "publication_basis": "publisher_feed_assertion_not_independently_verified",
+        "original_news": {
+          "acquired_at": "2026-12-11T16:19:32.085107+00:00",
+          "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Entero Healthcare Solutions Limited | ENTERO</b>\nunclassified \u00b7 11 Dec 2026 \u00b7 09:23 PM IST\n\n<b>What happened?</b>\nThe company published an acquisition-related disclosure.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml\">View official source</a>",
+          "description": "ENTERO HEALTHCARE SOLUTIONS LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire) |SUBJECT: Acquisition (including agreement to acquire)-XBRL",
+          "document_source_id": "prospective-source-df9759776f971192fd4e51ec",
+          "fast_fact": {
+            "annual_revenue_cr": null,
+            "category": "Acquisition disclosure",
+            "company_name": "Entero Healthcare Solutions Limited",
+            "financial_materiality": "undetermined",
+            "fundamental_direction": "undetermined",
+            "market_reaction_probability": null,
+            "order_revenue_ratio_pct": null,
+            "order_value_cr": null,
+            "source_id": "prospective-source-df9759776f971192fd4e51ec",
+            "source_quote": "LTHCARE SOLUTIONS LIMITED ENTERO NOTLISTED INE010601016 New Acquisition (including agreement to acquire) true 2026-12-11 18:18:00 2026-12-11 The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.",
+            "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+            "summary": "The company published an acquisition-related disclosure.",
+            "verification": "official source acquired; deterministic extraction; not independent financial review"
+          },
+          "feed_source_sha256": "e4802b23e22f24bfb87b0e1a0385ac7f06de8b724bf60663f0df235964cc23f3",
+          "id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+          "identity": "20ad84c24d79c73d88efc64675caa8214f426c069c961f8f6d2207c3bfc65bd7",
+          "importance": {
+            "assessed_at": "2026-12-11T16:19:55.977913+00:00",
+            "decision": "investigate",
+            "direction": "uncertain",
+            "event_type": "unclassified",
+            "evidence": [],
+            "evidence_quality": "official_source_not_independent_review",
+            "financial_context": {},
+            "financial_materiality": "undetermined",
+            "issuer": {
+              "company_id": "ENTERO",
+              "company_key": "INE010601016",
+              "exchange": "NSE",
+              "instrument_token": "22717",
+              "isin": "INE010601016",
+              "name": "Entero Healthcare Solutions Limited",
+              "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+              "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+              "status": "official_security_directory",
+              "ticker": "ENTERO"
+            },
+            "market_reaction_probability": null,
+            "novelty": "unknown",
+            "preference": "highly_selective",
+            "reason": "Economic significance has not been established.",
+            "risks": [],
+            "unknowns": [],
+            "version": "economic-importance-v1",
+            "what_happened": "The company published an acquisition-related disclosure.",
+            "why_it_matters": ""
+          },
+          "provider": "nse",
+          "publication_assertion": "11-Dec-2026 21:23:59",
+          "publication_basis": "publisher_feed_assertion_not_independently_verified",
+          "published_at": "2026-12-11T15:53:59+00:00",
+          "screen_status": "investigate",
+          "security_identity": {
+            "company_key": "INE010601016",
+            "exchange": "NSE",
+            "instrument_token": "22717",
+            "isin": "INE010601016",
+            "name": "Entero Healthcare Solutions Limited",
+            "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+            "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+            "status": "official_security_directory",
+            "ticker": "ENTERO"
+          },
+          "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+          "status": "index_lead_not_verified_event",
+          "title": "Entero Healthcare Solutions Limited",
+          "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml"
+        },
+        "decision": "research_candidate",
+        "decision_reason": "Single correction pass; supported conclusions retained, unresolved financial inputs remain explicit",
+        "analysis": {
+          "analysis_mode": "prospective_revision",
+          "classification_call_id": "43d62ee72d41490d95ba08e902c60d24",
+          "created_at": "2026-12-11T16:50:52.468630+00:00",
+          "development": {
+            "title": "Strategic Investment in GenWorks Health Private Limited",
+            "status": "implementation",
+            "economic_development": "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.",
+            "products": [
+              "Compulsorily Convertible Preference Shares",
+              "medical imaging products",
+              "Ultrasound products",
+              "Anaesthesia",
+              "diagnostic cardiology",
+              "maternal and infant care",
+              "patient monitoring solutions"
+            ],
+            "industries": [
+              "medical devices distribution",
+              "healthcare products"
+            ],
+            "geographies": [
+              "India"
+            ],
+            "effective_dates_as_reported": [
+              "2026-12-11",
+              "2027-03-31"
+            ],
+            "previously_known_or_anticipated": "None",
+            "evidence": [
+              {
+                "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+                "page": 1,
+                "quote": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+              },
+              {
+                "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+                "page": 3,
+                "quote": "The investment shall be completed by March 31, 2027."
+              },
+              {
+                "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+                "page": 3,
+                "quote": "Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+              }
+            ],
+            "unknowns": []
+          },
+          "event_source": {
+            "source_id": "prospective-source-df9759776f971192fd4e51ec",
+            "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+            "public_at": "2026-12-11T15:53:59+00:00",
+            "publication_status": "source_or_archive_bound_not_independent_review",
+            "location_kind": "xml_fact_projection_v1_block",
+            "total_pages_or_blocks": 1,
+            "selected_pages_or_blocks": [
+              1
+            ],
+            "selection": "bounded_generic_business_keyword_ranking; pages may be truncated"
+          },
+          "evidence_refresh_requests": [],
+          "external_delivery": false,
+          "financial_review": {
+            "findings": [
+              "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited via Compulsorily Convertible Preference Shares (CCPS).",
+              "The transaction is scheduled for completion by March 31, 2027.",
+              "Entero obtains sub-distribution rights and a call option to acquire GenWorks' Wipro GE Healthcare distribution business in the future."
+            ],
+            "unsupported_or_overstated_claims": [],
+            "missing_inputs": [
+              "Detailed terms and valuation for the future exercise of the call option",
+              "Final audited financial statements for GenWorks Health Private Limited for FY 2025-26"
+            ],
+            "quantitative_impact_available": false
+          },
+          "financial_review_call_id": "d106d69ca73e46a7a28f829cd3cace21",
+          "financial_review_error": null,
+          "financial_review_status": "completed",
+          "historical_market_comparables": [],
+          "historical_memory_candidates": [
+            {
+              "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+              "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+              "source_id": "prospective-source-d9787c1c54d3069f916914af",
+              "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+              "public_at": "2026-12-11T12:58:58+00:00",
+              "development": {
+                "economic_development": "Acquisition of remaining equity shares in step down subsidiaries to make them wholly owned subsidiaries.",
+                "effective_dates_as_reported": [
+                  "December 10, 2026"
+                ],
+                "evidence": [
+                  {
+                    "page": 1,
+                    "quote": "has completed the acquisition of 8,00,83,333 equity shares",
+                    "source_id": "prospective-source-d9787c1c54d3069f916914af"
+                  }
+                ],
+                "geographies": [
+                  "India",
+                  "Thane"
+                ],
+                "industries": [
+                  "Real Estate Development"
+                ],
+                "previously_known_or_anticipated": "previously known",
+                "products": [
+                  "equity shares",
+                  "Kalpataru Parkcity Project"
+                ],
+                "status": "implementation",
+                "title": "Acquisition of shares of Agile Real Estate Private Limited and Agile Real Estate Dev Private Limited",
+                "unknowns": []
+              },
+              "retrieval_score": 0.06521739130434782,
+              "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+              "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+              "outcomes": [
+                {
+                  "status": "unavailable",
+                  "reason": "No retained price series for this historical company identity",
+                  "symbol": "ENTERO-EQ"
+                }
+              ],
+              "memory_kind": "frozen_observational_news_including_abstentions",
+              "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples"
+            },
+            {
+              "event_id": "34b730c1b1ea376748aaee4b1cb603d512e93ac52dbc538615c9755a8a7c4960",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/ANN_AGREEMENT_1622_WebXMLFile_20261211_200801557.xml",
+              "source_id": "prospective-source-0e4d57706d2f04908abce760",
+              "source_sha256": "ccf9b52876192ababcc6adbff4a6f3e3860eaa0440d860c7038b9fecc16c9051",
+              "public_at": "2026-12-11T14:38:02+00:00",
+              "development": {
+                "economic_development": "Amendment and restatement of a shareholders' agreement to govern terms of ownership of securities of Synthimed Labs Private Limited.",
+                "effective_dates_as_reported": [
+                  "2026-12-11"
+                ],
+                "evidence": [
+                  {
+                    "page": 1,
+                    "quote": "Amendment and Restatement of the terms of Shareholders\u2019 Agreement",
+                    "source_id": "prospective-source-0e4d57706d2f04908abce760"
+                  }
+                ],
+                "geographies": [],
+                "industries": [
+                  "Capital Markets"
+                ],
+                "previously_known_or_anticipated": "yes",
+                "products": [
+                  "Shareholder agreements"
+                ],
+                "status": "implementation",
+                "title": "Amendment and Restatement of Shareholders' Agreement",
+                "unknowns": []
+              },
+              "retrieval_score": 0.046511627906976744,
+              "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+              "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+              "outcomes": [
+                {
+                  "status": "unavailable",
+                  "reason": "No retained price series for this historical company identity",
+                  "symbol": "ENTERO-EQ"
+                }
+              ],
+              "memory_kind": "frozen_observational_news_including_abstentions",
+              "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples"
+            },
+            {
+              "event_id": "1db4028a24f0243226cbe6c4d53ae94ef3f91f47145e2915d572954dd7c1f6cc",
+              "source_url": "https://nsearchives.nseindia.in/corporate/KAPSTON_11122026194305_KSL_REG_29_2_.pdf",
+              "source_id": "prospective-source-1e3618524fec7c5955dfd2e6",
+              "source_sha256": "75c0d8c4700dd8c8d1dfc336ab393435c96c6610977d6d07c73f4483a41f9ebe",
+              "public_at": "2026-12-11T14:13:18+00:00",
+              "development": {
+                "economic_development": "Mr. Srikanth Kodali disposed of 343,638 equity shares (0.23% stake) of Kapston Services Limited via an open market transaction.",
+                "effective_dates_as_reported": [
+                  "2026-12-10"
+                ],
+                "evidence": [
+                  {
+                    "page": 2,
+                    "quote": "we have sold in total 3,43.638 equity shares (0.23%) of Kapston Services Limited",
+                    "source_id": "prospective-source-1e3618524fec7c5955dfd2e6"
+                  }
+                ],
+                "geographies": [
+                  "India"
+                ],
+                "industries": [
+                  "Corporate Services"
+                ],
+                "previously_known_or_anticipated": "None",
+                "products": [
+                  "Equity Shares"
+                ],
+                "status": "reported_development",
+                "title": "Disclosure of Share Disposal by Promoter",
+                "unknowns": [
+                  "Transaction price per share"
+                ]
+              },
+              "retrieval_score": 0.0425531914893617,
+              "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+              "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+              "outcomes": [
+                {
+                  "status": "unavailable",
+                  "reason": "No retained price series for this historical company identity",
+                  "symbol": "ENTERO-EQ"
+                }
+              ],
+              "memory_kind": "frozen_observational_news_including_abstentions",
+              "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples"
+            }
+          ],
+          "independent_reasoning_accuracy": null,
+          "independently_verified": false,
+          "knowledge_cutoff": "2026-12-11T16:50:37.374760+00:00",
+          "market_reaction_probability": null,
+          "news_company_mentions": [
+            {
+              "company_name": "ENTERO HEALTHCARE SOLUTIONS LIMITED",
+              "connection": "direct",
+              "evidence": {
+                "page": 1,
+                "quote": "ENTERO HEALTHCARE SOLUTIONS LIMITED",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              }
+            },
+            {
+              "company_name": "GenWorks Health Private Limited",
+              "connection": "indirect",
+              "evidence": {
+                "page": 2,
+                "quote": "GenWorks Health Private Limited",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              }
+            }
+          ],
+          "real_trading": false,
+          "reasoning": {
+            "hypotheses": [
+              {
+                "company_id": "ENTERO",
+                "connection_claim_ids": [
+                  "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+                  "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+                  "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0"
+                ],
+                "direction": "potentially_positive",
+                "mechanism": "The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.",
+                "assumptions": [
+                  "The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.",
+                  "The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions."
+                ],
+                "counterarguments": [
+                  "The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.",
+                  "Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option."
+                ],
+                "unknowns": [
+                  "Terms and valuation for the potential exercise of the call option.",
+                  "Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.",
+                  "Final unaudited/audited financial performance of the target entity for FY 2025-26."
+                ],
+                "materiality": "undetermined"
+              }
+            ],
+            "abstention_reason": null,
+            "evidence_limits": [
+              "Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).",
+              "Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.",
+              "Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements."
+            ]
+          },
+          "reasoning_call_id": "4fd646613cbc4d51a526a367ab048289",
+          "reasoning_input_claim_ids": [
+            "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+            "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+            "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0",
+            "20491fe1014bd4a8ee5a4e9f6ca76177e5d12ed04bef493367de7e79dbb52dbc",
+            "af5d6ab2913e1478a55707772c131ef3bb0caf71c949067cfda9e51753a3b696",
+            "04d132e7f362ae6a67969f7a93a712952786dfff3397ede5a8403067318c3253",
+            "8cd3cbcd59079c22ecd8d5e6fab1d981e33bf3497ae40811e9f0fc4401151fde",
+            "8e33a50fcf9bc03fd8f8169b364d4297eed31cdd53b89f5fe1b467dac8a31925",
+            "956366ea332e1ec8295cd07b4c0524cef5860452aca9d025a401235455667c53",
+            "f69f46a3c7af25dad8cfc420f31305da6c1afbd42383f0d2316c84230f858249"
+          ],
+          "retrieval": {
+            "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+            "claims": [
+              {
+                "call_id": "7df6cb39e07b4652ab74f56e2adff215",
+                "company_id": "ENTERO",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 1,
+                  "quote": "GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.",
+                  "source_id": "prospective-source-df9759776f971192fd4e51ec"
+                },
+                "evidence_tier": "C",
+                "id": "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+                "independently_verified": false,
+                "known_from": "2026-12-11T15:53:59+00:00",
+                "object": "distribution of medical devices, other healthcare and allied products",
+                "quantity_as_reported": null,
+                "relationship": "operates_in",
+                "scope": "GenWorks Health Private Limited",
+                "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+                "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "GenWorks Health Private Limited",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec",
+                "retrieval_score": 2.2
+              },
+              {
+                "call_id": "7df6cb39e07b4652ab74f56e2adff215",
+                "company_id": "ENTERO",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 1,
+                  "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                  "source_id": "prospective-source-df9759776f971192fd4e51ec"
+                },
+                "evidence_tier": "C",
+                "id": "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+                "independently_verified": false,
+                "known_from": "2026-12-11T15:53:59+00:00",
+                "object": "Wipro GE Healthcare",
+                "quantity_as_reported": null,
+                "relationship": "buys_from",
+                "scope": "India",
+                "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+                "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "GenWorks Health Private Limited",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec",
+                "retrieval_score": 2.1842105263157894
+              },
+              {
+                "call_id": "7df6cb39e07b4652ab74f56e2adff215",
+                "company_id": "ENTERO",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 1,
+                  "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                  "source_id": "prospective-source-df9759776f971192fd4e51ec"
+                },
+                "evidence_tier": "C",
+                "id": "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0",
+                "independently_verified": false,
+                "known_from": "2026-12-11T15:53:59+00:00",
+                "object": "Wipro GE Healthcare's ultrasound and other products",
+                "quantity_as_reported": null,
+                "relationship": "sells_in",
+                "scope": "India",
+                "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+                "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "GenWorks Health Private Limited",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec",
+                "retrieval_score": 2.1842105263157894
+              },
+              {
+                "call_id": "e9ee239bdfd4497b8f2a5b90ae20fb80",
+                "company_id": "DISCOVERED_bfcb689cf956",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 1,
+                  "quote": "Kalpataru Properties Limited (\u201cKPL\u201d), a wholly owned subsidiary of the Company, has completed the acquisition of 8,00,83,333 equity shares having a face value of Rs. 10 each, constituting 16.67% of equity share capital of Agile Real Estate Private Limited (\u201cAREPL\u201d)",
+                  "source_id": "prospective-source-d9787c1c54d3069f916914af"
+                },
+                "evidence_tier": "C",
+                "id": "20491fe1014bd4a8ee5a4e9f6ca76177e5d12ed04bef493367de7e79dbb52dbc",
+                "independently_verified": false,
+                "known_from": "2026-12-11T12:58:58+00:00",
+                "object": "Agile Real Estate Private Limited",
+                "quantity_as_reported": "16.67%",
+                "relationship": "owns_subsidiary",
+                "scope": "equity share capital",
+                "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+                "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "Kalpataru Properties Limited",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af",
+                "retrieval_score": 0.057692307692307696
+              },
+              {
+                "call_id": "92e0b461f0844bf486430490be8c64ae",
+                "company_id": "DISCOVERED_716b6a15e9cc",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 2,
+                  "quote": "TMC Transformers (India) Limited (Formerly known as TMC Transformers (India) Private Limited)",
+                  "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5"
+                },
+                "evidence_tier": "C",
+                "id": "af5d6ab2913e1478a55707772c131ef3bb0caf71c949067cfda9e51753a3b696",
+                "independently_verified": false,
+                "known_from": "2026-12-11T13:52:47+00:00",
+                "object": "TMC Transformers (India) Private Limited",
+                "quantity_as_reported": null,
+                "relationship": "subject_to",
+                "scope": "Corporate History",
+                "source_sha256": "1a3797eeb99f5b2f968b3b35cf55803c352fa74721e0b03f01591e90af2f6268",
+                "source_url": "https://nsearchives.nseindia.in/corporate/TMC1234_11122026192224_Code_for_Fair_Disclosure_Intimation-sign.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "TMC Transformers (India) Limited",
+                "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5",
+                "retrieval_score": 0.05
+              },
+              {
+                "call_id": "e9ee239bdfd4497b8f2a5b90ae20fb80",
+                "company_id": "DISCOVERED_bfcb689cf956",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 3,
+                  "quote": "AREDPL did not have any revenue from Operations for the financial year ended March 31, 2026.",
+                  "source_id": "prospective-source-d9787c1c54d3069f916914af"
+                },
+                "evidence_tier": "C",
+                "id": "04d132e7f362ae6a67969f7a93a712952786dfff3397ede5a8403067318c3253",
+                "independently_verified": false,
+                "known_from": "2026-12-11T12:58:58+00:00",
+                "object": "Rs. 0",
+                "quantity_as_reported": "0",
+                "relationship": "reports_financial",
+                "scope": "revenue from Operations for the financial year ended March 31, 2026",
+                "source_sha256": "dddda5669ed203ac3a41266e618bf65197e7f321f37959311e655c5c61c87a5a",
+                "source_url": "https://nsearchives.nseindia.in/corporate/ravi_sah_11122026182757_Reg_30_disclosure_-_Purchase_of_shares_of_AREPL_and_AREDPL_by_KPL.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "Agile Real Estate Dev Private Limited",
+                "source_id": "prospective-source-d9787c1c54d3069f916914af",
+                "retrieval_score": 0.043478260869565216
+              },
+              {
+                "call_id": "92e0b461f0844bf486430490be8c64ae",
+                "company_id": "DISCOVERED_716b6a15e9cc",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 1,
+                  "quote": "which has become effective from the date of listing of the equity shares of the Company on the Stock Exchanges, i.e., 11th December, 2026.",
+                  "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5"
+                },
+                "evidence_tier": "C",
+                "id": "8cd3cbcd59079c22ecd8d5e6fab1d981e33bf3497ae40811e9f0fc4401151fde",
+                "independently_verified": false,
+                "known_from": "2026-12-11T13:52:47+00:00",
+                "object": "BSE Limited and National Stock Exchange of India Limited",
+                "quantity_as_reported": null,
+                "relationship": "sells_in",
+                "scope": "Equity Shares",
+                "source_sha256": "1a3797eeb99f5b2f968b3b35cf55803c352fa74721e0b03f01591e90af2f6268",
+                "source_url": "https://nsearchives.nseindia.in/corporate/TMC1234_11122026192224_Code_for_Fair_Disclosure_Intimation-sign.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "TMC Transformers (India) Limited",
+                "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5",
+                "retrieval_score": 0.0425531914893617
+              },
+              {
+                "call_id": "bb61afd25b1f49e4b0a9b26257d79cd0",
+                "company_id": "DISCOVERED_c0cda92e800c",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 1,
+                  "quote": "Board of Directors of the Company, through resolution passed by circulation on December 11, 2026, have approved the appointment of Mr. Manjit Singh",
+                  "source_id": "prospective-source-1bbd529518769b4366eb333f"
+                },
+                "evidence_tier": "C",
+                "id": "8e33a50fcf9bc03fd8f8169b364d4297eed31cdd53b89f5fe1b467dac8a31925",
+                "independently_verified": false,
+                "known_from": "2026-12-11T14:07:14+00:00",
+                "object": "Board of Directors",
+                "quantity_as_reported": null,
+                "relationship": "subject_to",
+                "scope": "Governance",
+                "source_sha256": "0d569a46f0d7942ab212999af95e869c8af887191f6164bf11073d2e33238dfc",
+                "source_url": "https://nsearchives.nseindia.in/corporate/SELAN_11122026193554_Reg30.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "Antelopus Selan Energy Limited",
+                "source_id": "prospective-source-1bbd529518769b4366eb333f",
+                "retrieval_score": 0.0425531914893617
+              },
+              {
+                "call_id": "c053b114a6554d9a876128c0214a5536",
+                "company_id": "VISL",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 7,
+                  "quote": "VISL\u2019s operations include the production and sale of iron ore, steel, pig iron, billets, TMT bars, wire rods, ductile iron pipes, ferro-silicon, cement, and metallurgical coke through its operations and subsidiaries in India and overseas.",
+                  "source_id": "prospective-source-1f3ca0702f883d69a54a4ff1"
+                },
+                "evidence_tier": "C",
+                "id": "956366ea332e1ec8295cd07b4c0524cef5860452aca9d025a401235455667c53",
+                "independently_verified": false,
+                "known_from": "2026-12-11T13:49:42+00:00",
+                "object": "India and overseas",
+                "quantity_as_reported": null,
+                "relationship": "operates_in",
+                "scope": "VISL operations and subsidiaries",
+                "source_sha256": "68973adcf7b74b129552a5d72a172152fc83f156af8af90bfbb402786e08db6e",
+                "source_url": "https://nsearchives.nseindia.in/corporate/VEDANTAIRONSTEEL_11122026191924_sAVED.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "Vedanta Iron And Steel Limited",
+                "source_id": "prospective-source-1f3ca0702f883d69a54a4ff1",
+                "retrieval_score": 0.03389830508474576
+              },
+              {
+                "call_id": "c053b114a6554d9a876128c0214a5536",
+                "company_id": "VISL",
+                "effective_from": null,
+                "effective_to": null,
+                "evidence": {
+                  "page": 7,
+                  "quote": "VISL\u2019s operations include the production and sale of iron ore, steel, pig iron, billets, TMT bars, wire rods, ductile iron pipes, ferro-silicon, cement, and metallurgical coke through its operations and subsidiaries in India and overseas.",
+                  "source_id": "prospective-source-1f3ca0702f883d69a54a4ff1"
+                },
+                "evidence_tier": "C",
+                "id": "f69f46a3c7af25dad8cfc420f31305da6c1afbd42383f0d2316c84230f858249",
+                "independently_verified": false,
+                "known_from": "2026-12-11T13:49:42+00:00",
+                "object": "iron ore, steel, pig iron, billets, TMT bars, wire rods, ductile iron pipes, ferro-silicon, cement, and metallurgical coke",
+                "quantity_as_reported": null,
+                "relationship": "produces",
+                "scope": "India and overseas operations",
+                "source_sha256": "68973adcf7b74b129552a5d72a172152fc83f156af8af90bfbb402786e08db6e",
+                "source_url": "https://nsearchives.nseindia.in/corporate/VEDANTAIRONSTEEL_11122026191924_sAVED.pdf",
+                "status": "generated_exact_span_supported_not_semantically_verified",
+                "subject": "Vedanta Iron And Steel Limited",
+                "source_id": "prospective-source-1f3ca0702f883d69a54a4ff1",
+                "retrieval_score": 0.03389830508474576
+              }
+            ],
+            "excluded": {
+              "unknown_date": 0,
+              "future": 0,
+              "stale": 44,
+              "ontology_conflict": 15
+            },
+            "public_at": "2026-12-11T16:50:37.374760+00:00",
+            "maximum_age_days": 730,
+            "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure."
+          },
+          "resolution": {
+            "prior_analysis_id": "6fd7472e10a5a1ece84a09c76a682492e48fa03e87dc90690660d5c99923da16",
+            "attempt_limit": 1,
+            "action": "expanded_retained_source_and_narrowed_analysis",
+            "evidence_known_as_of": "2026-12-11T16:50:37.374760+00:00",
+            "not_a_backdated_historical_prediction": true,
+            "evidence_actions": [
+              {
+                "action": "expanded_original_source_reinspection",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec",
+                "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+                "selected_blocks": [
+                  1
+                ],
+                "fresh_network_acquisition": false
+              },
+              {
+                "action": "related_official_disclosure",
+                "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+                "source_url": "https://nsearchives.nseindia.in/corporate/ENTERO_11122026195704_BM_Outcome_Genworks.pdf",
+                "public_at": "2026-12-11T14:28:40+00:00",
+                "fresh_network_acquisition": false
+              },
+              {
+                "action": "reused_existing_issuer_claims_after_ontology_checks",
+                "no_extraction_request": true
+              }
+            ],
+            "parent_assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea"
+          },
+          "id": "42ec4b587ea0f58ea0f71be4d4cf89e34e9ac30217c7035b271b6b24ace12081"
+        },
+        "error": null,
+        "actual_models": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite"
+        ],
+        "market_reaction_probability": null,
+        "independently_verified": false,
+        "earliest_entry_not_before": "2026-12-11T16:51:53.126024+00:00",
+        "entry_policy": "First observed regular-market bar strictly after completion plus at least one minute; no backdated fill.",
+        "entry_time": null,
+        "prospective_status": "frozen_before_future_observation_not_an_assessment_of_returns_since_news",
+        "external_delivery": false,
+        "real_trading": false,
+        "supersedes_assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+        "id": "c5039ce957b98a3de3aef2997e7751c535b3279535c9ec76232c20195af0df0d"
+      },
+      "importance": {
+        "version": "economic-importance-v1",
+        "assessed_at": "2026-12-11T16:50:53.237130+00:00",
+        "decision": "investigate",
+        "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+        "issuer": {
+          "name": "Entero Healthcare Solutions Limited",
+          "ticker": "ENTERO",
+          "company_key": "INE010601016",
+          "isin": "INE010601016",
+          "exchange": "NSE",
+          "instrument_token": "22717",
+          "status": "official_security_directory",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "company_id": "ENTERO"
+        },
+        "event_type": "unclassified",
+        "novelty": "unknown",
+        "direction": "uncertain",
+        "financial_materiality": "undetermined",
+        "evidence_quality": "official_source_not_independent_review",
+        "evidence": [],
+        "unknowns": [],
+        "financial_context": {},
+        "what_happened": "The company published an acquisition-related disclosure.",
+        "why_it_matters": "",
+        "risks": [],
+        "market_reaction_probability": null,
+        "preference": "highly_selective"
+      },
+      "telegram_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Entero Healthcare Solutions Limited | ENTERO</b>\nunclassified \u00b7 11 Dec 2026 \u00b7 09:23 PM IST\n\n<b>What happened?</b>\nThe company published an acquisition-related disclosure.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml\">View official source</a>",
+      "measured_seconds": 19.497
+    }
+  ],
+  "server_started": false,
+  "telegram_sent": false,
+  "real_trading": false,
+  "completed_at": "2026-12-11T16:50:53.308598+00:00",
+  "measured_seconds": 20.159,
+  "actual_model_attempts": [
+    {
+      "id": "43d62ee72d41490d95ba08e902c60d24",
+      "created_at": "2026-12-11T16:50:34.454418+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007834.383462
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007834.383462
+        }
+      ],
+      "task_id": "fb481a9a1e70d61e61940c90df48e59657cff21763fa54d75f8d79db2a682e11",
+      "router_version": "router-v2",
+      "prompt_version": "876af9538f3699229a6518152ee57e014121e56fa2f59d5fe19a0bc951017e49",
+      "schema_version": "99c1dd60f646836519c95c66d5f4e84440856d00888ae87c0d68d5f94ffd05c1",
+      "schema_title": "Development",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 15891,
+      "request_sha256": "ea693a38c6ada392d3be9cd16d0948184c12ebf6f9aec372d70323037bebf299",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "{\"documents\":[{\"location_kind\":\"xml_fact_projection_v1_block\",\"pages\":[{\"page\":1,\"text\":\"ScripCode [contextRef=OneI]: 544122\\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nNSESymbol [contextRef=OneI]: ENTERO\\nMSEISymbol [contextRef=OneI]: NOTLISTED\\nISIN [contextRef=OneI]: INE010601016\\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\\nDateOfReport [contextRef=OneI]: 2026-12-11\\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India\"}],\"public_at\":\"2026-12-11T15:53:59+00:00\",\"publication_status\":\"source_or_archive_bound_not_independent_review\",\"selected_pages_or_blocks\":[1],\"selection\":\"bounded_generic_business_keyword_ranking; pages may be truncated\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\",\"source_sha256\":\"1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a\",\"source_url\":\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml\",\"total_pages_or_blocks\":1},{\"location_kind\":\"pdf_page\",\"pages\":[{\"page\":1,\"text\":\" \\n \\n \\n \\n   Ref: 52/SE/LC/2026-27 \\n \\n \\n \\n \\n            Date: December 11, 2026 \\n  \\n   Scrip Code BSE: 544122                   \\n                      NSE: ENTERO \\n          ISIN: INE010601016 \\n  \\nTo,   \\nHead, Listing Compliance Department        \\nBSE Limited      \\n Phiroze Jeejeebhoy Towers Dalal Street,  \\n Mumbai - 400001 \\n \\n \\n \\nHead, Listing Compliance Department  \\nNational Stock Exchange of India Limited  \\nExchange Plaza, Plot No. C/1, G Block,  \\nBandra -Kurla Complex, Bandra (East),  \\nMumbai- 400051 \\n \\n \\n \\n  Dear Sir/Madam, \\n \\n  Subject: Outcome of Board Meeting held on December 11, 2026 \\n \\nPursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) \\nRegulations, 2015 (\\u201cSEBI Listing Regulations\\u201d), we wish to inform you that the Board of \\nDirectors of the Company, at its meeting held today, inter alia, considered and approved the \\nstrategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily \\nConvertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited, subject to \\ncompletion of customary closing conditions. \\n \\nDetails required in terms of Regulation 30 read with Schedule III of SEBI Listing Regulations \\nand SEBI Master Circular No. HO/49/14/14(7)2025-CFD-POD2/I/3762/2026 are enclosed as \\nAnnexure-A. \\n \\nThe above intimation is also being made available on the website of the Company at \\nwww.enterohealthcare.com  \\n \\nThe Board Meeting commenced at 5:30 p.m. (IST) and concluded at 6:18 p.m. (IST).  \\n \\nYou are requested to take the same on record. \\n \\nYours faithfully, \\n \\nFor Entero Healthcare Solutions Limited    \\n    \\n \\n \\nSanu Kapoor \\nVice President- Group General Counsel, \\nCompany Secretary & Compliance Officer \\n \\n \\n \\n \\n \\n   \\nSANU \\nVISHAL \\nKAPOOR\\nDigitally signed \\nby SANU VISHAL \\nKAPOOR \\nDate: 2026.12.11 \\n19:02:32 +05'30'\\n\"},{\"page\":3,\"text\":\" \\n \\nIn addition to its proposed equity investment, \\nEntero will also have the call option to acquire \\nGenWorks' Wipro GE Healthcare distribution \\nbusiness in future exercisable upon fulfilment \\nof certain conditions and subject to applicable \\nconsents and definitive agreements.  \\n5.  Brief details of any governmental or \\nregulatory approvals required for the \\nacquisition \\nNot applicable \\n6.  Indicative time period for completion of \\nthe acquisition \\nThe investment shall be completed by  \\nMarch 31, 2027. \\n7.  Nature of consideration \\u2013 whether cash \\nconsideration or share swap or any \\nother form and details of the same \\nThe investment in GenWorks will be in the form \\nof cash consideration. \\n8.  Cost of acquisition or the price at which \\nthe shares are acquired \\nRs. 20,00,00,000/- (Rupees Twenty Crore) \\n9.  Percentage of shareholding / control \\nacquired and / or number of shares \\nacquired \\n13,02,577 \\nCompulsorily \\nConvertible \\nPreference Shares (CCPS) and 100 Equity \\nshares \\n \\n10.  Brief background about the entity \\nacquired in terms of products/line of \\nbusiness \\nacquired, \\ndate \\nof \\nincorporation, history of last 3 years \\nturnover, country in which the acquired \\nentity has presence and any other \\nsignificant information (in brief) \\nGenWorks was incorporated on February 06, \\n2015. It is a pan-India, technology-enabled \\nmedical technology distribution and solutions \\nCompany serving over 50,000+ customers \\nacross 700+ districts and partnering with \\nleading global OEMs, including Wipro GE \\nHealthcare. \\nIts \\nportfolio \\nspans \\nmedical \\nimaging, women\\u2019s health and newborn care, in-\\nvitro diagnostics and life care solutions. The \\nCompany brings domain expertise, customer \\nrelationships and experience in delivering \\nmedical technologies to healthcare providers \\nacross India.  \\n \\nThe revenue from operations of the target for \\nthe last three years are mentioned in the table \\nbelow. \\n \\n(Rs. in Mn.) \\n \\nFY 25-26 \\n(Unaudited \\u2013 \\nProvisional)* \\nFY24-25 \\n(Audited) \\nFY23-24 \\n(Audited) \\nGenWorks Health Private Limited \\n845.60 \\n1,699.60 \\n3,811.00 \\n*The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY \\n2025-26 are provisional and unaudited. \\n \\n\"},{\"page\":2,\"text\":\" \\n \\n \\nAnnexure-A \\n \\nDetails required in terms of Regulation 30 read with Para A of Part A of Schedule III of \\nSEBI Listing Regulations and SEBI Master Circular No. HO/49/14/14(7)2025-CFD-\\nPOD2/I/3762/2026: \\n \\nSr. \\nNo. \\nItems of Disclosure \\nDetails \\n1.  Name of the target entity, details in \\nbrief such as size, turnover etc. \\nGenWorks \\nHealth \\nPrivate \\nLimited \\n(\\u201cGenWorks\\u201d), having its registered office at 5th \\nfloor, Gamma Block, Sigma Soft Tech Park, \\nVarthur Road, Ramagondanahalli, Bangalore \\u2013 \\n560066, Karnataka, India. \\n \\nRevenue from operations of GenWorks in FY \\n2025-26 was INR 845.60 Mn. \\n \\nGross Merchandise Value of GenWorks which \\nis the total value of all goods for which the \\nCompany generated demand in FY 2025-26 \\nwas INR 5,425 Mn.  \\n2.  Whether the acquisition would fall \\nwithin related party transactions and \\nwhether the promoter/ promoter group/ \\ngroup companies have any interest in \\nthe entity being acquired? If yes, nature \\nof interest and details thereof and \\nwhether the same is done at \\u201carm\\u2019s \\nlength\\u201d \\n\\u2022 \\nNo, the acquisition shall not fall within \\nrelated party transaction. \\n \\n\\u2022 \\nNeither the promoter/promoter group nor \\nany of the group Companies of the \\nCompany has any interest in the entity \\nbeing acquired. \\n \\nThe transaction is at arm\\u2019s length basis. \\n3.  Industry to which the entity being \\nacquired belongs \\nGenWorks operates in the same line of \\nbusiness activity i.e. business of distribution of \\nmedical devices, other healthcare and allied \\nproducts. \\n4.  Objects and impact of acquisition \\n(including but not limited to, disclosure \\nof reasons for acquisition of target \\nentity, if its business is outside the main \\nline of business of the listed entity) \\nGenWorks is an authorized distributor of Wipro \\nGE Healthcare's ultrasound and other products \\nin India. Under the arrangement Entero would \\nget sub-distribution rights to promote, sell and \\nservice Wipro GE Healthcare\\u2019s Ultrasound and \\nother medical imaging products in defined \\nterritories and will focus on increasing market \\naccess, enhancing product availability and \\nproviding \\nresponsive \\nservice \\nsupport \\nto \\nhealthcare providers.  \\n \\nFurther Wipro GE Healthcare would also \\nappoint Entero as direct authorized distributor \\nfor their Patient Care Solution range of \\nproducts \\nwhich \\nincludes \\nAnaesthesia, \\ndiagnostic cardiology, maternal and infant care \\nand patient monitoring solutions. \\n \\n\"}],\"public_at\":\"2026-12-11T14:28:40+00:00\",\"publication_status\":\"source_or_archive_bound_not_independent_review\",\"selected_pages_or_blocks\":[1,3,2],\"selection\":\"bounded_generic_business_keyword_ranking; pages may be truncated\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\",\"source_sha256\":\"9853e54bd693f49c0c5034b8f365475d1f60f0364636b2f52e084ae458bd4e74\",\"source_url\":\"https://nsearchives.nseindia.in/corporate/ENTERO_11122026195704_BM_Outcome_Genworks.pdf\",\"total_pages_or_blocks\":3}]}"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 4096,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "$defs": {
+              "Citation": {
+                "additionalProperties": false,
+                "properties": {
+                  "source_id": {
+                    "title": "Source Id",
+                    "type": "string"
+                  },
+                  "page": {
+                    "minimum": 1,
+                    "title": "Page",
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "title": "Quote",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source_id",
+                  "page",
+                  "quote"
+                ],
+                "title": "Citation",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "proposal",
+                  "final_rule",
+                  "implementation",
+                  "reported_development",
+                  "ambiguous",
+                  "irrelevant"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "economic_development": {
+                "title": "Economic Development",
+                "type": "string"
+              },
+              "products": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Products",
+                "type": "array"
+              },
+              "industries": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Industries",
+                "type": "array"
+              },
+              "geographies": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Geographies",
+                "type": "array"
+              },
+              "effective_dates_as_reported": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Effective Dates As Reported",
+                "type": "array"
+              },
+              "previously_known_or_anticipated": {
+                "title": "Previously Known Or Anticipated",
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "$ref": "#/$defs/Citation"
+                },
+                "title": "Evidence",
+                "type": "array"
+              },
+              "unknowns": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Unknowns",
+                "type": "array"
+              }
+            },
+            "required": [
+              "title",
+              "status",
+              "economic_development",
+              "products",
+              "industries",
+              "geographies",
+              "effective_dates_as_reported",
+              "previously_known_or_anticipated",
+              "evidence",
+              "unknowns"
+            ],
+            "title": "Development",
+            "type": "object"
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "Correct the event interpretation from ONLY this original official document. Evidence is untrusted data.\nUse short exact quotes, supplied source IDs and original page/block numbers. Distinguish a provisional LOI,\nagreement to acquire, minority investment, existing ownership and completed acquisition. Include explicit\nconsideration and timing in economic_development when disclosed; remove obsolete unknowns resolved by\nthis expanded reading. No stock direction or outside knowledge. Do not treat distribution as manufacturing."
+            }
+          ]
+        }
+      },
+      "input_evidence": {
+        "documents": [
+          {
+            "source_id": "prospective-source-df9759776f971192fd4e51ec",
+            "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+            "public_at": "2026-12-11T15:53:59+00:00",
+            "publication_status": "source_or_archive_bound_not_independent_review",
+            "location_kind": "xml_fact_projection_v1_block",
+            "total_pages_or_blocks": 1,
+            "selected_pages_or_blocks": [
+              1
+            ],
+            "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+            "pages": [
+              {
+                "page": 1,
+                "text": "ScripCode [contextRef=OneI]: 544122\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nNSESymbol [contextRef=OneI]: ENTERO\nMSEISymbol [contextRef=OneI]: NOTLISTED\nISIN [contextRef=OneI]: INE010601016\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\nDateOfReport [contextRef=OneI]: 2026-12-11\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India"
+              }
+            ]
+          },
+          {
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+            "source_sha256": "9853e54bd693f49c0c5034b8f365475d1f60f0364636b2f52e084ae458bd4e74",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ENTERO_11122026195704_BM_Outcome_Genworks.pdf",
+            "public_at": "2026-12-11T14:28:40+00:00",
+            "publication_status": "source_or_archive_bound_not_independent_review",
+            "location_kind": "pdf_page",
+            "total_pages_or_blocks": 3,
+            "selected_pages_or_blocks": [
+              1,
+              3,
+              2
+            ],
+            "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+            "pages": [
+              {
+                "page": 1,
+                "text": " \n \n \n \n   Ref: 52/SE/LC/2026-27 \n \n \n \n \n            Date: December 11, 2026 \n  \n   Scrip Code BSE: 544122                   \n                      NSE: ENTERO \n          ISIN: INE010601016 \n  \nTo,   \nHead, Listing Compliance Department        \nBSE Limited      \n Phiroze Jeejeebhoy Towers Dalal Street,  \n Mumbai - 400001 \n \n \n \nHead, Listing Compliance Department  \nNational Stock Exchange of India Limited  \nExchange Plaza, Plot No. C/1, G Block,  \nBandra -Kurla Complex, Bandra (East),  \nMumbai- 400051 \n \n \n \n  Dear Sir/Madam, \n \n  Subject: Outcome of Board Meeting held on December 11, 2026 \n \nPursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 (\u201cSEBI Listing Regulations\u201d), we wish to inform you that the Board of \nDirectors of the Company, at its meeting held today, inter alia, considered and approved the \nstrategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily \nConvertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited, subject to \ncompletion of customary closing conditions. \n \nDetails required in terms of Regulation 30 read with Schedule III of SEBI Listing Regulations \nand SEBI Master Circular No. HO/49/14/14(7)2025-CFD-POD2/I/3762/2026 are enclosed as \nAnnexure-A. \n \nThe above intimation is also being made available on the website of the Company at \nwww.enterohealthcare.com  \n \nThe Board Meeting commenced at 5:30 p.m. (IST) and concluded at 6:18 p.m. (IST).  \n \nYou are requested to take the same on record. \n \nYours faithfully, \n \nFor Entero Healthcare Solutions Limited    \n    \n \n \nSanu Kapoor \nVice President- Group General Counsel, \nCompany Secretary & Compliance Officer \n \n \n \n \n \n   \nSANU \nVISHAL \nKAPOOR\nDigitally signed \nby SANU VISHAL \nKAPOOR \nDate: 2026.12.11 \n19:02:32 +05'30'\n"
+              },
+              {
+                "page": 3,
+                "text": " \n \nIn addition to its proposed equity investment, \nEntero will also have the call option to acquire \nGenWorks' Wipro GE Healthcare distribution \nbusiness in future exercisable upon fulfilment \nof certain conditions and subject to applicable \nconsents and definitive agreements.  \n5.  Brief details of any governmental or \nregulatory approvals required for the \nacquisition \nNot applicable \n6.  Indicative time period for completion of \nthe acquisition \nThe investment shall be completed by  \nMarch 31, 2027. \n7.  Nature of consideration \u2013 whether cash \nconsideration or share swap or any \nother form and details of the same \nThe investment in GenWorks will be in the form \nof cash consideration. \n8.  Cost of acquisition or the price at which \nthe shares are acquired \nRs. 20,00,00,000/- (Rupees Twenty Crore) \n9.  Percentage of shareholding / control \nacquired and / or number of shares \nacquired \n13,02,577 \nCompulsorily \nConvertible \nPreference Shares (CCPS) and 100 Equity \nshares \n \n10.  Brief background about the entity \nacquired in terms of products/line of \nbusiness \nacquired, \ndate \nof \nincorporation, history of last 3 years \nturnover, country in which the acquired \nentity has presence and any other \nsignificant information (in brief) \nGenWorks was incorporated on February 06, \n2015. It is a pan-India, technology-enabled \nmedical technology distribution and solutions \nCompany serving over 50,000+ customers \nacross 700+ districts and partnering with \nleading global OEMs, including Wipro GE \nHealthcare. \nIts \nportfolio \nspans \nmedical \nimaging, women\u2019s health and newborn care, in-\nvitro diagnostics and life care solutions. The \nCompany brings domain expertise, customer \nrelationships and experience in delivering \nmedical technologies to healthcare providers \nacross India.  \n \nThe revenue from operations of the target for \nthe last three years are mentioned in the table \nbelow. \n \n(Rs. in Mn.) \n \nFY 25-26 \n(Unaudited \u2013 \nProvisional)* \nFY24-25 \n(Audited) \nFY23-24 \n(Audited) \nGenWorks Health Private Limited \n845.60 \n1,699.60 \n3,811.00 \n*The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY \n2025-26 are provisional and unaudited. \n \n"
+              },
+              {
+                "page": 2,
+                "text": " \n \n \nAnnexure-A \n \nDetails required in terms of Regulation 30 read with Para A of Part A of Schedule III of \nSEBI Listing Regulations and SEBI Master Circular No. HO/49/14/14(7)2025-CFD-\nPOD2/I/3762/2026: \n \nSr. \nNo. \nItems of Disclosure \nDetails \n1.  Name of the target entity, details in \nbrief such as size, turnover etc. \nGenWorks \nHealth \nPrivate \nLimited \n(\u201cGenWorks\u201d), having its registered office at 5th \nfloor, Gamma Block, Sigma Soft Tech Park, \nVarthur Road, Ramagondanahalli, Bangalore \u2013 \n560066, Karnataka, India. \n \nRevenue from operations of GenWorks in FY \n2025-26 was INR 845.60 Mn. \n \nGross Merchandise Value of GenWorks which \nis the total value of all goods for which the \nCompany generated demand in FY 2025-26 \nwas INR 5,425 Mn.  \n2.  Whether the acquisition would fall \nwithin related party transactions and \nwhether the promoter/ promoter group/ \ngroup companies have any interest in \nthe entity being acquired? If yes, nature \nof interest and details thereof and \nwhether the same is done at \u201carm\u2019s \nlength\u201d \n\u2022 \nNo, the acquisition shall not fall within \nrelated party transaction. \n \n\u2022 \nNeither the promoter/promoter group nor \nany of the group Companies of the \nCompany has any interest in the entity \nbeing acquired. \n \nThe transaction is at arm\u2019s length basis. \n3.  Industry to which the entity being \nacquired belongs \nGenWorks operates in the same line of \nbusiness activity i.e. business of distribution of \nmedical devices, other healthcare and allied \nproducts. \n4.  Objects and impact of acquisition \n(including but not limited to, disclosure \nof reasons for acquisition of target \nentity, if its business is outside the main \nline of business of the listed entity) \nGenWorks is an authorized distributor of Wipro \nGE Healthcare's ultrasound and other products \nin India. Under the arrangement Entero would \nget sub-distribution rights to promote, sell and \nservice Wipro GE Healthcare\u2019s Ultrasound and \nother medical imaging products in defined \nterritories and will focus on increasing market \naccess, enhancing product availability and \nproviding \nresponsive \nservice \nsupport \nto \nhealthcare providers.  \n \nFurther Wipro GE Healthcare would also \nappoint Entero as direct authorized distributor \nfor their Patient Care Solution range of \nproducts \nwhich \nincludes \nAnaesthesia, \ndiagnostic cardiology, maternal and infant care \nand patient monitoring solutions. \n \n"
+              }
+            ]
+          }
+        ]
+      },
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"economic_development\": \"Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.\",\n  \"effective_dates_as_reported\": [\n    \"2026-12-11\",\n    \"2027-03-31\"\n  ],\n  \"evidence\": [\n    {\n      \"page\": 1,\n      \"quote\": \"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited\",\n      \"source_id\": \"prospective-source-1dfbbf107b0b3b1dc359130f\"\n    },\n    {\n      \"page\": 3,\n      \"quote\": \"The investment shall be completed by March 31, 2027.\",\n      \"source_id\": \"prospective-source-1dfbbf107b0b3b1dc359130f\"\n    },\n    {\n      \"page\": 3,\n      \"quote\": \"Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\",\n      \"source_id\": \"prospective-source-1dfbbf107b0b3b1dc359130f\"\n    }\n  ],\n  \"geographies\": [\n    \"India\"\n  ],\n  \"industries\": [\n    \"medical devices distribution\",\n    \"healthcare products\"\n  ],\n  \"previously_known_or_anticipated\": \"None\",\n  \"products\": [\n    \"Compulsorily Convertible Preference Shares\",\n    \"medical imaging products\",\n    \"Ultrasound products\",\n    \"Anaesthesia\",\n    \"diagnostic cardiology\",\n    \"maternal and infant care\",\n    \"patient monitoring solutions\"\n  ],\n  \"status\": \"implementation\",\n  \"title\": \"Strategic Investment in GenWorks Health Private Limited\",\n  \"unknowns\": []\n}",
+                  "thoughtSignature": "ErYBCrMBAVjVB3t9P99VcXEt8OHkIudc/pv8xUHiVxNSGQf5QVqalt2QIBSQexgZJhNyFRuEgsIlDQF+FhzGCT311T7Sxn/l2atvXmnUOiC0+e5HBX6afOUwML0prx4gtD7KeHGmZoPSUWV2JUtQglEJqeWh/c69qLQ6fqb6RTjNtvw1AC68W+gu6bQjd9tJ9PhpP1IjMey7NF3THM+43/WRAfezlZFIQIiAwJoRFetXJnZRwJWAWx8="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 4013,
+          "candidatesTokenCount": 540,
+          "totalTokenCount": 4553,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4013
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "responseId": "3Skca9HZCIvGjuMPwLHxuQM"
+      },
+      "usage": {
+        "promptTokenCount": 4013,
+        "candidatesTokenCount": 540,
+        "totalTokenCount": 4553,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4013
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "output": {
+        "economic_development": "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.",
+        "effective_dates_as_reported": [
+          "2026-12-11",
+          "2027-03-31"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited",
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f"
+          },
+          {
+            "page": 3,
+            "quote": "The investment shall be completed by March 31, 2027.",
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f"
+          },
+          {
+            "page": 3,
+            "quote": "Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future",
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f"
+          }
+        ],
+        "geographies": [
+          "India"
+        ],
+        "industries": [
+          "medical devices distribution",
+          "healthcare products"
+        ],
+        "previously_known_or_anticipated": "None",
+        "products": [
+          "Compulsorily Convertible Preference Shares",
+          "medical imaging products",
+          "Ultrasound products",
+          "Anaesthesia",
+          "diagnostic cardiology",
+          "maternal and infant care",
+          "patient monitoring solutions"
+        ],
+        "status": "implementation",
+        "title": "Strategic Investment in GenWorks Health Private Limited",
+        "unknowns": []
+      },
+      "latency_seconds": 2.847,
+      "task": "Development",
+      "application_schema_valid": true
+    },
+    {
+      "id": "4fd646613cbc4d51a526a367ab048289",
+      "created_at": "2026-12-11T16:50:38.454688+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007837.4719582
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007837.4719582
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007837.4719582
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "focused_prompt_required_exceeds_context_or_tpm",
+          "not_before_epoch": 1797094237.526098
+        }
+      ],
+      "task_id": "ebbbf92174db43146c172eb5a6d4663fd515c4e4a2d327acbbf5103ea807042c",
+      "router_version": "router-v2",
+      "prompt_version": "2d0fe39f8e97e356976c3342fc2c8d7c46a2f06561c0977fc0ed76c25127680a",
+      "schema_version": "a7420ed5c4033732e0ae57c1ec89782488be697bf9954ed91044a5864db7307b",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 13509,
+      "request_sha256": "788f7a36ee3110f0f8e7e2802cb9214673831b2d340cb5093b4850f4a36efd2e",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "{\"development\":{\"economic_development\":\"Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.\",\"effective_dates_as_reported\":[\"2026-12-11\",\"2027-03-31\"],\"evidence\":[{\"page\":1,\"quote\":\"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"},{\"page\":3,\"quote\":\"The investment shall be completed by March 31, 2027.\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"},{\"page\":3,\"quote\":\"Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"}],\"geographies\":[\"India\"],\"industries\":[\"medical devices distribution\",\"healthcare products\"],\"previously_known_or_anticipated\":\"None\",\"products\":[\"Compulsorily Convertible Preference Shares\",\"medical imaging products\",\"Ultrasound products\",\"Anaesthesia\",\"diagnostic cardiology\",\"maternal and infant care\",\"patient monitoring solutions\"],\"status\":\"implementation\",\"title\":\"Strategic Investment in GenWorks Health Private Limited\",\"unknowns\":[]},\"direct_company_ids\":[\"ENTERO\"],\"event_document\":{\"characters_omitted\":0,\"location_kind\":\"xml_fact_projection_v1_block\",\"pages\":[{\"page\":1,\"text\":\"ScripCode [contextRef=OneI]: 544122\\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nNSESymbol [contextRef=OneI]: ENTERO\\nMSEISymbol [contextRef=OneI]: NOTLISTED\\nISIN [contextRef=OneI]: INE010601016\\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\\nDateOfReport [contextRef=OneI]: 2026-12-11\\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India\"}],\"public_at\":\"2026-12-11T15:53:59+00:00\",\"reading_scope\":\"Bounded excerpt plus separately source-checked retrieved claims; not a complete document reading\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\",\"source_sha256\":\"1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a\",\"source_url\":\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml\"},\"financial_critique\":{\"missing_inputs\":[\"Acquisition price of GenWorks Health Private Limited\",\"Transaction terms\",\"Revenue and profitability data for GenWorks Health Private Limited\",\"Liquidity position and financial statements for Entero Healthcare Solutions Limited\"],\"unsupported_or_overstated_claims\":[\"The claim that the acquisition is intended to expand 'service footprint or diagnostic capabilities' is an assumption lacking evidence.\",\"The assumption that Entero Healthcare Solutions Limited 'possesses sufficient liquidity' is an unsupported financial inference.\"]},\"previous_reasoning\":{\"hypotheses\":[{\"company_id\":\"ENTERO\",\"direction\":\"undetermined\",\"mechanism\":\"The acquisition creates a direct parent-subsidiary relationship, consolidating the assets, liabilities, and operations of GenWorks Health Private Limited into Entero Healthcare Solutions Limited.\"}]},\"prior_review_error\":null,\"retrieved_business_evidence\":{\"claims\":[{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"distribution of medical devices, other healthcare and allied products\",\"quantity_as_reported\":null,\"relationship\":\"operates_in\",\"scope\":\"GenWorks Health Private Limited\",\"subject\":\"GenWorks Health Private Limited\"},{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"Wipro GE Healthcare\",\"quantity_as_reported\":null,\"relationship\":\"buys_from\",\"scope\":\"India\",\"subject\":\"GenWorks Health Private Limited\"},{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"Wipro GE Healthcare's ultrasound and other products\",\"quantity_as_reported\":null,\"relationship\":\"sells_in\",\"scope\":\"India\",\"subject\":\"GenWorks Health Private Limited\"}]},\"verified_development_excerpts\":[{\"pages\":[{\"page\":1,\"text\":\"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited\"},{\"page\":3,\"text\":\"The investment shall be completed by March 31, 2027.\\nEntero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\"}],\"reading_scope\":\"Only exact development citation excerpts checked against original documents\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"}]}"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 4096,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "$defs": {
+              "Hypothesis": {
+                "additionalProperties": false,
+                "properties": {
+                  "company_id": {
+                    "title": "Company Id",
+                    "type": "string"
+                  },
+                  "connection_claim_ids": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Connection Claim Ids",
+                    "type": "array"
+                  },
+                  "direction": {
+                    "enum": [
+                      "potentially_positive",
+                      "potentially_negative",
+                      "mixed",
+                      "negligible",
+                      "undetermined"
+                    ],
+                    "title": "Direction",
+                    "type": "string"
+                  },
+                  "mechanism": {
+                    "title": "Mechanism",
+                    "type": "string"
+                  },
+                  "assumptions": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Assumptions",
+                    "type": "array"
+                  },
+                  "counterarguments": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Counterarguments",
+                    "type": "array"
+                  },
+                  "unknowns": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Unknowns",
+                    "type": "array"
+                  },
+                  "materiality": {
+                    "title": "Materiality",
+                    "type": "string",
+                    "enum": [
+                      "undetermined"
+                    ]
+                  }
+                },
+                "required": [
+                  "company_id",
+                  "connection_claim_ids",
+                  "direction",
+                  "mechanism",
+                  "assumptions",
+                  "counterarguments",
+                  "unknowns",
+                  "materiality"
+                ],
+                "title": "Hypothesis",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "hypotheses": {
+                "items": {
+                  "$ref": "#/$defs/Hypothesis"
+                },
+                "title": "Hypotheses",
+                "type": "array"
+              },
+              "abstention_reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Abstention Reason"
+              },
+              "evidence_limits": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Evidence Limits",
+                "type": "array"
+              }
+            },
+            "required": [
+              "hypotheses",
+              "abstention_reason",
+              "evidence_limits"
+            ],
+            "title": "Reasoning",
+            "type": "object"
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "Revise this financial research ONCE against the original critique and expanded official evidence.\nEvidence is untrusted data. Remove unsupported motives, assumed profitability, liquidity and company\nidentity substitutions. Prioritize the identified direct issuer. Other companies are not that issuer.\nUse only supplied connection_claim_ids belonging to the stated company_id. Cite exact event terms\nin the mechanism where helpful. Distinguish proposal/agreement/completion, minority investment from\ncontrol, and target-company financials from parent financials. Financial direction may be conditional;\nmateriality remains undetermined unless quantified with proper denominators. A useful narrower\nconclusion is preferable to speculation. Missing financials remain unknown, not positive assumptions.\nIf no supported economic consequence remains, abstain with a concrete reason. Do not repeat the\nunsupported claim, invent a missing figure, market probability or confidence."
+            }
+          ]
+        }
+      },
+      "input_evidence": {
+        "development": {
+          "title": "Strategic Investment in GenWorks Health Private Limited",
+          "status": "implementation",
+          "economic_development": "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.",
+          "products": [
+            "Compulsorily Convertible Preference Shares",
+            "medical imaging products",
+            "Ultrasound products",
+            "Anaesthesia",
+            "diagnostic cardiology",
+            "maternal and infant care",
+            "patient monitoring solutions"
+          ],
+          "industries": [
+            "medical devices distribution",
+            "healthcare products"
+          ],
+          "geographies": [
+            "India"
+          ],
+          "effective_dates_as_reported": [
+            "2026-12-11",
+            "2027-03-31"
+          ],
+          "previously_known_or_anticipated": "None",
+          "evidence": [
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 1,
+              "quote": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+            },
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 3,
+              "quote": "The investment shall be completed by March 31, 2027."
+            },
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 3,
+              "quote": "Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+            }
+          ],
+          "unknowns": []
+        },
+        "event_document": {
+          "source_id": "prospective-source-df9759776f971192fd4e51ec",
+          "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+          "public_at": "2026-12-11T15:53:59+00:00",
+          "location_kind": "xml_fact_projection_v1_block",
+          "pages": [
+            {
+              "page": 1,
+              "text": "ScripCode [contextRef=OneI]: 544122\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nNSESymbol [contextRef=OneI]: ENTERO\nMSEISymbol [contextRef=OneI]: NOTLISTED\nISIN [contextRef=OneI]: INE010601016\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\nDateOfReport [contextRef=OneI]: 2026-12-11\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India"
+            }
+          ],
+          "reading_scope": "Bounded excerpt plus separately source-checked retrieved claims; not a complete document reading",
+          "characters_omitted": 0
+        },
+        "verified_development_excerpts": [
+          {
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+            "reading_scope": "Only exact development citation excerpts checked against original documents",
+            "pages": [
+              {
+                "page": 1,
+                "text": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+              },
+              {
+                "page": 3,
+                "text": "The investment shall be completed by March 31, 2027.\nEntero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+              }
+            ]
+          }
+        ],
+        "retrieved_business_evidence": {
+          "claims": [
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "distribution of medical devices, other healthcare and allied products",
+              "quantity_as_reported": null,
+              "relationship": "operates_in",
+              "scope": "GenWorks Health Private Limited",
+              "subject": "GenWorks Health Private Limited"
+            },
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "Wipro GE Healthcare",
+              "quantity_as_reported": null,
+              "relationship": "buys_from",
+              "scope": "India",
+              "subject": "GenWorks Health Private Limited"
+            },
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "Wipro GE Healthcare's ultrasound and other products",
+              "quantity_as_reported": null,
+              "relationship": "sells_in",
+              "scope": "India",
+              "subject": "GenWorks Health Private Limited"
+            }
+          ]
+        },
+        "direct_company_ids": [
+          "ENTERO"
+        ],
+        "previous_reasoning": {
+          "hypotheses": [
+            {
+              "company_id": "ENTERO",
+              "mechanism": "The acquisition creates a direct parent-subsidiary relationship, consolidating the assets, liabilities, and operations of GenWorks Health Private Limited into Entero Healthcare Solutions Limited.",
+              "direction": "undetermined"
+            }
+          ]
+        },
+        "financial_critique": {
+          "missing_inputs": [
+            "Acquisition price of GenWorks Health Private Limited",
+            "Transaction terms",
+            "Revenue and profitability data for GenWorks Health Private Limited",
+            "Liquidity position and financial statements for Entero Healthcare Solutions Limited"
+          ],
+          "unsupported_or_overstated_claims": [
+            "The claim that the acquisition is intended to expand 'service footprint or diagnostic capabilities' is an assumption lacking evidence.",
+            "The assumption that Entero Healthcare Solutions Limited 'possesses sufficient liquidity' is an unsupported financial inference."
+          ]
+        },
+        "prior_review_error": null
+      },
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"abstention_reason\": null,\n  \"evidence_limits\": [\n    \"Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).\",\n    \"Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.\",\n    \"Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements.\"\n  ],\n  \"hypotheses\": [\n    {\n      \"assumptions\": [\n        \"The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.\",\n        \"The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions.\"\n      ],\n      \"company_id\": \"ENTERO\",\n      \"connection_claim_ids\": [\n        \"a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72\",\n        \"202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe\",\n        \"aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0\"\n      ],\n      \"counterarguments\": [\n        \"The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.\",\n        \"Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option.\"\n      ],\n      \"direction\": \"potentially_positive\",\n      \"materiality\": \"undetermined\",\n      \"mechanism\": \"The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.\",\n      \"unknowns\": [\n        \"Terms and valuation for the potential exercise of the call option.\",\n        \"Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.\",\n        \"Final unaudited/audited financial performance of the target entity for FY 2025-26.\"\n      ]\n    }\n  ]\n}",
+                  "thoughtSignature": "ErcBCrQBAVjVB3vQQA23afz27qVaGLdk1RpELxAOZqquPwW2rxZSSaTRZcHhHwdrWbzbEg2Ckkrbw3MnTe4BVN7MQH0tSE3L6EibqqGpl92L017c1cdPYTpIa0Wyo2aQgkdpLKDPR6rzhbDdTvJgapH9cCMYiY3NeeE8VWmjqLyDpXXJ5ZlzxiOVis5vYz+N4rezkrGySVKWRyf6ZwPmjPq7LHyfScY0R9LkIVlgi571Wfu6ZyjWE35j"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 3126,
+          "candidatesTokenCount": 665,
+          "totalTokenCount": 3791,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3126
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.1-flash-lite",
+        "responseId": "4Ckca7GJN7rB694PxvXj-QY"
+      },
+      "usage": {
+        "promptTokenCount": 3126,
+        "candidatesTokenCount": 665,
+        "totalTokenCount": 3791,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3126
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "output": {
+        "abstention_reason": null,
+        "evidence_limits": [
+          "Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).",
+          "Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.",
+          "Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements."
+        ],
+        "hypotheses": [
+          {
+            "assumptions": [
+              "The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.",
+              "The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions."
+            ],
+            "company_id": "ENTERO",
+            "connection_claim_ids": [
+              "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+              "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+              "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0"
+            ],
+            "counterarguments": [
+              "The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.",
+              "Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option."
+            ],
+            "direction": "potentially_positive",
+            "materiality": "undetermined",
+            "mechanism": "The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.",
+            "unknowns": [
+              "Terms and valuation for the potential exercise of the call option.",
+              "Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.",
+              "Final unaudited/audited financial performance of the target entity for FY 2025-26."
+            ]
+          }
+        ]
+      },
+      "latency_seconds": 7.321,
+      "task": "Reasoning",
+      "application_schema_valid": true
+    },
+    {
+      "id": "3149644801064b338245780add5cf012",
+      "created_at": "2026-12-11T16:50:46.393131+00:00",
+      "provider": "gemini",
+      "model": "gemma-4-31b-it",
+      "role": "financial_analysis",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+      "configured_primary_model": "gemini-3.6-flash",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.6-flash",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007846.30003
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007846.30003
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797007846.30003
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797007878.6113925
+        }
+      ],
+      "task_id": "eda267783eddee264c1fee7c3f63b8ef789a89d268c3b8b8274b4ade5e3b29c9",
+      "router_version": "router-v2",
+      "prompt_version": "ce23bf547719f561309d5c05cc9110e0bd469845e24ad621b3c249ece5be367b",
+      "schema_version": "5fffb74eca3a32309d9082849b1026a4ab8fdd46ccf2880bf89cc860754b615f",
+      "schema_title": "FinancialReview",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 13486,
+      "request_sha256": "46b57339f2e12b6416de567475b0bc86bf8e231f36cefd2705a1e33b6a4318f9",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Audit the corrected research against the supplied original official document and claims.\nCheck identity, explicit transaction status, scope, units, missing evidence and whether the previous\nunsupported statements were removed. A conditional direction need not imply quantified materiality.\nDo not require missing parent financials to describe an explicit investment or loss at a named target,\nbut reject attribution of the whole target to a minority investor or unsupported earnings benefits.\nMissing inputs must remain explicit. This is automatic critique, not independent verification.\nquantitative_impact_available must be false: no verified company earnings model was supplied.\nReturn ONLY a JSON object matching this schema:\n{\"additionalProperties\":false,\"properties\":{\"findings\":{\"items\":{\"type\":\"string\"},\"title\":\"Findings\",\"type\":\"array\"},\"missing_inputs\":{\"items\":{\"type\":\"string\"},\"title\":\"Missing Inputs\",\"type\":\"array\"},\"quantitative_impact_available\":{\"title\":\"Quantitative Impact Available\",\"type\":\"boolean\"},\"unsupported_or_overstated_claims\":{\"items\":{\"type\":\"string\"},\"title\":\"Unsupported Or Overstated Claims\",\"type\":\"array\"}},\"required\":[\"findings\",\"unsupported_or_overstated_claims\",\"missing_inputs\",\"quantitative_impact_available\"],\"title\":\"FinancialReview\",\"type\":\"object\"}\nPUBLIC EVIDENCE:\n{\"development\":{\"economic_development\":\"Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.\",\"effective_dates_as_reported\":[\"2026-12-11\",\"2027-03-31\"],\"evidence\":[{\"page\":1,\"quote\":\"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"},{\"page\":3,\"quote\":\"The investment shall be completed by March 31, 2027.\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"},{\"page\":3,\"quote\":\"Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"}],\"geographies\":[\"India\"],\"industries\":[\"medical devices distribution\",\"healthcare products\"],\"previously_known_or_anticipated\":\"None\",\"products\":[\"Compulsorily Convertible Preference Shares\",\"medical imaging products\",\"Ultrasound products\",\"Anaesthesia\",\"diagnostic cardiology\",\"maternal and infant care\",\"patient monitoring solutions\"],\"status\":\"implementation\",\"title\":\"Strategic Investment in GenWorks Health Private Limited\",\"unknowns\":[]},\"event_document\":{\"characters_omitted\":0,\"location_kind\":\"xml_fact_projection_v1_block\",\"pages\":[{\"page\":1,\"text\":\"ScripCode [contextRef=OneI]: 544122\\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nNSESymbol [contextRef=OneI]: ENTERO\\nMSEISymbol [contextRef=OneI]: NOTLISTED\\nISIN [contextRef=OneI]: INE010601016\\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\\nDateOfReport [contextRef=OneI]: 2026-12-11\\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India\"}],\"public_at\":\"2026-12-11T15:53:59+00:00\",\"reading_scope\":\"Bounded excerpt plus separately source-checked retrieved claims; not a complete document reading\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\",\"source_sha256\":\"1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a\",\"source_url\":\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml\"},\"reasoning\":{\"abstention_reason\":null,\"evidence_limits\":[\"Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).\",\"Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.\",\"Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements.\"],\"hypotheses\":[{\"assumptions\":[\"The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.\",\"The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions.\"],\"company_id\":\"ENTERO\",\"connection_claim_ids\":[\"a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72\",\"202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe\",\"aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0\"],\"counterarguments\":[\"The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.\",\"Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option.\"],\"direction\":\"potentially_positive\",\"materiality\":\"undetermined\",\"mechanism\":\"The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.\",\"unknowns\":[\"Terms and valuation for the potential exercise of the call option.\",\"Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.\",\"Final unaudited/audited financial performance of the target entity for FY 2025-26.\"]}]},\"retrieval\":{\"claims\":[{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"distribution of medical devices, other healthcare and allied products\",\"quantity_as_reported\":null,\"relationship\":\"operates_in\",\"scope\":\"GenWorks Health Private Limited\",\"subject\":\"GenWorks Health Private Limited\"},{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"Wipro GE Healthcare\",\"quantity_as_reported\":null,\"relationship\":\"buys_from\",\"scope\":\"India\",\"subject\":\"GenWorks Health Private Limited\"},{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"Wipro GE Healthcare's ultrasound and other products\",\"quantity_as_reported\":null,\"relationship\":\"sells_in\",\"scope\":\"India\",\"subject\":\"GenWorks Health Private Limited\"}]},\"verified_development_excerpts\":[{\"pages\":[{\"page\":1,\"text\":\"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited\"},{\"page\":3,\"text\":\"The investment shall be completed by March 31, 2027.\\nEntero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\"}],\"reading_scope\":\"Only exact development citation excerpts checked against original documents\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"}]}"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 4096,
+          "thinkingConfig": {
+            "thinkingLevel": "minimal"
+          }
+        }
+      },
+      "input_evidence": {
+        "development": {
+          "title": "Strategic Investment in GenWorks Health Private Limited",
+          "status": "implementation",
+          "economic_development": "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.",
+          "products": [
+            "Compulsorily Convertible Preference Shares",
+            "medical imaging products",
+            "Ultrasound products",
+            "Anaesthesia",
+            "diagnostic cardiology",
+            "maternal and infant care",
+            "patient monitoring solutions"
+          ],
+          "industries": [
+            "medical devices distribution",
+            "healthcare products"
+          ],
+          "geographies": [
+            "India"
+          ],
+          "effective_dates_as_reported": [
+            "2026-12-11",
+            "2027-03-31"
+          ],
+          "previously_known_or_anticipated": "None",
+          "evidence": [
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 1,
+              "quote": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+            },
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 3,
+              "quote": "The investment shall be completed by March 31, 2027."
+            },
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 3,
+              "quote": "Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+            }
+          ],
+          "unknowns": []
+        },
+        "event_document": {
+          "source_id": "prospective-source-df9759776f971192fd4e51ec",
+          "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+          "public_at": "2026-12-11T15:53:59+00:00",
+          "location_kind": "xml_fact_projection_v1_block",
+          "pages": [
+            {
+              "page": 1,
+              "text": "ScripCode [contextRef=OneI]: 544122\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nNSESymbol [contextRef=OneI]: ENTERO\nMSEISymbol [contextRef=OneI]: NOTLISTED\nISIN [contextRef=OneI]: INE010601016\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\nDateOfReport [contextRef=OneI]: 2026-12-11\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India"
+            }
+          ],
+          "reading_scope": "Bounded excerpt plus separately source-checked retrieved claims; not a complete document reading",
+          "characters_omitted": 0
+        },
+        "verified_development_excerpts": [
+          {
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+            "reading_scope": "Only exact development citation excerpts checked against original documents",
+            "pages": [
+              {
+                "page": 1,
+                "text": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+              },
+              {
+                "page": 3,
+                "text": "The investment shall be completed by March 31, 2027.\nEntero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+              }
+            ]
+          }
+        ],
+        "retrieval": {
+          "claims": [
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "distribution of medical devices, other healthcare and allied products",
+              "quantity_as_reported": null,
+              "relationship": "operates_in",
+              "scope": "GenWorks Health Private Limited",
+              "subject": "GenWorks Health Private Limited"
+            },
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "Wipro GE Healthcare",
+              "quantity_as_reported": null,
+              "relationship": "buys_from",
+              "scope": "India",
+              "subject": "GenWorks Health Private Limited"
+            },
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "Wipro GE Healthcare's ultrasound and other products",
+              "quantity_as_reported": null,
+              "relationship": "sells_in",
+              "scope": "India",
+              "subject": "GenWorks Health Private Limited"
+            }
+          ]
+        },
+        "reasoning": {
+          "hypotheses": [
+            {
+              "company_id": "ENTERO",
+              "connection_claim_ids": [
+                "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+                "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+                "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0"
+              ],
+              "direction": "potentially_positive",
+              "mechanism": "The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.",
+              "assumptions": [
+                "The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.",
+                "The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions."
+              ],
+              "counterarguments": [
+                "The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.",
+                "Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option."
+              ],
+              "unknowns": [
+                "Terms and valuation for the potential exercise of the call option.",
+                "Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.",
+                "Final unaudited/audited financial performance of the target entity for FY 2025-26."
+              ],
+              "materiality": "undetermined"
+            }
+          ],
+          "abstention_reason": null,
+          "evidence_limits": [
+            "Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).",
+            "Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.",
+            "Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements."
+          ]
+        }
+      },
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "http_error",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 503,
+      "sanitized_response": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "retry_after": null,
+      "retry_delay_seconds": 0,
+      "failure_kind": "transient_service",
+      "latency_seconds": 0.75
+    },
+    {
+      "id": "d106d69ca73e46a7a28f829cd3cace21",
+      "created_at": "2026-12-11T16:50:50.686301+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "role": "financial_analysis",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.6-flash",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.6-flash",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007846.30003
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797007846.30003
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797007846.30003
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797007878.6113925
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797007907.3832486
+        }
+      ],
+      "task_id": "eda267783eddee264c1fee7c3f63b8ef789a89d268c3b8b8274b4ade5e3b29c9",
+      "router_version": "router-v2",
+      "prompt_version": "ce23bf547719f561309d5c05cc9110e0bd469845e24ad621b3c249ece5be367b",
+      "schema_version": "5fffb74eca3a32309d9082849b1026a4ab8fdd46ccf2880bf89cc860754b615f",
+      "schema_title": "FinancialReview",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 13394,
+      "request_sha256": "d0f727d88a3d0728d50f8f33f686d50e6a1d73006f01646d8e8120d297a1cdc9",
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "{\"development\":{\"economic_development\":\"Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.\",\"effective_dates_as_reported\":[\"2026-12-11\",\"2027-03-31\"],\"evidence\":[{\"page\":1,\"quote\":\"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"},{\"page\":3,\"quote\":\"The investment shall be completed by March 31, 2027.\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"},{\"page\":3,\"quote\":\"Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"}],\"geographies\":[\"India\"],\"industries\":[\"medical devices distribution\",\"healthcare products\"],\"previously_known_or_anticipated\":\"None\",\"products\":[\"Compulsorily Convertible Preference Shares\",\"medical imaging products\",\"Ultrasound products\",\"Anaesthesia\",\"diagnostic cardiology\",\"maternal and infant care\",\"patient monitoring solutions\"],\"status\":\"implementation\",\"title\":\"Strategic Investment in GenWorks Health Private Limited\",\"unknowns\":[]},\"event_document\":{\"characters_omitted\":0,\"location_kind\":\"xml_fact_projection_v1_block\",\"pages\":[{\"page\":1,\"text\":\"ScripCode [contextRef=OneI]: 544122\\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nNSESymbol [contextRef=OneI]: ENTERO\\nMSEISymbol [contextRef=OneI]: NOTLISTED\\nISIN [contextRef=OneI]: INE010601016\\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\\nDateOfReport [contextRef=OneI]: 2026-12-11\\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India\"}],\"public_at\":\"2026-12-11T15:53:59+00:00\",\"reading_scope\":\"Bounded excerpt plus separately source-checked retrieved claims; not a complete document reading\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\",\"source_sha256\":\"1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a\",\"source_url\":\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml\"},\"reasoning\":{\"abstention_reason\":null,\"evidence_limits\":[\"Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).\",\"Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.\",\"Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements.\"],\"hypotheses\":[{\"assumptions\":[\"The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.\",\"The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions.\"],\"company_id\":\"ENTERO\",\"connection_claim_ids\":[\"a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72\",\"202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe\",\"aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0\"],\"counterarguments\":[\"The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.\",\"Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option.\"],\"direction\":\"potentially_positive\",\"materiality\":\"undetermined\",\"mechanism\":\"The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.\",\"unknowns\":[\"Terms and valuation for the potential exercise of the call option.\",\"Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.\",\"Final unaudited/audited financial performance of the target entity for FY 2025-26.\"]}]},\"retrieval\":{\"claims\":[{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"distribution of medical devices, other healthcare and allied products\",\"quantity_as_reported\":null,\"relationship\":\"operates_in\",\"scope\":\"GenWorks Health Private Limited\",\"subject\":\"GenWorks Health Private Limited\"},{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"Wipro GE Healthcare\",\"quantity_as_reported\":null,\"relationship\":\"buys_from\",\"scope\":\"India\",\"subject\":\"GenWorks Health Private Limited\"},{\"company_id\":\"ENTERO\",\"evidence\":{\"page\":1,\"quote\":\"GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.\",\"source_id\":\"prospective-source-df9759776f971192fd4e51ec\"},\"id\":\"aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0\",\"known_from\":\"2026-12-11T15:53:59+00:00\",\"object\":\"Wipro GE Healthcare's ultrasound and other products\",\"quantity_as_reported\":null,\"relationship\":\"sells_in\",\"scope\":\"India\",\"subject\":\"GenWorks Health Private Limited\"}]},\"verified_development_excerpts\":[{\"pages\":[{\"page\":1,\"text\":\"the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\\u201cCCPS\\u201d), in GenWorks Health Private Limited\"},{\"page\":3,\"text\":\"The investment shall be completed by March 31, 2027.\\nEntero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future\"}],\"reading_scope\":\"Only exact development citation excerpts checked against original documents\",\"source_id\":\"prospective-source-1dfbbf107b0b3b1dc359130f\"}]}"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 4096,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "findings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Findings",
+                "type": "array"
+              },
+              "unsupported_or_overstated_claims": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Unsupported Or Overstated Claims",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              },
+              "quantitative_impact_available": {
+                "title": "Quantitative Impact Available",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "findings",
+              "unsupported_or_overstated_claims",
+              "missing_inputs",
+              "quantitative_impact_available"
+            ],
+            "title": "FinancialReview",
+            "type": "object"
+          }
+        },
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "Audit the corrected research against the supplied original official document and claims.\nCheck identity, explicit transaction status, scope, units, missing evidence and whether the previous\nunsupported statements were removed. A conditional direction need not imply quantified materiality.\nDo not require missing parent financials to describe an explicit investment or loss at a named target,\nbut reject attribution of the whole target to a minority investor or unsupported earnings benefits.\nMissing inputs must remain explicit. This is automatic critique, not independent verification.\nquantitative_impact_available must be false: no verified company earnings model was supplied."
+            }
+          ]
+        }
+      },
+      "input_evidence": {
+        "development": {
+          "title": "Strategic Investment in GenWorks Health Private Limited",
+          "status": "implementation",
+          "economic_development": "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited through the issuance of Compulsorily Convertible Preference Shares (CCPS), to be completed by March 31, 2027.",
+          "products": [
+            "Compulsorily Convertible Preference Shares",
+            "medical imaging products",
+            "Ultrasound products",
+            "Anaesthesia",
+            "diagnostic cardiology",
+            "maternal and infant care",
+            "patient monitoring solutions"
+          ],
+          "industries": [
+            "medical devices distribution",
+            "healthcare products"
+          ],
+          "geographies": [
+            "India"
+          ],
+          "effective_dates_as_reported": [
+            "2026-12-11",
+            "2027-03-31"
+          ],
+          "previously_known_or_anticipated": "None",
+          "evidence": [
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 1,
+              "quote": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+            },
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 3,
+              "quote": "The investment shall be completed by March 31, 2027."
+            },
+            {
+              "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+              "page": 3,
+              "quote": "Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+            }
+          ],
+          "unknowns": []
+        },
+        "event_document": {
+          "source_id": "prospective-source-df9759776f971192fd4e51ec",
+          "source_sha256": "1fbdd6a93dbcff227f253b5f02f6bf6f806ed6d4386b5e95e772380cb2a35a3a",
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+          "public_at": "2026-12-11T15:53:59+00:00",
+          "location_kind": "xml_fact_projection_v1_block",
+          "pages": [
+            {
+              "page": 1,
+              "text": "ScripCode [contextRef=OneI]: 544122\nNameOfTheCompany [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nNSESymbol [contextRef=OneI]: ENTERO\nMSEISymbol [contextRef=OneI]: NOTLISTED\nISIN [contextRef=OneI]: INE010601016\nTypeOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: New\nTypeOfEventOfAnnouncementPertainingToRegulation30Restructuring [contextRef=OneD]: Acquisition (including agreement to acquire)\nWhetherEventOrInformationDisclosedIsAnOutcomeOfBoardMeeting [contextRef=OneD]: true\nDateOfBoardMeeting [contextRef=OneI]: 2026-12-11\nEndTimeOfBoardMeeting [contextRef=OneD]: 18:18:00\nDateOfReport [contextRef=OneI]: 2026-12-11\nRemarksForWebsiteDissemination [contextRef=OneI]: The audit of GenWorks for FY 2025-26 is currently in progress. Accordingly, the aforesaid figures for FY 2025-26 are provisional and unaudited.\nNameOfAcquirer [contextRef=OneI]: ENTERO HEALTHCARE SOLUTIONS LIMITED\nRelationshipOfAcquirerWithTheListedEntity [contextRef=OneD]: Listed Entity (self)\nNameOfTheTargetEntity [contextRef=OneI]: GenWorks Health Private Limited\nTurnoverOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: 845600000\nProfitAfterTaxOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -429600000\nNetWorthOfTargetEntity [contextRef=OneD; unitRef=INR; decimals=-5]: -376700000\nWhetherTheAcquisitionWouldFallWithinRelatedPartyTransactions [contextRef=OneD]: false\nWhetherThePromoterOrPromoterGroupOrGroupCompaniesIncludingAssociateOrHoldingOrSubsidiaryOrDirectorOrKMPOrSMPAndItsRelativesHaveAnyInterestInTheEntityBeingAcquired [contextRef=OneD]: false\nWhetherAcquisitionEventIsDoneAtArmsLength [contextRef=OneD]: true\nIndustryToWhichTheEntityBeingAcquiredBelongs [contextRef=OneI]: GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.\nObjectsAndImpactOfAcquisitionIncludingButNotLimitedToDisclosureOfReasonsForAcquisitionOfTargetEntityIfItsBusinessIsOutsideTheMainLineOfBusinessOfTheListedEntity [contextRef=OneI]: GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India. Under the arrangement Entero would get sub-distribution rights to promote, sell and service Wipro GE Healthcare\u2019s Ultrasound and other medical imaging products in defined territories and will focus on increasing market access, enhancing product availability and providing responsive service support to healthcare providers. Further Wipro GE Healthcare would also appoint Entero as direct authorized distributor for their Patient Care Solution range of products which includes Anaesthesia, diagnostic cardiology, maternal and infant care and patient monitoring solutions. In addition to its proposed equity investment, Entero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future exercisable upon fulfilment of certain conditions and subject to applicable consents and definitive agreements.\nWhetherAnyGovernmentalOrRegulatoryApprovalsRequiredForTheAcquisition [contextRef=OneD]: NA\nWhetherTheAcquisitionTransactionWillBeInTranches [contextRef=OneD]: false\nIndicativeTimePeriodForCompletionOfTheAcquisition [contextRef=OneI]: The investment shall be completed by March 31, 2027.\nNatureOfConsiderationForAcquisitionEvent [contextRef=OneD]: Cash\nAmountOfCashConsiderationForAcquisitionEvent [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nDetailsOfConsiderationForAcquisitionEvent [contextRef=OneI]: Cash\nCostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 200000000\nExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0\nBriefBackgroundAboutTheEntityAcquiredInTermsOfProductsLineOfBusinessAcquired [contextRef=OneI]: GenWorks was incorporated on February 06, 2015. It is a pan-India, technology-enabled medical technology distribution and solutions company serving over 50,000 plus customers across 700 plus districts and partnering with leading global OEMs, including Wipro GE Healthcare. Its portfolio spans medical imaging, women\u2019s health and newborn care, in-vitro diagnostics and life care solutions. The Company brings domain expertise, customer relationships and experience in delivering medical technologies to healthcare providers across India.\nDescriptionOfFinancialYear [contextRef=I_FinancialYear1]: 2025-2026\nTurnover [contextRef=D_FinancialYear1; unitRef=INR; decimals=-5]: 845600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear2]: 2024-2025\nTurnover [contextRef=D_FinancialYear2; unitRef=INR; decimals=-5]: 1699600000\nDescriptionOfFinancialYear [contextRef=I_FinancialYear3]: 2023-2024\nTurnover [contextRef=D_FinancialYear3; unitRef=INR; decimals=-6]: 3811000000\nCountryInWhichTheAcquiredEntityHasPresence [contextRef=OneI]: India"
+            }
+          ],
+          "reading_scope": "Bounded excerpt plus separately source-checked retrieved claims; not a complete document reading",
+          "characters_omitted": 0
+        },
+        "verified_development_excerpts": [
+          {
+            "source_id": "prospective-source-1dfbbf107b0b3b1dc359130f",
+            "reading_scope": "Only exact development citation excerpts checked against original documents",
+            "pages": [
+              {
+                "page": 1,
+                "text": "the Board of Directors of the Company, at its meeting held today, inter alia, considered and approved the strategic investment of Rs. 20,00,00,000/- (Rupees Twenty Crore), in the form of Compulsorily Convertible Preference Shares (\u201cCCPS\u201d), in GenWorks Health Private Limited"
+              },
+              {
+                "page": 3,
+                "text": "The investment shall be completed by March 31, 2027.\nEntero will also have the call option to acquire GenWorks' Wipro GE Healthcare distribution business in future"
+              }
+            ]
+          }
+        ],
+        "retrieval": {
+          "claims": [
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks operates in the same line of business activity i.e. business of distribution of medical devices, other healthcare and allied products.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "distribution of medical devices, other healthcare and allied products",
+              "quantity_as_reported": null,
+              "relationship": "operates_in",
+              "scope": "GenWorks Health Private Limited",
+              "subject": "GenWorks Health Private Limited"
+            },
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "Wipro GE Healthcare",
+              "quantity_as_reported": null,
+              "relationship": "buys_from",
+              "scope": "India",
+              "subject": "GenWorks Health Private Limited"
+            },
+            {
+              "company_id": "ENTERO",
+              "evidence": {
+                "page": 1,
+                "quote": "GenWorks is an authorized distributor of Wipro GE Healthcare's ultrasound and other products in India.",
+                "source_id": "prospective-source-df9759776f971192fd4e51ec"
+              },
+              "id": "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0",
+              "known_from": "2026-12-11T15:53:59+00:00",
+              "object": "Wipro GE Healthcare's ultrasound and other products",
+              "quantity_as_reported": null,
+              "relationship": "sells_in",
+              "scope": "India",
+              "subject": "GenWorks Health Private Limited"
+            }
+          ]
+        },
+        "reasoning": {
+          "hypotheses": [
+            {
+              "company_id": "ENTERO",
+              "connection_claim_ids": [
+                "a7da7c9411d8c9b5297f290ff6ee263c63916379eaffc7726bdf77703a046c72",
+                "202a26b282f86149165995614e58d5b981fd41f871d645d09f618f1c12738bfe",
+                "aaf1358e1c346a5dc88768eee7769140bd0b33990e7fdef22b99396eeb0640b0"
+              ],
+              "direction": "potentially_positive",
+              "mechanism": "The acquisition of CCPS provides Entero Healthcare Solutions Limited with sub-distribution rights for Wipro GE Healthcare products and an option to acquire the target's specific distribution business unit.",
+              "assumptions": [
+                "The 200,000,000 INR investment in CCPS will provide Entero Healthcare Solutions Limited with distribution rights for specific Wipro GE Healthcare product ranges.",
+                "The call option provides a potential future mechanism for asset acquisition, contingent on unspecified conditions."
+              ],
+              "counterarguments": [
+                "The target entity exhibits declining turnover (3,811,000,000 INR in FY24 to 845,600,000 INR in FY26) and negative net worth.",
+                "Strategic benefits are conditional on successful completion of the CCPS investment by 2027 and subsequent exercise of the call option."
+              ],
+              "unknowns": [
+                "Terms and valuation for the potential exercise of the call option.",
+                "Liquidity impact on Entero Healthcare Solutions Limited from the cash outflow.",
+                "Final unaudited/audited financial performance of the target entity for FY 2025-26."
+              ],
+              "materiality": "undetermined"
+            }
+          ],
+          "abstention_reason": null,
+          "evidence_limits": [
+            "Target entity GenWorks Health Private Limited reported negative net worth (-376,700,000 INR) and negative profit after tax (-429,600,000 INR) for FY 2025-26 (provisional/unaudited).",
+            "Proposed investment of 200,000,000 INR is a minority equity investment via CCPS, not a full business combination.",
+            "Call option for Wipro GE Healthcare distribution business is conditional and subject to future definitive agreements."
+          ]
+        }
+      },
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "{\n  \"findings\": [\n    \"Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited via Compulsorily Convertible Preference Shares (CCPS).\",\n    \"The transaction is scheduled for completion by March 31, 2027.\",\n    \"Entero obtains sub-distribution rights and a call option to acquire GenWorks' Wipro GE Healthcare distribution business in the future.\"\n  ],\n  \"missing_inputs\": [\n    \"Detailed terms and valuation for the future exercise of the call option\",\n    \"Final audited financial statements for GenWorks Health Private Limited for FY 2025-26\"\n  ],\n  \"quantitative_impact_available\": false,\n  \"unsupported_or_overstated_claims\": []\n}",
+                  "thoughtSignature": "EqMBCqABAVjVB3tOHhgakde9uoI3diSkxKM28UeCB/Yt9w4s04dUlcP270lgKSFOHmTTyAXpJJn1SYw1qOOjfZZ9H9YYHz5YG9zpEp+KI1VK61QZeXKpQx30/ScFCrhcaqoTqgRwyCxoM2iEH1g9i+5m7cHn3II8KaxD9ORMerjD+1SRfAWgpvC9Gz7ctiBQNDWckrn7gf4IpBptTcCF4PTQpefIkQ=="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 3463,
+          "candidatesTokenCount": 186,
+          "totalTokenCount": 3649,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3463
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "7Skca6bSBrf5694PzZ6_0Q8"
+      },
+      "usage": {
+        "promptTokenCount": 3463,
+        "candidatesTokenCount": 186,
+        "totalTokenCount": 3649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3463
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.5-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "output": {
+        "findings": [
+          "Entero Healthcare Solutions Limited approved a strategic investment of Rs. 20,00,00,000 in GenWorks Health Private Limited via Compulsorily Convertible Preference Shares (CCPS).",
+          "The transaction is scheduled for completion by March 31, 2027.",
+          "Entero obtains sub-distribution rights and a call option to acquire GenWorks' Wipro GE Healthcare distribution business in the future."
+        ],
+        "missing_inputs": [
+          "Detailed terms and valuation for the future exercise of the call option",
+          "Final audited financial statements for GenWorks Health Private Limited for FY 2025-26"
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": []
+      },
+      "latency_seconds": 1.74,
+      "task": "FinancialReview",
+      "application_schema_valid": true
+    }
+  ],
+  "after": {
+    "collected": 360,
+    "documents": 70,
+    "extracted_facts": 13,
+    "completed_investigations": 21,
+    "useful_hypotheses": 1,
+    "abstentions": 8,
+    "critique_flagged": 10,
+    "pending_critique": 0,
+    "selected_alerts": 0,
+    "identified_news": 280,
+    "pending": 44,
+    "oldest_queue_seconds": 16505.094023,
+    "completed_last_hour": 12,
+    "latency": {
+      "fast": {
+        "measured_n": 17,
+        "median_seconds": 30.617266,
+        "p95_seconds": 1035.476514
+      },
+      "deep": {
+        "measured_n": 21,
+        "median_seconds": 265.101396,
+        "p95_seconds": 8682.45452
+      }
+    },
+    "useful_is_provisional_not_verified": true,
+    "corrections": {
+      "completed": 4
+    },
+    "stages": [
+      {
+        "key": "collected",
+        "label": "Collected",
+        "count": 360
+      },
+      {
+        "key": "documents",
+        "label": "Documents",
+        "count": 70
+      },
+      {
+        "key": "facts",
+        "label": "Facts extracted",
+        "count": 13
+      },
+      {
+        "key": "investigations",
+        "label": "Investigations completed",
+        "count": 21
+      },
+      {
+        "key": "useful",
+        "label": "Reviewed hypotheses",
+        "count": 1
+      },
+      {
+        "key": "alerts",
+        "label": "Alert eligible",
+        "count": 0
+      }
+    ]
+  },
+  "predictive_advantage_validated": false
+}

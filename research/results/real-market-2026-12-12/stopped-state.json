@@ -1,0 +1,12 @@
+﻿{
+    "checked_at_utc":  "2026-12-12T08:37:59.0705920Z",
+    "service_started_in_this_task":  false,
+    "running_service_workers":  [
+
+                                ],
+    "port3000_listeners":  [
+
+                           ],
+    "stopped":  true,
+    "telegram_sent":  0
+}

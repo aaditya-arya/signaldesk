@@ -1,0 +1,377 @@
+{
+  "delivery": "abstain_paper_only",
+  "eligible_for_training": false,
+  "event": {
+    "archive_date": "2025-01-24",
+    "archive_record_id": 385,
+    "canonical_key": "4eadc64636dab6a437f475bed68d67072c46fbf62b505cadee11175de07c9b50",
+    "cms_created_at": "2025-01-24T14:36:39.000000Z",
+    "cms_updated_at": "2025-01-24T14:36:39.000000Z",
+    "company": "KEC",
+    "confidence": null,
+    "contract_status": "confirmed_candidate",
+    "evidence": {
+      "date_candidates": [
+        "2025-01-24",
+        "2025-01-24"
+      ],
+      "pdf_subject_amounts_cr": [
+        1445.0,
+        1445.0,
+        1445.0,
+        1445.0,
+        22000.0
+      ],
+      "text_sha256": "b848ac5e0b8a3075969e729825851396dc584250eac6a4e6927fe89828af8107"
+    },
+    "flags": [
+      "adjustments_unverified",
+      "calendar_not_independently_verified",
+      "canonical_identity_not_independently_verified",
+      "financial_review_not_independent",
+      "publication_time_not_exchange_verified"
+    ],
+    "id": "kec-filing-385-e023a1ed866c",
+    "industry": "infrastructure_EPC",
+    "kind": "win",
+    "order_value_cr": 1445.0,
+    "page_count": 2,
+    "pdf_date": "2025-01-24",
+    "public_at": "2025-01-24T23:59:59.999999+05:30",
+    "public_lower": "2025-01-24T00:00:00+05:30",
+    "publication_precision": "issuer_asserted_date_range",
+    "reconstructed_at": "2026-12-09T08:08:12.050614+00:00",
+    "source_id": "kec-filing-385-e023a1ed866c",
+    "source_sha256": "e023a1ed866cb36f0e4f055bee1636a0a644827613a959b77b79c49da9691d65",
+    "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease24012025.pdf",
+    "symbol": "KEC-EQ",
+    "title": "Press Release - KEC International wins New T&D Orders of Rs. 1,445 Crores"
+  },
+  "facts": {
+    "annual_ebitda_margin_pct": {
+      "basis": "consolidated",
+      "collected_at": "2026-12-09T08:09:48.850830+00:00",
+      "company": "KEC",
+      "evidence": "EBITDA Margin (Y-o-Y): 6.1%",
+      "historical_posting_verified": false,
+      "id": "a7d35fac7fed95f9c25352a1f9c4dcb25a3be4736f16411a71d2bb3f48f518af",
+      "metric": "annual_ebitda_margin_pct",
+      "period_end": "2024-03-31",
+      "public_at": "2024-05-07T23:59:59.999999+05:30",
+      "source_id": "kec-financial-d98d474065218a44",
+      "source_sha256": "d98d474065218a449879db90aa1dcb1fa365593e5f0b680d69d77b999c392f24",
+      "source_url": "https://www.kecrpg.com/press-release/earnings/financial-performance-for-quarter-&-year-ended-31-march-2024",
+      "unit": "percent",
+      "value": 6.1,
+      "verification": "source_template_extracted_not_independently_reviewed"
+    },
+    "annual_revenue_cr": {
+      "basis": "consolidated",
+      "collected_at": "2026-12-09T08:09:48.850830+00:00",
+      "company": "KEC",
+      "evidence": "REVENUE: Rs. 19,914 crore",
+      "historical_posting_verified": false,
+      "id": "520376d1649b14e926b9d0c583c736ecbd680f8631b39eed98b0ca564aa83568",
+      "metric": "annual_revenue_cr",
+      "period_end": "2024-03-31",
+      "public_at": "2024-05-07T23:59:59.999999+05:30",
+      "source_id": "kec-financial-d98d474065218a44",
+      "source_sha256": "d98d474065218a449879db90aa1dcb1fa365593e5f0b680d69d77b999c392f24",
+      "source_url": "https://www.kecrpg.com/press-release/earnings/financial-performance-for-quarter-&-year-ended-31-march-2024",
+      "unit": "INR_crore",
+      "value": 19914.0,
+      "verification": "source_template_extracted_not_independently_reviewed"
+    },
+    "net_debt_including_acceptances_cr": {
+      "basis": "consolidated",
+      "collected_at": "2026-12-09T08:09:49.766725+00:00",
+      "company": "KEC",
+      "evidence": "Net Debt including Acceptances stands at Rs. 5,265 crore",
+      "historical_posting_verified": false,
+      "id": "9dd05df0e2be9fba35b5a87ab1148211e44120d27254fdbb7ecc8f12daea02e8",
+      "metric": "net_debt_including_acceptances_cr",
+      "period_end": "2024-09-30",
+      "public_at": "2024-11-04T23:59:59.999999+05:30",
+      "source_id": "kec-financial-18f8e00a3bd64de7",
+      "source_sha256": "18f8e00a3bd64de7e1429e879bcc08190036892f83b6f279cce8aabe682a5488",
+      "source_url": "https://www.kecrpg.com/press-release/earnings/financial-performance-for-quarter-&-half-year-ended-30-september-2024_5_Nov_24",
+      "unit": "INR_crore",
+      "value": 5265.0,
+      "verification": "source_template_extracted_not_independently_reviewed"
+    },
+    "order_book_excluding_L1_cr": {
+      "basis": "consolidated",
+      "collected_at": "2026-12-09T08:09:49.766725+00:00",
+      "company": "KEC",
+      "evidence": "Order Book of Rs. 34,088 crore",
+      "historical_posting_verified": false,
+      "id": "8c7d31ec9460bc3b0c910552c6dd348cef5fc1b01b9ed76716b075a3f9d09c76",
+      "metric": "order_book_excluding_L1_cr",
+      "period_end": "2024-09-30",
+      "public_at": "2024-11-04T23:59:59.999999+05:30",
+      "source_id": "kec-financial-18f8e00a3bd64de7",
+      "source_sha256": "18f8e00a3bd64de7e1429e879bcc08190036892f83b6f279cce8aabe682a5488",
+      "source_url": "https://www.kecrpg.com/press-release/earnings/financial-performance-for-quarter-&-half-year-ended-30-september-2024_5_Nov_24",
+      "unit": "INR_crore",
+      "value": 34088.0,
+      "verification": "source_template_extracted_not_independently_reviewed"
+    }
+  },
+  "features": {
+    "annual_ebitda_margin_pct": 6.1,
+    "backlog_to_annual_revenue": 1.7117605704529477,
+    "materiality_pct": 7.256201667168825,
+    "missing": [],
+    "names": [
+      "log_materiality",
+      "log_order_cr",
+      "net_debt_revenue",
+      "annual_ebitda_margin",
+      "backlog_revenue",
+      "rally_20d",
+      "materiality_x_debt",
+      "materiality_x_rally",
+      "debt_x_rally",
+      "materiality_x_debt_x_rally",
+      "liquidity_log_turnover",
+      "cancellation"
+    ],
+    "net_debt_to_annual_revenue": 0.26438686351310636,
+    "priced_in": null,
+    "rally_20d_pct": -25.47632240739951,
+    "values": [
+      0.0700501945507752,
+      7.27655640271871,
+      0.26438686351310636,
+      0.061,
+      1.7117605704529477,
+      -0.2547632240739951,
+      0.01918444399801339,
+      -0.018486133312590282,
+      -0.06735604975141027,
+      -0.004887490805000895,
+      20.410881768671068,
+      0
+    ]
+  },
+  "flags": [
+    "adjustments_unverified",
+    "calendar_not_independently_verified",
+    "canonical_identity_not_independently_verified",
+    "financial_review_not_independent",
+    "publication_time_not_exchange_verified"
+  ],
+  "id": "kec-filing-385-e023a1ed866c",
+  "liquidity": {
+    "notional_inr": 100000,
+    "participation_proxy": 0.00013666794923466687,
+    "proxy_is_close_times_volume_not_actual_turnover": true
+  },
+  "outcomes": {
+    "1D": {
+      "assumed_long_net_returns_pct": {
+        "100": -8.380668257756561,
+        "20": -7.580668257756562,
+        "50": -7.880668257756562
+      },
+      "entry_at": "2025-01-27T09:15:00+05:30",
+      "entry_day": "2025-01-27",
+      "excess_return_pct": -6.878001437914444,
+      "exit_day": "2025-01-28",
+      "label": 0,
+      "label_is_verified": false,
+      "outcome_public_after": "2025-01-28T15:30:00+05:30",
+      "prices": {
+        "KEC-EQ": {
+          "adjustment": "unknown",
+          "bars": 2,
+          "entry_open": 838.0,
+          "exit_close": 776.15,
+          "symbol": "KEC-EQ"
+        },
+        "Nifty 50": {
+          "adjustment": "unknown",
+          "bars": 2,
+          "entry_open": 22940.15,
+          "exit_close": 22957.25,
+          "symbol": "Nifty 50"
+        },
+        "Nifty Infra": {
+          "adjustment": "unknown",
+          "bars": 2,
+          "entry_open": 8204.65,
+          "exit_close": 8116.05,
+          "symbol": "Nifty Infra"
+        }
+      },
+      "returns_pct": {
+        "KEC-EQ": -7.380668257756562,
+        "Nifty 50": 0.07454179680603801,
+        "Nifty Infra": -1.079875436490274
+      },
+      "status": "provisional_unadjusted",
+      "stock_return_pct": -7.380668257756562
+    },
+    "20D": {
+      "assumed_long_net_returns_pct": {
+        "100": -10.791169451073978,
+        "20": -9.991169451073977,
+        "50": -10.291169451073978
+      },
+      "entry_at": "2025-01-27T09:15:00+05:30",
+      "entry_day": "2025-01-27",
+      "excess_return_pct": -8.281100923060887,
+      "exit_day": "2025-02-21",
+      "label": 0,
+      "label_is_verified": false,
+      "outcome_public_after": "2025-02-21T15:30:00+05:30",
+      "prices": {
+        "KEC-EQ": {
+          "adjustment": "unknown",
+          "bars": 21,
+          "entry_open": 838.0,
+          "exit_close": 755.95,
+          "symbol": "KEC-EQ"
+        },
+        "Nifty 50": {
+          "adjustment": "unknown",
+          "bars": 21,
+          "entry_open": 22940.15,
+          "exit_close": 22795.9,
+          "symbol": "Nifty 50"
+        },
+        "Nifty Infra": {
+          "adjustment": "unknown",
+          "bars": 21,
+          "entry_open": 8204.65,
+          "exit_close": 8008.45,
+          "symbol": "Nifty Infra"
+        }
+      },
+      "returns_pct": {
+        "KEC-EQ": -9.791169451073978,
+        "Nifty 50": -0.6288101865070672,
+        "Nifty Infra": -2.391326869519117
+      },
+      "status": "provisional_unadjusted",
+      "stock_return_pct": -9.791169451073978
+    },
+    "5D": {
+      "assumed_long_net_returns_pct": {
+        "100": -2.3544152744630056,
+        "20": -1.5544152744630055,
+        "50": -1.8544152744630056
+      },
+      "entry_at": "2025-01-27T09:15:00+05:30",
+      "entry_day": "2025-01-27",
+      "excess_return_pct": -2.8386272099612864,
+      "exit_day": "2025-02-01",
+      "label": 0,
+      "label_is_verified": false,
+      "outcome_public_after": "2025-02-01T15:30:00+05:30",
+      "prices": {
+        "KEC-EQ": {
+          "adjustment": "unknown",
+          "bars": 6,
+          "entry_open": 838.0,
+          "exit_close": 826.65,
+          "symbol": "KEC-EQ"
+        },
+        "Nifty 50": {
+          "adjustment": "unknown",
+          "bars": 6,
+          "entry_open": 22940.15,
+          "exit_close": 23482.15,
+          "symbol": "Nifty 50"
+        },
+        "Nifty Infra": {
+          "adjustment": "unknown",
+          "bars": 6,
+          "entry_open": 8204.65,
+          "exit_close": 8254.35,
+          "symbol": "Nifty Infra"
+        }
+      },
+      "returns_pct": {
+        "KEC-EQ": -1.3544152744630056,
+        "Nifty 50": 2.3626698168930815,
+        "Nifty Infra": 0.60575405410348
+      },
+      "status": "provisional_unadjusted",
+      "stock_return_pct": -1.3544152744630056
+    },
+    "60D": {
+      "assumed_long_net_returns_pct": {
+        "100": -14.556085918854421,
+        "20": -13.75608591885442,
+        "50": -14.056085918854421
+      },
+      "entry_at": "2025-01-27T09:15:00+05:30",
+      "entry_day": "2025-01-27",
+      "excess_return_pct": -19.96555953131182,
+      "exit_day": "2025-04-28",
+      "label": 0,
+      "label_is_verified": false,
+      "outcome_public_after": "2025-04-28T15:30:00+05:30",
+      "prices": {
+        "KEC-EQ": {
+          "adjustment": "unknown",
+          "bars": 61,
+          "entry_open": 838.0,
+          "exit_close": 724.4,
+          "symbol": "KEC-EQ"
+        },
+        "Nifty 50": {
+          "adjustment": "unknown",
+          "bars": 61,
+          "entry_open": 22940.15,
+          "exit_close": 24328.5,
+          "symbol": "Nifty 50"
+        },
+        "Nifty Infra": {
+          "adjustment": "unknown",
+          "bars": 61,
+          "entry_open": 8204.65,
+          "exit_close": 8759.85,
+          "symbol": "Nifty Infra"
+        }
+      },
+      "returns_pct": {
+        "KEC-EQ": -13.556085918854421,
+        "Nifty 50": 6.052052841851507,
+        "Nifty Infra": 6.766894383063282
+      },
+      "status": "provisional_unadjusted",
+      "stock_return_pct": -13.556085918854421
+    }
+  },
+  "pre_context": {
+    "first_price_day": "2024-12-26",
+    "last_price_day": "2025-01-23",
+    "median_turnover_proxy_inr": 731700450.325,
+    "rally_20d_pct": -25.47632240739951,
+    "status": "provisional_cached_prices"
+  },
+  "probability": null,
+  "historical_comparables_verified": [],
+  "historical_comparables_provisional": [
+    {
+      "id": "kec-filing-380-6ab2b8fce671",
+      "company": "KEC",
+      "distance": 0.008931683823975087,
+      "outcome_available_after": "2025-01-07T15:30:00+05:30",
+      "excess_return_pct": -7.083802776846721,
+      "directional_label": 0,
+      "verified": false
+    },
+    {
+      "id": "kec-filing-381-7b51ed01456f",
+      "company": "KEC",
+      "distance": 0.048704691961333695,
+      "outcome_available_after": "2025-01-10T15:30:00+05:30",
+      "excess_return_pct": -5.941437555263962,
+      "directional_label": 0,
+      "verified": false
+    }
+  ]
+}

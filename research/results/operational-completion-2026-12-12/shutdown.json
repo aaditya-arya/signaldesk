@@ -1,0 +1,12 @@
+﻿{
+    "checked_at_utc":  "2026-12-12T06:39:06.8472827Z",
+    "running_workspace_workers":  [
+
+                                  ],
+    "port_3000_listeners":  [
+
+                            ],
+    "stopped":  true,
+    "user_requested_stop_at_end":  true,
+    "telegram_messages_sent_by_this_check":  0
+}

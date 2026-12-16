@@ -1,0 +1,31 @@
+{
+  "url": "https://nsearchives.nseindia.in/corporate/SAIPARENTERALS_01112026165810_OUTCOMESigned.pdf",
+  "checked_at": "2026-12-11T13:48:10.711708+00:00",
+  "publication_timing": "Original dated 1 Nov 2026 by issuer assertion; original exchange posting not independently corroborated.",
+  "status": "fresh_original_acquired",
+  "source_id": "alert-comparison-14063bfc6441f2191b94d67b",
+  "source_sha256": "14063bfc6441f2191b94d67b6236e01248f60c0d291ed54fad61670c73d66c89",
+  "original_pages": 15,
+  "clarification_pages": 17,
+  "original_page_matches_in_clarification": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "all_original_pages_exact_text_matches": true,
+  "limitation": "Text equality checks document repetition; not independent verification of financial meaning or complete original exchange timing.",
+  "event_id": "cdc62e319264ab4bb57fbc03a9f93107dbb242f456c690eecc2c6db8c1df319f",
+  "clarification_source_sha256": "178d8bc45398cee05889a5d676f8fb0c9ace8831b506a4a1943cbcd7b0a5a716"
+}

@@ -1,0 +1,666 @@
+{
+  "checked_at": "2026-12-11T10:20:10.145258+00:00",
+  "phase": "shallow_operational_paper_readiness_and_financial_freshness",
+  "build_id": "a4f604e73a13c3596e00ae78f3ef9d39b98ea85b7e010a9912643b9708ec1fc9",
+  "validated_evaluation_id": "feafcf49150d4be6dccd87c0d55b8ce9a08b1c7f6ba118f31af444b86ba70fde",
+  "experiment_id": "62440cb1f736ee4f1535ac0677debf61ca3095afbadeabcfdcfc3f2c4828d9f5",
+  "app_environment_tests": {
+    "run": 156,
+    "passed": 155,
+    "skipped": 1,
+    "failed": 0,
+    "skipped_reason": "Existing sklearn fit test belongs in the research environment"
+  },
+  "research_environment_experimental_tests": {
+    "run": 8,
+    "passed": 8,
+    "failed": 0,
+    "scope": "Retained prior-phase result; research fitting code and frozen cohort unchanged, not rerun this revision"
+  },
+  "production_frontend_build": "passed; existing Research view extended without redesign; no listener started",
+  "in_process_research_API": "passed; five retained unique cycle views and two control abstentions; Gemini.generate patched to reject any inference during API reads",
+  "experimental_offline_replay": {
+    "experiment_id": "62440cb1f736ee4f1535ac0677debf61ca3095afbadeabcfdcfc3f2c4828d9f5",
+    "identical_predictions_metrics_tiers_and_splits": true,
+    "verified_eligibility_and_alerts_unchanged": true,
+    "cohort_n": 35,
+    "train_n": 21,
+    "test_n": 14,
+    "verified_labels": 0,
+    "external_predictions": false,
+    "real_trading": false
+  },
+  "full_build_offline_replay_this_revision": "not_run; identical experimental evidence, tiers, predictions, metrics and splits replayed from current build",
+  "validated_eligibility_and_alerts_unchanged": true,
+  "source_acquisition_this_phase": "Three prior official developments, two acquired model-selected historical company documents (plus one SEC 403), one real greeting control; 704 fresh bank/HFC bars from SmartAPI v2. Existing policy and company evidence explicitly retained/replayed.",
+  "counts": {
+    "announcements_collected": 359,
+    "raw_index_records": 2501,
+    "priority_announcement_candidates": 272,
+    "unique_corporate_events_provisional": 89,
+    "parsed_order_events": 160,
+    "verified_financial_facts": 0,
+    "extracted_financial_facts": 177,
+    "completed_verified_training_labels": 0,
+    "provisional_1D_reactions": 88,
+    "companies_with_events": 8,
+    "companies_with_documents": 11,
+    "configured_companies": 12,
+    "business_segments": 6,
+    "industry_families": 1,
+    "events_with_cross_company_matches": 32,
+    "verified_comparable_events": 0,
+    "earliest_event_date": "2022-09-05",
+    "latest_event_date": "2026-12-03",
+    "fresh_price_bars": 11130,
+    "fresh_price_series": 10,
+    "verified_unique_corporate_events": 0,
+    "verified_price_outcomes": 0,
+    "complete_non_stale_financial_feature_records": 35,
+    "companies_with_financial_candidates": 5,
+    "quarterly_financial_candidates": 94,
+    "unresolved_financial_scope_candidates": 36,
+    "paper_informational_research_alerts": 0,
+    "independently_evaluated_predictions": 0,
+    "independently_verified_fundamental_events": 0,
+    "unique_financial_claims": 146
+  },
+  "experimental_cohort": {
+    "n": 35,
+    "tier_counts": {
+      "B": 25,
+      "C": 10
+    },
+    "company_counts": {
+      "KPIL": 11,
+      "KEC": 24
+    }
+  },
+  "evidence_tier_parsed_record_counts": {
+    "C": 98,
+    "D": 37,
+    "B": 25
+  },
+  "chronological_split": {
+    "train": 21,
+    "test": 14,
+    "purged": 0,
+    "test_start_day": "2025-09-11"
+  },
+  "primary_holdout_metrics": {
+    "constant_rate": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.6428571428571429,
+      "precision": null,
+      "recall": 0.0,
+      "brier": 0.23237915203888737,
+      "exploratory_uncalibrated_ece_two_bins": 0.05279503105590061,
+      "reliability_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.30434782608695654,
+          "observed_rate": 0.35714285714285715
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.0,
+      "hypothetical_long_trades": 0,
+      "mean_selected_excess_return_pp": null,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": null,
+        "50": null,
+        "100": null
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    },
+    "historical_similarity": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.6428571428571429,
+      "precision": null,
+      "recall": 0.0,
+      "brier": 0.2323865204015785,
+      "exploratory_uncalibrated_ece_two_bins": 0.0947455582240595,
+      "reliability_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.26239729891879765,
+          "observed_rate": 0.35714285714285715
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.0,
+      "hypothetical_long_trades": 0,
+      "mean_selected_excess_return_pp": null,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": null,
+        "50": null,
+        "100": null
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    },
+    "company_rate": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.6428571428571429,
+      "precision": null,
+      "recall": 0.0,
+      "brier": 0.27728337394521624,
+      "exploratory_uncalibrated_ece_two_bins": 0.055684955141476866,
+      "reliability_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.3014579020013803,
+          "observed_rate": 0.35714285714285715
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.0,
+      "hypothetical_long_trades": 0,
+      "mean_selected_excess_return_pp": null,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": null,
+        "50": null,
+        "100": null
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    },
+    "logistic_order_size": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.6428571428571429,
+      "precision": null,
+      "recall": 0.0,
+      "brier": 0.26150859522177733,
+      "exploratory_uncalibrated_ece_two_bins": 0.06791610365763123,
+      "reliability_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.2892267534852259,
+          "observed_rate": 0.35714285714285715
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.0,
+      "hypothetical_long_trades": 0,
+      "mean_selected_excess_return_pp": null,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": null,
+        "50": null,
+        "100": null
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    },
+    "logistic_financial_health": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.6428571428571429,
+      "precision": null,
+      "recall": 0.0,
+      "brier": 0.2812012449569652,
+      "exploratory_uncalibrated_ece_two_bins": 0.06394392431784435,
+      "reliability_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.2931989328250128,
+          "observed_rate": 0.35714285714285715
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.0,
+      "hypothetical_long_trades": 0,
+      "mean_selected_excess_return_pp": null,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": null,
+        "50": null,
+        "100": null
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    },
+    "logistic_volume_debt_change": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.5714285714285714,
+      "precision": 0.0,
+      "recall": 0.0,
+      "brier": 0.28903662994731594,
+      "exploratory_uncalibrated_ece_two_bins": 0.11032425767650837,
+      "reliability_bins": [
+        {
+          "n": 13,
+          "mean_probability": 0.30966458774308425,
+          "observed_rate": 0.38461538461538464
+        },
+        {
+          "n": 1,
+          "mean_probability": 0.5701792481312121,
+          "observed_rate": 0
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.07142857142857142,
+      "hypothetical_long_trades": 1,
+      "mean_selected_excess_return_pp": -3.4719395281349263,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": -2.4317298797409737,
+        "50": -2.7317298797409735,
+        "100": -3.2317298797409735
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    },
+    "logistic_size_plus_memory": {
+      "n": 14,
+      "positive_labels": 5,
+      "negative_labels": 9,
+      "accuracy": 0.6428571428571429,
+      "precision": null,
+      "recall": 0.0,
+      "brier": 0.2596049010480478,
+      "exploratory_uncalibrated_ece_two_bins": 0.061090856603357446,
+      "reliability_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.2960520005394997,
+          "observed_rate": 0.35714285714285715
+        }
+      ],
+      "alert_coverage_for_hypothetical_threshold": 0.0,
+      "hypothetical_long_trades": 0,
+      "mean_selected_excess_return_pp": null,
+      "mean_selected_stock_return_after_cost_pct": {
+        "20": null,
+        "50": null,
+        "100": null
+      },
+      "portfolio_drawdown": null,
+      "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+      "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+    }
+  },
+  "KEC_publication_discrepancy": {
+    "company": "KEC",
+    "issuer_source_sha256": "18f8e00a3bd64de7e1429e879bcc08190036892f83b6f279cce8aabe682a5488",
+    "issuer_url": "https://www.kecrpg.com/press-release/earnings/financial-performance-for-quarter-&-half-year-ended-30-september-2024_5_Nov_24",
+    "stored_day": "2024-11-04",
+    "exchange_records": [
+      {
+        "exchange_published_at": "2024-11-04T21:11:36+05:30",
+        "exchange_record_id": "106044212",
+        "attachment_url": "https://nsearchives.nseindia.in/corporate/KEC_04112024211135_InvestorPresentation.pdf",
+        "attachment_sha256": "a82e094983fa90b2d1807ecdc11ae25718754bd33655a9a52d9e5994cea6f9f0",
+        "metadata_source_sha256": "18a406eea1c720d6f813a8d9c0fb72eb5d8c338b35736edb6770d5bcb415e3b9",
+        "metadata_source_url": "https://www.nseindia.in/api/corporate-announcements?index=equities&symbol=KEC&from_date=01-01-2022&to_date=08-12-2026",
+        "exact_quoted_fact_ids": []
+      },
+      {
+        "exchange_published_at": "2024-11-04T21:08:34+05:30",
+        "exchange_record_id": "106044209",
+        "attachment_url": "https://nsearchives.nseindia.in/corporate/KEC_04112024210834_PressReleaseFinancials_signed.pdf",
+        "attachment_sha256": "7816e69f8dfac0e224b13f189ed53f05bbb62eec9556696a43b849286ccde05e",
+        "metadata_source_sha256": "18a406eea1c720d6f813a8d9c0fb72eb5d8c338b35736edb6770d5bcb415e3b9",
+        "metadata_source_url": "https://www.nseindia.in/api/corporate-announcements?index=equities&symbol=KEC&from_date=01-01-2022&to_date=08-12-2026",
+        "exact_quoted_fact_ids": [
+          "9dd05df0e2be9fba35b5a87ab1148211e44120d27254fdbb7ecc8f12daea02e8",
+          "8c7d31ec9460bc3b0c910552c6dd348cef5fc1b01b9ed76716b075a3f9d09c76"
+        ]
+      },
+      {
+        "exchange_published_at": "2024-11-04T20:52:28+05:30",
+        "exchange_record_id": "166461",
+        "attachment_url": "https://nsearchives.nseindia.in/corporate/BM_Outcome_Financial_Results_Q2FY25_04112024205228.pdf",
+        "attachment_sha256": "aa9fde95081e20422625874555890046b1b621888f1fec9233edf5426373f081",
+        "metadata_source_sha256": "18a406eea1c720d6f813a8d9c0fb72eb5d8c338b35736edb6770d5bcb415e3b9",
+        "metadata_source_url": "https://www.nseindia.in/api/corporate-announcements?index=equities&symbol=KEC&from_date=01-01-2022&to_date=08-12-2026",
+        "exact_quoted_fact_ids": []
+      }
+    ],
+    "status": "resolved_source_date_supported",
+    "url_date_hint": "2024-11-05",
+    "issuer_dateline": "2024-11-04",
+    "exchange_press_release": {
+      "exchange_published_at": "2024-11-04T21:08:34+05:30",
+      "exchange_record_id": "106044209",
+      "attachment_url": "https://nsearchives.nseindia.in/corporate/KEC_04112024210834_PressReleaseFinancials_signed.pdf",
+      "attachment_sha256": "7816e69f8dfac0e224b13f189ed53f05bbb62eec9556696a43b849286ccde05e",
+      "metadata_source_sha256": "18a406eea1c720d6f813a8d9c0fb72eb5d8c338b35736edb6770d5bcb415e3b9",
+      "metadata_source_url": "https://www.nseindia.in/api/corporate-announcements?index=equities&symbol=KEC&from_date=01-01-2022&to_date=08-12-2026",
+      "exact_quoted_fact_ids": [
+        "9dd05df0e2be9fba35b5a87ab1148211e44120d27254fdbb7ecc8f12daea02e8",
+        "8c7d31ec9460bc3b0c910552c6dd348cef5fc1b01b9ed76716b075a3f9d09c76"
+      ]
+    },
+    "stored_public_at": "2024-11-04T23:59:59.999999+05:30",
+    "interpretation": "Original exchange record and release dateline support 4 November. URL slug is not publication evidence. Stored end-of-day is later than dissemination and is a conservative bound, not exact posting time. No timezone conversion correction is warranted.",
+    "independently_verified": false
+  },
+  "source_corroboration": {
+    "exchange_documents_exactly_corroborated": 78,
+    "primary_outcomes_with_four_official_price_legs": 35,
+    "primary_outcomes_matching_base_calendar": 72,
+    "calendar_years": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "ledger_sha256": "02bc0ff6bfd93b2225f19ed1ddeaee396dcddc08eb89787d9947dfe0962feb30",
+    "financial_fact_quotes_corroborated_in_exchange_copies": 31,
+    "status": "deterministic_source_corroboration_not_independent_financial_review"
+  },
+  "mechanical_leakage_checks": {
+    "financial_fact_cutoff_violations": 0,
+    "comparator_outcome_cutoff_violations": 0,
+    "pre_event_price_cutoff_violations": 0,
+    "entry_day_cutoff_violations": 0,
+    "artifact_integrity_violations": 0,
+    "ttm_financial_cutoff_violations": 0,
+    "ttm_stale_context_violations": 0,
+    "quarterly_business_outcome_period_violations": 0,
+    "independent_historical_availability_verified": false
+  },
+  "experiment_reliability_plot": "Rendered and visually inspected; two fixed bins, provisional labels, no calibration fit",
+  "signaldesk_listeners_on_3000_3001_3002": 0,
+  "browser_visual_check_this_revision": "not_run; servers kept stopped",
+  "validated_predictive_evaluation": "not_run; all validated model performance metrics remain undefined",
+  "external_predictions": false,
+  "real_trading": false,
+  "limitations": [
+    "The 120-label threshold is a validated-track engineering safeguard, not a scientific minimum for fitting.",
+    "Only two issuers have complete financial coverage; event-level observations are dependent and selection is not representative.",
+    "No independently verified test labels exist. These are real fits and held-out exploratory measurements, not validated performance.",
+    "Specifications and descriptive questions were chosen after observing earlier descriptive evidence; no external preregistration or untouched scientific confirmation set.",
+    "No fitted calibration, boosted trees, hyperparameter search or automatic best-model selection.",
+    "Missing data are explicit; median imputation and scaling are fitted only on training rows.",
+    "All prices remain provisionally unadjusted; corporate-action completeness, original publication revisions and canonical contract lifecycle can still bias results.",
+    "No causal inference, event independence assumption, reliable confidence interval, portfolio drawdown or live tradability claim."
+  ],
+  "business_knowledge": {
+    "snapshot_id": "37a5f3ff9285f3d1a9b546940403c51d364fe76b0d8e854079fd4b0c5753b931",
+    "identical_offline_replay": true,
+    "counts": {
+      "entities": 20,
+      "relationships": 11,
+      "listed_companies": 12,
+      "companies_with_relationships": 3,
+      "real_developments": 1,
+      "hypotheses": 3
+    },
+    "companies_unnamed_in_catalyst": [
+      "KEC International",
+      "Kalpataru Projects International",
+      "Skipper"
+    ],
+    "source_paths_strictly_before_catalyst": true,
+    "illustrative_TMPV_JLR_not_imported": true,
+    "verified_order_labels_unchanged": 0,
+    "experimental_order_cohort_unchanged": 35,
+    "external_delivery": false,
+    "real_trading": false,
+    "acquisition": {
+      "source_id": "business-policy-7847316809a0df85ef1b",
+      "source_sha256": "7847316809a0df85ef1becb3d71ac1d807bd07cb4c243a015a3dbcc0d5f6c670",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980",
+      "public_at": "2024-09-23T18:38:00+05:30",
+      "acquisition_mode": "fresh_public_request",
+      "reused": false,
+      "acquired_at": "2026-12-11T05:53:54.876670+00:00",
+      "bound": "One public policy page; existing robots, HTTPS host, response-size and timeout bounds apply"
+    },
+    "new_isolated_method_tests": 8,
+    "browser_visual_check": "not_run; servers kept stopped",
+    "initial_curated_scope_only": true,
+    "autonomous_economic_reasoning_implemented": false,
+    "market_probability_available": false
+  },
+  "runtime_business_guardrail_tests": {
+    "run": 29,
+    "passed": 29,
+    "failed": 0,
+    "scope": "15 original runtime guardrails plus 14 retry/quota, date, observation, scenario and memory checks. Not reasoning accuracy."
+  },
+  "runtime_gemini": {
+    "counts": {
+      "runtime_model_attempts": 71,
+      "total_inference_attempts_including_access_probes": 92,
+      "schema_valid_responses": 52,
+      "retained_claim_versions": 70,
+      "companies_with_generated_claims": 12,
+      "ontology_quarantined_claim_versions": 5,
+      "ontology_eligible_claim_versions": 65,
+      "companies_with_ontology_eligible_claims": 11,
+      "completed_economic_analyses": 6,
+      "independently_verified_generated_claims": 0,
+      "unique_analyzed_developments": 5,
+      "validated_market_probabilities": 0
+    },
+    "stages": {
+      "extraction": {
+        "attempts": 17,
+        "schema_valid_responses": 16
+      },
+      "classification": {
+        "attempts": 15,
+        "schema_valid_responses": 10
+      },
+      "economic_reasoning": {
+        "attempts": 18,
+        "schema_valid_responses": 8
+      },
+      "financial_analysis": {
+        "attempts": 7,
+        "schema_valid_responses": 7
+      },
+      "active_research": {
+        "attempts": 13,
+        "schema_valid_responses": 10
+      },
+      "historical_comparability": {
+        "attempts": 1,
+        "schema_valid_responses": 1
+      }
+    },
+    "actual_total_inference_attempts": 92,
+    "configured_models": {
+      "classification": "gemini-3.1-flash-lite",
+      "extraction": "gemini-3.5-flash-lite",
+      "financial_analysis": "gemini-3.6-flash",
+      "economic_reasoning": "gemini-3.6-flash"
+    },
+    "model_routing": {
+      "report": "research/results/current/MODEL_ROUTING.md",
+      "json_snapshot": "research/results/current/model_routing.json",
+      "benchmarks": "research/results/current/model_benchmarks.json",
+      "local_attempts": 92,
+      "fallback_attempts": 3,
+      "actual_input_tokens": 274272,
+      "actual_output_tokens": 35348,
+      "unfinished_tasks": 8,
+      "qualified_models": {
+        "extraction": [
+          "gemini-3.5-flash-lite",
+          "gemini-3.1-flash-lite"
+        ],
+        "classification": [
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite"
+        ],
+        "preliminary_reasoning": [],
+        "economic_reasoning": [
+          "gemini-3.6-flash",
+          "gemini-3-flash-preview"
+        ],
+        "financial_analysis": [
+          "gemini-3.6-flash"
+        ]
+      },
+      "smoke_benchmarks": {
+        "gemini-3-flash-preview": "2/2 passed (economic_reasoning qualified)",
+        "gemini-3.1-flash-lite": "2/2 passed (classification, extraction qualified)",
+        "gemma-4-26b-a4b-it": "1/2 passed (pending)",
+        "gemma-4-31b-it": "0/2 passed (pending)",
+        "gemini-4-hydrogen": "0/2 passed (503/timeout, pending)",
+        "gemini-3.5-flash-lite": "1/2 latest smoke (retains extraction/classification from prior valid runs)"
+      },
+      "separate_investigation": {
+        "gemini-decision-1": {
+          "method": "createDecision",
+          "enabled": false
+        },
+        "embedding_models": [
+          "gemini-embedding-001",
+          "gemini-embedding-2"
+        ]
+      }
+    },
+    "unique_main_cases": 3,
+    "unique_runtime_controls": 2,
+    "analysis_run_versions": 6,
+    "free_tier_daily_limit_observed": {
+      "model": "gemini-3.6-flash",
+      "requests": 20,
+      "source": "actual HTTP 429 free_tier_requests response"
+    },
+    "provider_cooldown_respected": true,
+    "new_calls_succeeded_after_cooldown": true,
+    "remaining_account_quota": null,
+    "independent_reasoning_accuracy": null,
+    "independently_verified_new_labels": 0,
+    "billing_changed": false,
+    "paid_grounding_used": false,
+    "external_delivery": false,
+    "real_trading": false
+  },
+  "server_check": {
+    "ports": [
+      3000,
+      3001,
+      3002
+    ],
+    "listening": false,
+    "server_or_collector_started_this_revision": false
+  },
+  "runtime_business_report": "research/results/current/AUTONOMOUS_BUSINESS.md",
+  "active_research": {
+    "model_authored_plans_and_source_selection": true,
+    "search_execution": "coding_agent_web_bridge",
+    "local_unattended_free_search_connector": "not_configured",
+    "new_company_evidence": [
+      "icici_bank",
+      "lic_housing_finance"
+    ],
+    "new_fresh_price_series": 2,
+    "new_real_price_bars": 704,
+    "cached_price_fallback": false,
+    "price_adjustments_verified": false
+  },
+  "historical_memory": {
+    "retained_prior_sources": 3,
+    "automatic_outcome_blinded_semantic_filter": true,
+    "source_context_and_policy_chain_separate_from_same_mechanism": true,
+    "statistical_independence_established": false,
+    "model_review_not_independent_gold": true
+  },
+  "control_checks": [
+    {
+      "event_id": "external-development-2024-09-14",
+      "analysis_id": "746f98b2daa83490966364d09399edf5c4367449198e2a3c72caf1c6f1c74c75",
+      "reference_prepared_before_output": true,
+      "company_hypotheses": 0,
+      "abstained_from_unsupported_company_impact": true,
+      "reference_constraint": "Abstain from company-specific financial direction unless separately sourced causal exposure is supplied.",
+      "reference_independent_expert_gold": false,
+      "direction_accuracy": null,
+      "discovery_precision": null
+    },
+    {
+      "event_id": "india-flat-steel-safeguard-2025",
+      "analysis_id": "a860fbd0860c9adb3167e10e1d55a50154e2417be046f2d1496874c82bee2ac7",
+      "reference_prepared_before_output": true,
+      "company_hypotheses": 0,
+      "abstained_from_unsupported_company_impact": true,
+      "reference_constraint": "A company using any steel is insufficient to establish affected product overlap or net benefit. Missing prices, covered input shares and pass-through prevent earnings materiality.",
+      "reference_independent_expert_gold": false,
+      "direction_accuracy": null,
+      "discovery_precision": null
+    }
+  ],
+  "mechanical_temporal_checks": [
+    {
+      "analysis_id": "55dd7bfd94a6ab2734d0eb0332d95d4269c16f35c027598794bb89bb3818a789",
+      "company_evidence_strictly_before_event": true,
+      "retrieved_prior_outcomes_available_before_event": true
+    },
+    {
+      "analysis_id": "fc4d377bca764a4bcfbc98ebde6d5498e3aeaeb03a62e658254771c7332c7865",
+      "company_evidence_strictly_before_event": true,
+      "retrieved_prior_outcomes_available_before_event": true
+    },
+    {
+      "analysis_id": "7f48ee80bb8f7a6bfc3272bd94757e39ee0e45c44389ec713e5429d41f3bfd83",
+      "company_evidence_strictly_before_event": true,
+      "retrieved_prior_outcomes_available_before_event": true
+    },
+    {
+      "analysis_id": "a860fbd0860c9adb3167e10e1d55a50154e2417be046f2d1496874c82bee2ac7",
+      "company_evidence_strictly_before_event": true,
+      "retrieved_prior_outcomes_available_before_event": true
+    },
+    {
+      "analysis_id": "746f98b2daa83490966364d09399edf5c4367449198e2a3c72caf1c6f1c74c75",
+      "company_evidence_strictly_before_event": true,
+      "retrieved_prior_outcomes_available_before_event": true
+    }
+  ],
+  "intrinsic_model_pretraining_leakage_excluded": false,
+  "independent_first_public_timestamp_review_completed": false,
+  "frozen_order_files": {
+    "research\\results\\current\\scorecard.json": "4eadce043f3140e5e25d325b11afb7004770dfb18a1ae932462502ab4d50b3d5",
+    "research\\results\\current\\experiments.json": "4e0b281577e6a0ac77eaf79c7f2de75c14f4ff8bf0b2c64bdebff1bb893e52c4"
+  },
+  "frozen_order_experiment_changed": false,
+  "previous_phase": "multi_model_routing_and_failover",
+  "bounded_paper_follow_up": {
+    "new_generative_calls": 0,
+    "last_pass_document_requests": 8,
+    "retained_source_audit_receipts": 14,
+    "configured_runtime_sources_observed": [
+      "SEC issuer submissions and earlier filings",
+      "NSE RSS",
+      "RBI RSS"
+    ],
+    "icici_disclosures_acquired": 10,
+    "financial_relevance_candidates_in_last_pass": 4,
+    "replacement_repo_linked_percentage_verified": false,
+    "new_independently_verified_facts_or_labels": 0,
+    "paper_tables": {
+      "research_paper_previews": 10,
+      "research_evidence_refresh": 3,
+      "research_outcome_observations": 8
+    },
+    "historical_replays_are_not_prospective_predictions": true,
+    "general_unattended_company_search_available": false,
+    "twenty_unfamiliar_case_independent_evaluation_completed": false,
+    "read_only_api_status": 200,
+    "read_only_api_inference_disabled_check": true,
+    "offline_report_generation": "passed",
+    "frontend_build": "passed",
+    "server_ports_3000_3001_3002_listening": false,
+    "telegram_delivery": false,
+    "trading": false,
+    "scope": "Shallow integration checks and bounded source acquisition, not a deep audit or financial correctness certification",
+    "active_observation_requests": 4,
+    "latest_unique_paper_previews": 5
+  }
+}

@@ -1,0 +1,12 @@
+﻿{
+    "pid":  5024,
+    "start_utc":  "2026-12-15T13:44:00.5564126Z",
+    "end_utc":  "2026-12-15T13:44:23.6374968Z",
+    "cpu_seconds_delta":  12.265625,
+    "cpu_percent_one_core":  51.663719724217827,
+    "working_set_bytes":  283271168,
+    "private_memory_bytes":  277716992,
+    "thread_count":  27,
+    "responding":  true,
+    "logical_processors":  "4"
+}

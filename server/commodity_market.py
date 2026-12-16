@@ -1,0 +1,231 @@
+"""Measure observed 30-minute MCX reactions around the EIA release window."""
+import json
+import math
+from datetime import datetime, timedelta, timezone
+
+from . import commodity, commodity_sources as sources, research_store as store
+from . import commodity_news
+from .commodity_benchmarks import BENCHMARKS, asset_for_root
+from .public_research import utc
+from .smartapi import MASTER, SmartAPI, ProviderError, load_env, load_master, read_json
+
+ROOTS={asset:entry['roots'][0] for asset,entry in BENCHMARKS.items()}
+
+
+def exact_contract(symbol, master=None):
+    symbol=symbol.strip().upper()
+    available=load_master() if master is None else master
+    matches=[row for row in available if row.get('symbol')==symbol and row.get('exch_seg')=='MCX'
+             and row.get('instrumenttype')=='FUTCOM' and asset_for_root(row.get('name'))]
+    if len(matches)!=1:
+        raise ValueError('Use an exact supported MCX futures symbol from the broker instrument master')
+    row=matches[0]
+    expiry=datetime.strptime(row['expiry'],'%d%b%Y').date().isoformat()
+    asset=asset_for_root(row['name'])
+    return {'company_key':'MCX:'+symbol,'ticker':symbol,'name':row['name'],
+            'commodity_contract':{'symbol':symbol,'asset':asset,'token':row['token'],'expiry':expiry,
+                                  'exchange':'MCX','source_url':BENCHMARKS[asset]['mcx']}}
+
+
+def active_positions(live_path, now, *, asset=None):
+    with store.connect(live_path,readonly=True) as db:
+        rows=db.execute("""SELECT payload FROM monitor_positions WHERE status IN ('long','short')
+            AND json_type(payload,'$.commodity_contract')='object'""")
+        positions=[json.loads(row[0]) for row in rows]
+    local_date=now.astimezone(commodity.INDIA).date().isoformat()
+    return [p for p in positions if p['commodity_contract']['expiry']>=local_date
+            and (not asset or p['commodity_contract']['asset']==asset)]
+
+
+def position_quotes(path, positions, *, now=None):
+    if not positions:
+        return
+    now=now or datetime.now(timezone.utc)
+    local=now.astimezone(commodity.INDIA)
+    close=(23,30) if now.astimezone(commodity.EASTERN).dst() else (23,55)
+    if local.weekday()>=5 or not (9,0)<=(local.hour,local.minute)<=close:
+        return
+    tokens={str(p['commodity_contract']['token']):p['commodity_contract'] for p in positions}
+
+    def load():
+        load_env(commodity.DB.parents[1]/'.env')
+        result=SmartAPI().quotes({'MCX':list(tokens)[:50]})
+        matches=[]
+        stamp=store.stamp()
+        for row in result.get('fetched',[]):
+            contract=tokens.get(str(row.get('symbolToken')))
+            if not contract or row.get('exchange')!='MCX' or row.get('tradingSymbol')!=contract['symbol']:
+                continue
+            price=float(row['ltp'])
+            if not math.isfinite(price) or price<=0:
+                continue
+            published=None
+            if row.get('exchFeedTime'):
+                try:
+                    published=datetime.strptime(row['exchFeedTime'],'%d-%b-%Y %H:%M:%S').replace(tzinfo=commodity.INDIA).isoformat()
+                except ValueError:
+                    pass
+            matches.append({'contract':contract,'last_price':price,'feed_time':published,'acquired_at':stamp,
+                 'quote_status':'recent_timestamp' if published and timedelta(0)<=utc(stamp)-utc(published)<=timedelta(minutes=3)
+                 else 'stale_or_timestamp_unverified','source':'Angel One SmartAPI FULL quote'})
+        if not matches:
+            raise ValueError('Broker returned no exact MCX quote for active contracts')
+        sources.capture(path,'position_quotes',{'acquired_at':stamp,'quotes':matches})
+        return {'matched':len(matches),'requested':len(tokens)}
+
+    try:
+        sources.run_source(path,'position_quotes',60,load,retain_summary=True)
+    except (RuntimeError,ProviderError) as exc:
+        sources.save_source_state(path,'position_quotes',{'source_status':'unavailable','error':type(exc).__name__,
+            'next_poll_epoch':now.timestamp()+300})
+
+
+def contract_at(master, asset, start):
+    local_day=start.astimezone(commodity.INDIA).date()
+    candidates=[]
+    for row in master:
+        if row.get('name')!=ROOTS[asset] or row.get('exch_seg')!='MCX' or row.get('instrumenttype')!='FUTCOM':
+            continue
+        try:
+            expiry=datetime.strptime(row['expiry'],'%d%b%Y').date()
+        except (ValueError,KeyError):
+            continue
+        if 0<(expiry-local_day).days<=100:
+            candidates.append((expiry,row))
+    if not candidates:
+        raise ValueError('No current MCX instrument-master match for the event window')
+    expiry=min(day for day,_ in candidates)
+    nearest=[row for day,row in candidates if day==expiry]
+    if len(nearest)!=1:
+        raise ValueError('MCX nearest eligible expiry is ambiguous')
+    return {key:nearest[0][key] for key in ('name','symbol','token','exch_seg')} | {'expiry':expiry.isoformat()}
+
+
+def reaction(bars, release, contract, *, minutes=30):
+    if minutes not in (5,30,60):
+        raise ValueError('Unsupported intraday outcome horizon')
+    pre_boundary=release.replace(minute=release.minute//5*5, second=0,microsecond=0)
+    post_boundary=pre_boundary if pre_boundary==release else pre_boundary+timedelta(minutes=5)
+    pre=pre_boundary-timedelta(minutes=5)
+    post=post_boundary+timedelta(minutes=minutes-5)
+    expected={pre}|{post_boundary+timedelta(minutes=n) for n in range(0,minutes,5)}
+    exact={}
+    for row in bars:
+        if len(row)<6:
+            continue
+        opened=utc(row[0])
+        if opened not in expected:
+            continue
+        close,volume=float(row[4]),float(row[5])
+        if not math.isfinite(close+volume) or min(close,volume)<=0 or opened in exact:
+            raise ValueError('MCX source has an invalid, duplicate or non-traded bar in the window')
+        exact[opened]=(close,volume)
+    if exact.keys()!=expected:
+        raise ValueError('MCX does not have the complete exact pre/post release bar window')
+    before,after=exact[pre][0],exact[post][0]
+    return {'contract':contract,'release_at':release.isoformat(),'entry_bar_start':pre.isoformat(),'end_bar_start':post.isoformat(),
+            'entry_close':before,'end_close':after,'return_pct':round((after/before-1)*100,4),
+            'market_volume':sum(volume for stamp,(_,volume) in exact.items() if stamp>=release),
+            'window_minutes':minutes,'method':'Last complete bar before publication to the close of a fixed window beginning at the next five-minute boundary',
+            'source':'Angel One SmartAPI historical candles','source_url':'https://smartapi.angelone.in/docs/Instruments'}
+
+
+def refresh(path=commodity.DB, *, force=False):
+    commodity.initialize(path)
+    state=sources.source_state(path,'mcx')
+    now=datetime.now(timezone.utc)
+    if not force and state.get('next_poll_epoch',0)>now.timestamp():
+        return
+    gas=commodity.status(path)['latest_release']
+    oil=sources.latest_context(path,'crude_oil')
+    releases=[
+        ('natural_gas',gas and gas['week_ending'],gas and gas['released_at'],'publisher_exact_timestamp',gas and gas['source_url'],'storage'),
+        ('crude_oil',oil and oil['week_ending'],oil and oil['scheduled_at'],oil and oil['release_time_basis'],oil and oil['source_url'],'inventory'),
+    ]
+    for e in commodity_news.recent(path,limit=20,interpreted=True):
+        event=e['interpretation']
+        if e['published_at'] and event['family'] in ('lng_operations','fomc_decision','energy_sanctions'):
+            releases.extend((asset,e['id'],e['published_at'],'publisher_timestamp',e['url'],event['family'])
+                            for asset in event['assets'])
+    work=[]
+    with store.connect(path,readonly=True) as db:
+        for series,event_id,stamp,basis,source_url,family in releases:
+            if event_id and stamp and timedelta(minutes=65)<=now-utc(stamp)<=timedelta(days=8):
+                old=db.execute('SELECT 1 FROM commodity_market_outcomes WHERE series=? AND event_id=?',
+                               (series,event_id)).fetchone()
+                if not old:
+                    work.append((series,event_id,utc(stamp),basis,source_url,family))
+    if not work:
+        return
+    attempts=[]
+    try:
+        load_env(commodity.DB.parents[1]/'.env')
+        master=load_master()
+        client=SmartAPI(observer=attempts.append)
+        for series,event_id,release,basis,source_url,family in work[:6]:
+            try:
+                contract=contract_at(master,series,release)
+                bars=client.candles('MCX',contract['token'],'FIVE_MINUTE',release-timedelta(minutes=10),release+timedelta(minutes=66))
+                raw=store.encode({'contract':contract,'bars':bars,'release_at':release.isoformat()}).encode()
+                digest=store.artifact(path,client.base+'/rest/secure/angelbroking/historical/v1/getCandleData',raw,'application/json')
+                horizons={}
+                for minutes in (5,30,60):
+                    try:
+                        horizons[str(minutes)]=reaction(bars,release,contract,minutes=minutes)
+                    except ValueError as exc:
+                        horizons[str(minutes)]={'status':'unavailable','reason':str(exc)}
+                if not any('return_pct' in observed for observed in horizons.values()):
+                    raise ValueError('No complete traded MCX horizon from publication')
+                primary=horizons['30']
+                outcome={**primary,'contract':contract,'release_at':release.isoformat(),'window_observations':horizons,
+                         'acquired_at':store.stamp(),'release_time_basis':basis,'event_id':event_id,'family':family,
+                         'event_source':source_url,'native_data_sha256':digest,'history_only':True}
+                if family in ('storage','inventory'):
+                    outcome['week_ending']=event_id
+                with store.connect(path) as db:
+                    db.execute('INSERT OR IGNORE INTO commodity_market_outcomes VALUES(?,?,?,?)',
+                               (series,event_id,outcome['acquired_at'],store.encode(outcome)))
+                attempts[-1]['validated_bars']=len(bars)
+            except (ValueError,RuntimeError) as exc:
+                attempts.append({'series':series,'failure':str(exc)[:220]})
+        failure=next((row['failure'] for row in attempts if 'failure' in row),None)
+        status='partial_or_unavailable' if failure else 'acquired'
+    except (ValueError,RuntimeError,ProviderError) as exc:
+        failure=str(exc)[:220]
+        status='unavailable'
+    sources.save_source_state(path,'mcx',{'source_status':status,'last_attempt_at':store.stamp(),'error':failure,
+                                        'next_poll_epoch':now.timestamp()+1800,'attempts':attempts})
+
+
+def history(path=commodity.DB):
+    if not path.exists():
+        return {}
+    with store.connect(path,readonly=True) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='commodity_market_outcomes'").fetchone():
+            return {}
+        return {asset:[json.loads(row[0]) for row in db.execute(
+            """SELECT payload FROM commodity_market_outcomes WHERE series=?
+                ORDER BY julianday(json_extract(payload,'$.release_at')) DESC LIMIT 20""",(asset,))]
+                for asset in ROOTS}
+
+
+def release_research(path=commodity.DB):
+    gas=commodity.status(path)['latest_release']
+    ctx=sources.context_status(path)
+    outcomes=history(path)
+    entries={}
+    for asset,report,time_field in (('natural_gas',gas,'released_at'),('crude_oil',ctx.get('crude_oil'),'scheduled_at')):
+        if not report or not report.get(time_field):
+            continue
+        event_time=utc(report[time_field]).isoformat()
+        matched=next((item for item in outcomes.get(asset,[]) if item.get('week_ending')==report['week_ending']),None)
+        previous=[item for item in outcomes.get(asset,[]) if item.get('week_ending','9999')<report['week_ending']]
+        inputs={}
+        if asset=='natural_gas':
+            inputs={model:revision for model in sources.MODELS
+                    if (revision:=sources.latest_weather(path,model,cutoff=event_time))}
+        entries[asset]={'phase':'post_market' if matched else 'post_release',
+                        'week_ending':report['week_ending'],'release_at':event_time,
+                        'pre_release_weather':inputs,'market_observation':matched,'prior_release_reactions':previous,
+                        'interpretation':'Observed returns can include other developments. Forecasts enter the release context only when acquired before it.'}
+    return entries

@@ -1,0 +1,10 @@
+{
+  "non_order_records": 5,
+  "non_order_records_without_order_ratio": 5,
+  "future_financial_facts": 0,
+  "verified_promotions": 0,
+  "outcome_hash_provenance_complete": true,
+  "actual_record_count": 7,
+  "actual_horizon_label_count": 19,
+  "no_predictive_model_fit": true
+}

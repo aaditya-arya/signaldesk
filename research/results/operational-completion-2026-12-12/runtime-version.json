@@ -1,0 +1,17 @@
+{
+  "running": true,
+  "pid": 20228,
+  "live_paper": true,
+  "version": {
+    "backend_loaded_id": "02cb4846a071903bbd89",
+    "backend_disk_id": "02cb4846a071903bbd89",
+    "backend_loaded_at": "2026-12-12T06:26:17.038425+00:00",
+    "backend_matches_disk": true,
+    "restart_required": false,
+    "frontend_served": {
+      "id": "beef798efbf59297086e",
+      "built_at": "2026-12-12T05:49:46.490Z"
+    },
+    "external_delivery_hold": true
+  }
+}

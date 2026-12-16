@@ -1,0 +1,752 @@
+{
+  "created_at": "2026-12-15T13:46:35.394099+00:00",
+  "proof_count": 16,
+  "real_observed_to_experimental_traces": [
+    {
+      "company": "ENTERO",
+      "category": "acquisition_ownership",
+      "event_id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+      "assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+      "news_publication": "2026-12-11T15:53:59+00:00",
+      "assessment_completed_at": "2026-12-11T16:23:13.130680+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.37048443474373416,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-847c760d5af96a97a3b28add",
+          "sha256": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-847c760d5af96a97a3b28add": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "ENTERO",
+      "category": "acquisition_ownership",
+      "event_id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+      "assessment_id": "caeba8d9de0db05baf2e5e8ad517cfda8b5907f9acd733d4c46e3e890a9ad4ba",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+      "news_publication": "2026-12-11T15:53:59+00:00",
+      "assessment_completed_at": "2026-12-11T16:43:50.950470+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.37048443474373416,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-847c760d5af96a97a3b28add",
+          "sha256": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-847c760d5af96a97a3b28add": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "ENTERO",
+      "category": "acquisition_ownership",
+      "event_id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+      "assessment_id": "c5039ce957b98a3de3aef2997e7751c535b3279535c9ec76232c20195af0df0d",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_22516_WebXMLFile_20261211_212358149.xml",
+      "news_publication": "2026-12-11T15:53:59+00:00",
+      "assessment_completed_at": "2026-12-11T16:50:53.126024+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.37048443474373416,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-847c760d5af96a97a3b28add",
+          "sha256": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-847c760d5af96a97a3b28add": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "ENTERO",
+      "category": "acquisition_ownership",
+      "event_id": "81d603b190ca4acc829335195c5a67841519430d9c44bc43f8a2dcea29f26b2d",
+      "assessment_id": "c242d99712c7320b7ea117c18331ea95e8039e30c1f3f1f326da0aebd1edb157",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ENTERO_11122026195704_BM_Outcome_Genworks.pdf",
+      "news_publication": "2026-12-11T14:28:40+00:00",
+      "assessment_completed_at": "2026-12-11T16:58:36.890564+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.37048443474373416,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-847c760d5af96a97a3b28add",
+          "sha256": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-847c760d5af96a97a3b28add": "0a82800929fcc6d2c8c9aabae45d6a49784dbfb7663ac17bff879521a2a6d16a",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "HDFCLIFE",
+      "category": "acquisition_ownership",
+      "event_id": "7289ec76bee7af916aaece5f29fef46cbd52bc29fcae538b6eca5cb538651d4e",
+      "assessment_id": "0497205c2b56e6ccd7428025335efce7e5ab257f46488c1bc9c80bcde5289f45",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+      "news_publication": "2026-12-12T06:16:38+00:00",
+      "assessment_completed_at": "2026-12-12T06:20:59.942347+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": 1.2329814129699912,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-3ff418b354d2bf6b9b947fff",
+          "sha256": "b08d41811c4120b7f5960fe66d8ca2a7d6f63e467f16e16cb4d47d5405138832",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-3ff418b354d2bf6b9b947fff": "b08d41811c4120b7f5960fe66d8ca2a7d6f63e467f16e16cb4d47d5405138832",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "HDFCLIFE",
+      "category": "acquisition_ownership",
+      "event_id": "7289ec76bee7af916aaece5f29fef46cbd52bc29fcae538b6eca5cb538651d4e",
+      "assessment_id": "57c6dc817ffd79c2dc0c78f98e6c92421ddd21ec5400252ac8e1fa17b5213f63",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+      "news_publication": "2026-12-12T06:16:38+00:00",
+      "assessment_completed_at": "2026-12-12T06:22:37.100748+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": 1.2329814129699912,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-3ff418b354d2bf6b9b947fff",
+          "sha256": "b08d41811c4120b7f5960fe66d8ca2a7d6f63e467f16e16cb4d47d5405138832",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-3ff418b354d2bf6b9b947fff": "b08d41811c4120b7f5960fe66d8ca2a7d6f63e467f16e16cb4d47d5405138832",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "HDFCLIFE",
+      "category": "acquisition_ownership",
+      "event_id": "7289ec76bee7af916aaece5f29fef46cbd52bc29fcae538b6eca5cb538651d4e",
+      "assessment_id": "bd75de3702ed50b353ef3d094f33462507be21715239bec6283a86b4e58615ee",
+      "source_url": "https://nsearchives.nseindia.in/corporate/HDFCLIFE2_12122026114453_SE_Intimation.pdf",
+      "news_publication": "2026-12-12T06:16:38+00:00",
+      "assessment_completed_at": "2026-12-12T06:23:05.508106+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": 1.2329814129699912,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-3ff418b354d2bf6b9b947fff",
+          "sha256": "b08d41811c4120b7f5960fe66d8ca2a7d6f63e467f16e16cb4d47d5405138832",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-3ff418b354d2bf6b9b947fff": "b08d41811c4120b7f5960fe66d8ca2a7d6f63e467f16e16cb4d47d5405138832",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "CENTEXT",
+      "category": "unclassified",
+      "event_id": "85f27982e46fad20f313064ff603c1e1bc17f4fb2317698f559d53337eccc6a1",
+      "assessment_id": "dddbcd89194c013425c915c3ea489eca3037d76e25df5b9f038975f156ab4732",
+      "source_url": "https://nsearchives.nseindia.in/corporate/CENTEXT_12122026132514_IntimationtoStockExchange12122026.pdf",
+      "news_publication": "2026-12-12T07:55:31+00:00",
+      "assessment_completed_at": "2026-12-12T09:09:08.007404+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -1.5249904626489452,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-892ee7acb37c8d30bb8b7b58",
+          "sha256": "b0412edbabb826e71d01e68533a01662870aa691ed2b196578edc1dd593574da",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-892ee7acb37c8d30bb8b7b58": "b0412edbabb826e71d01e68533a01662870aa691ed2b196578edc1dd593574da",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BUILDPRO",
+      "category": "unclassified",
+      "event_id": "c56019ee25bff00833608688865fdb96cd90f8dc7c70ffa3493b658bccd1c4a8",
+      "assessment_id": "857bb39d175ebfc236fe3702fda6959063e5db5f6e788f6ce5cfb5c6503c083a",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BUILDPRO_14122026123645_SBL_Outcome_of_Board_Meeting.pdf",
+      "news_publication": "2026-12-14T07:06:57+00:00",
+      "assessment_completed_at": "2026-12-14T07:08:28.982376+00:00",
+      "entry_time": "2026-12-14T07:10:00+00:00",
+      "exit_time": "2026-12-14T07:40:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.2194433866377854,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-5c6390e7c43e508cf4102cc9",
+          "sha256": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-5c6390e7c43e508cf4102cc9": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BUILDPRO",
+      "category": "unclassified",
+      "event_id": "1bb574d1d0f0683edb81b2924b9d97b580a4cf37af4a113d6bbecb4f248f5236",
+      "assessment_id": "631dd1238ef8eac6c24521eea4c275a1a6b7b6b9df0968688a2085bf4ca3a070",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cac8aefd-fb3a-4a30-a335-23a4454d4843.pdf",
+      "news_publication": "2026-12-14T07:03:48+00:00",
+      "assessment_completed_at": "2026-12-14T08:24:04.535557+00:00",
+      "entry_time": "2026-12-14T08:30:00+00:00",
+      "exit_time": "2026-12-14T09:00:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.18766041684327162,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-5c6390e7c43e508cf4102cc9",
+          "sha256": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-ce062ead90172ca8ce286999",
+          "sha256": "8ac7d4e5a91701d8a17ccbccbee11c3df9b44d53ae293e23bbc15c8fcf929d1c",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-5c6390e7c43e508cf4102cc9": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+        "live-intraday-ce062ead90172ca8ce286999": "8ac7d4e5a91701d8a17ccbccbee11c3df9b44d53ae293e23bbc15c8fcf929d1c"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BUILDPRO",
+      "category": "unclassified",
+      "event_id": "8ed4b911bd8fa664b09250eb947d3a2299668fa06e4c69c6a60d39cd35e1c5ae",
+      "assessment_id": "aa5a09b7ce68059c2ba09d333018a100477a02f10db0268780fd93660680ccb1",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BUILDPRO_14122026135528_Typo_error.pdf",
+      "news_publication": "2026-12-14T08:25:39+00:00",
+      "assessment_completed_at": "2026-12-14T08:26:27.716755+00:00",
+      "entry_time": "2026-12-14T08:30:00+00:00",
+      "exit_time": "2026-12-14T09:00:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.18766041684327162,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-5c6390e7c43e508cf4102cc9",
+          "sha256": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-ce062ead90172ca8ce286999",
+          "sha256": "8ac7d4e5a91701d8a17ccbccbee11c3df9b44d53ae293e23bbc15c8fcf929d1c",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-5c6390e7c43e508cf4102cc9": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+        "live-intraday-ce062ead90172ca8ce286999": "8ac7d4e5a91701d8a17ccbccbee11c3df9b44d53ae293e23bbc15c8fcf929d1c"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BUILDPRO",
+      "category": "unclassified",
+      "event_id": "9190a61806434a1bcb71d4444abbb545d88ee2295b15246a1940ca63fe081dc0",
+      "assessment_id": "52b1cab844fc03bf1e1b3e64fcd0e279dcc8a54c36617a5b6f7c069e0d395ab1",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2f5f613d-1c3e-4418-a8ba-84b1dd2abb32.pdf",
+      "news_publication": "2026-12-14T08:26:59+00:00",
+      "assessment_completed_at": "2026-12-14T08:30:49.730567+00:00",
+      "entry_time": "2026-12-14T08:35:00+00:00",
+      "exit_time": "2026-12-14T09:05:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -1.1776755323851584,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-5c6390e7c43e508cf4102cc9",
+          "sha256": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-ce062ead90172ca8ce286999",
+          "sha256": "8ac7d4e5a91701d8a17ccbccbee11c3df9b44d53ae293e23bbc15c8fcf929d1c",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-5c6390e7c43e508cf4102cc9": "5fe841d0214659c2d590b061f7c6e733836bf402f007575393346f9b76434ad7",
+        "live-intraday-ce062ead90172ca8ce286999": "8ac7d4e5a91701d8a17ccbccbee11c3df9b44d53ae293e23bbc15c8fcf929d1c"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BHEL",
+      "category": "order_disclosure",
+      "event_id": "d6865af1b93b03111601e584666bc97c5b3ad448d67420ac038e8ee486e6052e",
+      "assessment_id": "eb3257b563c8f9c19a49214e5742cf29d7d3ce984ebcc9d9507f619f25dc8079",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHEL_11122026152149_order-io-nigeria11122026.pdf",
+      "news_publication": "2026-12-11T09:52:03+00:00",
+      "assessment_completed_at": "2026-12-12T06:18:05.970219+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": 0.2511833096122684,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-b99584347e7a7413f8bef855",
+          "sha256": "4b604cc7ae4771f004b17644d0af354865ed4447b7099691314eeaaa4e9d29ee",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+        "live-intraday-b99584347e7a7413f8bef855": "4b604cc7ae4771f004b17644d0af354865ed4447b7099691314eeaaa4e9d29ee"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BHEL",
+      "category": "order_disclosure",
+      "event_id": "d6865af1b93b03111601e584666bc97c5b3ad448d67420ac038e8ee486e6052e",
+      "assessment_id": "4531a529a04acf3c937d4a4ae43af59cf6d079605d0db0f052fc757a269ffd70",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BHEL_11122026152149_order-io-nigeria11122026.pdf",
+      "news_publication": "2026-12-11T09:52:03+00:00",
+      "assessment_completed_at": "2026-12-12T06:20:45.023381+00:00",
+      "entry_time": "2026-12-14T03:45:00+00:00",
+      "exit_time": "2026-12-14T04:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": 0.2511833096122684,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-9bb360a5cb1e3b528952ff48",
+          "sha256": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-b99584347e7a7413f8bef855",
+          "sha256": "4b604cc7ae4771f004b17644d0af354865ed4447b7099691314eeaaa4e9d29ee",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-9bb360a5cb1e3b528952ff48": "4e835cbce03648218de6fc0df64002fa33a17fa6d4ba6b116ab68cc077c7fc59",
+        "live-intraday-b99584347e7a7413f8bef855": "4b604cc7ae4771f004b17644d0af354865ed4447b7099691314eeaaa4e9d29ee"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BAJAJELEC",
+      "category": "unclassified",
+      "event_id": "5162e0779ece82f3cfb2e5b341dbe521302801ae775d7f743e439386b7608d37",
+      "assessment_id": "6f01048a6c56c1d5c19c695d5b95816f2b00496c897d1d4cde4f451ceeceaf7b",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f2901c81-aa5b-43e9-b7c6-488b027dafd9.pdf",
+      "news_publication": "2026-12-15T07:37:36+00:00",
+      "assessment_completed_at": "2026-12-15T07:39:27.459302+00:00",
+      "entry_time": "2026-12-15T07:45:00+00:00",
+      "exit_time": "2026-12-15T08:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.6059422155176519,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-968bf4b8000704ba44c8ccd7",
+          "sha256": "8778361b125da75c45ed2a2dbe5a46ea946419e46007e0f8142ec054f8f4d954",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-f384b08881c38a3cb9bcea83",
+          "sha256": "3d3e3ddd159fe2cb69f8cf491cc1ed80274cdabd6ca29d1af72e979238d5e675",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-968bf4b8000704ba44c8ccd7": "8778361b125da75c45ed2a2dbe5a46ea946419e46007e0f8142ec054f8f4d954",
+        "live-intraday-f384b08881c38a3cb9bcea83": "3d3e3ddd159fe2cb69f8cf491cc1ed80274cdabd6ca29d1af72e979238d5e675"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    },
+    {
+      "company": "BAJAJELEC",
+      "category": "unclassified",
+      "event_id": "7a46ff67a73510019abc30274b25eff766e93764f742dd946b8bb918c82ed285",
+      "assessment_id": "d11dc95fd915acf68b6cee198ba74444e02b3ae410897a16b0b23e5040678b06",
+      "source_url": "https://nsearchives.nseindia.in/corporate/BAJAJELEC_15122026130708_SignedSEIntimation.pdf",
+      "news_publication": "2026-12-15T07:37:26+00:00",
+      "assessment_completed_at": "2026-12-15T07:39:34.882891+00:00",
+      "entry_time": "2026-12-15T07:45:00+00:00",
+      "exit_time": "2026-12-15T08:15:00+00:00",
+      "horizon": "30_minutes",
+      "excess_return_pp": -0.6059422155176519,
+      "independently_verified": false,
+      "eligible_for_exploratory_feature_experiments": true,
+      "verified_training_eligible": false,
+      "sources": [
+        {
+          "source_id": "live-intraday-968bf4b8000704ba44c8ccd7",
+          "sha256": "8778361b125da75c45ed2a2dbe5a46ea946419e46007e0f8142ec054f8f4d954",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        },
+        {
+          "source_id": "live-intraday-f384b08881c38a3cb9bcea83",
+          "sha256": "3d3e3ddd159fe2cb69f8cf491cc1ed80274cdabd6ca29d1af72e979238d5e675",
+          "bytes_sha256_matches": true,
+          "source_url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
+        }
+      ],
+      "market_task_state": "observed_provisional_unadjusted",
+      "live_origin": "live_prospective_observed",
+      "source_hashes": {
+        "live-intraday-968bf4b8000704ba44c8ccd7": "8778361b125da75c45ed2a2dbe5a46ea946419e46007e0f8142ec054f8f4d954",
+        "live-intraday-f384b08881c38a3cb9bcea83": "3d3e3ddd159fe2cb69f8cf491cc1ed80274cdabd6ca29d1af72e979238d5e675"
+      },
+      "reference_cutoff_information": "Current retained checks; original history authenticity and corporate actions require separate review."
+    }
+  ],
+  "actual_recent_live_retrieval": [
+    {
+      "event_id": "6b0b8e56cbbea760ae8545627f8bee01013b3a5b6e388100d1af46e845b89856",
+      "title": "Preferential Issue of Equity Shares",
+      "cutoff": "2026-12-15T13:39:05+00:00",
+      "archive_candidates": 21,
+      "archive_outcomes_exposed": 5,
+      "recorded_live_comparables": []
+    },
+    {
+      "event_id": "9b6f99e77313f9c04c2b82a2401c7180a11a4c71c89803856cf7089c9918f675",
+      "title": "Intimation for the Board Meeting",
+      "cutoff": "2026-12-15T13:44:02+00:00",
+      "archive_candidates": 27,
+      "archive_outcomes_exposed": 5,
+      "recorded_live_comparables": [
+        {
+          "companies": [],
+          "development": {
+            "economic_development": "BPL Limited scheduled a board meeting for November 2, 2026, to review and approve unaudited standalone and consolidated financial results for the half year ended September 2026.",
+            "effective_dates_as_reported": [
+              "2026-11-02"
+            ],
+            "evidence": [
+              {
+                "page": 1,
+                "quote": "Agenda1 [contextRef=MainD]: Financial results",
+                "source_id": "prospective-source-91083cffce63626ece153e75"
+              }
+            ],
+            "geographies": [
+              "India"
+            ],
+            "industries": [
+              "Consumer Electronics"
+            ],
+            "previously_known_or_anticipated": "No prior announcement anticipated.",
+            "products": [
+              "Electronic appliances"
+            ],
+            "status": "reported_development",
+            "title": "BPL Limited Board Meeting Intimation",
+            "unknowns": [
+              "Actual financial performance results"
+            ]
+          },
+          "event_id": "50fa6a9c9b87107eb9fd5b1a40674c98ef3b515719f58285a858ea1ca5082787",
+          "interpretation": "Mechanism-matched prior development; event identity and financial comparability remain provisional",
+          "matched_dimensions": [
+            "mechanism_family",
+            "product_exposure"
+          ],
+          "mechanism_bucket": "earnings_results",
+          "memory_kind": "frozen_observational_news_including_abstentions",
+          "method": "mechanism_exposure_terms_and_evidence_coverage",
+          "outcome_identity_version": 2,
+          "outcomes": [],
+          "public_at": "2026-12-14T09:33:38+00:00",
+          "retrieval_score": 0.37875,
+          "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+          "source_id": "prospective-source-91083cffce63626ece153e75",
+          "source_sha256": "9d3db18cb3807f51fa05f4eefe3ac7ef31e30ceee784c8dedb48f185a94311e4",
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1043_WebXMLFile_20261214_150337380.xml"
+        },
+        {
+          "companies": [
+            "ANSALAPI"
+          ],
+          "development": {
+            "economic_development": "The company is delaying consolidated financial results due to difficulties in obtaining data from subsidiaries.",
+            "effective_dates_as_reported": [
+              "2026-12-18"
+            ],
+            "evidence": [
+              {
+                "page": 1,
+                "quote": "meeting of the Board of Directors of the Company shall be held on Friday",
+                "source_id": "prospective-source-64f0d900993bbbbfe17d8e7f"
+              }
+            ],
+            "geographies": [
+              "India"
+            ],
+            "industries": [
+              "Real Estate"
+            ],
+            "previously_known_or_anticipated": "The company previously intimated delays to stock exchanges on the 12th November, 2026.",
+            "products": [
+              "Financial Statements"
+            ],
+            "status": "reported_development",
+            "title": "Prior Intimation of Board Meeting",
+            "unknowns": [
+              "Impact of inability to provide consolidated financial results",
+              "Timeline for future consolidated filings"
+            ]
+          },
+          "event_id": "c30f6d4bdb5879bec042c955e48f055a5a1e23fefa8a9f406344c36cd8e77c91",
+          "interpretation": "Mechanism-matched prior development; event identity and financial comparability remain provisional",
+          "matched_dimensions": [
+            "mechanism_family",
+            "product_exposure"
+          ],
+          "mechanism_bucket": "earnings_results",
+          "memory_kind": "frozen_observational_news_including_abstentions",
+          "method": "mechanism_exposure_terms_and_evidence_coverage",
+          "outcome_identity_version": 2,
+          "outcomes": [
+            {
+              "company_id": "ANSALAPI",
+              "comparable_event_id": "c30f6d4bdb5879bec042c955e48f055a5a1e23fefa8a9f406344c36cd8e77c91",
+              "reason": "No retained price series for this historical company identity",
+              "status": "unavailable",
+              "symbol": "ANSALAPI-BZ"
+            }
+          ],
+          "public_at": "2026-12-15T11:18:18+00:00",
+          "retrieval_score": 0.33,
+          "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+          "source_id": "prospective-source-64f0d900993bbbbfe17d8e7f",
+          "source_sha256": "4b2456c2b8ea49298a29bb6ec526e104109b1c0dc331e95072e0c75032f7b1c6",
+          "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c036b474-18b4-476a-9067-888e30e5b7e3.pdf"
+        }
+      ]
+    },
+    {
+      "event_id": "1e42688511d0163e6dc2c55702378ef5137fe9ede229f95be9ebb4070639310b",
+      "title": "Launch of Gong restaurant by Speciality Restaurants Limited",
+      "cutoff": "2026-12-15T12:18:17+00:00",
+      "archive_candidates": 21,
+      "archive_outcomes_exposed": 5,
+      "recorded_live_comparables": []
+    }
+  ],
+  "bridge_code": "server/catalyst_learning.py:sync_observed_prospective",
+  "retrieval_code": "server/historical_library.py:candidates",
+  "limitations": [
+    "General catalog outcomes require issuer-keyed hashes and outcome timestamps in live retrieval; the prospective bridge stores source-id-keyed hashes and may store missing/date-only available-after.",
+    "Commodity outcome observations are in a separate commodity table; live commodity alerts do not call the equity historical retrieval function."
+  ]
+}

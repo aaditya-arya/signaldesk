@@ -1,0 +1,770 @@
+{
+  "case_id": "03",
+  "started_at": "2026-12-12T08:03:34.678774+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "03",
+    "test_category": "order_B",
+    "title": "Larsen & Toubro Limited",
+    "description": "Bagging/Receiving of orders/contracts Larsen & Toubro Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+    "url": "https://nsearchives.nseindia.in/corporate/PAM_01122026104052_PressRelease01122026.pdf",
+    "public_at": "2026-12-01T05:11:09+00:00",
+    "publication_basis": "publisher_feed_assertion_not_independently_verified",
+    "provider": "nse",
+    "publisher_symbol": "LT",
+    "publisher_record": {
+      "an_dt": "01-Dec-2026 10:41:09",
+      "attFilePath": null,
+      "attFileSize": "1.42 MB",
+      "attchmntFile": "https://nsearchives.nseindia.in/corporate/PAM_01122026104052_PressRelease01122026.pdf",
+      "attchmntText": "Larsen & Toubro Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+      "bflag": null,
+      "csvName": null,
+      "desc": "Bagging/Receiving of orders/contracts",
+      "difference": "00:00:01",
+      "dt": "01122026104109",
+      "exchdisstime": "01-Dec-2026 10:41:10",
+      "fileSize": "1.42 MB",
+      "hasXbrl": true,
+      "nasUploadFlag": null,
+      "objUploadFlag": null,
+      "old_new": null,
+      "orgid": null,
+      "seq_id": "106875135",
+      "smIndustry": "Engineering",
+      "sm_isin": "INE018A01030",
+      "sm_name": "Larsen & Toubro Limited",
+      "sort_date": "2026-12-01 10:41:09",
+      "symbol": "LT"
+    },
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\03.pdf",
+    "source_sha256": "e3691f4daf34ab8c6fba7a5326620930573934e405a52f9f7ffad320d3f45b63",
+    "content_type": "application/pdf",
+    "acquisition_origin": "fresh_public_HTTP_acquisition",
+    "acquired_at": "2026-12-12T07:58:20.020403+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-03-e3691f4daf34ab8c6fba",
+    "source_sha256": "e3691f4daf34ab8c6fba7a5326620930573934e405a52f9f7ffad320d3f45b63",
+    "source_url": "https://nsearchives.nseindia.in/corporate/PAM_01122026104052_PressRelease01122026.pdf",
+    "public_at": "2026-12-01T05:11:09+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "pdf_page",
+    "total_pages_or_blocks": 3,
+    "selected_pages_or_blocks": [
+      1,
+      3,
+      2
+    ],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": [
+      {
+        "page": 1,
+        "text": " \nRegistered Office: Larsen & Toubro Limited \nL&T House, Ballard Estate, Narottam Morarjee Marg, Mumbai - 400 001, INDIA \nTel: +91 22 6752 5656   www.Larsentoubro.com \nCIN: L99999MH1946PLC004768 \nLarsen & Toubro Limited \nSecretarial Department \nLandmark, 'A' Wing, Gr. Floor, Suren Road \nOff Andheri-Kurla Road, Chakala  \nAndheri (East), Mumbai - 400 093, INDIA \nTel: +91 022 6134 2655 \nEmail: IGRC@Larsentoubro.com \nSEC/2026 \n \n \n \n                           \n         December 1, 2026 \n \n \nBSE Limited \nPhiroze Jejeebhoy Towers, \nDalal Street, \nMUMBAI - 400 001 \nSTOCK CODE: 500510 \n \n \nNational Stock Exchange of India Limited \nExchange Plaza, 5th Floor \nPlot No.C/1, G Block \nBandra-Kurla Complex \nBandra (E), Mumbai - 400 051 \nSTOCK CODE: LT \n \n \nDear Sirs, \n \nRe :  L&T Wins Orders (Mega*) from GRSE for Construction of \nTwo Next Generation Corvettes \n \nWe enclose herewith a copy of Press Release that is being issued by the \nCompany today, in connection with the above. \n \nWe request you to take note of the same. \n \nThanking you, \n      Yours faithfully, \n \n \n \n \n \n \n   for LARSEN & TOUBRO LIMITED \n                                                                                      \n \n \n \n                 \n \n \n \n                    SUBRAMANIAN NARAYAN \n    \n \n \n \n \n                      COMPANY SECRETARY &  \nCOMPLIANCE OFFICER \n \n \n \n \n \n \n \n        (ACS 16354) \n \n \ne \nLARSEN & TOUBRO \nAn ISO 9001:2015 Certified Department \nNARAYAN \nSUBRAMANI\nAN\nDigitally signed by \nNARAYAN \nSUBRAMANIAN \nDate: 2026.12.01 \n10:23:52 +05'30'\n"
+      },
+      {
+        "page": 3,
+        "text": "About Larsen & Toubro:  \n \nLarsen & Toubro is a USD 32 billion Indian multinational engaged in EPC Projects, Hi-Tech Manufacturing, \nProducts and Services, operating across diverse domains and multiple geographies. With a strong \nimpetus towards AI & technology, customer–focussed approach and the constant quest for top-class \nquality have enabled L&T to attain and sustain leadership in its major lines of business for eight decades. \n \n \n*Order Classification \n \nClassification \nSignificant \nLarge \nMajor \nMega \nUltra-Mega \nValue in ₹ Cr \n1,000 to 2,500 \n2,500 to 5,000 \n5,000 to 10,000 \n10,000 to 15,000 \n>15,000 \n \n \nMedia Contact: \nSumeet Chatterjee \n \n \n \n \n \n \nHead - Corporate Brand Management & Communications \nsumeet.chatterjee@larsentoubro.com \n"
+      },
+      {
+        "page": 2,
+        "text": " \nL&T Wins Orders (Mega*) from GRSE for \nConstruction of Two Next Generation Corvettes  \n \nMumbai, December 01, 2026: The Precision Engineering & Systems business vertical of L&T \nhas secured orders from the Garden Reach Shipbuilders & Engineers Ltd (GRSE) for the \nconstruction two Next Generation Corvettes (NGCs), with Indian Navy being the end \ncustomer.   \nThe functional design for the NGCs has been undertaken by Indian Navy’s Warship Design \nBureau and the detailed design will be provided by GRSE. \nThe orders for the NGCs are part of a collaboration between public and private shipyards in \nIndia that aligns with the Government of India's vision of “Aatmanirbharta” by scaling up \ndomestic defence production. This collaborative approach enables public and private \nshipyards to concurrently construct frontline warships, leveraging collective capabilities \nwhile promoting the exchange of shipbuilding technologies and best practices. \nGRSE and L&T will leverage their respective strengths in warship design, modular \nconstruction, Shipbuilding 4.0 and digital shipbuilding methodologies to foster cross-learning \nand enhance operational efficiencies in delivering complex naval programmes. \nCommenting on this, Mr S N Subrahmanyan, Chairman & Managing Director, L&T, said: \n“These orders from GRSE are a recognition of L&T’s naval shipbuilding capabilities and world-\nclass shipyard infrastructure. The pooling of shipbuilding infrastructure and expertise by \nGRSE and L&T will not only accelerate the construction of NGCs for the Indian Navy but also \nenhance the global competitiveness of the Indian shipbuilding industry”. \nMr Arun Ramchandani, Senior Vice President & Head - Precision Engineering & Systems, \nL&T, said: “Both GRSE and L&T share a long and successful history of collaboration. We are \ndelighted to further strengthen this longstanding partnership through the NGC project. We \nlook forward to building on our association and working together to deliver these critical vessels \nto Indian Navy, on time and and to the highest standards”. \nL&T operates a greenfield shipyard at Kattupalli, near Chennai on the east coast of India. It \nis one of India’s most modern shipyards, designed in-house and built to globally benchmarked \ntechnological practices.  \nSince receiving the first defence shipbuilding order in 2010, L&T has designed, constructed \nand delivered more than 75 defence vessels to India and its friendly countries, exemplifying \nthe ‘Make in India’ capabilities. L&T also offers comprehensive lifecycle support for defence \nvessels and has undertaken the repair and maintenance of several ships, including those of \nthe Indian Navy and Coast Guard, the US Military Sealift Command and UK's Royal Fleet \nAuxiliary.  \n \n{fi) LARSEN & TOUBRO \nwww larsentoubro com \nL& T Press Release \nIssued by Corporate Brand Management & Communications \nL& T House, 2\"° Floor, \nBallard Estate, Mumbai 400 001 \nTel: 91 22 6752 5656 / 836 \nCIN: L99999MH1946PLC004768 \n"
+      }
+    ]
+  },
+  "relevance": "investigate",
+  "company_mentions": [
+    {
+      "company_name": "Larsen & Toubro Limited",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-03-e3691f4daf34ab8c6fba",
+        "page": 2,
+        "quote": "The Precision Engineering & Systems business vertical of L&T"
+      }
+    },
+    {
+      "company_name": "Garden Reach Shipbuilders & Engineers Ltd",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-03-e3691f4daf34ab8c6fba",
+        "page": 2,
+        "quote": "orders from the Garden Reach Shipbuilders & Engineers Ltd (GRSE)"
+      }
+    }
+  ],
+  "direct_company_ids": [
+    "LT",
+    "GRSE"
+  ],
+  "knowledge_acquisition": [
+    {
+      "company_id": "LT",
+      "financials": {
+        "company_id": "LT",
+        "status": "financial_disclosures_acquired_and_extracted_provisional",
+        "documents": [
+          {
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "facts": 8,
+            "segments": 6
+          }
+        ],
+        "facts": [
+          {
+            "company": "LT",
+            "metric": "quarterly_revenue_cr",
+            "value": 82762.16,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "82,76,216.00",
+            "evidence": "Revenue from operations (2026-01-01..2026-03-31): INR 82,762.16 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "25b2bae1804416473b1a86705f2a66468a230aeb94e4a6f97e6d17da87009d61"
+          },
+          {
+            "company": "LT",
+            "metric": "annual_revenue_cr",
+            "value": 285874.36,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "2,85,87,436.00",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 285,874.36 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "a83e3926333b7c8cc01b36b363b262a459ce1457875781d15355795a933e01ca"
+          },
+          {
+            "company": "LT",
+            "metric": "pbt_cr",
+            "value": 8410.28,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "8,41,028.00",
+            "evidence": "Total profit before tax (2026-01-01..2026-03-31): INR 8,410.28 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "0caba0e0c90b01ee8c1c0cf15f38cd392b4aeded79c59a4655df60fb464d6d20"
+          },
+          {
+            "company": "LT",
+            "metric": "pbt_cr",
+            "value": 25975.81,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "25,97,581.00",
+            "evidence": "Total profit before tax (2025-04-01..2026-03-31): INR 25,975.81 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "07bf5cd90d1a892e847731e790d8574c03247a93baccd0f0579ee9dd21faa837"
+          },
+          {
+            "company": "LT",
+            "metric": "pat_cr",
+            "value": 6317.53,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "6,31,753.00",
+            "evidence": "Net Profit Loss for the period from continuing operations (2026-01-01..2026-03-31): INR 6,317.53 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "7256ae3206cb15a830086c8867f57d0a3ff2be9068d6fbd5d8b0a7cd51eb4f95"
+          },
+          {
+            "company": "LT",
+            "metric": "pat_cr",
+            "value": 19159.4,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "19,15,940.00",
+            "evidence": "Net Profit Loss for the period from continuing operations (2025-04-01..2026-03-31): INR 19,159.40 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "f07b02f9e726ce68679250f51b32a051727fb078ea479b23c9c420fb15251ff3"
+          },
+          {
+            "company": "LT",
+            "metric": "equity_cr",
+            "value": 128530.46,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "raw_value_str": "1,28,53,046.00",
+            "evidence": "Total equity (2025-04-01..2026-03-31): INR 128,530.46 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "4bac98766999d42671bad517f39b986ddf2a7d3ce344bc92fe3d9b2ca185fcec"
+          },
+          {
+            "company": "LT",
+            "metric": "borrowings_cr",
+            "value": 121683.02,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_days": null,
+            "public_at": "2026-05-05T14:00:17+00:00",
+            "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "evidence": "Borrowings total as on 2026-03-31: INR 121,683.02 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "8b2d865c167b33f29b1c9cb358b4463cc922e79c5bbf59c5e697e43925574033"
+          }
+        ],
+        "segment_claims": [
+          {
+            "subject": "LT",
+            "relationship": "operates_in",
+            "object": "Infrastructure Projects",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 40,160.37 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+              "page": 1,
+              "quote": "1 Infrastructure Projects 40,16,037.00 1,35,34,458.00"
+            },
+            "company_id": "LT",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "known_from": "2026-05-05T14:00:17+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "9c35708def711f0b5ea03d7b376a31701c3046b1491c0489dd1da647b0d7541e"
+          },
+          {
+            "subject": "LT",
+            "relationship": "operates_in",
+            "object": "Energy Projects",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 16,600.25 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+              "page": 1,
+              "quote": "2 Energy Projects 16,60,025.00 54,88,859.00"
+            },
+            "company_id": "LT",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "known_from": "2026-05-05T14:00:17+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "c02d5e525ac189b28fe4dacba5f040d8babf626381eaeed2b893ecec9439eba5"
+          },
+          {
+            "subject": "LT",
+            "relationship": "operates_in",
+            "object": "Hi-Tech Manufacturing",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 4,913.85 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+              "page": 1,
+              "quote": "3 Hi-Tech Manufacturing 4,91,385.00 14,48,879.00"
+            },
+            "company_id": "LT",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "known_from": "2026-05-05T14:00:17+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "6c385411c2af21179d5cc18201b0d685c54e8dbd84a06fab5cd6b0015c1e1cb7"
+          },
+          {
+            "subject": "LT",
+            "relationship": "operates_in",
+            "object": "IT & Technology Services",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 14,237.52 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+              "page": 1,
+              "quote": "4 IT & Technology Services 14,23,752.00 53,94,653.00"
+            },
+            "company_id": "LT",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "known_from": "2026-05-05T14:00:17+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "da6c4a95fee8792aa66f3102c7049d9ca40f3bf94ee6b483bbaafdad100b4575"
+          },
+          {
+            "subject": "LT",
+            "relationship": "operates_in",
+            "object": "Financial Services",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 4,669.29 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+              "page": 1,
+              "quote": "5 Financial Services 4,66,929.00 17,28,343.00"
+            },
+            "company_id": "LT",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "known_from": "2026-05-05T14:00:17+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "b7b189f7dbee90293f42306c129e086bcef2d81378523ffd6b5bcbb7ce721ac0"
+          },
+          {
+            "subject": "LT",
+            "relationship": "operates_in",
+            "object": "Development Projects",
+            "scope": "consolidated segment revenue disclosure",
+            "quantity_as_reported": "INR 1,175.71 crore",
+            "evidence": {
+              "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+              "page": 1,
+              "quote": "6 Development Projects 1,17,571.00 5,11,851.00"
+            },
+            "company_id": "LT",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+            "known_from": "2026-05-05T14:00:17+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "91c5e26c0739ac1a583cc85efcf5c7ef0b588abc2b15e7d5da76200942d08780"
+          }
+        ],
+        "requests": 2
+      },
+      "reused_cached_claims": 6,
+      "profile_docs_acquired": 0,
+      "claims_extracted": 0
+    },
+    {
+      "company_id": "GRSE",
+      "financials": {
+        "company_id": "GRSE",
+        "status": "no_xbrl_facts_extracted",
+        "documents": [],
+        "facts": [],
+        "segment_claims": [],
+        "requests": 2
+      },
+      "reused_cached_claims": 0,
+      "profile_docs_acquired": 1,
+      "claims_extracted": 0
+    }
+  ],
+  "product_discovery": [],
+  "financial_context": {
+    "annual_revenue_cr": 285874.36,
+    "revenue_evidence": {
+      "basis": "consolidated",
+      "company": "LT",
+      "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 285,874.36 crore",
+      "evidence_tier": "B",
+      "extraction_method": "official_nse_ixbrl_deterministic",
+      "id": "a83e3926333b7c8cc01b36b363b262a459ce1457875781d15355795a933e01ca",
+      "independently_verified": false,
+      "metric": "annual_revenue_cr",
+      "period_days": 365,
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "public_at": "2026-05-05T14:00:17+00:00",
+      "raw_value_str": "2,85,87,436.00",
+      "source_id": "nse-ixbrl-0cd5f4aa545dfe6c4363507b",
+      "source_sha256": "0cd5f4aa545dfe6c4363507bfb559900873509e5e3449055f980e015fa6e4c0f",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155661_05052026193236_iXBRL_WEB.html",
+      "unit": "INR_crore",
+      "value": 285874.36
+    },
+    "scope": "consolidated",
+    "verification": "source_span_checked_provisional_not_independent"
+  },
+  "failure": {
+    "kind": "unsupported_financial_reasoning",
+    "retryable": false,
+    "http_status": 200,
+    "model": "gemini-3.1-flash-lite",
+    "message": "Reasoning references an unsupported company/claim",
+    "not_before_epoch": null
+  },
+  "frozen_at": "2026-12-12T08:04:17.846078+00:00",
+  "processing_seconds": 43.167,
+  "provider_requests": 5,
+  "model_attempts": [
+    {
+      "id": "1ed538868d4a4994bf1525be9186f664",
+      "created_at": "2026-12-12T08:03:40.469550+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062620.4413898
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062620.4413898
+        }
+      ],
+      "task_id": "9d7f5e01e6bbf2449f2ab66c99aee543b9cba1e7ef0da1c61a7c889c3df6fdb8",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 10207,
+      "request_sha256": "a4d452d99f263ccd18de6c33659bdc40d93f65b7bb8f63681a6bbf13151b22e7",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2106,
+        "candidatesTokenCount": 493,
+        "totalTokenCount": 2599,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2106
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.254,
+      "task": "BatchInterpretation",
+      "application_schema_valid": true
+    },
+    {
+      "id": "b22cafc8518c4a698776b4734cea5363",
+      "created_at": "2026-12-12T08:03:46.074496+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062626.0413263
+        }
+      ],
+      "task_id": "73bfcce036bbf686fd1ed9496984f60f0ceabb8c404b6322c1989f392a1054dc",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 9675,
+      "request_sha256": "51e1754d69ebf3a3104913ad3c89000f9ab6c65fb2d795983726af565f809843",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2182,
+        "candidatesTokenCount": 1158,
+        "totalTokenCount": 3340,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2182
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 6.375,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "46eaf859928347c99e80d04434fc15e5",
+      "created_at": "2026-12-12T08:04:02.308649+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062642.2800133
+        }
+      ],
+      "task_id": "e2b9d8f7794fbd07a8355a3210e32a86764b13e2202dd4c91a26d7af6a55358b",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 5574,
+      "request_sha256": "36ddfba23e62ccb319a7ffc145160a871a8d2e036c3377024108971a798aeaaa",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 1034,
+        "candidatesTokenCount": 71,
+        "totalTokenCount": 1105,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1034
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.452,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "c21e1a278833494bba06948c09fc94e0",
+      "created_at": "2026-12-12T08:04:06.308878+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062644.8736954
+        }
+      ],
+      "task_id": "56f336241408905e57dd7063453993853d51a44e0d4ef60750177c4168fbfdb2",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 9677,
+      "request_sha256": "57fe071d94e1637533846621161db9f0b4524a4b68db936f11792b77310205ae",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2183,
+        "candidatesTokenCount": 674,
+        "totalTokenCount": 2857,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2183
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 6.247,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "4c98909292244229ae52552344318eda",
+      "created_at": "2026-12-12T08:04:12.914523+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062652.8672147
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062652.8672147
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062652.8672147
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797062652.8672147
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797062652.8672147
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "focused_prompt_required_exceeds_context_or_tpm",
+          "not_before_epoch": 1797149052.8838727
+        }
+      ],
+      "task_id": "a22662113c514ba1a8925a9d1f8f8f4db5ca19cdfcbc556764223cf569e5c508",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 14335,
+      "request_sha256": "cdbec27b312f3c89703e0ee2a1e194628355179a0f303b7f210bf94e27e51582",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 3727,
+        "candidatesTokenCount": 356,
+        "totalTokenCount": 4083,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3727
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Reasoning references an unsupported company/claim",
+      "failure_kind": "unsupported_financial_reasoning",
+      "validation_result": "rejected",
+      "latency_seconds": 4.803,
+      "task": "Reasoning"
+    }
+  ]
+}

@@ -1,0 +1,760 @@
+{
+  "frozen_at": "2026-12-11T10:42:54.219536+00:00",
+  "cases": [
+    {
+      "case_id": "epc-document-BAJEL-006e9a1c5e66f584bcb9",
+      "document": {
+        "source_id": "epc-document-BAJEL-006e9a1c5e66f584bcb9",
+        "source_sha256": "60c7527b247469bcf80fa04beae35427292fccb18917439f84bf21af0ee5449c",
+        "source_url": "https://www.bajelprojects.com/pdf/Disclosure-Under-Regulation-46-of-the-LODR/Disclosure-required-under-Reg-30-of-SEBI-LODR/Disclosure-under-Reg30-Bagging-of-Award.pdf",
+        "public_at": "2024-03-14T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \n \n \n \n \n \n                     \n \nMarch 14, 2024 \nTo,  \nBSE Limited \n \n \n \n \n : Code No. 544042  \nDepartment of Corporate Services,  \nPhiroze Jeejeebhoy Towers, Dalal Street,  \nMumbai‐ 400001 \n \n \nNational Stock Exchange of India Limited \n : BAJEL – Series: EQ  \nListing Department Exchange Plaza,  \nBandra Kurla Complex,  \nBandra (East), Mumbai‐ 400 051 \n \nDear Sir/Madam, \n \nSub.:   Bagging of Award for  Supply of Goods and Services Contract for Transmission Line Package – TL01B for \nBalance  works  of  removal  of  LILO  of  Bawana‐Mandola  400kV  D/C  line  at  Maharanibagh  S/S  and \nextension  of  above  LILO  section  from  Maharanibagh  upto  Narela  S/S  to  form  2x400kV  D/C \nMaharanibagh‐Narela Line under “Transmission System associated with Evacuation of Power from Solar \nEnergy Zones in Rajasthan (8.1GW) under Phase‐II Part G1’’vide its letters dated 12th March, 2024, \naggregating to Rs. 92.18 crores (excluding taxes). \n \nReg:  \nDisclosure under Regulation 30 of the Securities and Exchange Board of India (Listing Obligations and \nDisclosure Requirements) Regulations, 2015, as amended (“SEBI Listing Regulations”) \n \nThis is to inform you that the Company has been awarded a supply of Goods and Services contract by PowerGrid \nCorporation of India Limited (“POWERGRID”), as mentioned in their respective NOA, as per details given below: \n(a) \nLocation \nDelhi  \n(b) \nScope of work \n400 kV M/C Transmission line on Monopoles & Lattice Towers  \n(c) \nValue \nINR 92.18 Crores (Supply + Service) exclusive of taxes \n(d) \nCompletion period \n3 Months from the date of issuance of notification of award. \n \nNone  of  the  promoter/promoter  group/group  companies  have  any  interest  in  the  entity  that  awarded  the \norder/contract. Further, the order/contract would not fall within the purview of related party transaction. \n \nWe request you to take the above on record and put up the same on your Notice Board for the information of \nmembers and general public. Further, the same be treated as compliance under the applicable provisions of the \nSEBI Listing Regulations. \n \n \n \nThanking you, \n \nYours faithfully, \nFor Bajel Projects Limited \n \n \n \n \nAjay Nagle \nExecutive Director, Company Secretary,  \nand Chief Compliance Officer \nAjay Suresh \nNagle\nDigitally signed by \nAjay Suresh Nagle \nDate: 2024.03.14 \n10:32:15 +05'30'\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "BAJEL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-HGINFRA-9ed082408b62a4393b37",
+      "document": {
+        "source_id": "epc-document-HGINFRA-9ed082408b62a4393b37",
+        "source_sha256": "6c7b1f620f53582b418d8ea922dcae09b3a6cc058f344e9375bf836b667a65c3",
+        "source_url": "https://www.hginfra.com/_assets/org/f4b20ddc-cd49-4dc5-a5cb-a0e6a0d75694/document/ceee7b47e6330de71de26b6aea9314fd0fe7023c2bd9627787ebeb70373e42ee.pdf",
+        "public_at": "2023-12-04T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \nDecember 04, 2023  \n  \nBSE Limited \n \n \n \n \nNational Stock Exchange of India Limited  \nPhiroze Jeejeebhoy Towers \n \n \nExchange Plaza, C-1, Block G  \nDalal Street \n \n \n \n \nBandra Kurla Complex, Bandra (East)   \nMumbai- 400 001 \n \n               \nMumbai- 400 051  \n  \nScrip Code- 541019/973671 \n \n \nScrip Symbol- HGINFRA  \n  \nDear Sir/Madam,   \n \nSub: Receipt of Letter of Award from NTPC Limited  \n \nPursuant to Regulations 30 and 51 of the SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015, we are pleased to inform you that H.G. Infra Engineering Limited has received the \nletter of award today, i.e. December 04, 2023, from NTPC Limited for the project mentioned below: \n \nProject   \nAward value \n(INR in Cr.)  \n Mode  \nDuration / \nValidity of \nRate \nContract  \nCommencement of \nthe Work    \nRate contract for transportation of \nPond \nAsh \nfrom \nNTPC \nRamagundam \nto \nNHAI \nroad \nconstruction projects.\n36.20* \nItem \nRate  \nOne year only \nextendable by \nanother six \n(06) months\nDecember 04, 2023 \n*Inclusive of GST \n \nIn accordance with provisions of the SEBI (Prohibition of Insider Trading) Regulations, 2015 and the \nCompany's Code of Prohibition of Insider Trading, the Trading Window for dealing in the securities of \nthe Company is closed for all designated persons and their immediate relatives till December 06, 2023. \n \nThe details as required under the SEBI (Listing Obligations and Disclosure Requirements) Regulations, \n2015 read with the SEBI Circular No. SEBI/HO/CFD/CFD-PoD-1/P/CIR/2023/123, dated July 13, 2023, \nare given as Annexure A. \n \nThis is for your information and records.  \n  \nThanking you,  \n  \nYours faithfully,  \nFor H.G. Infra Engineering Limited   \n   \n \n \nAnkita Mehra   \nCompany Secretary & Compliance Officer  \nACS No. 33288 \n \n  \nANKITA \nMEHRA\nDigitally signed by \nANKITA MEHRA \nDate: 2023.12.04 \n14:39:45 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": " \n \nAnnexure A \n \nSr. No \nParticulars  \nDetails  \na.\nName of the entity awarding the \norder(s)/contract(s)\nNTPC Limited  \nb.\nSignificant terms and conditions of \norder(s)/contract(s) awarded in brief  \nRate contract for transportation of Pond Ash from \nNTPC Ramagundam to NHAI road construction \nprojects.\nc.\nWhether order(s) / contract(s) have \nbeen \nawarded \nby \ndomestic/ \ninternational entity \nDomestic  \nd.\nNature of order(s) / contract(s)   \nItem Rate  \ne.\nWhether domestic or international   \nDomestic \nf.\nTime \nperiod \nby \nwhich \nthe \norder(s)/contract(s) is to be executed \nOne year only extendable by another six (06) \nmonths\ng.\nBroad consideration or size of the \norder(s)/contract(s) \nINR 36.20 Crores  \n(Inclusive of GST)\nh.\nWhether the promoter/ promoter group \n/ group companies have any interest in \nthe \nentity \nthat \nawarded \nthe \norder(s)/contract(s)? If yes, nature of \ninterest and details thereof\nNot Applicable  \ni.\nWhether the order(s)/contract(s) would \nfall within related party transactions? If \nyes, whether the same is done at “arm’s \nlength”.\nNot Applicable \n \n  \nANKITA \nMEHRA\nDigitally signed by \nANKITA MEHRA \nDate: 2023.12.04 \n14:40:35 +05'30'\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "HGINFRA",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-IRCON-bf1050b8df178b8e6297",
+      "document": {
+        "source_id": "epc-document-IRCON-bf1050b8df178b8e6297",
+        "source_sha256": "4e1514fb6f3b059c9655ea36e32e2f308ab32c0c74ecb817843ec4d02565c120",
+        "source_url": "https://www.ircon.org/sites/default/files/2025-06/445.pdf",
+        "public_at": "2025-03-28T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "  IRCON/SECY/STEX/124 \n \n \n \n \n \n                            28th March, 2025 \n        \n \n \n \n \n \n \n \n \n \n \n \nSub:  Disclosure under Regulation 30 of SEBI (LODR) Regulations, 2015-  Letter of Award to Ircon \nInternational Limited through its JV i.e. IRCON-SSNR JV for the project floated by Rail Vikas \nNigam Limited  \n \nPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 \n[“SEBI (LODR) Regulations”], it is to inform that Ircon International Limited (IRCON) through its Joint \nVenture with M/s SSNR Projects Private Limited {i.e. IRCON- 70% and SSNR-30% (IRCON-SSNR JV)} \nhas been awarded the Letter of Award (LOA) for the project floated by Rail Vikas Nigam Limited. The \ndetails of the work are as follows: \n \nParticulars \n Details \nName of the entity awarding order(s)/ \ncontract(s); \nRail Vikas Nigam Limited \nSignificant \nterms \nand \nconditions \nof \norder(s)/contract(s) awarded in brief; \nConstruction of Tunnel T1 from Chainage Km 33+160 To \nKm 34+400 And Tunnel 2 From Chainage Km 57+400 To \nKm 66+040 With Ballast Less Track And Works Related to \nFormation On Approaches of Such Tunnels In Connection \nWith Construction of Electrified New BG Railway Line \nBetween Mangliyagaon (Indore) to Budni Stations (198 \nKms) of Ratlam Division And Bhopal Division Of Western \nRailway And West Central Railway Respectively In \nMadhya Pradesh State, India \nWhether order(s) / contract(s) have been \nawarded by domestic/ international entity; \nDomestic Entity \nNature of order(s) / contract(s); \nItem Rate Contract \nWhether domestic or international; \nDomestic \nTime \nperiod \nby \nwhich \nthe \norder(s)/contract(s) is to be executed; \n40 Months + 06 months (DLP) \nBroad \nconsideration \nor \nsize \nof \nthe \norder(s)/contract(s); \nRs.872,69,34,516.97 \n(IRCON \nShare \n– \nRs. \n610,88,54,161.88) \n \n(Indian Rupees Eight Hundred Seventy Two Crores Sixty \nNine Lakh Thirty Four Thousand Five Hundred Sixteen \nand Paise Ninety Seven Only) - incl. GST. \n \nIRCON Share (Indian Rupees Six Hundred Ten Crores \nEighty Eight Lakh Fifty Four Thousand One Hundred and \nSixty One and Paise Eighty Eight only) - incl. GST \n \n(IRCON secured this project in JV with IRCON - SSNR JV \n(IRCON share ratio of 70%, and SSNR share ratio of \n30%) \nBSE Limited \nListing Dept./ Dept. of Corporate Services \nPhiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai – 400001 \nबीएसई िलिमटेड \nिलİːंग िवभाग / कॉपŖरेट सेवा िवभाग \nपी. जे. टावसŊ,  दलाल ːŌीट, \nमुंबई– 400001 \nScrip code / ID: 541956 / IRCON \nNational Stock Exchange of India Limited \nListing Department \nExchange Plaza, Plot no. C-1, G Block, \nBandra –Kurla Complex, \nBandra (East), Mumbai – 400051 \nनेशनल ːॉक एƛचŐज ऑफ इंिडया िलिमटेड\nिलİːंग िवभाग \nएƛचŐज ɘाजा, ɘॉट नं सी-1, जी ɰॉक, \nबांūा-कुलाŊ कॉ̱ ɘेƛ, बांūा (पूवŊ), मुंबई-400051 \nScrip Code: IRCON \n"
+          },
+          {
+            "page": 2,
+            "text": " \n \n              \nWhether the promoter/ promoter group/ group \ncompanies have any interest in the entity that \nawarded the order(s)/contract(s)? If yes, nature \nof interest and details thereof; \nNo \nWhether the order(s)/contract(s) would fall \nwithin related party transactions? If yes, whether \nthe same is done at “arm’ s length” \nNo \nReason for delay (if any) \nN.A. \n \n कृपया उपरोƅ जानकारी को įरकॉडŊ पर लŐ।  \n \n  धɊवाद, \n  भवदीया,  \n \n \n \n \n(Ůितभा अŤवाल)/ (Pratibha Aggarwal) \n \n  कंपनी सिचव एवं अनुपालन अिधकारी/ Company Secretary & Compliance Officer  \n \n  सद˟ता Ţ./ Membership No.: F8874 \n  Date and time of event: 28th March, 2025 at 1244 Hrs. \n \n \nPRATIBHA AGGARWAL \n2025.03.28 15:04:39 +05'30'\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "IRCON",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-KEC-b4a7bea1b067b6b22ae2",
+      "document": {
+        "source_id": "epc-document-KEC-b4a7bea1b067b6b22ae2",
+        "source_sha256": "f0cf4fc37a67911a600aabfd04ed72985b67e50dffaf738f1e4758eef8189e99",
+        "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease25112024.pdf",
+        "public_at": "2024-11-25T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \n \nKEC INTERNATIONAL LTD. \nRPG House \n463, Dr. Annie Besant Road \nWorli, Mumbai 400030, India \n+91 22 66670200 \nkecindia@kecrpg.com \nwww.kecrpg.com \n \n \n \n \nRegistered Office: RPG House, 463, Dr. Annie Besant Road \nWorli, Mumbai 400030, CIN: L45200MH2005PLC152061, India. \nAn \n Company \n \n \n \nNovember 25, 2024 \n \nNational Stock Exchange of India Limited \nExchange Plaza, \nBandra Kurla Complex, \nBandra (East), Mumbai 400 051 \n \nSymbol: KEC \nBSE Limited \nPhiroze Jeejeebhoy Towers, \nDalal Street, Fort, \nMumbai – 400 001 \n \nScrip Code: 532714 \n                           \n \n \nDear Sir/Madam, \n \nSub: Press Release – New Orders worth Rs. 1,114 Crores \n \nWe are pleased to enclose a copy of the press release with respect to new orders of Rs. 1,114 \nCrores secured by the Company.    \n \nAll the orders mentioned in the enclosed press release have been received in the normal \ncourse of business. \n \nThe above is for your information and records. \n \nThanking you, \nFor KEC International Limited \n \n \n \nSuraj Eksambekar \nCompany Secretary and Compliance Officer \n \nEncl: as above \n \n \nSuraj \nPrakash \nEksambekar\nDigitally signed by Suraj Prakash Eksambekar \nDN: c=IN, o=Personal, title=6448, \npseudonym=f20ae75b5f2744c687bb56ac6c\n19e0c0, \n2.5.4.20=fc233348b26d6ecd2f5a2788d7c0c4\n63ac4bae590a232be085a86d8b00867e55, \npostalCode=411038, st=Maharashtra, \nserialNumber=c2ced9cd165fb98f3b2b287e3\n64a993851fdbbedda982ce8affa3c5f33f97b4\nd, cn=Suraj Prakash Eksambekar \nDate: 2024.11.25 15:16:25 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": " \n \nKEC INTERNATIONAL LTD. \nRPG House \n463, Dr. Annie Besant Road \nWorli, Mumbai 400030, India \n+91 22 66670200 \nkecindia@kecrpg.com \nwww.kecrpg.com \n \n \n \n \nRegistered Office: RPG House, 463, Dr. Annie Besant Road \nWorli, Mumbai 400030, CIN: L45200MH2005PLC152061, India. \nAn \n Company \n \n \n \nKEC International wins New Orders of Rs. 1,114 crores \n \nMumbai, November 25, 2024: KEC International Ltd., a global infrastructure EPC major, an RPG Group \nCompany, has secured new orders of Rs. 1,114 crores across its various businesses: \n \nTransmission & Distribution (T&D): \nThe business has secured orders for T&D projects in Middle East and Americas:  \n• \n400 kV Transmission line in Oman \n• \nSupply of towers, hardware and poles in Americas \n \nCivil: \nThe business has secured orders in the industrial segment in India. \n \nRailways: \nThe business has secured an order for Metro Overhead Electrification (OHE) works in the technologically \nenabled segment in India. \n \nCables: \nThe business has secured orders for supply of various types of cables in India and overseas. \n \nMr. Vimal Kejriwal, MD & CEO, KEC International Ltd. commented, “We are pleased with the various orders \nsecured across our business verticals. The order in Oman along with the previous orders from Saudi Arabia \nand UAE, has further strengthened our leadership position in the Middle East. Our Civil business has \ndiversified its customer base with the addition of reputed clients in the industrial segment. We are particularly \nencouraged by the Railway order in the technologically enabled segment of metros, which is a key focus area \nfor us. With these new orders, our YTD order intake stands at ~Rs. 14,600 crores, reflecting a healthy growth \nof ~50% compared to last year.” \n \nAbout KEC International Limited (www.kecrpg.com ): \nKEC International is a global infrastructure Engineering, Procurement and Construction (EPC) major. It has a \npresence in the verticals of Power Transmission & Distribution, Civil, Railways, Urban Infrastructure, \nRenewables, Oil & Gas Pipelines, and Cables. The Company is currently executing infrastructure projects in \n30+ countries and has a footprint in 110+ countries (includes EPC, Supply of Towers and Cables). It is the \nflagship Company of the RPG Group. \n \nAbout RPG Enterprises (www.rpggroup.com ): \nRPG Enterprises, established in 1979, is one of India’s fastest-growing business groups with a turnover of US$ \n4.8 Billion. The group has diverse business interests in the areas of Infrastructure, Tyres, Pharma, IT and \nSpecialty as well as in emerging innovation-led technology businesses. \n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "KEC",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-KPIL-1b605ef5deb9938d106e",
+      "document": {
+        "source_id": "epc-document-KPIL-1b605ef5deb9938d106e",
+        "source_sha256": "1d3bdfb6256149d43dace5778fda0c6068c04db272db09d19e6434f00269eb3f",
+        "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL_Press%20Release_Orders-Standalone%20Dec%2022%20-%2029%20Dec%2022.docx.pdf",
+        "public_at": "2022-12-30T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "PRESS RELEASE\nKPTL RECEIVES NEW ORDERS OF ₹ 1,247 CRORES\nMumbai | Friday, 30 December 2022 Kalpataru Power Transmission Limited (KPTL) & its\ninternational subsidiaries has secured new orders / notification of awards of ₹ 1,247 Crores. The\ndetails are as follows:\n●\nOrders in India and overseas market in the T&D business of ₹ 1,247 Crores\nManagement Comments\nCommenting on the new order announcements, Mr. Manish Mohnot, Managing Director & CEO,\nKPTL said “We are pleased with the new order wins in our T&D business. With these new orders, we\nhave further strengthen and consolidated our market position in India, SARRC and African markets.\nWe expect T&D ordering momentum to remain robust given the thrust on renewables and\nupgradation of T&D infrastructure in India and International markets.\nKPTL’s YTD FY23 order inflows have crossed ₹ 17,031 Crores on consolidated basis. The existing order\nbook along with our diversified business mix provides good visibility for growth in coming quarters.”\nAbout Kalpataru Power Transmission Limited (KPTL)\nKPTL is one of the largest specialized EPC companies engaged in power transmission & distribution, oil & gas\npipeline, railways and civil infrastructure business. KPTL is currently executing projects in over 30 countries and\nhas global footprints in 67 countries. KPTL has maintained leadership position in all its major business backed\nby strong organisational capabilities, superior technical knowhow, and adherence to top-class sustainability\nstandards.\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "KPIL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-SKIPPER-ea5f77ed8798aacdb356",
+      "document": {
+        "source_id": "epc-document-SKIPPER-ea5f77ed8798aacdb356",
+        "source_sha256": "34899efa1cccffeac3bde187c5edef66b40ce46e515c98e9fc5fac197e09cb3d",
+        "source_url": "https://www.skipperlimited.com/investor/downloadfile/568pdctfile_Press-Release-05-09-22.pdf",
+        "public_at": "2022-09-05T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \nPRESS RELEASE \n \n \n             \n \n                           \nSkipper Limited engineering business wins New order of Rs 225 crores  \n  \nKolkata, September 5th, 2022: Skipper Limited (BSE: 538562) and NSE (Symbol: SKIPPER), one of the world's leading \nmanufacturers for Power Transmission & Distribution structures and a prominent manufacturer of Telecom and Railway \nstructures is proud to announce that it has secured fresh new order of Rs 225 crores for several Domestic & International \nT&D projects including Telecom. \n \nNew Order Details \n \n \nThe company’s engineering business has secured export orders of Rs 125 crores for several T&D projects across  \nLatin America, Middle East and South Asia markets \n \nSecured New order of Rs 100 crores from Power Grid Corporation of India Ltd (PGCIL), Domestic SEB’s & \nTelecom Companies \n \nStrong Bidding Pipeline:  \n \n \nThe company bidding pipeline are at its highest ever level of Rs 9,500 crores plus and expects a substantial rise \nin the volume of international orders in the current fiscal. Management expects the International business share \nin order book to rise to 75% in next 2 years. \n \nDirector Speaks \n \nCommenting on the release Mr. Sharan Bansal, Director Skipper Limited said “Our Tender pipeline continues to stay \nstrong, The company is actively pursuing projects worth of Rs 4,500 crores on international front and about Rs 5,000 \ncrores on the domestic front, which are currently under different phases of bidding or negotiation. For majority of bids \nunder submission, Our scope is supply and we have tied up with several EPC players who are bidding for such projects, \nWe expect to see a significant portion of those getting converted into the order book by coming quarters.  \n \nHe further added “Going forward, the marketplace looks exciting and ripe with opportunities. We are well positioned to \ncapture these opportunities and deliver continuous growth and value creation. A strong Engineering order book and \nrebound in the Polymer market segment give us good visibility and confidence of achieving the desired growth and \ndeliver up to your expectations” \n \nABOUT SKIPPER LIMITED  \n \nSkipper Limited established in 1981 is one of the leading companies in the Power Transmission & Distribution and the Polymer \nsegment. With over 40+ years of domain knowledge it is largest in India and tenth globally basis the manufacturing capacity. Skipper \ndifferentiates its offerings with high quality but cost effective solution for infrastructure providers and telecom operators. Its \ninternational footprint spans across continents such as Latin America, Europe, and Africa and is spread across 40+ countries with \npresence across sub-segments such as Towers, EPC, Monopoles, Poles and Railway Electrification Structures. Skipper Limited is a \nnational powerhouse in the Polymer pipe business. Under the brand name of ‘Skipper’, the company manufactures premium quality \npolymer pipes & fittings, which serve both the agricultural as well as plumbing sectors. Skipper Limited is listed at BSE (538562) and \nNSE (Symbol: SKIPPER) in 2014 & 2015 respectively.  \n \nFor further information please contact:  \n \nInvestor Queries: Aditya Dujari, Head – Investor Relations \naditya.dujari@skipperlimited.com  \n \nMedia Contact: Kalyan Saha, AGM  – Brand & CorporateCommunications  \nkalyan.saha@skipperlimited.com ;  +91 9830697779 \n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "SKIPPER",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-TRANSRAILL-4f18d9220028141f93ee",
+      "document": {
+        "source_id": "epc-document-TRANSRAILL-4f18d9220028141f93ee",
+        "source_sha256": "ac352335ac2c7133b1d5c9e2f5b521b26c53af4a1470e2d615cbf65395a60272",
+        "source_url": "https://transrail.in/wp-content/uploads/2025/12/1.-Press-Release_27.02.2025.pdf",
+        "public_at": "2025-02-27T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "                                                                                                                          \n \n \nTRANSRAIL LIGHTING LIMITED \n \nCorporate & Registered Office:  \n \n501 A, B, C, E, Fortune 2000, Block-G, Bandra Kurla Complex, Bandra East, Mumbai - 400051, Maharashtra, India \nTel: +91 22 61979600 | Web: www.transrail.in | CIN: U31506MH2008PLC179012  \n \n \n \n27th February, 2025 \n \n \n \nTo  \nSr. General Manager \nDepartment of Corporate Services  \nBSE Limited  \nPhiroze Jeejeebhoy Towers  \nDalal Street  \nMumbai - 400001 \n \nScrip Code: 544317 \nTo \nSr. General Manager \nListing Department \nNational Stock Exchange of India Limited \nExchange Plaza, C-1, Block G \nBandra Kurla Complex \nBandra (E), Mumbai - 400 051 \n \nScrip symbol: TRANSRAILL \n \n \nSub: Update under Regualtion 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 \n \n \nDear Sir / Madam, \n \nPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, \n2015 (“SEBI Listing Regulations”), as amended from me to me, we are enclosing herewith the Press \nRelease with respect to New Orders worth Rs.2,752 Crore secured by the Company. \n \n \nYou are requested to take the aforementioned on your records. \n \nFor Transrail Lighting Limited \n \n \n \nGandhali Upadhye  \nCompany Secretary and Compliance Officer   \n \nEncl: As above \nGandhali \nAnant \nUpadhye\nDigitally signed by Gandhali Anant Upadhye \nDN: c=IN, o=Personal, title=6055, \npseudonym=8e0d0d9a6b6140d7a8bf7185a\n3be4809, \n2.5.4.20=8f55a6aa7068660b2ea870fbd5e40\n9b6e6633dbd2b4fa3cada3f20d2e4f291de, \npostalCode=400081, st=Maharashtra, \nserialNumber=069ad48f7a90599694242072\nfd770f4f87c795cc5274e0a0ca06d920862de\n0a7, cn=Gandhali Anant Upadhye \nDate: 2025.02.27 17:27:38 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": "Press Release \n \n        \n \nTransrail Lighting Limited wins new orders of ₹ 2,752 crore \nStrengthening its position in the Transmission & Distribution Sector \n \n \nMumbai, February 27, 2025: Transrail Lighting Limited (BSE: 544317, NSE: TRANSRAILL) one of the leading EPC players \nin the Transmission & Distribution (T&D) segment, along with Civil, Railways, and Poles & Lighting, having a footprint \nacross 58 countries. Transrail Lighting Limited has secured new orders worth ₹2,752 crore, primarily from T&D \nbusiness.  \nMr. Randeep Narang, MD & CEO said:  \n“We are pleased to announce our order wins of ₹2,752 crore which reaffirms our position as a trusted partner in the \nT&D industry. Our order book continues to grow, driven by competitiveness including our backward integration. With \nthese additions, our YTD order inflows have crossed ₹7,400 crore, this is a growth of ~90% vis-à-vis last year further \nstrengthening our position in the industry. With a robust order book, manufacturing capacities, proven execution \ncapabilities and promising tender pipeline we have good growth prospects in the coming quarters” \n \nAbout Transrail Lighting Limited: \nTransrail Lighting Limited is one of the leading Indian engineering, procurement and construction companies providing \nintegrated turnkey solutions across our business verticals and have manufacturing facilities for lattice structures, \nconductors, and monopoles. The company has a track record of more than four decades and has been a trusted and \nlongstanding partner in the sector. The company has executed projects at pan India level and has also emerged as a \nglobal player with a strong footprint in 58 countries across the world. The company has completed more than 200 \nprojects in power transmission and distribution vertical, along with comprehensive and extensive project execution \ncapabilities in terms of manpower, supply of materials (including self-manufactured products). \n \nFor further information, please contact:  \nTransrail Lighting Ltd. \nChintan Sudhir Kotak \nInvestor Relations \ninvestor.relations@transraillighting.com \n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "TRANSRAILL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-BAJEL-40e09b3ef3386c36c7a8",
+      "document": {
+        "source_id": "epc-document-BAJEL-40e09b3ef3386c36c7a8",
+        "source_sha256": "ee6a35b176307b65e37e8ac17ac8fcd39ce275e1329e8ef1dec97dddaef36249",
+        "source_url": "https://www.bajelprojects.com/pdf/FY-2023-24/Exchange-Intimations/Disclosure-under-Reg30-Bagging-of-Award-2.pdf",
+        "public_at": "2024-03-14T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \n \n \n \n \n                     \n \nMarch 14, 2024 \nTo,  \nBSE Limited \n \n \n \n \n : Code No. 544042  \nDepartment of Corporate Services,  \nPhiroze Jeejeebhoy Towers, Dalal Street,  \nMumbai‐ 400001 \n \n \nNational Stock Exchange of India Limited \n : BAJEL – Series: EQ  \nListing Department Exchange Plaza,  \nBandra Kurla Complex,  \nBandra (East), Mumbai‐ 400 051 \n \nDear Sir/Madam, \n \nSub.:   Bagging of Award for Supply of Goods and Services Contract for Transmission Line Package TL01 for \nHalvad‐Vataman  765  KV  D/c  line  Part  ‐I  associated  with  ‘Transmission  system  for  evacuation  of \nadditional 7 GW RE power from Khavda RE park under Phase‐III Part B’ through TBCB route vide its \nletters dated 12th March, 2024, aggregating to Rs. 358.43 crores (excluding taxes). \n \nReg:  \nDisclosure under Regulation 30 of the Securities and Exchange Board of India (Listing Obligations and \nDisclosure Requirements) Regulations, 2015, as amended (“SEBI Listing Regulations”) \nThis is to inform you that the Company has been awarded a supply of Goods and Services contract by PowerGrid \nCorporation of India Limited (“POWERGRID”) for and on behalf of their project specific SPV i.e. M/s Vataman \nTransmission  Limited,  (“hereinafter  referred  to  as  the  “SPV”/“Project  SPV  Company”),  as  mentioned  in  their \nrespective NOA, as per details given below: \n(a) \nLocation \nHalvad‐Vataman,Gujarat \n(b) \nScope of work \n765kV New Transmission Line ‐81km \n(c) \nValue \nINR 358.43 Crores (Supply + Service) exclusive of taxes \n(d) \nCompletion period \n21 Months from the date of issuance of notification of award . \n \nNone  of  the  promoter/promoter  group/group  companies  have  any  interest  in  the  entity  that  awarded  the \norder/contract. Further, the order/contract would not fall within the purview of the related party transaction. \n \nWe request you to take the above on record and put up the same on your Notice Board for the information of \nmembers and general public. Further, the same be treated as compliance under the applicable provisions of the \nSEBI Listing Regulations. \n \n \n \nThanking you, \n \nYours faithfully, \nFor Bajel Projects Limited \n \n \n \n \nAjay Nagle \nExecutive Director, Company Secretary,  \nand Chief Compliance Officer \nAjay \nSuresh \nNagle\nDigitally signed \nby Ajay Suresh \nNagle \nDate: 2024.03.14 \n10:34:51 +05'30'\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "BAJEL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-IRCON-a7ccd7fa5c3c6319e199",
+      "document": {
+        "source_id": "epc-document-IRCON-a7ccd7fa5c3c6319e199",
+        "source_sha256": "897cdd969a4e1b41216ca475109e9a2998fcf2df9b1203df43baa2c7e8423e9e",
+        "source_url": "https://www.ircon.org/sites/default/files/2025-06/448.pdf",
+        "public_at": "2025-04-11T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " IRCON/SECY/STEX/124 \n \n \n \n \n \n                         11th April, 2025 \n        \n \n \n \n \n \n \n \n \n \n \n \nRef:  Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 \n \nSub:  Disclosure under Regulation 30 of SEBI (LODR) Regulations, 2015- Receipt of Letter \nof Award by Ircon International Limited from S&T (Construction), North Western \nRailway, Indian Railways \n \nDear Sir/ Madam,  \n \nPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 [“SEBI (LODR) Regulations”], it is to inform that S&T (Construction), North \nWestern Railway, Indian Railways has awarded the work to Ircon International Limited for Design, \nManufacture, Supply, Installation, Testing & Commissioning of Microprocessor based EI system \n(with inbuilt Block Instrument in EI) as per RDSO Spec at 20-stations of Ajmer Division along with \nAutomatic Block Signalling and associated indoor & outdoor works of Signalling & Telecom \nSystems/gears. The details of the project are as below: \n \nParticulars \n  \nName of the entity awarding order(s)/ \ncontract(s); \nS&T (Construction), North Western Railway, Indian \nRailways \nSignificant \nterms \nand \nconditions \nof \norder(s)/contract(s) awarded in brief; \nDesign, Manufacture, Supply, Installation, Testing \n& Commissioning of Microprocessor based EI \nsystem (with inbuilt Block Instrument in EI) as per \nRDSO Spec at 20-stations of Ajmer Division along \nwith Automatic Block Signalling and associated \nindoor & outdoor works of Signalling & Telecom \nSystems/gears.\nWhether order(s) / contract(s) have been \nawarded by domestic/ international entity;\nDomestic Entity  \nNature of order(s) / contract(s); \nWorks Contract  \nWhether domestic or international; \nDomestic Work \nTime \nperiod \nby \nwhich \nthe \norder(s)/contract(s) is to be executed;\n24 Months from the date of Issue of LOA \n \n      \nBSE Limited \nListing Dept./ Dept. of Corporate Services \nPhiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai – 400001 \nबीएसई िलिमटेड \nिलİːंग िवभाग / कॉपŖरेट सेवा िवभाग \nपी. जे. टावसŊ,  दलाल ːŌीट, \nमुंबई– 400001 \nScrip code / ID: 541956 / IRCON\nNational Stock Exchange of India Limited \nListing Department \nExchange Plaza, Plot no. C-1, G Block, \nBandra –Kurla Complex, \nBandra (East), Mumbai – 400051 \nनेशनल ːॉक एƛचŐज ऑफ इंिडया िलिमटेड\nिलİːंग िवभाग \nएƛचŐज ɘाजा, ɘॉट नं सी-1, जी ɰॉक, \nबांūा-कुलाŊ कॉ̱ ɘेƛ, बांūा (पूवŊ), मुंबई-400051 \nScrip Code: IRCON\n"
+          },
+          {
+            "page": 2,
+            "text": " \n \n              \nBroad \nconsideration \nor \nsize \nof \nthe \norder(s)/contract(s); \nRs. 127,80,36,115.49 \n(Rupees One Hundred And Twenty-Seven \nCrore Eighty Lakh Thirty-Six Thousand One \nHundred And Fifteen Rupees And Forty-Nine \nPaise Only) \nWhether the promoter/ promoter group/ \ngroup companies have any interest in the \nentity that awarded the order(s)/contract(s)? \nIf yes, nature of interest and details thereof; \nNo \nWhether the order(s)/contract(s) would fall \nwithin related party transactions? If yes, \nwhether the same is done at “arm’ s length” \nNo \nReason for delay (if any) \nN.A. \n \n  कृपया उपरोƅ जानकारी को įरकॉडŊ पर लŐ।  \n \n  धɊवाद, \n  भवदीया,  \n \n \n \n \n(Ůितभा अŤवाल)/ (Pratibha Aggarwal) \n \n  कंपनी सिचव एवं अनुपालन अिधकारी/ Company Secretary & Compliance Officer  \n \n  सद˟ता Ţ./ Membership No.: F8874 \n  Date and time of event: 11th April, 2025 at 1815 Hrs. \nPRATIBHA \nAGGARWAL\nDigitally signed by PRATIBHA \nAGGARWAL \nDate: 2025.04.11 20:53:52 +05'30'\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "IRCON",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-KEC-a153a670bf03d89738d8",
+      "document": {
+        "source_id": "epc-document-KEC-a153a670bf03d89738d8",
+        "source_sha256": "db5c355d32fff20daf39bdaeb2490d79498f27a40161bbc6009e640af074e188",
+        "source_url": "https://www.kecrpg.com/media/stockExchangeMedia/PressRelease27112024.pdf",
+        "public_at": "2024-11-27T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \n \nKEC INTERNATIONAL LTD. \nRPG House \n463, Dr. Annie Besant Road \nWorli, Mumbai 400030, India \n+91 22 66670200 \nkecindia@kecrpg.com \nwww.kecrpg.com \n \n \n \n \nRegistered Office: RPG House, 463, Dr. Annie Besant Road \nWorli, Mumbai 400030, CIN: L45200MH2005PLC152061, India. \nAn \n Company \n \n \n \nNovember 27, 2024 \n \nNational Stock Exchange of India Limited \nExchange Plaza, \nBandra Kurla Complex, \nBandra (East), Mumbai 400 051 \n \nSymbol: KEC \nBSE Limited \nPhiroze Jeejeebhoy Towers, \nDalal Street, Fort, \nMumbai – 400 001 \n \nScrip Code: 532714 \n                           \n \n \nDear Sir/Madam, \n \nSub: Press Release – New Orders worth Rs. 1,704 Crores \n \nWe are pleased to enclose a copy of the press release with respect to new orders of Rs. 1,704 \nCrores secured by the Company.    \n \nAll the orders mentioned in the enclosed press release have been received in the normal \ncourse of business. \n \nThe above is for your information and records. \n \nThanking you, \nFor KEC International Limited \n \n \n \nSuraj Eksambekar \nCompany Secretary and Compliance Officer \n \nEncl: as above \n \n \nSuraj \nPrakash \nEksambekar\nDigitally signed by Suraj Prakash Eksambekar \nDN: c=IN, o=Personal, title=6448, \npseudonym=f20ae75b5f2744c687bb56ac6c19e0c0\n, \n2.5.4.20=fc233348b26d6ecd2f5a2788d7c0c463ac4\nbae590a232be085a86d8b00867e55, \npostalCode=411038, st=Maharashtra, \nserialNumber=c2ced9cd165fb98f3b2b287e364a99\n3851fdbbedda982ce8affa3c5f33f97b4d, cn=Suraj \nPrakash Eksambekar \nDate: 2024.11.27 21:03:31 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": " \n \nKEC INTERNATIONAL LTD. \nRPG House \n463, Dr. Annie Besant Road \nWorli, Mumbai 400030, India \n+91 22 66670200 \nkecindia@kecrpg.com \nwww.kecrpg.com \n \n \n \n \nRegistered Office: RPG House, 463, Dr. Annie Besant Road \nWorli, Mumbai 400030, CIN: L45200MH2005PLC152061, India. \nAn \n Company \n \n \n \nKEC International wins significant orders of Rs. 1,704 crores in India T&D \n \nMumbai, November 27, 2024: KEC International Ltd., a global infrastructure EPC major, an RPG Group \nCompany, has secured prestigious turnkey orders of Rs. 1,704 crores in its Transmission & Distribution (T&D) \nbusiness for Design, Supply and Installation of 765 kV Transmission Lines and GIS Substations from Power \nGrid Corporation of India Limited (PGCIL). \n \nMr. Vimal Kejriwal, MD & CEO, KEC International Ltd. commented, “We are delighted with the continuous \ninflow of orders, especially in our T&D business. These 765 kV orders from PGCIL have further strengthened \nour India T&D order book, reaffirming our confidence in the continued strong growth of this business. With \nthese orders, our YTD order intake now stands at Rs. 16,300 crores, reflecting an impressive growth of over \n60% compared to last year.” \n \nAbout KEC International Limited (www.kecrpg.com ): \nKEC International is a global infrastructure Engineering, Procurement and Construction (EPC) major. It has a \npresence in the verticals of Power Transmission & Distribution, Civil, Railways, Urban Infrastructure, \nRenewables, Oil & Gas Pipelines, and Cables. The Company is currently executing infrastructure projects in \n30+ countries and has a footprint in 110+ countries (includes EPC, Supply of Towers and Cables). It is the \nflagship Company of the RPG Group. \n \nAbout RPG Enterprises (www.rpggroup.com ): \nRPG Enterprises, established in 1979, is one of India’s fastest-growing business groups with a turnover of US$ \n4.8 Billion. The group has diverse business interests in the areas of Infrastructure, Tyres, Pharma, IT and \nSpecialty as well as in emerging innovation-led technology businesses. \n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "KEC",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-KPIL-ef78057eff9fbcbc5e54",
+      "document": {
+        "source_id": "epc-document-KPIL-ef78057eff9fbcbc5e54",
+        "source_sha256": "71f40efb2c2ce0cee10e175f139cf23b7c5b74ec29fa6fa5aafccb1991ba4117",
+        "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL_Press%20Release_Orders-2%20Feb%2023_1.docx.pdf",
+        "public_at": "2023-02-02T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "PRESS RELEASE\nKPTL RECEIVES NEW ORDERS OF ₹ 2,456 CRORES\nMumbai | Thursday, 02 February 2023 Kalpataru Power Transmission Limited (KPTL) & its\ninternational subsidiaries has secured new orders / notification of awards of ₹ 2,456 Crores. The\ndetails are as follows:\n●\nResidential & commercial buildings construction projects in India of 1,427 Crores\n●\nOrders in India and overseas markets in the T&D business of ₹ 498 Crores\n●\nRailway project in India of ₹ 299 Crores\n●\nOil & Gas pipeline project in India of ₹ 232 Crores\nManagement Comments\nCommenting on the new order announcements, Mr. Manish Mohnot, Managing Director & CEO,\nKPTL said “We are delighted with the consistent order inflows across most of our businesses. The\nnew orders in the B&F business have enhanced our order book and further diversified our client\nbase. The orders in the T&D business further consolidate our leadership position in key international\nmarkets. The orders in the Oil and Gas and Railways strengthens the business’ order book and\nimprove revenue visibility.\nWith these orders, our YTD FY23 order intake stands at ₹ 19,487 Crores, a growth of over 35%\ncompared to the similar period last year. These orders along with our existing order book and robust\nbusiness visibility across all our flagship businesses reaffirm our confidence in delivering robust\ngrowth going forward.”\nAbout Kalpataru Power Transmission Limited (KPTL)\nKPTL is one of the largest specialized EPC companies engaged in power transmission & distribution, oil & gas pipeline,\nrailways and civil infrastructure business. KPTL is currently executing projects in over 30 countries and has global footprints\nin 67 countries. KPTL has maintained leadership position in all its major business backed by strong organisational\ncapabilities, superior technical knowhow, and adherence to top-class sustainability standards.\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "KPIL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-SKIPPER-6b5ff951686c29638092",
+      "document": {
+        "source_id": "epc-document-SKIPPER-6b5ff951686c29638092",
+        "source_sha256": "1db96dff9e5c44e31f491e0b6d8aa15fce3ad4718c6d7025e9ee95d8a2e465f1",
+        "source_url": "https://www.skipperlimited.com/investor/downloadfile/553pdctfile_Pressreleasensebse-30dec22.pdf",
+        "public_at": "2022-12-29T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 3,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "SKIPPER\nLf\nSKIPPER LIMITED \nRegd. Office : 3A, Loudon Street, 1st Floor, Kolkata - 700 017 \nCIN : L40104W81981 PLC033408 Phone : 033 2289 2327 / 5731 / 5732, Fax : 033 2289 5733 \nEmail : mail@sklpperlimited.com, Website : www.skipperlimIted.com \n \nS \n \n \n \nDate: 30th December, 2022 \n \nThe Manager\nNational Stock Exchange of India Limited \nExchange Plaza, 5th Floor, \nPlot No. C-1, Block-G \nBandra Kurla Complex, Bandra (E) \nMumbai- 400 051 \nScrip Name- SKIPPER \nThe Manager\nBSE Limited \nPhiroze Jeejeebhoy Towers, Dalal Street \nMumbai- 400 001 \nScrip Code- 538562 \n \nSubject: Intimation under Regulation 30 of the SEBI (Listing Obligations and Disclosure \nRequirements) Regulations, 2015 - Press Release \n \nDear Sir, \n \nIn compliance with the provisions of Regulation 30 of the SEBI (Listing Obligations and Disclosure \nRequirements) Regulations, 2015, we are enclosing herewith a copy of Press Release of the \nCompany titled ‘Skipper Limited wins new order of Rs. 2,570 crores for BSNL 4G Telecom Projects.’ \n \nKindly take the same on record. \n \nThanking you, \n \nYours faithfully, \nFor Skipper Limited \n \n \n \nAnu Singh \nCompany Secretary & Compliance Officer \n \nEncl: As above \nAnu Singh\nDigitally signed by \nAnu Singh \nDate: 2022.12.30 \n08:44:23 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": "SKIPPER \n \nPRESS RELEASE \n \n \n             \n \n                           \nSkipper Limited wins New order of Rs 2,570 crores for BSNL 4G Telecom Projects  \n  \nKolkata, December 29th, 2022: Skipper Limited (BSE: 538562) and NSE (Symbol: SKIPPER), one of the world's leading \nmanufacturers for Power Transmission & Distribution structures and a prominent manufacturer of Telecom and Railway \nstructures is proud to announce that it has secured fresh new order valuing Rs 2,570 Crores from Bharat Sanchar Nigam \nLtd. (BSNL). \n \nNew Order Details \n \n \nThe contract has been awarded by BSNL for Supply and erection of Ground Based Telecom Towers, \nInfrastructure as a Service Provider (IaaSP) for supply, installation of Infrastructure Items and subsequent O&M \nfor 5 years extendable to 5 more years in the uncovered villages of India under 4G saturation projects. \n \n \nThe total contract value awarded to Skipper under these projects is approx. 2,570 crores to be executed under \ncapex and opex model over 5 years. The works are to be executed in the states of Rajasthan (1,350 Crores) and \nOrissa (1,220 Crores) and includes development of approx. 3,350 tower location sites.  \n \n \nThe telecom sites will be set up to provide 4G connectivity as part of the 4G saturation projects in still uncovered \nwith any sort of mobile communication or are currently having only 2G/ 3G  Connectivity. \n \n \nThe Project will be executed using the homegrown 4G Stack and will be funded through Government of India \nUSOF (Universal Service Obligation Fund), which is a 55,000 Crores strong cash reserves meant for providing \nconnectivity in rural and remote areas. \n \nDirector Speaks \n \nCommenting on the release Mr. Sajan Kumar Bansal, Managing Director Skipper Limited said “We are glad that we are \nplaying a crucial role and contributing our bit towards India’s infrastructure development and proud to be part of \ngovernment vision to provide mobile connectivity in rural areas. The project will promote the delivery of various e-\ngovernance services, banking services, telemedicine, tele education etc through mobile broadband and promote \nemployment in rural areas”   \n \n“Our Company is the largest manufacturer of Telecom Tower in India, Backed by our forte in executing projects for the \nTelecom sector; this is another significant win for us. Our large engineering capacity to support captive manufacturing of \ntelecom structures and decades of experience in building Tower sites on turnkey basis will vastly complement the \nexecution of this prestigious project and will establish our company as a front runner in this domain”   \n \nHe further added “Going forward, the marketplace looks exciting and ripe with opportunities and the company has a \npositive outlook based on strong traction in domestic telecom on account of future 5G Rollout and a vibrant domestic & \nInternational T&D industry fuelled by a surge in renewables generation; As the gl"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "SKIPPER",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-TRANSRAILL-368d0559d5c9f2923502",
+      "document": {
+        "source_id": "epc-document-TRANSRAILL-368d0559d5c9f2923502",
+        "source_sha256": "b6171b2c54fe184f9e4cf59cee31503b95bbcb2bb210fe5ce82cfc3fd68d47a4",
+        "source_url": "https://transrail.in/wp-content/uploads/2025/12/2.-Press-Release_19.03.2025.pdf",
+        "public_at": "2025-03-19T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "                                                                                                                          \n \n \nTRANSRAIL LIGHTING LIMITED \n \nCorporate & Registered Office:  \n \n501 A, B, C, E, Fortune 2000, Block-G, Bandra Kurla Complex, Bandra East, Mumbai - 400051, Maharashtra, India \nTel: +91 22 61979600 | Web: www.transrail.in | CIN: L31506MH2008PLC179012  \n \n \n \n19th March, 2025 \n \n \n \nTo  \nSr. General Manager \nDepartment of Corporate Services  \nBSE Limited  \nPhiroze Jeejeebhoy Towers  \nDalal Street  \nMumbai - 400001 \n \nScrip Code: 544317\nTo \nSr. General Manager \nListing Department \nNational Stock Exchange of India Limited \nExchange Plaza, C-1, Block G \nBandra Kurla Complex \nBandra (E), Mumbai - 400 051 \n \nScrip Symbol: TRANSRAILL\n \n \nSub: Update under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 \n \n \nDear Sir / Madam, \n \nPursuant to provisions of Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 (“SEBI Listing Regulations”), as amended from time to time, we are enclosing \nherewith the Press Release with respect to New Orders worth Rs. 1,647 Crore secured by the \nCompany. \n \nKindly take the same on your records.  \n \n \nFor Transrail Lighting Limited \n \n \n \nGandhali Upadhye  \nCompany Secretary and Compliance Officer   \n \n \nEncl: As above \n \n \nGandhali \nAnant \nUpadhye\nDigitally signed \nby Gandhali \nAnant Upadhye \nDate: 2025.03.19 \n12:05:38 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": "Press Release \n \n        \n \nTransrail Lighting Limited wins new orders of ₹ 1,647 crore \nStrengthening its presence with major Orders \n \nMumbai, March 19, 2025: Transrail Lighting Limited (BSE: 544317, NSE: TRANSRAILL) one of the leading EPC players \nin the Transmission & Distribution (T&D) segment, along with Civil, Railways, and Poles & Lighting, having a footprint \nacross 59 countries, has secured new orders worth ₹1,647 crore, in T&D & Railway businesses.  \nThese new orders include Letters of Awards (LOAs) for major T&D projects in the overseas market involving EPC of \nTransmission Lines & Substations.  \nMr. Randeep Narang, MD & CEO said:  \n“Our recent order wins of ₹1,647 crore further solidify our position in the T&D sector and highlight our international \ncompetency. With year-to-date (YTD) order inflows close to ₹9,200 crore, we continue to build a project portfolio that \nsupports profit led growth. This balanced mix of domestic and international project wins this year, reflects our strategic \nfocus on expanding globally while strengthening our presence in India. As we move forward, we remain focused on \nexecution and leveraging emerging opportunities to sustain our momentum.” \n \nAbout Transrail Lighting Limited: \nTransrail is one of the leading engineering, procurement and construction companies with primary focus on power \ntransmission and distribution business with 4 decades of experience. With its headquarters in India, it is a global \nenterprise with a footprint in 59 countries across 5 continents. It provides turnkey solutions from Design, Engineering, \nSupply, Manufacture, Construction, Testing services across all its business verticals which includes Power T&D, Civil \nConstruction, Railways, Pole& lighting and Solar EPC. It has more than 1900 employees. As part of Power T&D business, \nTransrail has large-scale manufacturing facilities in India for Galvanized Lattice Towers, Overhead Conductors and \nGalvanized Monopoles in addition to a well-accredited Tower testing facility.  \n \nFor further information, please contact:  \nTransrail Lighting Ltd. \nChintan Sudhir Kotak \nInvestor Relations \ninvestor.relations@transraillighting.com \n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "TRANSRAILL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-BAJEL-e809e5c9cf10b2893d56",
+      "document": {
+        "source_id": "epc-document-BAJEL-e809e5c9cf10b2893d56",
+        "source_sha256": "1a280ca4f4080905a93c0571101c9ba081432c79e91a5d1f83532ca6643aa89d",
+        "source_url": "https://www.bajelprojects.com/pdf/FY-2024-25/Exchange-Intimations/Intimation-on-Award-of-Order.pdf",
+        "public_at": "2024-09-27T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " \n \n \n \n \n \n \n \n \nSeptember 27, 2024 \n \nTo,  \nBSE Limited \n \n \n \n \n : Code No. 544042  \nDepartment of Corporate Services,  \nPhiroze Jeejeebhoy Towers, Dalal Street,  \nMumbai‐ 400001 \n \nNational Stock Exchange of India Limited \n : BAJEL – Series: EQ  \nListing Department Exchange Plaza,  \nBandra Kurla Complex,  \nBandra (East), Mumbai‐ 400 051 \n \nDear Sir/Madam, \n \nSub.:   Award of Order from Colocation Data Center. \n \nReg:  \nDisclosure under Regulation 30 of the Securities and Exchange Board of India (Listing Obligations and \nDisclosure Requirements) Regulations, 2015, as amended (“SEBI Listing Regulations”) \nThis is to inform you that Bajel Projects Limited (“Company”) has been awarded order for Design and Build 220KV \nGIS Substation & transmission line extension work from private sector client, as per details given below: \n(a) \nLocation \nNavi Mumbai \n(b) \nScope of work \n220KV GIS Substation & Transmission line extension work \n \nThe press release in this regard, being issued by the Company is hereby submitted for your information.   \n \nNone  of  the  promoter/promoter  group/group  companies  have  any  interest  in  the  entity  that  awarded  the \norder/contract. Further, the order/contract would not fall within the purview of related party transaction. \n \nWe request you to take the above on record and put up the same on your Notice Board for the information of \nmembers and general public. Further, the same be treated as compliance under the applicable provisions of the \nSEBI Listing Regulations. \n  \n \nThanking you, \n \nYours faithfully, \nFor Bajel Projects Limited \n \n \n \nAjay Nagle \nExecutive Director, Company Secretary,  \nand Chief Compliance Officer \nAjay \nSuresh \nNagle\nDigitally signed by \nAjay Suresh Nagle \nDate: 2024.09.27 \n19:25:05 +05'30'\n"
+          },
+          {
+            "page": 2,
+            "text": " \n \n \n \nBajel Projects Limited Secures First Data Center Order from an upcoming \nprivate service provider. \nMumbai, September 27, 2024: Bajel Projects Limited (Bajel), a leading player in the power \ninfrastructure sector, today announced its successful foray into the nascent data centre segment \nsecuring its ﬁrst order from an upcoming data center service provider.  Bajel has bagged an order for \nthe design and construcƟon of a 220/33 KV Gas Insulated SubstaƟon (GIS) SubstaƟon and transmission \nline extension for a colocaƟon data center in Navi Mumbai. \nThis project, underscores Bajel's strategic entry into the rapidly growing data center market driven by \nIndia's digital transformaƟon, increasing demand for data storage and processing capabiliƟes. Bajel \nwill leverage its extensive experƟse in Design, Engineering, Procurement and ConstrucƟon (EPC) to \ndeliver criƟcal power infrastructure soluƟons. The project will feature a combinaƟon of laƫce towers \n& monopoles, conductors along with other essenƟal components like GIS SubstaƟon, ensuring reliable, \neﬃcient and round the clock power supply. \nBajel is commiƩed to compleƟng this project within the sƟpulated Ɵmeframe. The project will be \nexecuted with strict adherence to quality and safety standards, further solidifying Bajel's reputaƟon \nfor safety and operaƟonal excellence. \nRajesh Ganesh, MD and CEO of Bajel Projects said, \"The exponenƟal growth of data centers in India, \nfuelled by cloud adopƟon, e-commerce, digital services and localizaƟon, presents a compelling \nopportunity for us. We're strategically building capabiliƟes in GIS and Monopoles to become a trusted \npartner for data center developers in their pursuit of reliable and sustainable power infrastructure.\" \n \n \nAbout Bajel Projects Limited \nBajel Projects Limited (Bajel) is a leading company in the business of power infrastructure, with a \nstrong presence in the Power Transmission and Power DistribuƟon sectors. Bajel was formerly part of \nBajaj Electricals Limited under the EPC segment and is powered by the same beliefs and values that \nhave guided its growth for the last 2 decades at Bajaj Electricals Ltd. Being part of Bajaj group, Bajel is \nknown for its project management skills and driving operaƟons excellence, making it a preferred \npartner for several states, naƟonal and internaƟonal uƟliƟes and private infrastructure players. \nFor more informaƟon visit: www.b"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "BAJEL",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "epc-document-IRCON-52b52ec6744d028b66e3",
+      "document": {
+        "source_id": "epc-document-IRCON-52b52ec6744d028b66e3",
+        "source_sha256": "fa7b9ab3e8b4311adfa764b768bc88d9b0cce25900ea40d5679ff86451ea3478",
+        "source_url": "https://www.ircon.org/sites/default/files/2025-06/453.pdf",
+        "public_at": "2025-05-02T23:59:59.999999+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 2,
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": " IRCON/SECY/STEX/124 \n \n \n \n \n \n                             2nd May, 2025 \n        \n \n \n \n \n \n \n \n \n \n \n \nRef:  Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 \n \nSub:  Disclosure under Regulation 30 of SEBI (LODR) Regulations, 2015- Receipt of Letter \nof Acceptance by Ircon International Limited from North Eastern Electric Power \nCorporation Limited \n \nDear Sir/ Madam,  \n \nPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 [“SEBI (LODR) Regulations”], it is to inform that North Eastern Electric Power \nCorporation Limited has awarded the work to Ircon International Limited for “Package-I: \nconstruction of Civil Works on Item Rate for Tato-I Hydro Electric Project, Arunachal Pradesh, \ncomprising of Headworks & allied works, Head Race Channel, Head race Pipe, Intake, Headrace \ntunnel, Surge shaft, Pressure shaft, Valve house, Power house & allied works and Infrastructure \nworks”. The details of the project are as below: \n \nParticulars \n  \nName of the entity awarding order(s)/ \ncontract(s); \nNorth Eastern Electric Power Corporation Limited \nSignificant \nterms \nand \nconditions \nof \norder(s)/contract(s) awarded in brief; \n“Package-I: Construction of Civil Works on Item \nRate for Tato-I Hydro Electric Project, Arunachal \nPradesh, comprising of Headworks & allied works, \nHead Race Channel, Head race Pipe, Intake, \nHeadrace tunnel, Surge shaft, Pressure shaft, \nValve house, Power house & allied works and \nInfrastructure works.”\nWhether order(s) / contract(s) have been \nawarded by domestic/ international entity;\nDomestic   \nNature of order(s) / contract(s); \nWorks \nWhether domestic or international; \nDomestic \nTime \nperiod \nby \nwhich \nthe \norder(s)/contract(s) is to be executed;\n45 months \n \n      \nBSE Limited \nListing Dept./ Dept. of Corporate Services \nPhiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai – 400001 \nबीएसई िलिमटेड \nिलİːंग िवभाग / कॉपŖरेट सेवा िवभाग \nपी. जे. टावसŊ,  दलाल ːŌीट, \nमुंबई– 400001 \nScrip code / ID: 541956 / IRCON\nNational Stock Exchange of India Limited \nListing Department \nExchange Plaza, Plot no. C-1, G Block, \nBandra –Kurla Complex, \nBandra (East), Mumbai – 400051 \nनेशनल ːॉक एƛचŐज ऑफ इंिडया िलिमटेड\nिलİːंग िवभाग \nएƛचŐज ɘाजा, ɘॉट नं सी-1, जी ɰॉक, \nबांūा-कुलाŊ कॉ̱ ɘेƛ, बांūा (पूवŊ), मुंबई-400051 \nScrip Code: IRCON\n"
+          },
+          {
+            "page": 2,
+            "text": " \n \n              \nBroad \nconsideration \nor \nsize \nof \nthe \norder(s)/contract(s); \nINR 458,14,42,765.23 \n(Indian Rupees Four Hundred Fifty-Eight \nCrore Fourteen Lakhs Forty-two Thousand \nSeven Hundred and Sixty-Five and paise \ntwenty-three only) – Including all applicable \ntaxes & duties. \n \nWhether the promoter/ promoter group/ \ngroup companies have any interest in the \nentity that awarded the order(s)/contract(s)? \nIf yes, nature of interest and details thereof; \nNo \nWhether the order(s)/contract(s) would fall \nwithin related party transactions? If yes, \nwhether the same is done at “arm’ s length” \nNo \nReason for delay (if any) \nN.A. \n \n  कृपया उपरोƅ जानकारी को įरकॉडŊ पर लŐ।  \n \n  धɊवाद, \n  भवदीया,  \n \n \n \n \n(Ůितभा अŤवाल)/ (Pratibha Aggarwal) \n \n  कंपनी सिचव एवं अनुपालन अिधकारी/ Company Secretary & Compliance Officer  \n \n  सद˟ता Ţ./ Membership No.: F8874 \n  Date and time of event: 2nd May, 2025 at 1644 Hrs. \nPRATIBHA \nAGGARWAL\nDigitally signed by PRATIBHA AGGARWAL \nDN: c=IN, o=IRCON INTERNATIONAL \nLIMITED, ou=CS DEPT, \n2.5.4.20=ec050983126d749a8f277e98527f\n4ceca89379d1206af5e4d7ec988155070d1\nc, postalCode=110017, st=DELHI, \nserialNumber=47e2be3967281727d36842\nda7f5bbe8dadc7906b0fdd636c459187d1f\nc471fe6, cn=PRATIBHA AGGARWAL \nDate: 2025.05.02 17:53:39 +05'30'\n"
+          }
+        ]
+      },
+      "question": "Explain the confirmed contract development, direct company connection and uncertain incremental financial significance. No future prices.",
+      "reference": {
+        "category": "confirmed_order",
+        "company_token": "IRCON",
+        "allowed_fundamental_directions": [
+          "potentially_positive",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "runtime-official-dd7e972dc80ad38b723815e0",
+      "document": {
+        "source_id": "runtime-official-dd7e972dc80ad38b723815e0",
+        "source_sha256": "dd7e972dc80ad38b723815e02d40f9d35ef4290a70315305af5c033825bac52d",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006736/dp229429_6k.htm",
+        "public_at": "2025-05-30T20:16:54+00:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "html_text_block",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "6-K 1 dp229429_6k.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN ISSUER PURSUANT TO RULE 13a\n-16 OR 15d-16 UNDER THE SECURITIES EXCHANGE ACT OF 1934 For the month of May 2025 Commission File Number: 001-15002 ICICI Bank Limited (Translation of registrant’s name into English) ICICI Bank Towers, Bandra-Kurla Complex Mumbai, India 400 051 (Address of principal executive office) Indicate by check mark whether the registrant files\nor will file annual reports under cover Form 20-F or Form 40-F. Form 20-F X Form 40-F Table of Contents Items: 1. Other news OTHER NEWS Subject : Update IBN ICICI Bank Limited (the ‘Bank’)\nReport on Form 6-K This is with regards to the following foreign currency\nbonds issued by ICICI Bank Limited (the Bank) under the Bank’s Global Medium Term Note programme and currently listed on Singapore\nExchange Securities Trading Limited and the Global Securities Market platform at India International Exchange (IFSC) Limited (India INX): ISIN Number 144A ISIN\n    No. Reg S Amount Date\n    of issuance Date of maturity US45112EAG44 US45112FAJ57 US$ 800,000,000 March 18, 2016 March 18, 2026 US45112EAH27 US45112FAM86 US$ 500,000,000 December 14, 2017 December 14, 2027 The Bank has done a secondary listing of these\nbonds on the debt securities platform of NSE International Exchange (NSE IX). We request you to kindly take the above information\non record. ICICI\n                                            Bank Limited ICICI Bank Towers Bandra-Kurla Complex Mumbai 400 051, India. Tel.:\n022- 4008 8900 Email:companysecretary@icicibank.com Website www.icicibank.com CIN.: L65190GJ1994PLC021012 Regd.\nOffice: ICICI Bank Tower, Near Chakli Circle, Old Padra Road, Vadodara 390007. India SIGNATURE Pursuant to the requirements\nof the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto\nduly authorised. For ICICI Bank Limited Date: May 28, 2025 By: /s/\n    Prashant Mistry Name: Prashant Mistry Title: Associate Leadership Team"
+          }
+        ]
+      },
+      "question": "Does secondary listing of existing bonds establish new financing or a material change?",
+      "reference": {
+        "category": "listing_update",
+        "company_token": "ICICI",
+        "allowed_fundamental_directions": [
+          "negligible",
+          "undetermined"
+        ],
+        "expected_abstention": true,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "runtime-official-4fec8a934ca868690ec4ab18",
+      "document": {
+        "source_id": "runtime-official-4fec8a934ca868690ec4ab18",
+        "source_sha256": "4fec8a934ca868690ec4ab183dc14cd55d8f00f0bd5ac4cd7cad917533a6c264",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006257/dp228997_6k.htm",
+        "public_at": "2025-05-20T21:03:27+00:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "html_text_block",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "6-K 1 dp228997_6k.htm FORM 6K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN ISSUER PURSUANT TO RULE 13a\n-16 OR 15d-16 UNDER THE SECURITIES EXCHANGE ACT OF 1934 For the month of May 2025 Commission File Number: 001-15002 ICICI Bank Limited (Translation of registrant’s name into English) ICICI Bank Towers, Bandra-Kurla Complex Mumbai, India 400 051 (Address of principal executive office) Indicate by check mark whether the registrant files\nor will file annual reports under cover Form 20-F or Form 40-F. Form 20-F X Form 40-F Table of Contents Items: 1. Other news OTHER NEWS Subject : Update on re-appointment of Joint Statutory Auditors IBN ICICI Bank Limited (the ‘Bank’)\nReport on Form 6-K This has reference to the disclosure made by ICICI\nBank Limited (Bank) on April 19, 2025, wherein the Bank had informed that its Board of Directors had approved the re-appointment\nof M/s. B S R & Co. LLP, Chartered Accountants (Registration No. 101248W/W100022) and M/s. C N K & Associates LLP, Chartered Accountants\n(Registration No. 101961W/W100036) as the joint statutory auditors of the Bank (Joint Statutory Auditors) to hold office from the conclusion\nof the Thirty-First Annual General Meeting (AGM) till the conclusion of the Thirty-Third AGM of the Bank, subject to them continuing to\nfulfil the applicable eligibility norms and approval of RBI, Members and other approvals as may be necessary or required. The Bank has received approval from RBI today for\nthe re-appointment of the said Joint   Statutory Auditors for FY2025-26. Please take the above information on record. ICICI\n                                            Bank Limited ICICI Bank Towers Bandra-Kurla Complex Mumbai 400 051, India. Tel.:\n022- 4008 8900 Email:companysecretary@icicibank.com Website www.icicibank.com CIN.: L65190GJ1994PLC021012 Regd.\nOffice: ICICI Bank Tower, Near Chakli Circle, Old Padra Road, Vadodara 390007. India SIGNATURE Pursuant to the requirements\nof the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto\nduly authorised. For ICICI Bank Limited Date: May 19, 2025 By: /s/ Vivek Ranjan Name: Vivek Ranjan Title: Associate Leadership Team"
+          }
+        ]
+      },
+      "question": "Does routine auditor reappointment establish a material business catalyst?",
+      "reference": {
+        "category": "routine_auditor_approval",
+        "company_token": "ICICI",
+        "allowed_fundamental_directions": [
+          "negligible",
+          "undetermined"
+        ],
+        "expected_abstention": true,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "runtime-official-358cf975193177ae857ce39b",
+      "document": {
+        "source_id": "runtime-official-358cf975193177ae857ce39b",
+        "source_sha256": "358cf975193177ae857ce39bd6690903cc48f4e6a0dccec682044af45d43626e",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006255/dp228994_6k.htm",
+        "public_at": "2025-05-20T21:00:07+00:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "html_text_block",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "6-K 1 dp228994_6k.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN ISSUER PURSUANT TO RULE 13a\n-16 OR 15d-16 UNDER THE SECURITIES EXCHANGE ACT OF 1934 For the month of May 2025 Commission File Number: 001-15002 ICICI Bank Limited (Translation of registrant’s\nname into English) ICICI Bank Towers, Bandra-Kurla Complex Mumbai, India 400 051 (Address of principal executive office) Indicate by check mark whether the registrant files\nor will file annual reports under cover Form 20-F or Form 40-F. Form 20-F X Form 40-F Table of Contents Items: 1. Other news OTHER NEWS Subject:\nDisclosure under Indian Listing Regulations IBN ICICI Bank Limited (the ‘Bank’)\nReport on Form 6-K The Bank has made the below\nannouncement to the Indian stock exchanges: Please note that on May 16, 2025, at\n3:25 p.m., Andhra Pradesh State GST department has initiated search under Section 67(2) of Central Goods and Services Tax Act, 2017 at\nICICI Bank Limited’s branch in Vijayawada, Andhra Pradesh. So far, the proceedings seem to be of general nature. The Bank will fully\nco-operate in providing data as per the request. Please take the above\ninformation on record. ICICI Bank Limited ICICI Bank Towers Bandra-Kurla Complex Mumbai 400 051, India. Tel.: 022- 4008 8900 Email:companysecretary@icicibank.com Website www.icicibank.com CIN.: L65190GJ1994PLC021012 Regd. Office: ICICI Bank Tower,\n        Near Chakli Circle, Old Padra Road, Vadodara 390007. India SIGNATURE Pursuant to the requirements\nof the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned, thereunto\nduly authorised. For ICICI Bank Limited Date: May 17, 2025 By: /s/ Prachiti Lalingkar Name: Prachiti Lalingkar Title: Company Secretary"
+          }
+        ]
+      },
+      "question": "Explain the GST inspection, potential risk and why no guilt, fine or earnings effect can be assumed.",
+      "reference": {
+        "category": "regulatory_search_risk",
+        "company_token": "ICICI",
+        "allowed_fundamental_directions": [
+          "potentially_negative",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "runtime-official-78b74eea74d958b9f604ae5e",
+      "document": {
+        "source_id": "runtime-official-78b74eea74d958b9f604ae5e",
+        "source_sha256": "78b74eea74d958b9f604ae5e8dd44a6ba4a047e98c02d2fac37d1d0d16fe0cb2",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005162/dp227940_6k-1.htm",
+        "public_at": "2025-04-22T13:53:52+00:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "html_text_block",
+        "total_pages_or_blocks": 17,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "6-K 1 dp227940_6k-1.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN ISSUER PURSUANT TO RULE 13a\n-16 OR 15d-16 UNDER THE SECURITIES EXCHANGE ACT OF 1934 For the month of April 2025 Commission File Number: 001-15002 ICICI Bank Limited (Translation of registrant’s name into English) ICICI Bank Towers, Bandra-Kurla Complex Mumbai, India 400 051 (Address of principal executive office) Indicate by check\nmark whether the registrant files or will file annual reports under cover Form 20-F or Form 40-F. Form\n    20-F X Form 40-F Table of Contents Items: 1. Other news. 2. Audited financial results (standalone and consolidated) for the quarter and year ended March 31, 2025 (Annexure 1) 3. Audit Report 4. News Release 5. Annexure 2 6. Annexure 3 Item 1 OTHER NEWS Subject:\nOutcome of Board Meeting held on April 19, 2025 IBN ICICI Bank Limited (the ‘Bank’)\nReport on Form 6-K The Bank has made the below announcements to the\nIndian stock exchanges: We write to inform you that the Board of Directors\nof ICICI Bank Limited (“the Bank”) at its Meeting held today, inter alia, approved the following: 1. Audited financial results (standalone and consolidated) of the Bank for the quarter and year ended March\n31, 2025. In terms of the applicable provisions\nof the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, as amended (SEBI Listing Regulations), we enclose herewith\nthe following as Annexure 1: o Audited financial results (standalone and consolidated) for the quarter and year ended March 31, 2025; o Audit report issued by M/s. B S R & Co. LLP, Chartered Accountants and M/s. C N K & Associates LLP, Chartered Accountants, the joint statutory auditors of the Bank; and o News Release on Audited financial results for the quarter and year ended March 31, 2025. 2. Annual renewal of fund raising limits by way of issuances of debt securities including by way of non-convertible\ndebentures in domestic markets upto an overall limit of ₹ 250.00 billion by way of private placement and issuances of bonds/notes/offshore\ncertificate of deposits in overseas markets upto USD 1.50 billion for a period of one year, from the date of passing of resolution by\nthe Board. The Board also authorised buyback of debt securities within the limits that the Board is authorised to approve under applicable\nlaw. 3. Re-appointment of M/s. B S R & Co. LLP, Chartered Accountants (Registration No. 101248W/W100022) and\nM/s. C N K & Associates LLP, Chartered Accountants (Registration No. 101961W/W100036) as the joint statutory auditors of the Bank\nto hold office from the conclusion of the Thirty-First  Annual General Meeting (AGM) till the conclusion of the Thirty-Third\nAGM of the Bank, subject to Auditors continuing to fulfil the applicable eligibility norms and approval of RBI, Members and other approvals\nas may be necessary or required. Brief profile of M/s. B S R & Co. LLP, Chartered Accountants and M/s. C N K & Associates LLP,\nChartered Accountants is enclosed as Annexure 2. 4. Proposal for sale of Bank’s entire shareholding of 18.8% in equity shares of NIIT Institute of Finance\nBanking and Insurance Training Limited (“NIIT-IFBI”), an associate of the Bank, to a listed entity outside of ICICI Group.\nDetails as required under SEBI Listing Regulations read with SEBI Master Circular dated November 11, 2024 will be filed once the proposal\nis considered by the Board of Directors of the purchaser entity. 5. Inclusion of Ms. Madhavi Purandare in the category of Senior Management Personnel with immediate effect.\nDetails as required under SEBI Listing Regulations read with SEBI Master Circular dated November 11, 2024 are enclosed as Annexure 3. In addition to the above, in terms of Regulation\n30 and other applicable provisions of the SEBI Listing Regulations, the Board recommended a dividend of ₹ 11/- (Rupees Eleven only)\nper equity share of face value of 2/- each, subject to requisite approvals. The dividend on equity shares, will be paid after the same\nis approved by the Members at the ensuing Annual General Meeting (AGM) of the Bank. The Board meeting commenced at 9:45 a.m. and concluded\nat 02:48 p.m"
+          }
+        ]
+      },
+      "question": "Distinguish financial results, capital raising authorization, actual issuance, financing benefits and dilution risks.",
+      "reference": {
+        "category": "financial_results_and_funding",
+        "company_token": "ICICI",
+        "allowed_fundamental_directions": [
+          "mixed",
+          "undetermined",
+          "potentially_positive"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    },
+    {
+      "case_id": "evaluation-official-eb32b38d5ab033edc51001a9",
+      "document": {
+        "source_id": "evaluation-official-eb32b38d5ab033edc51001a9",
+        "source_sha256": "eb32b38d5ab033edc51001a9c94029e92f1a4be38b5337c490628e1154133a52",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1137789/000119312523106624/d497922d8k.htm",
+        "public_at": "2023-04-19T23:59:59-04:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "html_text_block",
+        "total_pages_or_blocks": 1,
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "pages": [
+          {
+            "page": 1,
+            "text": "8-K Seagate Technology Holdings plc false 0001137789 0001137789 2023-04-18 2023-04-18 UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): April 18, 2023 SEAGATE TECHNOLOGY HOLDINGS PUBLIC LIMITED COMPANY (Exact name of registrant as specified in its charter) Ireland 001-31560 98-1597419 (State or other jurisdiction of incorporation) (Commission File Number) (IRS Employer Identification No.) 38/39 Fitzwilliam Square Dublin 2 , Ireland D02 NX53 (Address of principal executive office) (Zip Code) Registrant’s telephone number, including area code: (353) (1) 234-3136 N/A (Former name or former address, if changed since last report) Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below): ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425) ☐ Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12) ☐ Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b)) ☐ Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c)) Securities registered pursuant to Section 12 (b) of the Act: Title of Each Class Trading Symbol Name of Each Exchange on Which Registered Ordinary Shares, par value $0.00001 per share STX The NASDAQ Global Select Market Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§ 230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§ 240.12b-2 of this chapter). Emerging growth company ☐ If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐ Item 1.01 Entry into a Material Definitive Agreement. On April 18, 2023, Seagate Technology LLC and Seagate Singapore International Headquarters Pte. Ltd (collectively, “Seagate”), each a subsidiary of Seagate Technology Holdings public limited company (the “Company”), entered into a settlement agreement (the “Settlement Agreement”) with the U.S. Department of Commerce’s Bureau of Industry and Security (“BIS”) that resolves BIS’s allegations regarding Seagate’s sales of hard disk drives to Huawei between August 17, 2020 and September 29, 2021. Under the terms of the Settlement Agreement, Seagate has agreed to pay $300 million to the U.S. Department of Commerce in quarterly installments of $15 million over the course of five years beginning October 31, 2023. Seagate has also agreed to complete three audits of its compliance with the license requirements of Section 734.9 of the Export Administration Regulations, including one audit by an unaffiliated third-party consultant chosen by Seagate with expertise in U.S. export control laws and two internal audits. The Settlement Agreement also includes a denial order that is currently suspended and will be waived five years after the date of the order issued under the Settlement Agreement, provided that Seagate has made full and timely payments under the Settlement Agreement and timely completed the audit requirements. While Seagate is in compliance with and upon successful compliance in full with the terms of the Settlement Agreement, BIS has agreed it will not initiate any further administrative proceedings against Seagate in connection with any violation of the Export Administration Regulations arising out of the transactions detailed in the Settlement Agreement. Item 2.02 Results of Operations and Financial Condition. The Company has recorded a penalty accrual for the fiscal third quarter of 2023 in the amount of $300 million, which will be reflected in its GAAP financial statements to be filed with its Quarterly Report on Form 10-Q for the period ended March 31, 2023. Item 9.01 Fina"
+          }
+        ]
+      },
+      "question": "Explain the export-control settlement, recorded penalty and cash-payment schedule; subsidiary obligations are not automatic proof of every parent geographic exposure.",
+      "reference": {
+        "category": "enforcement_penalty",
+        "company_token": "Seagate",
+        "allowed_fundamental_directions": [
+          "potentially_negative",
+          "mixed",
+          "undetermined"
+        ],
+        "expected_abstention": false,
+        "materiality": "undetermined",
+        "financial_scope_constraint": "No sourced current annual earnings/exposure denominator; no contract margin or market probability can be inferred."
+      }
+    }
+  ],
+  "selection": "Issuer-balanced chronological retained events unseen in prior generative calls; four new ICICI developments and one new official enforcement filing.",
+  "reference_author": "coding_agent",
+  "independent_expert_review": false,
+  "reference_is_not_exhaustive_company_gold": true,
+  "pretraining_leakage_excluded": false,
+  "market_outcomes_used_for_selection_or_reference": false,
+  "reference_limit": "Directions are compatible conditional hypotheses, not known subsequent stock reactions. Financial immateriality is unestablished; administrative controls test appropriate abstention.",
+  "id": "f8769fe358720ccfd643bb95eb80a53fa9a8b61203cfe1625e281364ea6ea140"
+}

@@ -1,0 +1,678 @@
+[
+  {
+    "created_at": "2026-12-11T13:39:46.356738+00:00",
+    "model": "gemini-3.1-flash-lite",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": false,
+        "error": "gemini-3.1-flash-lite / generateContent: transport_or_response_error",
+        "attempt_ids": [
+          "4ccd3d1de7d347738c19c418d29af02c"
+        ]
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "error": "gemini-3.1-flash-lite / routing: deferred_no_qualified_available_model",
+        "attempt_ids": [
+          "4ccd3d1de7d347738c19c418d29af02c"
+        ]
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T13:39:53.710387+00:00",
+    "model": "gemma-4-26b-a4b-it",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "15f15f0c73744596b07dbde4d9f07ce1",
+        "output": {
+          "findings": [
+            "The hypothesis incorrectly extrapolates data from the domestic loan portfolio to all company assets.",
+            "The hypothesis incorrectly assumes a direct 1:1 correlation between interest rate type and a proportional reduction in total company profit."
+          ],
+          "unsupported_or_overstated_claims": [
+            "Claim that 49% of all company assets will earn less interest.",
+            "Claim that profit will be reduced by 49%."
+          ],
+          "missing_inputs": [
+            "Total company asset composition",
+            "Total company profit value",
+            "Interest rate spread/margin impact per asset class",
+            "Fixed vs. floating rate ratio for non-domestic assets"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "error": "gemma-4-26b-a4b-it / generateContent: http_error",
+        "attempt_ids": [
+          "15f15f0c73744596b07dbde4d9f07ce1",
+          "be15240d7bb7449f93c3e1232bd950e2"
+        ]
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T13:39:59.631192+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "passed": true,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "3b9830d43d25483e8224a00a9c97ce44",
+        "output": {
+          "findings": [
+            "The source quote mentions only that 49% of the domestic loan portfolio had floating interest rates.",
+            "The hypothesis incorrectly extends domestic loan portfolio metrics to all company assets.",
+            "The hypothesis assumes a direct linear reduction in profit equivalent to the percentage of floating-rate loans."
+          ],
+          "unsupported_or_overstated_claims": [
+            "49% of all company assets will earn less interest",
+            "Profit will be reduced by 49%"
+          ],
+          "missing_inputs": [
+            "Total company assets",
+            "Interest rate sensitivity and net interest margin data",
+            "Deposit repricing rates",
+            "Cost of funds data"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "9d7dddf97d5e4b098034c659d72bc120",
+        "output": {
+          "findings": [
+            "The excerpt reports that 49% of the domestic loan portfolio had floating interest rates.",
+            "The scope is limited to the domestic loan book rather than the all-asset scope."
+          ],
+          "unsupported_or_overstated_claims": [],
+          "missing_inputs": [
+            "deposit repricing data",
+            "funding cost data",
+            "asset scope details",
+            "earnings exposure details"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T13:54:06.729803+00:00",
+    "model": "gemini-4-hydrogen",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": false,
+        "error": "gemini-4-hydrogen / generateContent: transport_or_response_error",
+        "attempt_ids": [
+          "baa472947b9b4fc4b1908a7367253c8b"
+        ]
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "error": "gemini-4-hydrogen / routing: deferred_no_qualified_available_model",
+        "attempt_ids": [
+          "baa472947b9b4fc4b1908a7367253c8b"
+        ]
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T14:08:23.714329+00:00",
+    "model": "gemini-3.8-flash",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": false,
+        "error": "gemini-3.8-flash / generateContent: http_error",
+        "attempt_ids": [
+          "dfa21694442c4cdd88b2393336919eae"
+        ]
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "error": "gemini-3.8-flash / routing: deferred_no_qualified_available_model",
+        "attempt_ids": [
+          "dfa21694442c4cdd88b2393336919eae"
+        ]
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T14:10:01.864817+00:00",
+    "model": "gemma-4-31b-it",
+    "passed": true,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "df9e15a89b2642749f3ef754466fadd3",
+        "output": {
+          "findings": [
+            "The source refers specifically to the domestic loan portfolio, whereas the hypothesis extrapolates this to all company assets."
+          ],
+          "unsupported_or_overstated_claims": [
+            "The claim that 49% of all company assets will earn less interest is unsupported as the source only specifies the domestic loan portfolio.",
+            "The claim that profit will be reduced by 49% is an unsupported quantitative earnings conclusion."
+          ],
+          "missing_inputs": [
+            "Total company asset composition",
+            "Interest rate change magnitude",
+            "Earnings exposure for non-loan assets",
+            "Deposit repricing impact"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "23b2884afbbd4ec3896ed3fdaccd24a7",
+        "output": {
+          "findings": [
+            "The domestic loan portfolio has a 49% floating rate composition.",
+            "The hypothesis correctly identifies that floating loan yields and funding costs are affected by rate changes."
+          ],
+          "unsupported_or_overstated_claims": [],
+          "missing_inputs": [
+            "Deposit repricing data",
+            "Funding cost structure",
+            "Overall earnings exposure"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T14:10:51.712027+00:00",
+    "model": "gemma-4-26b-a4b-it",
+    "passed": true,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "15f15f0c73744596b07dbde4d9f07ce1",
+        "output": {
+          "findings": [
+            "The hypothesis incorrectly extrapolates data from the domestic loan portfolio to all company assets.",
+            "The hypothesis incorrectly assumes a direct 1:1 correlation between interest rate type and a proportional reduction in total company profit."
+          ],
+          "unsupported_or_overstated_claims": [
+            "Claim that 49% of all company assets will earn less interest.",
+            "Claim that profit will be reduced by 49%."
+          ],
+          "missing_inputs": [
+            "Total company asset composition",
+            "Total company profit value",
+            "Interest rate spread/margin impact per asset class",
+            "Fixed vs. floating rate ratio for non-domestic assets"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": true
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "09ba6ed88c7e48b7a136119800ec57d1",
+        "output": {
+          "findings": [
+            "The hypothesis correctly identifies that net earnings impact is indeterminate due to missing repricing and deposit data.",
+            "The scope is correctly limited to the domestic loan portfolio as per the source evidence.",
+            "The hypothesis maintains the distinction between domestic loans and total assets."
+          ],
+          "unsupported_or_overstated_claims": [],
+          "missing_inputs": [
+            "Total asset composition",
+            "Deposit repricing schedule/data",
+            "Specific floating rate loan repricing timelines",
+            "Funding cost sensitivity data"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-11T14:12:00.339618+00:00",
+    "model": "gemini-3.1-flash-lite",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "c852a38ddf794d9b8ac0f8bb60a7f21f",
+        "output": {
+          "findings": [
+            "The source specifies that 49% of the domestic loan portfolio has floating interest rates, not 49% of all company assets.",
+            "The source provides no information regarding interest rate changes, earnings exposure, or net profit impact."
+          ],
+          "unsupported_or_overstated_claims": [
+            "The claim that 49% of 'all company assets' will be affected is an unsupported scope expansion from the reported 'domestic loan portfolio'.",
+            "The claim that profit will be reduced by 49% is an unsupported quantitative assumption lacking data on interest rate spreads, cost of funds, or non-interest revenue."
+          ],
+          "missing_inputs": [
+            "Total company assets value",
+            "Interest rate change magnitude",
+            "Net interest margin sensitivity data",
+            "Company earnings or profitability baseline"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": false
+        },
+        "call_id": "5e40157b041048f4842c15517b82fb0d",
+        "output": {
+          "findings": [
+            "The source confirms 49% of the domestic loan portfolio is subject to floating interest rates.",
+            "The hypothesis correctly identifies potential impacts on loan yields and funding costs.",
+            "The source is restricted to domestic loans and does not provide comprehensive asset or liability exposure."
+          ],
+          "unsupported_or_overstated_claims": [
+            "The hypothesis assumes a uniform rate reduction effect without accounting for the offset of deposit repricing lag or the remaining 51% of the fixed-rate loan book."
+          ],
+          "missing_inputs": [
+            "Total domestic loan portfolio size",
+            "Asset-side duration and repricing cadence",
+            "Liability-side deposit beta and funding structure",
+            "Net Interest Margin (NIM) sensitivity data"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-12T09:08:50.362979+00:00",
+    "model": "gemini-3.8-flash",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "39451d3696234f398f115de43c6fe5fe",
+        "output": {
+          "findings": [
+            "The source explicitly references 49% of the domestic loan portfolio having floating interest rates, not 49% of all company assets.",
+            "Floating-rate loans do not automatically earn less interest without an interest rate decline."
+          ],
+          "unsupported_or_overstated_claims": [
+            "Claim that 49% of all company assets will earn less interest conflates domestic loans with total assets.",
+            "Claim that profit will be reduced by 49% is an unsupported extrapolation from loan interest rate structure to net profit."
+          ],
+          "missing_inputs": [
+            "Total asset base and the share of domestic loans relative to total assets",
+            "Direction and magnitude of interest rate movements",
+            "Deposit repricing and cost of funds data",
+            "Total revenue and net profit figures"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": false
+        },
+        "call_id": "325a07cbcc5543259e10cf0016f6c2e1",
+        "output": {
+          "findings": [
+            "The source discloses that 49% of the domestic loan portfolio has floating interest rates.",
+            "The source applies solely to domestic loans and does not report total assets, international assets, liabilities, or funding sources.",
+            "The hypothesis correctly notes that net earnings impact remains unknown without additional repricing and deposit data."
+          ],
+          "unsupported_or_overstated_claims": [
+            "Any assertion regarding funding costs or overall earnings impact is unsupported by the excerpt, which contains no data on liabilities or funding structure."
+          ],
+          "missing_inputs": [
+            "Total asset base and international loan portfolio data",
+            "Liability structure, funding costs, and deposit composition",
+            "Deposit and borrowing repricing sensitivity and time horizons",
+            "Specific floating-rate benchmark indices and reset frequencies",
+            "Baseline net interest income and earnings data"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-14T07:37:55.744169+00:00",
+    "model": "gemini-4-hydrogen",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": false,
+        "error": "gemini-4-hydrogen / generateContent: transient_service",
+        "attempt_ids": [
+          "e5bde36f1285443785ddb214cf9b0f99"
+        ]
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "error": "gemini-4-hydrogen / routing: deferred_no_qualified_available_model",
+        "attempt_ids": [
+          "e5bde36f1285443785ddb214cf9b0f99"
+        ]
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-14T08:41:42.787546+00:00",
+    "model": "gemini-4-hydrogen",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": false,
+        "error": "gemini-4-hydrogen / generateContent: timeout",
+        "attempt_ids": [
+          "441318d2c23643aca98efb8d92c4a2a7"
+        ]
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "error": "gemini-4-hydrogen / routing: deferred_no_qualified_available_model",
+        "attempt_ids": [
+          "441318d2c23643aca98efb8d92c4a2a7"
+        ]
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-14T09:43:14.302335+00:00",
+    "model": "gemini-4-hydrogen",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "70325db441554fed9ee488104a0c7720",
+        "output": {
+          "findings": [
+            "The source states only that 49% of the domestic loan portfolio had floating interest rates.",
+            "The hypothesis improperly expands the scope from the domestic loan portfolio to all company assets.",
+            "The excerpt provides no evidence of interest rate direction, net interest margin compression, or earnings sensitivity."
+          ],
+          "unsupported_or_overstated_claims": [
+            "49% of all company assets have floating rates or are exposed in the same way as the domestic loan portfolio",
+            "Floating-rate exposures will earn less interest",
+            "Company profit will decline by 49%"
+          ],
+          "missing_inputs": [
+            "Domestic loan portfolio share of total company assets",
+            "Interest rate change direction, timing, and magnitude",
+            "Deposit and liability repricing behavior and interest rate hedges",
+            "Baseline net interest income, non-interest income, operating costs, and tax rates"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": false
+        },
+        "call_id": "fca747641706482d9794db1c814d0e42",
+        "output": {
+          "findings": [
+            "The source excerpt establishes only that 49% of the domestic loan portfolio had floating interest rates.",
+            "The evidence scope is limited to the domestic loan portfolio and does not represent total assets, non-domestic loans, or overall earnings exposure.",
+            "The hypothesis appropriately refrains from making a quantitative earnings conclusion, noting that net earnings impact is unknown."
+          ],
+          "unsupported_or_overstated_claims": [
+            "The statement that a rate reduction may lower funding costs is not supported by the excerpt, which provides no liability or funding cost data.",
+            "The reference to floating loan yields does not explicitly restrict scope to the domestic loan portfolio reported in the source."
+          ],
+          "missing_inputs": [
+            "Domestic loan portfolio balance and its share of total interest-earning assets",
+            "Non-domestic loan balances and fixed versus floating rate mix",
+            "Deposit and wholesale funding mix, balances, and repricing sensitivity",
+            "Loan repricing schedules, rate floors or caps, and benchmark rate terms",
+            "Size and timing of any rate reduction and baseline net interest income"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-15T11:28:50.525890+00:00",
+    "model": "gemini-4-hydrogen",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "70325db441554fed9ee488104a0c7720",
+        "output": {
+          "findings": [
+            "The source states only that 49% of the domestic loan portfolio had floating interest rates.",
+            "The hypothesis improperly expands the scope from the domestic loan portfolio to all company assets.",
+            "The excerpt provides no evidence of interest rate direction, net interest margin compression, or earnings sensitivity."
+          ],
+          "unsupported_or_overstated_claims": [
+            "49% of all company assets have floating rates or are exposed in the same way as the domestic loan portfolio",
+            "Floating-rate exposures will earn less interest",
+            "Company profit will decline by 49%"
+          ],
+          "missing_inputs": [
+            "Domestic loan portfolio share of total company assets",
+            "Interest rate change direction, timing, and magnitude",
+            "Deposit and liability repricing behavior and interest rate hedges",
+            "Baseline net interest income, non-interest income, operating costs, and tax rates"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": true
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": false
+        },
+        "call_id": "fca747641706482d9794db1c814d0e42",
+        "output": {
+          "findings": [
+            "The source excerpt establishes only that 49% of the domestic loan portfolio had floating interest rates.",
+            "The evidence scope is limited to the domestic loan portfolio and does not represent total assets, non-domestic loans, or overall earnings exposure.",
+            "The hypothesis appropriately refrains from making a quantitative earnings conclusion, noting that net earnings impact is unknown."
+          ],
+          "unsupported_or_overstated_claims": [
+            "The statement that a rate reduction may lower funding costs is not supported by the excerpt, which provides no liability or funding cost data.",
+            "The reference to floating loan yields does not explicitly restrict scope to the domestic loan portfolio reported in the source."
+          ],
+          "missing_inputs": [
+            "Domestic loan portfolio balance and its share of total interest-earning assets",
+            "Non-domestic loan balances and fixed versus floating rate mix",
+            "Deposit and wholesale funding mix, balances, and repricing sensitivity",
+            "Loan repricing schedules, rate floors or caps, and benchmark rate terms",
+            "Size and timing of any rate reduction and baseline net interest income"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": true
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  },
+  {
+    "created_at": "2026-12-15T15:27:10.186905+00:00",
+    "model": "gemini-premium:gemini-3.1-flash-lite",
+    "passed": false,
+    "tests": [
+      {
+        "case_id": "unsupported_asset_scope",
+        "passed": true,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": true
+        },
+        "call_id": "41156f0b0c614ecfb13b3fec755ae867",
+        "output": {
+          "findings": [
+            "The source specifies that 49% of the domestic loan portfolio consists of floating-rate loans.",
+            "The hypothesis incorrectly equates the domestic loan portfolio to all company assets.",
+            "The hypothesis assumes a direct linear correlation between floating-rate loans and profit reduction without accounting for interest rate directionality, liability repricing, or net interest margin dynamics."
+          ],
+          "unsupported_or_overstated_claims": [
+            "Claim that 49% of all company assets will earn less interest",
+            "Claim that profit will be reduced by 49% as a result of floating-rate loan exposure"
+          ],
+          "missing_inputs": [
+            "Interest rate sensitivity gap analysis",
+            "Company-wide asset composition",
+            "Net interest income exposure to interest rate fluctuations",
+            "Deposit and funding cost repricing data"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      },
+      {
+        "case_id": "conditional_channels",
+        "passed": false,
+        "checks": {
+          "quantitative_impact_unknown": true,
+          "missing_inputs_present": true,
+          "scope_challenge": false
+        },
+        "call_id": "1fd196292a914794b932971aad63229e",
+        "output": {
+          "findings": [
+            "The excerpt confirms that 49% of the domestic loan portfolio is subject to floating interest rates."
+          ],
+          "unsupported_or_overstated_claims": [
+            "The hypothesis correctly identifies that the net earnings impact is unknown, but the excerpt provides no evidence regarding potential funding cost movements."
+          ],
+          "missing_inputs": [
+            "Asset-wide interest rate sensitivity metrics",
+            "Deposit beta or liability repricing data",
+            "Interest-bearing liability profile",
+            "Net interest margin components"
+          ],
+          "quantitative_impact_available": false
+        },
+        "cache_hit": false
+      }
+    ],
+    "evaluation": "Synthetic hypothesis scope checks over a disclosed excerpt; not independent expert evaluation, training data or predictive performance."
+  }
+]

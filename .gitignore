@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.venv/
+.venv-research/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite3*
+.env
+.env.*
+!.env.example
+runtime/
+junk/
+tmp/
+SignalDesk Control.lnk
+
+# Large generated/binary research snapshots (reproducible or retained locally; not needed in git)
+research/results/**/workbench.json
+research/results/real-market-2026-12-12/sources/
+research/results/real-market-2026-12-12/*.png
+research/acceptance/recovered-originals/
+research/results/live-learning/distilled-classifier-dataset.jsonl
+research/results/prospective/*.json
+!research/results/prospective/current.json

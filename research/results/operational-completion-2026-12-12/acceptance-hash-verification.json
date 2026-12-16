@@ -1,0 +1,197 @@
+[
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\audit_cases_reference.json",
+    "sha256": "d21678dee0adde51a6ddf758bf53932cf7e18a29983b995e6b8f3366150a0cd1",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_01_doc.bin",
+    "sha256": "6da0a159564e293376d952df70b3d812e27af74dd0c602b78bf38ae36c1dee2d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_02_doc.bin",
+    "sha256": "e1eaa4615308e975a29c5d764f5ac48f7af161fa14c096f3b2435bfa84f7f930",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_03_doc.bin",
+    "sha256": "a3ba51708ce87a1bb0a6322f3716bcdc74add2e9b565a041f37804f7d86c0442",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_04_doc.bin",
+    "sha256": "0a65060e1340800de1254ee4d0ec9e909009aa3d5cfe5d052b86a4f5e51bdd55",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_05_doc.bin",
+    "sha256": "e9c7c208bee2e434bea8ab43357d926da555e85b926512695548e315c8b35d00",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_06_doc.bin",
+    "sha256": "b20adc350fbc44437e6274f3eb79e4968a406a04a6eee8eee2f5dc6a27f0d7fa",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_07_doc.bin",
+    "sha256": "3c6b3c8f063a4a299710bbc296a5a552a7eeaa76ab8bf2896673bce8bf32053e",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_08_doc.bin",
+    "sha256": "2a8f0e41365b47df8d825c223e7a0863afcc2567252754e93e7f17d2db0ec47d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_09_doc.bin",
+    "sha256": "046689fb9eed416f0b63c8714bcfb7ac07f02880c918855a048e8cd92db1098a",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_10_doc.bin",
+    "sha256": "1d3506f9e2c5684670c44b11062572c5d47ebbba3ee206a950b7817440dd08c2",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_11_doc.bin",
+    "sha256": "2daa3c2d0b66cecbe7128bd2b538deb9924fb8b6e29814b90fe841790bf39b60",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_12_doc.bin",
+    "sha256": "01d374eead9e11841efe33bd8e266dde5bd701049e1bd26cee2287537a1bd41a",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_13_doc.bin",
+    "sha256": "fedf409e88a76fa076f98ef96d29531ebea20d47889606475607a063fb133476",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_14_doc.bin",
+    "sha256": "45fdd5767a52b454938183429ef10b719cda2a48ef5615f3582a53b62569d85d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_15_doc.bin",
+    "sha256": "b9441678315c9bc77a52734915ef8087debe602d81053a9281d850bc3620316d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_16_doc.bin",
+    "sha256": "1813bbe4161281300f28f00d4a2459d90662ab2833648cbf7751521e84682757",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_17_doc.bin",
+    "sha256": "82b3ae3a6833c7303ee3678e95c305aaae31328d9d4c5e29a8e7742fb09b6f93",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_18_doc.bin",
+    "sha256": "30a55a379d095632f22faefcba94a2d76b55ac0aefbc20b589c197d56e735b69",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_19_doc.bin",
+    "sha256": "19d83759c0e2ed94a299b029938f4420e430ac3a90a5140d98d4463ca86840a0",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\case_20_doc.bin",
+    "sha256": "ba78d8bb772b1f826a8c97fe01d38549cf1052b21fb4f917a518dbfbc80397e9",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\audit_20_results.json",
+    "sha256": "f5f7900fe440e87ea7d0b2a2fae37945977c0ba5be052241711a32ef89627487",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\baseline_hashes.json",
+    "sha256": "d478d625fc91c3e5c32f5b1e72999dd4cece3679f3c33aa2c944d47c55dd87c7",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\audit_cases_inputs.json",
+    "sha256": "d5b0096dee79b8348f0eb9b0c8d27cfc8e0e1be1f3abda07c53fd83e0801d94f",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\remediation\\remediation_20_plus_3_results.json",
+    "sha256": "dc2cc280c4e5b4d9f185c105b1197736de1fb4fd00d6c62d531532232d479283",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\remediation\\suite_1_results.json",
+    "sha256": "a1d32a58d4ca70e90033d3596fff41b6c468c4eeb20ff9d9f6bb887b2bc59f4d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\remediation\\learner_remediation_results.json",
+    "sha256": "e1d3e4f9990ad49dec996e57ddf048bbd27ddedafdc1bf82a65193e2e609025d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\v1_rc\\v1_rc_retest_results.json",
+    "sha256": "8efa37990871e3d5d1b2fba5181917f3fbc4045555b4b9b1f5930c180c6f4592",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\audit_discovery_and_throughput.py",
+    "sha256": "4384462200e2021a5dc21f85a2ab027a14f0de5c7383349e09c0d44d4a98d907",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\audit_learner.py",
+    "sha256": "2d79640db772cdec94c59e6f6a903c2c6a561553fda7c1fc6f4d06bf7f7bfd3e",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\audit_resilience_and_telegram.py",
+    "sha256": "ad9edb3a2c1db97a7abdfcaa438bac569462eea227136be1705c1904940ab01d",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\build_and_freeze_20_cases.py",
+    "sha256": "5c807bfba6c3daa0f25423877a7e4a9050c423730646ca35e354afad42f34356",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\dump_20_cases.py",
+    "sha256": "c87ba753f4e16cf2e8cce268f80c76c88d95a26ae34d4590d58e0c6c9c505a20",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\inspect_db_extras.py",
+    "sha256": "290d3acc600f9a09e7a4ff2f0840ff7f5f99cecde9920037d1be69e342710083",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\run_20_cases.py",
+    "sha256": "fff2a99a935f3593bb3d392d9c03c7d1ccdaa4fb16031577b8f51a8073e5cd19",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\original-audit\\score_20_cases.py",
+    "sha256": "9753882aba6e29569978ff92ee36b2dbac894b7ef83b761dddd481f57c6ea8ff",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\remediation\\run_remediation_20_cases.py",
+    "sha256": "46345ca0c5bf55a6d713bc2cf668ae530cac7037e27e7b522f801ff2737ce0e8",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\remediation\\run_remediation_learner.py",
+    "sha256": "29ecce5cdcfbda9ac9d1ed65a37d2b511d0c0068839447435e18e27e6e1fe848",
+    "matches_provenance": true
+  },
+  {
+    "path": "research\\acceptance\\recovered-originals\\remediation\\run_remediation_suite_1.py",
+    "sha256": "36b13cbb3c5cd4269b35ba2da08349ead255de7d8b33c1e4c4d21ed44a6ffed3",
+    "matches_provenance": true
+  }
+]

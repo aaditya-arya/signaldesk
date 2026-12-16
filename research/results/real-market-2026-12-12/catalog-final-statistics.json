@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-12T08:36:53.604113+00:00",
+  "statistics": {
+    "indexed_announcement_candidates": 19038,
+    "index_category_counts": {
+      "acquisition_ownership": 442,
+      "administrative": 2896,
+      "business_closure_restructuring": 32,
+      "capacity_capex": 44,
+      "commodity_pricing": 1,
+      "debt_financing": 149,
+      "earnings": 2468,
+      "monetary_government_policy": 35,
+      "order_disclosure": 200,
+      "ownership_transaction": 79,
+      "regulatory_approval": 46,
+      "trade_competition_policy": 103,
+      "unclassified": 12543
+    },
+    "document_states": {
+      "collected_needs_ocr": 2,
+      "collected_text": 32,
+      "index_only": 19004
+    },
+    "experimental_records": 7,
+    "observed_experimental_horizon_labels": 19,
+    "independently_verified_training_labels_added": 0,
+    "trained_models_added": 0
+  },
+  "candidate_publication_range": [
+    "2026-10-31T20:35:35+00:00",
+    "2026-12-11T18:23:18+00:00"
+  ],
+  "index_candidate_issuer_count": 2392,
+  "eligible_exploratory_horizon_rows": 13,
+  "not_unique_training_events": true
+}

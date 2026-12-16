@@ -1,0 +1,104 @@
+{
+  "id": "05152adab7252a1682cf3f32040fc75a4808653ca9fa79d7e7136a95a47c04fa",
+  "created_at": "2026-12-12T08:36:16.941225+00:00",
+  "input_index_rows": 10793,
+  "new_index_candidates": 10613,
+  "index_origin": "fresh_official_HTTP_index",
+  "index_source_sha256": "364cf733021e0d956a97db020caccebf1d9691cd4c7a12db7bc08c7b830995c9",
+  "documents_requested": 8,
+  "model_requests": 0,
+  "receipts": [
+    {
+      "id": "968bb55048ebce80588c36121e5a81798ce1c4b9c600387c54fec6cdca1438fc",
+      "company": "JSWSTEEL",
+      "category": "acquisition_ownership",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:35:21.454247+00:00",
+      "completed_at": "2026-12-12T08:35:31.673389+00:00"
+    },
+    {
+      "id": "1c04b45121e8e518d93f4fcd67ca4b11667f001fd346d59e2941fbc5ca89793f",
+      "company": "USHAMART",
+      "category": "business_closure_restructuring",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:35:31.673473+00:00",
+      "completed_at": "2026-12-12T08:35:33.467652+00:00"
+    },
+    {
+      "id": "fb1127a9e48a6321f715c7f9e6edede9ac5969910907b927e33f34afeb88b355",
+      "company": "BORANA",
+      "category": "capacity_capex",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:35:33.467720+00:00",
+      "completed_at": "2026-12-12T08:35:35.962351+00:00"
+    },
+    {
+      "id": "8a5b3679fe1b6199ff0b34d8901a1892b53f4dc3f23f47a47bd10f51820c332c",
+      "company": "SITINET",
+      "category": "debt_financing",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:35:35.962437+00:00",
+      "completed_at": "2026-12-12T08:35:37.533972+00:00"
+    },
+    {
+      "id": "5011e5a8abb66fe44b71a907d0bc45e9bd645f42ebae4921acde2dcffc142e14",
+      "company": "SAIPARENT",
+      "category": "earnings",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:35:37.534045+00:00",
+      "completed_at": "2026-12-12T08:35:58.899939+00:00"
+    },
+    {
+      "id": "c3b89c267f14ff7325556dec7b54746e5e5bf871a894b889bfa36620e53b7606",
+      "company": "MTNL",
+      "category": "monetary_government_policy",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:35:58.900026+00:00",
+      "completed_at": "2026-12-12T08:36:08.913282+00:00"
+    },
+    {
+      "id": "f8b9581984dca7429612bdd148d237bc9252f27739d89f3213ef18ede9ba8428",
+      "company": "WAAREERTL",
+      "category": "order_disclosure",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:36:08.913349+00:00",
+      "completed_at": "2026-12-12T08:36:12.626201+00:00"
+    },
+    {
+      "id": "875e7195f2d64b2c8fe2e39898c9090d682bc2821c35a6f6c929a8279f18a53e",
+      "company": "LUPIN",
+      "category": "regulatory_approval",
+      "state": "collected_text",
+      "started_at": "2026-12-12T08:36:12.626409+00:00",
+      "completed_at": "2026-12-12T08:36:16.941047+00:00"
+    }
+  ],
+  "statistics": {
+    "indexed_announcement_candidates": 19038,
+    "index_category_counts": {
+      "acquisition_ownership": 442,
+      "administrative": 2896,
+      "business_closure_restructuring": 32,
+      "capacity_capex": 44,
+      "commodity_pricing": 1,
+      "debt_financing": 149,
+      "earnings": 2468,
+      "monetary_government_policy": 35,
+      "order_disclosure": 200,
+      "ownership_transaction": 79,
+      "regulatory_approval": 46,
+      "trade_competition_policy": 103,
+      "unclassified": 12543
+    },
+    "document_states": {
+      "collected_needs_ocr": 2,
+      "collected_text": 32,
+      "index_only": 19004
+    },
+    "experimental_records": 7,
+    "observed_experimental_horizon_labels": 19,
+    "independently_verified_training_labels_added": 0,
+    "trained_models_added": 0
+  },
+  "limitation": "Index candidates and acquired PDFs are not unique verified corporate events, complete feature records or training labels."
+}

@@ -1,0 +1,43 @@
+{
+  "review_mode": "Manual source inspection after frozen runtime outputs; not supplied to models and not training-label verification",
+  "swiggy": {
+    "original_report_published": "2026-12-08T16:32:59+05:30",
+    "original_report_modified": "2026-12-08T17:23:36+05:30",
+    "official_clarification": "2026-12-09T13:18:49+05:30",
+    "quarter_source": "sources/swiggy-prior-quarter.pdf",
+    "quarter_source_page": 8,
+    "quarter_source_published": "2026-10-22T15:45:34+05:30",
+    "quick_commerce_revenue_cr": 1306,
+    "quick_commerce_segment_result_cr": -764,
+    "prior_quarter_segment_result_cr": -651,
+    "affected_locations_loss_amount": null,
+    "journalism_reported_adjusted_ebitda_loss_cr": 895,
+    "statutory_and_adjusted_measures_are_not_interchangeable": true,
+    "shareholder_letter_download_parsed_pages": 0,
+    "shareholder_letter_not_validated": true
+  },
+  "earnings_case06": {
+    "source": "sources/06-reacquired.pdf",
+    "page": 5,
+    "basis": "consolidated",
+    "unit": "INR_lakh",
+    "quarter_ended": "2026-09-30",
+    "comparison_quarter": "2025-09-30",
+    "revenue": 1507.85,
+    "prior_revenue": 295.88,
+    "profit_after_tax": 13.83,
+    "prior_profit_after_tax": 78.21,
+    "other_income": 0,
+    "prior_other_income": 102.91,
+    "revenue_yoy_pct": 409.6153846153846,
+    "pat_yoy_pct": -82.31683927886459,
+    "qualification": "Lower other income is a major comparison-base effect; declining reported profit alone does not prove deteriorating underlying unit economics. No analyst consensus acquired."
+  },
+  "coverage_qualifications": [
+    "Case03 is an LT Mega defence order, INR10000?15000 crore band, not an established routine order.",
+    "Case09 is a French subsidiary incorporation within an existing group, not a priced external acquisition.",
+    "Case04 is a DGTR duty recommendation; no later Customs duty imposition was established.",
+    "Case05 verifies a monthly commodity notification, not a price shock relative to a verified prior period.",
+    "A profitable-business closure was not tested."
+  ]
+}

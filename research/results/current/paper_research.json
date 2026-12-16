@@ -1,0 +1,2720 @@
+{
+  "created_at": "2026-12-11T10:12:46.257640+00:00",
+  "mode": "bounded_paper_research",
+  "acquisition_requested": true,
+  "model_inference_requested": false,
+  "source_attempts": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001103838.json",
+      "status": "acquired",
+      "sha256": "d82ce84cff518459fdff0abcc5dd3c675703aaa5e3c2dd367989d1b4bc10584a",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005930/dp228695_6k.htm",
+      "status": "acquired",
+      "sha256": "41b99e0b1b05a8345f413bd064eba0fc35d0b950a06507c86ffb0ccb232af2f0",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005728/dp228511_6k.htm",
+      "status": "acquired",
+      "sha256": "68171fff9db7a93d18e1aebfe97bebc44d5666670bad9e99dd7037b0b88fcfb7",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005269/dp228093_6k.htm",
+      "status": "acquired",
+      "sha256": "a2342ec96a4372823ce18ff3837ca768878333df158baa8e9f4cc3aced0576ee",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005162/dp227940_6k-1.htm",
+      "status": "acquired",
+      "sha256": "78b74eea74d958b9f604ae5e8dd44a6ba4a047e98c02d2fac37d1d0d16fe0cb2",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005161/dp227941_6k-4.htm",
+      "status": "acquired",
+      "sha256": "8589ba58639512caf22798b28f81365fb0059822f798f3cb0593e59402221c18",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005160/dp227939_6k-2.htm",
+      "status": "acquired",
+      "sha256": "67ff0fea6a1c6f60fa7365b8211f92acb05c038fc3a99fe0003b42ddb70b2078",
+      "reused": false
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005159/dp227938_6k-3.htm",
+      "status": "acquired",
+      "sha256": "ba51465ca3158da1504b7aaa0c977fdc0b1d749964e1d5363396c460aaf0e527",
+      "reused": false
+    }
+  ],
+  "financial_refresh_results": [
+    {
+      "company_id": "IRCON",
+      "cutoff": "2025-06-06T18:29:59+00:00",
+      "documents": [],
+      "gaps": [
+        "No configured official company index/identifier; general company/product discovery search remains unavailable."
+      ],
+      "status": "unresolved",
+      "used_agent_search_bridge": false,
+      "freshness_resolved": false,
+      "task_id": "3c8561dd2926b0f8333d4e933d118f677d7f44986e9fb172939985b1198b6958"
+    },
+    {
+      "company_id": "KEC",
+      "cutoff": "2025-04-21T15:10:00+00:00",
+      "documents": [],
+      "gaps": [
+        "No configured official company index/identifier; general company/product discovery search remains unavailable."
+      ],
+      "status": "unresolved",
+      "used_agent_search_bridge": false,
+      "freshness_resolved": false,
+      "task_id": "f50362c98e89a3c7c6ee2fb1627ddba1308101bbe07039a2c088d72d95e4ddae"
+    },
+    {
+      "company_id": "icici_bank",
+      "cutoff": "2025-06-06T18:29:59+00:00",
+      "documents": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005930/dp228695_6k.htm",
+          "form": "6-K",
+          "public_at": "2025-05-13T12:40:52+00:00",
+          "filed": "2025-05-13",
+          "reporting_date": "2025-05-09",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-41b99e0b1b05a8345f413bd0",
+          "sha256": "41b99e0b1b05a8345f413bd064eba0fc35d0b950a06507c86ffb0ccb232af2f0",
+          "financial_relevance_candidate": false,
+          "status": "source_retained_metric_extraction_pending"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005728/dp228511_6k.htm",
+          "form": "6-K",
+          "public_at": "2025-05-05T14:24:35+00:00",
+          "filed": "2025-05-05",
+          "reporting_date": "2025-05-02",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-68171fff9db7a93d18e1aebf",
+          "sha256": "68171fff9db7a93d18e1aebfe97bebc44d5666670bad9e99dd7037b0b88fcfb7",
+          "financial_relevance_candidate": false,
+          "status": "source_retained_metric_extraction_pending"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005269/dp228093_6k.htm",
+          "form": "6-K",
+          "public_at": "2025-04-28T11:15:10+00:00",
+          "filed": "2025-04-28",
+          "reporting_date": "2025-04-25",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-a2342ec96a4372823ce18ff3",
+          "sha256": "a2342ec96a4372823ce18ff3837ca768878333df158baa8e9f4cc3aced0576ee",
+          "financial_relevance_candidate": true,
+          "status": "source_retained_metric_extraction_pending"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005162/dp227940_6k-1.htm",
+          "form": "6-K",
+          "public_at": "2025-04-22T13:53:52+00:00",
+          "filed": "2025-04-22",
+          "reporting_date": "2025-04-19",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-78b74eea74d958b9f604ae5e",
+          "sha256": "78b74eea74d958b9f604ae5e8dd44a6ba4a047e98c02d2fac37d1d0d16fe0cb2",
+          "financial_relevance_candidate": true,
+          "status": "source_retained_metric_extraction_pending"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005161/dp227941_6k-4.htm",
+          "form": "6-K",
+          "public_at": "2025-04-22T13:51:25+00:00",
+          "filed": "2025-04-22",
+          "reporting_date": "2025-04-19",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-8589ba58639512caf22798b2",
+          "sha256": "8589ba58639512caf22798b28f81365fb0059822f798f3cb0593e59402221c18",
+          "financial_relevance_candidate": true,
+          "status": "source_retained_metric_extraction_pending"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005160/dp227939_6k-2.htm",
+          "form": "6-K",
+          "public_at": "2025-04-22T13:50:41+00:00",
+          "filed": "2025-04-22",
+          "reporting_date": "2025-04-19",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-67ff0fea6a1c6f60fa7365b8",
+          "sha256": "67ff0fea6a1c6f60fa7365b8211f92acb05c038fc3a99fe0003b42ddb70b2078",
+          "financial_relevance_candidate": false,
+          "status": "source_retained_metric_extraction_pending"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005159/dp227938_6k-3.htm",
+          "form": "6-K",
+          "public_at": "2025-04-22T13:45:39+00:00",
+          "filed": "2025-04-22",
+          "reporting_date": "2025-04-19",
+          "publication_basis": "official_sec_submission_index_acceptance_or_conservative_filing_day",
+          "period_is_not_publication": true,
+          "source_id": "runtime-official-ba51465ca3158da1504b7aaa",
+          "sha256": "ba51465ca3158da1504b7aaa0c977fdc0b1d749964e1d5363396c460aaf0e527",
+          "financial_relevance_candidate": true,
+          "status": "source_retained_metric_extraction_pending"
+        }
+      ],
+      "gaps": [],
+      "status": "financial_disclosures_acquired_pending_metric_and_scope_checks",
+      "used_agent_search_bridge": false,
+      "freshness_resolved": false,
+      "eligible_index_candidates": 813,
+      "older_index_pages_not_fetched": [
+        {
+          "name": "CIK0001103838-submissions-001.json",
+          "filingCount": 365,
+          "filingFrom": "2000-02-11",
+          "filingTo": "2011-07-14"
+        }
+      ],
+      "examined_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006255/dp228994_6k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006257/dp228997_6k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006736/dp229429_6k.htm"
+      ],
+      "task_id": "fe4e7e74c9af00a1432b62db093cc72ca0a254ffec1ad2c7f4bcc6e32149a428"
+    }
+  ],
+  "feed_results": [],
+  "extractions": [],
+  "previews": [
+    {
+      "affected_companies": [
+        {
+          "assumptions": [
+            "JLR's Chinese joint venture integrates PRC-designed, developed, or manufactured Vehicle Connectivity System (VCS) hardware or covered software into its vehicles.",
+            "Vehicles or components produced through JLR's Chinese joint venture are sold or distributed in markets governed by US BIS regulations."
+          ],
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "connection_claim_ids": [
+            "17550ae36fc1642bc6cfa6687c3fde8739963cc39c33379eb2555a25986837ca"
+          ],
+          "counterarguments": [
+            "JLR's joint venture in China may produce vehicles exclusively for the domestic Chinese market, remaining unaffected by US BIS import and transaction prohibitions.",
+            "JLR may maintain separate supply chains for vehicles sold in regulated markets, avoiding PRC-sourced VCS hardware and software components."
+          ],
+          "direction": "potentially_negative",
+          "materiality": "undetermined",
+          "mechanism": "The BIS final rule prohibits transactions involving VCS hardware and covered software supplied or developed by entities owned or controlled by the PRC. JLR's joint venture vehicle plant in China creates potential operational exposure if PRC-origin connected vehicle components or software are utilized in vehicles distributed into jurisdictions enforcing BIS prohibitions.",
+          "unknowns": [
+            "Whether JLR incorporates PRC-supplied VCS hardware or software into vehicles sold in the United States or other regulated jurisdictions.",
+            "The degree of corporate control and jurisdictional overlap between JLR's Chinese joint venture and its global supply chain."
+          ]
+        }
+      ],
+      "analysis_id": "55dd7bfd94a6ab2734d0eb0332d95d4269c16f35c027598794bb89bb3818a789",
+      "contradictory_evidence_and_unknowns": {
+        "findings": [
+          "JLR operates a joint venture vehicle plant in China, but evidence does not establish whether its vehicles use PRC-designed or manufactured Vehicle Connectivity System (VCS) hardware or software.",
+          "No evidence connects JLR's Chinese joint venture operations or supply chain to connected vehicle sales within the United States or other BIS-regulated markets."
+        ],
+        "missing_inputs": [
+          "Volume and financial value of JLR vehicles or VCS components subject to US BIS jurisdiction.",
+          "Specific supplier data regarding VCS hardware and software sourcing for JLR vehicles sold in BIS-regulated markets.",
+          "Estimated compliance, redesign, or supply chain substitution costs for JLR under the BIS final rule."
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "The hypothesis claims potential operational and financial impact for Tata Motors (JLR) based on unverified assumptions that PRC-origin VCS hardware or software is integrated into vehicles exported to BIS-regulated jurisdictions."
+        ]
+      },
+      "decision": "retain_and_observe",
+      "decision_reason": "Current materiality and market probability remain unvalidated.",
+      "evidence_quality": "Tier C provisional, not independently verified",
+      "external_delivery": false,
+      "financial_materiality": "undetermined",
+      "freshness_requests": [],
+      "fundamental_significance": "conditional_hypothesis",
+      "historical_evidence": [
+        {
+          "comparability_call_id": "a6654888f10a4c908dbfbb68b852e003",
+          "development": {
+            "economic_development": "The Bureau of Industry and Security (BIS) issued a Notice of Proposed Rulemaking (NPRM) to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software (VCS and ADS software) integral to connected vehicles if designed, developed, manufactured, or supplied by entities owned by, controlled by, or subject to the jurisdiction or direction of China (including Hong Kong) or Russia.",
+            "effective_dates_as_reported": [
+              "Comments to the proposed rule must be received on or before October 28, 2024.",
+              "If adopted, the final rule would take effect 60 days after publication in the Federal Register.",
+              "Covered software prohibitions apply to model year 2027 and later completed connected vehicles.",
+              "VCS Hardware prohibitions take effect for imports without a Model Year starting January 1, 2029, or for units associated with vehicle Model Year 2030 or later."
+            ],
+            "evidence": [
+              {
+                "page": 1,
+                "quote": "In this notice of proposed rulemaking (NPRM), the Department of Commerce's (Department) Bureau of Industry and Security (BIS) proposes a rule to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications technology and services (ICTS) that are designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of certain foreign adversaries, and which are integral to connected vehicles, as defined herein.",
+                "source_id": "external-history-3856076c3ad8c96300230894"
+              },
+              {
+                "page": 1,
+                "quote": "In this notice, BIS solicits comment on a proposed rule to prohibit transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region (PRC), or the Russian Federation (Russia).",
+                "source_id": "external-history-3856076c3ad8c96300230894"
+              }
+            ],
+            "geographies": [
+              "United States",
+              "China",
+              "Hong Kong",
+              "Russia"
+            ],
+            "industries": [
+              "Automotive",
+              "Information and Communications Technology",
+              "Software",
+              "Telecommunications"
+            ],
+            "previously_known_or_anticipated": "The proposed rule builds on an advance notice of proposed rulemaking (ANPRM) published on March 1, 2024 (89 FR 15066), as well as Executive Order 13873 of May 17, 2019.",
+            "products": [
+              "Connected vehicles",
+              "Vehicle Connectivity System hardware",
+              "Automated Driving System software",
+              "Automotive telematics and cellular modules"
+            ],
+            "status": "proposal",
+            "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+            "unknowns": [
+              "Final rule text and exact restrictions following review of public comments",
+              "Whether additional foreign adversaries will be designated in subsequent rules"
+            ]
+          },
+          "distinct_same_mechanism_event_candidate": false,
+          "event_id": "connected-vehicles-proposal-2024",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "outcomes": [],
+          "public_at": "2024-09-26T23:59:59-04:00",
+          "retrieval_score": 0.48484848484848486,
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples",
+          "semantic_assessment": {
+            "explanation": "The prior event is the Notice of Proposed Rulemaking (NPRM) published by the U.S. Bureau of Industry and Security regarding connected vehicle software and hardware restrictions, while the subject event represents the final rule phase of that exact same policy chain.",
+            "prior_event_id": "connected-vehicles-proposal-2024",
+            "relation": "same_policy_chain",
+            "subject_source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          },
+          "source_id": "external-history-3856076c3ad8c96300230894",
+          "source_sha256": "3856076c3ad8c96300230894898033b70c8d20a34e291bf17db20e0b11db1f37",
+          "source_url": "https://www.govinfo.gov/content/pkg/FR-2024-09-26/html/2024-21903.htm",
+          "statistical_independence_established": false
+        }
+      ],
+      "id": "b61c616b9ffacfdb2bcb558a1c47b47bd8d0475c9462436792bbda55a575492e",
+      "kind": "paper_research_preview",
+      "market_reaction_probability": null,
+      "mode": "historical_reconstruction_not_a_prospectively_recorded_prediction",
+      "news": {
+        "economic_development": "The Bureau of Industry and Security (BIS) has finalized regulations prohibiting transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned, controlled, or directed by the People's Republic of China (including Hong Kong and Macau) or the Russian Federation. This rule also regulates the sale of completed connected vehicles that incorporate such technology if the manufacturer is subject to the jurisdiction of these foreign adversaries.",
+        "effective_dates_as_reported": [
+          "March 17, 2025"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "In this final rule, BIS prohibits transactions involving Vehicle Connectivity System (VCS) hardware and covered software designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, including the Hong Kong Special Administrative Region and the Macau Special Administrative Region, (PRC); or the Russian Federation (Russia).",
+            "source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          },
+          {
+            "page": 1,
+            "quote": "DATES: This final rule goes into effect on March 17, 2025.",
+            "source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          },
+          {
+            "page": 29,
+            "quote": "with respect to connected vehicle manufacturers who are owned by, controlled by, or subject to the jurisdiction or direction of the PRC or Russia, this rule additionally regulates VCS hardware and covered software by regulating the sale of completed connected vehicles that incorporate VCS hardware or covered software.",
+            "source_id": "economic-source-f11ac2124067b203c4fb25f4"
+          }
+        ],
+        "geographies": [
+          "United States",
+          "People's Republic of China",
+          "Hong Kong",
+          "Macau",
+          "Russian Federation"
+        ],
+        "industries": [
+          "Automotive",
+          "Information and Communications Technology and Services"
+        ],
+        "previously_known_or_anticipated": "This final rule follows an advance notice of proposed rulemaking (ANPRM), 89 FR 15066 (March 1, 2024), and a notice of proposed rulemaking (NPRM), 89 FR 79088 (September 26, 2024).",
+        "products": [
+          "Vehicle Connectivity System (VCS) hardware",
+          "Connected vehicles",
+          "Covered software"
+        ],
+        "status": "final_rule",
+        "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+        "unknowns": [
+          "Specific details on the ongoing compliance costs for individual automotive manufacturers.",
+          "The full list of all specific VCS hardware components affected by this rule."
+        ]
+      },
+      "post_event_observations_separate_from_prediction": [
+        {
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "reason": "No retained price series for this historical company identity",
+          "status": "unavailable",
+          "symbol": "TATAMOTORS_HISTORICAL"
+        }
+      ],
+      "prepared_at": "2026-12-11T10:12:33.001836+00:00",
+      "real_trading": false,
+      "scope_checks": [
+        "Loan-book composition is not total asset composition.",
+        "Subsidiary activity is not automatically parent geographic exposure.",
+        "Manufacturing presence is not proof of restricted component use.",
+        "US automotive regulation must not be extended to other jurisdictions.",
+        "Publication, effective date, anticipation and incremental information are distinct."
+      ],
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2025-01-16T23:59:59-05:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1,
+          16,
+          26,
+          29
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-f11ac2124067b203c4fb25f4",
+        "source_sha256": "f11ac2124067b203c4fb25f4f729f82180a134af532c04119c4916a84daee5c2",
+        "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00592.htm",
+        "total_pages_or_blocks": 81
+      },
+      "supporting_evidence": [
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "17550ae36fc1642bc6cfa6687c3fde8739963cc39c33379eb2555a25986837ca",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "China",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.4,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "247e447400bc1fc5736a3110eb1e52a388675e5fc5dd70a1a56726de0118c1cc",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "India",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.2,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "6e5a94c01b8133cb5f10c7436f0cc20df64308e53d19a0441328361f1667bda6",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "Slovakia",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.2,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "b8e29de43b9456221a377a7e264237a767843032cab59a7096f07dc56beee5d3",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "Brazil",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.2,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "fb0734f2fcdd45f78b118b95a394c536",
+          "company_id": "SKIPPER",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Our JV Skipper-Metzer India LLP engaged in the business of manufacturing of drip and micro irrigation system continued to deliver good profitable performance and reported a PAT of Rs.4.5 Crores during the quarter.",
+            "source_id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b"
+          },
+          "evidence_tier": "C",
+          "id": "e1b2cad348947c4742b86402b12bf823ffc4fc20c87fdeecfe3434183e2484bc",
+          "independently_verified": false,
+          "known_from": "2023-08-11T23:59:59.999999+05:30",
+          "object": "Skipper-Metzer India LLP",
+          "quantity_as_reported": null,
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.15384615384615385,
+          "scope": "drip and micro irrigation system manufacturing",
+          "source_sha256": "55c1875fa034b05adf24776b11fda088cf642228e690a705b4e498cb374330ef",
+          "source_url": "https://www.skipperlimited.com/investor/downloadfile/511pdctfile_Skipper-Q124-Concall-Transcript-16aug23.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Skipper Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 4,
+            "quote": "The core competence of IRCON is in Railways and Highways & the company reports to Ministry of Railways.",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "78becb9153c1d467fa2147fa9788d57c4096f5d35b8c39b05e1eac135ec99d34",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Railways and Highways",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.1111111111111111,
+          "scope": "core competence",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 9,
+            "quote": "Acquired transmission tower manufacturing facility in mainland Dubai in FY20; Ramped up its production capacity from 36,000 MTs to 50,000 MTs this year",
+            "source_id": "epc-document-KEC-5341d45b01404f135d50"
+          },
+          "evidence_tier": "C",
+          "id": "9570a1bcf7028284ce84f43bf4e3e81da7be28a2267e3c22625b3eec3d3df340",
+          "independently_verified": false,
+          "known_from": "2023-05-16T23:59:59.999999+05:30",
+          "object": "transmission tower manufacturing facility",
+          "quantity_as_reported": "50,000 MTs",
+          "relationship": "has_capacity",
+          "retrieval_score": 0.1,
+          "scope": "Dubai facility",
+          "source_sha256": "ffec8b8df366a0d152eadef2f80a891513f1c3f26a2f1baa663f5e454040a210",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Ircon International Limited, a Navratna public sector enterprise and a leading turnkey construction company in the public sector (under Ministry of Railways), has announced its financial results",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "d1a47f89bb86b8c269a40032ffb2a5ee4b88e53c17bcafb633623fa7d32e7018",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Ministry of Railways",
+          "quantity_as_reported": null,
+          "relationship": "subject_to",
+          "retrieval_score": 0.1,
+          "scope": "public sector turnkey construction",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 4,
+            "quote": "IRCON has widespread operations in several states in India and other countries (Malaysia, Nepal, Bangladesh, South Africa, Algeria, Myanmar and Sri Lanka).",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "f2ab069847e4bbb6bc7c503078f559771ff51bfc3cc7ecaf01f492b9a55cea84",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "several states in India and other countries (Malaysia, Nepal, Bangladesh, South Africa, Algeria, Myanmar and Sri Lanka)",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.09523809523809523,
+          "scope": "widespread operations",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 4,
+            "quote": "The company has executed projects operated in the areas of Railway construction including ballast less track, electrification, tunneling, signal & telecommunication as well as leasing of locos, construction of roads, highways, commercial, industrial & residential buildings and complexes, airport runway and hangars, metro and mass rapid transit system, etc.",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "0842f4d4f4e2845893c3ef0c531a43de3207c71065359b0c5a8706d9293e596a",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Railway construction including ballast less track, electrification, tunneling, signal & telecommunication as well as leasing of locos, construction of roads, highways, commercial, industrial & residential buildings and complexes, airport runway and hangars, metro and mass rapid transit system",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.08571428571428572,
+          "scope": "project execution",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Line of business: Design, Development, Engineering, Procurement & Construction of Electrical Transmission Line and Engineering Procurement & Construction of Sub-Station, Underground Cabling, Railway, Solar, Water and Infrastructure Projects",
+            "source_id": "epc-document-KEC-4cb57a3e32f741435617"
+          },
+          "evidence_tier": "C",
+          "id": "caaec0e813b9d3dce336a793867180a9824c6aaa7ca029b2ebb8611a1e404f16",
+          "independently_verified": false,
+          "known_from": "2023-05-15T23:59:59.999999+05:30",
+          "object": "Design, Development, Engineering, Procurement & Construction of Electrical Transmission Line and Engineering Procurement & Construction of Sub-Station, Underground Cabling, Railway, Solar, Water and Infrastructure Projects",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.08,
+          "scope": "Line of business",
+          "source_sha256": "2c14cba48c252df2e7658e08dc55fddf47c286472de12d2e58691c5aadc3f567",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/financial%20results/IntimationRegulation30.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International (Malaysia) Sdn. Bhd."
+        }
+      ]
+    },
+    {
+      "affected_companies": [
+        {
+          "assumptions": [
+            "ICICI Bank's repo-linked domestic loans reprice downward in response to the RBI's 50 basis point repo rate reduction.",
+            "Repricing of deposit costs and rupee borrowings lags the immediate repricing of repo-linked loans."
+          ],
+          "company_id": "icici_bank",
+          "connection_claim_ids": [
+            "08cc964f589874cd78033b3b59d6567e63ce326a53b8da46960255c803e7640a",
+            "629e66fc1a36a375acc74bd242fcaead0ed663d4defc17beafcb597a011d92cd",
+            "be066825f04ece9b43c6215f57116f2048fb223ade2f3f8cc8b54ffeb62764e1"
+          ],
+          "counterarguments": [
+            "Lower policy rates may stimulate overall credit demand, increasing total loan origination volumes.",
+            "Rupee term deposit costs and wholesale borrowing costs may eventually decrease, mitigating long-term net interest margin compression."
+          ],
+          "direction": "mixed",
+          "materiality": "undetermined",
+          "mechanism": "The RBI's 50 bps repo rate cut immediately reduces yields on the 49% of ICICI Bank's domestic loan book that is linked to the repo rate, creating near-term pressure on net interest margins, while potential cuts in deposit/borrowing costs and higher credit growth offer offsetting effects.",
+          "unknowns": [
+            "The exact repricing schedule and speed for ICICI Bank's rupee term deposits.",
+            "The current percentage share of repo-linked assets in ICICI Bank's total interest-earning assets as of June 2025."
+          ]
+        }
+      ],
+      "analysis_id": "fc4d377bca764a4bcfbc98ebde6d5498e3aeaeb03a62e658254771c7332c7865",
+      "contradictory_evidence_and_unknowns": {
+        "findings": [
+          "The RBI reduced the policy repo rate by 50 basis points to 5.50 per cent on June 6, 2025.",
+          "As of March 31, 2024, 49% of ICICI Bank's standalone domestic loan book was linked to the repo rate, making that segment subject to downward repricing.",
+          "Deposit costs and wholesale borrowing repricing schedules for ICICI Bank are uncertain and lag loan repricing."
+        ],
+        "missing_inputs": [
+          "ICICI Bank's total domestic loan book size and total interest-earning assets as of June 2025.",
+          "Updated share of repo-linked loans in ICICI Bank's domestic loan book as of June 2025.",
+          "Exact repricing schedule, volume, and cost trajectory for ICICI Bank's rupee term deposits and borrowings following the June 2025 rate cut."
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "Extrapolating March 31, 2024 loan composition metrics (49% repo-linked) directly to June 2025 without updated financial statements.",
+          "Asserting a definitive near-term compression of net interest margins without quantitative figures for deposit repricing timelines or offset from credit volume expansion."
+        ]
+      },
+      "decision": "retain_and_observe",
+      "decision_reason": "Current materiality and market probability remain unvalidated.",
+      "evidence_quality": "Tier C provisional, not independently verified",
+      "external_delivery": false,
+      "financial_materiality": "undetermined",
+      "freshness_requests": [
+        {
+          "claims": [
+            {
+              "age_days": 309,
+              "claim_id": "cfb04d7e513d5183708dcf238730b484447b0b012f506040ae1ad80c17483a37",
+              "known_from": "2024-07-31T23:59:59-04:00",
+              "reported_period_end": null,
+              "scope": "rupee term deposits",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm"
+            },
+            {
+              "age_days": 309,
+              "claim_id": "629e66fc1a36a375acc74bd242fcaead0ed663d4defc17beafcb597a011d92cd",
+              "known_from": "2024-07-31T23:59:59-04:00",
+              "reported_period_end": null,
+              "scope": "rupee portfolio",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm"
+            },
+            {
+              "age_days": 432,
+              "claim_id": "08cc964f589874cd78033b3b59d6567e63ce326a53b8da46960255c803e7640a",
+              "known_from": "2024-07-31T23:59:59-04:00",
+              "reported_period_end": "2024-03-31",
+              "scope": "standalone domestic loan book",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm"
+            },
+            {
+              "age_days": 309,
+              "claim_id": "be066825f04ece9b43c6215f57116f2048fb223ade2f3f8cc8b54ffeb62764e1",
+              "known_from": "2024-07-31T23:59:59-04:00",
+              "reported_period_end": null,
+              "scope": "rupee borrowings",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm"
+            }
+          ],
+          "company_id": "icici_bank",
+          "event_cutoff": "2025-06-06T18:29:59+00:00",
+          "id": "fe4e7e74c9af00a1432b62db093cc72ca0a254ffec1ad2c7f4bcc6e32149a428",
+          "maximum_age_days": 180,
+          "reason": "financial_evidence_stale_or_period_unknown",
+          "required_checks": [
+            "Publication strictly before event cutoff",
+            "Financial period and business scope",
+            "Exact source quotations",
+            "Newer document does not automatically establish an updated metric"
+          ],
+          "status": "refresh_required",
+          "usable_as_current_financial_input": false
+        },
+        {
+          "claims": [
+            {
+              "age_days": 210,
+              "claim_id": "3eb1d93b462a6bdec8b1e3e5c14af0d8acc9f0a24e5460cd681b3f3339a710bf",
+              "known_from": "2024-11-07T23:59:59.999999+05:30",
+              "reported_period_end": null,
+              "scope": "Q2FY25 Consolidated Revenue from Operations",
+              "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf"
+            },
+            {
+              "age_days": 210,
+              "claim_id": "88e3c767d6e0f0df8d6ce33a72006cb7926cfd20f3dfd307a49c311ef062ddbf",
+              "known_from": "2024-11-07T23:59:59.999999+05:30",
+              "reported_period_end": null,
+              "scope": "Q2FY25 Consolidated Profit After Tax",
+              "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf"
+            }
+          ],
+          "company_id": "IRCON",
+          "event_cutoff": "2025-06-06T18:29:59+00:00",
+          "id": "3c8561dd2926b0f8333d4e933d118f677d7f44986e9fb172939985b1198b6958",
+          "maximum_age_days": 180,
+          "reason": "financial_evidence_stale_or_period_unknown",
+          "required_checks": [
+            "Publication strictly before event cutoff",
+            "Financial period and business scope",
+            "Exact source quotations",
+            "Newer document does not automatically establish an updated metric"
+          ],
+          "status": "refresh_required",
+          "usable_as_current_financial_input": false
+        }
+      ],
+      "fundamental_significance": "conditional_hypothesis",
+      "historical_evidence": [
+        {
+          "comparability_call_id": "a6654888f10a4c908dbfbb68b852e003",
+          "development": {
+            "economic_development": "The Reserve Bank of India reduced the policy repo rate by 25 basis points to 6.00 per cent and shifted its monetary policy stance from neutral to accommodative to support domestic growth amid global trade uncertainties.",
+            "effective_dates_as_reported": [
+              "2025-04-09"
+            ],
+            "evidence": [
+              {
+                "page": 1,
+                "quote": "the MPC voted unanimously to reduce the policy repo rate by 25 basis points to 6.00 per cent with immediate effect",
+                "source_id": "external-history-d1dc0600eda39d4def283364"
+              },
+              {
+                "page": 1,
+                "quote": "it also decided to change the stance from neutral to accommodative",
+                "source_id": "external-history-d1dc0600eda39d4def283364"
+              },
+              {
+                "page": 3,
+                "quote": "It is proposed to enable securitisation of stressed assets through market-based mechanism.",
+                "source_id": "external-history-d1dc0600eda39d4def283364"
+              }
+            ],
+            "geographies": [
+              "India"
+            ],
+            "industries": [
+              "Banking",
+              "Finance",
+              "NBFCs",
+              "Infrastructure"
+            ],
+            "previously_known_or_anticipated": "The Reserve Bank of India held its 54th meeting of the Monetary Policy Committee to deliberate on the policy repo rate in the context of global economic headwinds and domestic growth-inflation targets.",
+            "products": [
+              "Repo Rate",
+              "Standing Deposit Facility",
+              "Marginal Standing Facility",
+              "Bank Rate",
+              "Securitisation of Stressed Assets",
+              "Co-lending",
+              "Gold Loans",
+              "Unified Payments Interface",
+              "Regulatory Sandbox"
+            ],
+            "status": "implementation",
+            "title": "Monetary Policy Statement and Additional Regulatory Measures",
+            "unknowns": [
+              "The full impact of global trade tariff-related measures on Indian exports and domestic inflation."
+            ]
+          },
+          "distinct_same_mechanism_event_candidate": true,
+          "event_id": "rbi-april-2025",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "outcomes": [
+            {
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "assumed_long_return_after_50bps_cost_pct": 7.522373764462486,
+              "benchmark": "Nifty 50",
+              "corporate_action_adjustments": "unknown",
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "entry_day": "2025-04-11",
+              "excess_return_pp": 1.720876544761584,
+              "exit_day": "2025-04-21",
+              "holding_sessions": 5,
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label",
+              "legs": {
+                "ICICIBANK-EQ": {
+                  "batch_ids": [
+                    "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+                  ],
+                  "entry_open": 1305.1,
+                  "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "exit_close": 1409.8,
+                  "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+                  "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+                  "return_pct": 8.022373764462486
+                },
+                "Nifty 50": {
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ],
+                  "entry_open": 22695.4,
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_close": 24125.55,
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "return_pct": 6.301497219700902
+                }
+              },
+              "outcome_available_at": "2025-04-21T15:30:00+05:30",
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "ICICIBANK-EQ"
+            }
+          ],
+          "public_at": "2025-04-09T23:59:59+05:30",
+          "retrieval_score": 0.23809523809523808,
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples",
+          "semantic_assessment": {
+            "explanation": "Both developments represent successive monetary policy decisions by the Reserve Bank of India Monetary Policy Committee adjusting the policy repo rate and associated key rate corridors.",
+            "prior_event_id": "rbi-april-2025",
+            "relation": "same_mechanism",
+            "subject_source_id": "economic-source-5e986c3a073381072bfc46bc"
+          },
+          "source_id": "external-history-d1dc0600eda39d4def283364",
+          "source_sha256": "d1dc0600eda39d4def2833642f5280af23fc32d14ff010d0bdd9acc79f22ea03",
+          "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60177",
+          "statistical_independence_established": false
+        }
+      ],
+      "id": "6a6a7d21d72dea51af40b02772a588dc0049b9839ade8c026e4cff1c289d6ef5",
+      "kind": "paper_research_preview",
+      "market_reaction_probability": null,
+      "mode": "historical_reconstruction_not_a_prospectively_recorded_prediction",
+      "news": {
+        "economic_development": "The Reserve Bank of India (RBI) announced a reduction of the policy repo rate by 50 basis points to 5.50 per cent. This decision included adjustments to the Standing Deposit Facility (SDF) rate to 5.25 per cent and the Marginal Standing Facility (MSF) rate and Bank Rate to 5.75 per cent.",
+        "effective_dates_as_reported": [
+          "June 6, 2025"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "Repo Rate Reduction Policy repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect. There will be consequent adjustment of the Standing Deposit Facility (SDF) rate under the Liquidity Adjustment Facility (LAF) to 5.25 per cent and of the Marginal Standing Facility (MSF) rate and the Bank Rate to 5.75 per cent.",
+            "source_id": "economic-source-5e986c3a073381072bfc46bc"
+          }
+        ],
+        "geographies": [
+          "India"
+        ],
+        "industries": [
+          "Banking",
+          "Financial Services"
+        ],
+        "previously_known_or_anticipated": "The Monetary Policy Committee held its 55th meeting from June 4th to June 6th, 2025.",
+        "products": [
+          "Repo Rate",
+          "Standing Deposit Facility",
+          "Marginal Standing Facility",
+          "Bank Rate"
+        ],
+        "status": "final_rule",
+        "title": "RBI June 2025 Monetary Policy Update",
+        "unknowns": []
+      },
+      "post_event_observations_separate_from_prediction": [
+        {
+          "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+          "assumed_long_return_after_50bps_cost_pct": -3.8378839590443743,
+          "benchmark": "Nifty 50",
+          "company_id": "icici_bank",
+          "corporate_action_adjustments": "unknown",
+          "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+          "entry_day": "2025-06-09",
+          "excess_return_pp": -1.5831214581004227,
+          "exit_day": "2025-06-13",
+          "holding_sessions": 5,
+          "independently_verified": false,
+          "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label",
+          "legs": {
+            "ICICIBANK-EQ": {
+              "batch_ids": [
+                "d22f465342da1a7f407eecf6898547c3389c63b2bf50a945488a146776f1badf"
+              ],
+              "entry_open": 1465.0,
+              "entry_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+              "entry_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+              "exit_close": 1416.1,
+              "exit_sha256": "670983eca60d3ab88b64667fcf192e2a1a2332038f2f666ffb5031230b0ddcfb",
+              "exit_source_id": "active-prices-ICICIBANK-EQ-d22f465342da1a7f",
+              "return_pct": -3.3378839590443743
+            },
+            "Nifty 50": {
+              "batch_ids": [
+                "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+              ],
+              "entry_open": 25160.1,
+              "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "exit_close": 24718.6,
+              "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "return_pct": -1.7547625009439516
+            }
+          },
+          "outcome_available_at": "2025-06-13T15:30:00+05:30",
+          "status": "provisional_real_bars_adjustment_unverified",
+          "symbol": "ICICIBANK-EQ"
+        }
+      ],
+      "prepared_at": "2026-12-11T10:12:33.036651+00:00",
+      "real_trading": false,
+      "scope_checks": [
+        "Loan-book composition is not total asset composition.",
+        "Subsidiary activity is not automatically parent geographic exposure.",
+        "Manufacturing presence is not proof of restricted component use.",
+        "US automotive regulation must not be extended to other jurisdictions.",
+        "Publication, effective date, anticipation and incremental information are distinct."
+      ],
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2025-06-06T23:59:59+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1,
+          2
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-5e986c3a073381072bfc46bc",
+        "source_sha256": "5e986c3a073381072bfc46bc81f528376eebe3d575dee0f9c165b6c6903df6d7",
+        "source_url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=154573&id=154573&lang=2&reg=48",
+        "total_pages_or_blocks": 2
+      },
+      "supporting_evidence": [
+        {
+          "call_id": "bfcee7cd8b924d158d90db0fafc3c72c",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 91,
+            "quote": "The cost of rupee term deposits increased by 140 basis points from 4.84% in fiscal 2023 to 6.24% in fiscal 2024.",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "cfb04d7e513d5183708dcf238730b484447b0b012f506040ae1ad80c17483a37",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "rupee term deposits",
+          "quantity_as_reported": "140 basis points",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.14285714285714285,
+          "scope": "rupee term deposits",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank"
+        },
+        {
+          "call_id": "bfcee7cd8b924d158d90db0fafc3c72c",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 91,
+            "quote": "The cost of rupee deposits increased by 92 basis points from 3.72% in fiscal 2023 to 4.64% in fiscal 2024 due to an increase in cost of term deposits.",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "629e66fc1a36a375acc74bd242fcaead0ed663d4defc17beafcb597a011d92cd",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "rupee deposits",
+          "quantity_as_reported": "92 basis points",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.13157894736842105,
+          "scope": "rupee portfolio",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank"
+        },
+        {
+          "call_id": "bfcee7cd8b924d158d90db0fafc3c72c",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 91,
+            "quote": "At March 31, 2024, of the total domestic loan book of ICICI Bank on a standalone basis, 32% had fixed interest rates, 49% had interest rates linked to the repo rate, 17% had interest rates linked to the marginal cost of funds based lending rate and other, older benchmarks and 2% had interest rates linked to other external benchmarks.",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "08cc964f589874cd78033b3b59d6567e63ce326a53b8da46960255c803e7640a",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "domestic loan book",
+          "quantity_as_reported": "32%",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.125,
+          "scope": "standalone domestic loan book",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank"
+        },
+        {
+          "call_id": "bfcee7cd8b924d158d90db0fafc3c72c",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 91,
+            "quote": "The cost of rupee borrowings increased by 45 basis points from 6.75% in fiscal 2023 to 7.20% in fiscal 2024",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "be066825f04ece9b43c6215f57116f2048fb223ade2f3f8cc8b54ffeb62764e1",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "rupee borrowings",
+          "quantity_as_reported": "45 basis points",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.11428571428571428,
+          "scope": "rupee borrowings",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank"
+        },
+        {
+          "call_id": "dc97774d3b1542248eeedf9369e158d8",
+          "company_id": "lic_housing_finance",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 12,
+            "quote": "45 branches of LICHFL Financial Services (100% subsidiary of LICHFL)",
+            "source_id": "active-company-91dd7af5fedd87437382c380"
+          },
+          "evidence_tier": "C",
+          "id": "7123d665e5c86fd20e6e14ba955d5c529aaa65d8f20158fc5dd01efa09a846d8",
+          "independently_verified": false,
+          "known_from": "2025-05-15T23:59:59+05:30",
+          "object": "LICHFL Financial Services",
+          "quantity_as_reported": null,
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.05555555555555555,
+          "scope": "Corporate",
+          "source_sha256": "91dd7af5fedd87437382c38043ce6eab0b408d5841c1526f1c10a7ff20244439",
+          "source_url": "https://nsearchives.nseindia.com/corporate/LICHSGFIN_15052025213646_Investor_presentation_March25.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "LIC Housing Finance Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Ircon International Limited, a Navratna public sector enterprise and a leading turnkey construction company in the public sector (under Ministry of Railways), has announced its financial results",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "d1a47f89bb86b8c269a40032ffb2a5ee4b88e53c17bcafb633623fa7d32e7018",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Ministry of Railways",
+          "quantity_as_reported": null,
+          "relationship": "subject_to",
+          "retrieval_score": 0.046511627906976744,
+          "scope": "public sector turnkey construction",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "dc97774d3b1542248eeedf9369e158d8",
+          "company_id": "lic_housing_finance",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 18,
+            "quote": "Spreads 2.06% 2.13%",
+            "source_id": "active-company-91dd7af5fedd87437382c380"
+          },
+          "evidence_tier": "C",
+          "id": "44b0b95694485b7b92376b27c3540748a40853f11b67a195173aa6883312b17a",
+          "independently_verified": false,
+          "known_from": "2025-05-15T23:59:59+05:30",
+          "object": "Spreads",
+          "quantity_as_reported": "2.06%",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.030303030303030304,
+          "scope": "FY25",
+          "source_sha256": "91dd7af5fedd87437382c38043ce6eab0b408d5841c1526f1c10a7ff20244439",
+          "source_url": "https://nsearchives.nseindia.com/corporate/LICHSGFIN_15052025213646_Investor_presentation_March25.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "LIC Housing Finance Limited"
+        },
+        {
+          "call_id": "dc97774d3b1542248eeedf9369e158d8",
+          "company_id": "lic_housing_finance",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 17,
+            "quote": "Finance cost 6% 4950.84 4649.91 6% 19531.95 18390.66",
+            "source_id": "active-company-91dd7af5fedd87437382c380"
+          },
+          "evidence_tier": "C",
+          "id": "f4eb20febd75db86ef5960361341d818d2bf64514af0da2f565bb46b18d97d1b",
+          "independently_verified": false,
+          "known_from": "2025-05-15T23:59:59+05:30",
+          "object": "Finance cost",
+          "quantity_as_reported": "19531.95",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.030303030303030304,
+          "scope": "FY25",
+          "source_sha256": "91dd7af5fedd87437382c38043ce6eab0b408d5841c1526f1c10a7ff20244439",
+          "source_url": "https://nsearchives.nseindia.com/corporate/LICHSGFIN_15052025213646_Investor_presentation_March25.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "LIC Housing Finance Limited"
+        },
+        {
+          "call_id": "dc97774d3b1542248eeedf9369e158d8",
+          "company_id": "lic_housing_finance",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 17,
+            "quote": "Net Profit 25% 1367.96 1090.82 14% 5429.02 4765.41",
+            "source_id": "active-company-91dd7af5fedd87437382c380"
+          },
+          "evidence_tier": "C",
+          "id": "05f153dc9dbffa3ff2572542e84440c209adbe0cbbfb1df92633796b1ae7d295",
+          "independently_verified": false,
+          "known_from": "2025-05-15T23:59:59+05:30",
+          "object": "Net Profit",
+          "quantity_as_reported": "5429.02",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.029411764705882353,
+          "scope": "FY25",
+          "source_sha256": "91dd7af5fedd87437382c38043ce6eab0b408d5841c1526f1c10a7ff20244439",
+          "source_url": "https://nsearchives.nseindia.com/corporate/LICHSGFIN_15052025213646_Investor_presentation_March25.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "LIC Housing Finance Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Revenue from Operations during the Q2FY25 stands at Rs.2447.5 crore as against Rs.3033.3 crore in Q2FY24.",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "3eb1d93b462a6bdec8b1e3e5c14af0d8acc9f0a24e5460cd681b3f3339a710bf",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Rs.2447.5 crore",
+          "quantity_as_reported": "Rs.2447.5 crore",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.02631578947368421,
+          "scope": "Q2FY25 Consolidated Revenue from Operations",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Profit After Tax stands at Rs.205.9 crore in Q2FY25 as against Rs.250.8 crore in Q2FY24.",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "88e3c767d6e0f0df8d6ce33a72006cb7926cfd20f3dfd307a49c311ef062ddbf",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Rs.205.9 crore",
+          "quantity_as_reported": "Rs.205.9 crore",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.02631578947368421,
+          "scope": "Q2FY25 Consolidated Profit After Tax",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "17550ae36fc1642bc6cfa6687c3fde8739963cc39c33379eb2555a25986837ca",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "China",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.021739130434782608,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        }
+      ]
+    },
+    {
+      "affected_companies": [
+        {
+          "assumptions": [
+            "National Electricity Plan expansion targets lead to official project tenders and capital allocations in India.",
+            "KEC actively bids for and secures transmission line, substation, and cabling contracts across participating Indian states."
+          ],
+          "company_id": "KEC",
+          "connection_claim_ids": [
+            "caaec0e813b9d3dce336a793867180a9824c6aaa7ca029b2ebb8611a1e404f16",
+            "f76c730349142a45f9c9c52817c32d6ec976927a78aaf9741de88fad412061c1"
+          ],
+          "counterarguments": [
+            "Intense bidding competition among EPC contractors could compress profit margins despite higher contract volume.",
+            "Project execution bottlenecks such as land acquisition, right-of-way clearances, or raw material price spikes could suppress net earnings."
+          ],
+          "direction": "potentially_positive",
+          "materiality": "undetermined",
+          "mechanism": "The finalized National Electricity Plan (2023-2032) targets expanding India's transmission network from 4.85 lakh ckm to 6.48 lakh ckm. KEC offers EPC services for electrical transmission lines, substations, and underground cabling, and operates a cable manufacturing plant in Karnataka, positioning it to capture increased demand from grid expansion projects.",
+          "unknowns": [
+            "The exact proportion of National Electricity Plan tenders KEC will win.",
+            "Margin profiles and execution timelines for upcoming transmission project awards."
+          ]
+        },
+        {
+          "assumptions": [
+            "Power Grid Corporation will issue major equipment and engineering contracts aligned with the expanded transmission targets.",
+            "Skipper maintains supplier qualifications and competitive positioning for Power Grid Corporation projects."
+          ],
+          "company_id": "SKIPPER",
+          "connection_claim_ids": [
+            "042bb33aa9e3d46a9f005ec16c0d3cee0c0978b9ca079fc7a9ff1737addc1c13"
+          ],
+          "counterarguments": [
+            "Skipper's revenue growth could be constrained by manufacturing capacity limits or competition from other engineering suppliers.",
+            "Raw material cost increases in key inputs could erode profitability on long-term supply orders."
+          ],
+          "direction": "potentially_positive",
+          "materiality": "undetermined",
+          "mechanism": "Skipper secures engineering orders from major transmission utilities like Power Grid Corporation and operates in regions such as Nepal. Expansion of Central and State transmission systems under the National Electricity Plan 2023-2032 may drive higher domestic and cross-border demand for its engineering offerings.",
+          "unknowns": [
+            "The specific contract volume Power Grid Corporation will award to Skipper under the 2023-2032 plan.",
+            "Timing of tender releases and pricing structure of future contract wins."
+          ]
+        }
+      ],
+      "analysis_id": "7f48ee80bb8f7a6bfc3272bd94757e39ee0e45c44389ec713e5429d41f3bfd83",
+      "contradictory_evidence_and_unknowns": {
+        "findings": [
+          "The National Electricity Plan (2023-2032) targets expanding India's transmission network from 4.85 lakh ckm to 6.48 lakh ckm, but macro government infrastructure targets do not directly equate to company revenue.",
+          "Both hypotheses assume that industry grid expansion will translate into winning tenders and profitable execution for KEC and Skipper without confirmed contract awards."
+        ],
+        "missing_inputs": [
+          "Specific tender values, release timelines, and awarded contract allocations under the National Electricity Plan 2023-2032 for KEC and Skipper.",
+          "Bidding win rates, contract margin profiles, and key raw material cost structures for both companies."
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": [
+          "Assuming KEC will successfully bid for and secure transmission line, substation, and cabling contracts across participating Indian states.",
+          "Assuming Power Grid Corporation will issue major equipment and engineering contracts to Skipper that directly drive material earnings growth."
+        ]
+      },
+      "decision": "retain_and_observe",
+      "decision_reason": "Current materiality and market probability remain unvalidated.",
+      "evidence_quality": "Tier C provisional, not independently verified",
+      "external_delivery": false,
+      "financial_materiality": "undetermined",
+      "freshness_requests": [],
+      "fundamental_significance": "conditional_hypothesis",
+      "historical_evidence": [
+        {
+          "comparability_call_id": "a6654888f10a4c908dbfbb68b852e003",
+          "development": {
+            "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+            "effective_dates_as_reported": [
+              "2024-04-05",
+              "2022-08",
+              "2030",
+              "2031-32"
+            ],
+            "evidence": [
+              {
+                "page": 1,
+                "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country.",
+                "source_id": "external-history-cbe6c1a40369faed617fbd28"
+              },
+              {
+                "page": 1,
+                "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development.",
+                "source_id": "external-history-cbe6c1a40369faed617fbd28"
+              },
+              {
+                "page": 2,
+                "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC",
+                "source_id": "external-history-cbe6c1a40369faed617fbd28"
+              }
+            ],
+            "geographies": [
+              "India"
+            ],
+            "industries": [
+              "Electric Utilities",
+              "Renewable Energy",
+              "Hydropower"
+            ],
+            "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+            "products": [
+              "Hydroelectric Power",
+              "Pumped Storage Projects",
+              "Renewable Energy"
+            ],
+            "status": "reported_development",
+            "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+            "unknowns": [
+              "Specific commissioning timelines for individual power plant projects currently under construction."
+            ]
+          },
+          "distinct_same_mechanism_event_candidate": false,
+          "event_id": "transmission-earlier-context-2024",
+          "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+          "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+          "outcomes": [
+            {
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "assumed_long_return_after_50bps_cost_pct": -8.3764882899385,
+              "benchmark": "Nifty 50",
+              "corporate_action_adjustments": "unknown",
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "entry_day": "2024-04-08",
+              "excess_return_pp": -6.521872031443088,
+              "exit_day": "2024-04-15",
+              "holding_sessions": 5,
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label",
+              "legs": {
+                "KEC-EQ": {
+                  "batch_ids": [
+                    "889e6b8ff88fd8770ac418f622d4a68e23005b7c734c4e8f052147ee8e84dae0"
+                  ],
+                  "entry_open": 764.3,
+                  "entry_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+                  "entry_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+                  "exit_close": 704.1,
+                  "exit_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+                  "exit_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+                  "return_pct": -7.876488289938499
+                },
+                "Nifty 50": {
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ],
+                  "entry_open": 22578.35,
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_close": 22272.5,
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "return_pct": -1.3546162584954113
+                }
+              },
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "KEC-EQ"
+            },
+            {
+              "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+              "assumed_long_return_after_50bps_cost_pct": -2.6393643031784815,
+              "benchmark": "Nifty 50",
+              "corporate_action_adjustments": "unknown",
+              "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+              "entry_day": "2024-04-08",
+              "excess_return_pp": -0.7847480446830701,
+              "exit_day": "2024-04-15",
+              "holding_sessions": 5,
+              "independently_verified": false,
+              "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label",
+              "legs": {
+                "Nifty 50": {
+                  "batch_ids": [
+                    "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+                  ],
+                  "entry_open": 22578.35,
+                  "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "exit_close": 22272.5,
+                  "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+                  "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+                  "return_pct": -1.3546162584954113
+                },
+                "SKIPPER-EQ": {
+                  "batch_ids": [
+                    "dee70c47a80702c7d87854d6cfe77d2e6f36ee89a499d3b7b19f1c2f444c08c1"
+                  ],
+                  "entry_open": 327.2,
+                  "entry_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+                  "entry_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+                  "exit_close": 320.2,
+                  "exit_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+                  "exit_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+                  "return_pct": -2.1393643031784815
+                }
+              },
+              "outcome_available_at": "2024-04-15T15:30:00+05:30",
+              "status": "provisional_real_bars_adjustment_unverified",
+              "symbol": "SKIPPER-EQ"
+            }
+          ],
+          "public_at": "2024-04-05T19:17:00+05:30",
+          "retrieval_score": 0.061224489795918366,
+          "same_policy_chain_caveat": "A proposal and its final rule are linked disclosures, not independent samples",
+          "semantic_assessment": {
+            "explanation": "The prior event provides general background context on India's hydroelectric generation capacity and commitments, while the subject event concerns the formal adoption of the National Electricity Plan for grid transmission infrastructure.",
+            "prior_event_id": "transmission-earlier-context-2024",
+            "relation": "context_only",
+            "subject_source_id": "economic-source-3b90257f6af84945dc876613"
+          },
+          "source_id": "external-history-cbe6c1a40369faed617fbd28",
+          "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+          "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48",
+          "statistical_independence_established": false
+        }
+      ],
+      "id": "b403e8096572e6fe910dff53f0c2a29c338201c26994014197303dc205948bfe",
+      "kind": "paper_research_preview",
+      "market_reaction_probability": null,
+      "mode": "historical_reconstruction_not_a_prospectively_recorded_prediction",
+      "news": {
+        "economic_development": "Finalization of the National Electricity Plan 2023 to 2032 for Central and State Transmission Systems to expand transmission networks, increase transformation capacity, and meet growing electricity demand.",
+        "effective_dates_as_reported": [
+          "2024-25 to 2031-32"
+        ],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "National Electricity Plan 2023 to 2032 for Central and State Transmission Systems has been finalised.",
+            "source_id": "economic-source-3b90257f6af84945dc876613"
+          },
+          {
+            "page": 1,
+            "quote": "This plan is aimed at meeting a peak demand of 458 GW by 2032.",
+            "source_id": "economic-source-3b90257f6af84945dc876613"
+          },
+          {
+            "page": 1,
+            "quote": "Under the new plan, transmission network in the country will be expanded from 4.85 lakh ckm in 2024 to 6.48 lakh ckm in 2032.",
+            "source_id": "economic-source-3b90257f6af84945dc876613"
+          }
+        ],
+        "geographies": [
+          "India",
+          "Gujarat",
+          "Andhra Pradesh",
+          "Rajasthan",
+          "Tamil Nadu",
+          "Karnataka",
+          "Maharashtra",
+          "Madhya Pradesh",
+          "Jammu & Kashmir",
+          "Chhattisgarh",
+          "Nepal"
+        ],
+        "industries": [
+          "Power",
+          "Energy",
+          "Transmission",
+          "Electricity"
+        ],
+        "previously_known_or_anticipated": "Under the previous plan 2017-22, about 17,700 ckm lines and 73 GVA transformation capacity were added annually.",
+        "products": [
+          "Electricity",
+          "Transmission Systems",
+          "High Voltage Direct Current Lines",
+          "Green Hydrogen",
+          "Green Ammonia"
+        ],
+        "status": "reported_development",
+        "title": "National Electricity Plan 2023 to 2032 for Central and State Transmission Systems Finalised",
+        "unknowns": [
+          "Exact completion dates of individual sub-projects beyond the 2032 timeline"
+        ]
+      },
+      "post_event_observations_separate_from_prediction": [
+        {
+          "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+          "assumed_long_return_after_50bps_cost_pct": 8.684210526315795,
+          "benchmark": "Nifty 50",
+          "company_id": "KEC",
+          "corporate_action_adjustments": "unknown",
+          "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+          "entry_day": "2024-09-24",
+          "excess_return_pp": 9.61088418847591,
+          "exit_day": "2024-09-30",
+          "holding_sessions": 5,
+          "independently_verified": false,
+          "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label",
+          "legs": {
+            "KEC-EQ": {
+              "batch_ids": [
+                "889e6b8ff88fd8770ac418f622d4a68e23005b7c734c4e8f052147ee8e84dae0"
+              ],
+              "entry_open": 950.0,
+              "entry_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+              "entry_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+              "exit_close": 1037.25,
+              "exit_sha256": "1c0245677ec15c0a84b8f357db96597fdee6e3323972fb33faed946c26f80c42",
+              "exit_source_id": "fresh-prices-KEC-EQ-889e6b8ff88fd877",
+              "return_pct": 9.184210526315795
+            },
+            "Nifty 50": {
+              "batch_ids": [
+                "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+              ],
+              "entry_open": 25921.45,
+              "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "exit_close": 25810.85,
+              "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "return_pct": -0.42667366216011526
+            }
+          },
+          "outcome_available_at": "2024-09-30T15:30:00+05:30",
+          "status": "provisional_real_bars_adjustment_unverified",
+          "symbol": "KEC-EQ"
+        },
+        {
+          "acquisition_mode": "explicit_retained_actual_broker_data_reuse_not_fresh_acquisition",
+          "assumed_long_return_after_50bps_cost_pct": -2.54018227009114,
+          "benchmark": "Nifty 50",
+          "company_id": "SKIPPER",
+          "corporate_action_adjustments": "unknown",
+          "cost_scenario": "Illustrative 50bps round trip only, not instrument-specific costs or a recommended trade",
+          "entry_day": "2024-09-24",
+          "excess_return_pp": -1.6135086079310246,
+          "exit_day": "2024-09-30",
+          "holding_sessions": 5,
+          "independently_verified": false,
+          "interpretation": "Descriptive observation; not causation, an executable strategy, or an order-training label",
+          "legs": {
+            "Nifty 50": {
+              "batch_ids": [
+                "c03c36aa6f4cb75aa2632c1aab40def163e6f2945a55f01c71213d73ef360e75"
+              ],
+              "entry_open": 25921.45,
+              "entry_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "entry_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "exit_close": 25810.85,
+              "exit_sha256": "84638ae341c7931e21474080658e8d89d5568ae5eaa43985f1d03e55fa7aded7",
+              "exit_source_id": "fresh-prices-Nifty 50-c03c36aa6f4cb75a",
+              "return_pct": -0.42667366216011526
+            },
+            "SKIPPER-EQ": {
+              "batch_ids": [
+                "dee70c47a80702c7d87854d6cfe77d2e6f36ee89a499d3b7b19f1c2f444c08c1"
+              ],
+              "entry_open": 482.8,
+              "entry_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+              "entry_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+              "exit_close": 472.95,
+              "exit_sha256": "b10645f4c82b56b526b92a7d076357ff78a6df53568f31f7647aa83168da97c3",
+              "exit_source_id": "fresh-prices-SKIPPER-EQ-dee70c47a80702c7",
+              "return_pct": -2.04018227009114
+            }
+          },
+          "outcome_available_at": "2024-09-30T15:30:00+05:30",
+          "status": "provisional_real_bars_adjustment_unverified",
+          "symbol": "SKIPPER-EQ"
+        }
+      ],
+      "prepared_at": "2026-12-11T10:12:33.055505+00:00",
+      "real_trading": false,
+      "scope_checks": [
+        "Loan-book composition is not total asset composition.",
+        "Subsidiary activity is not automatically parent geographic exposure.",
+        "Manufacturing presence is not proof of restricted component use.",
+        "US automotive regulation must not be extended to other jurisdictions.",
+        "Publication, effective date, anticipation and incremental information are distinct."
+      ],
+      "source": {
+        "analysis_focus": "india-transmission-plan-2024",
+        "location_kind": "html_text_block",
+        "public_at": "2024-09-23T18:38:00+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-3b90257f6af84945dc876613",
+        "source_sha256": "3b90257f6af84945dc8766130e1a4c68307d9beb11fcde41b96878344933ecd2",
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2057980",
+        "total_pages_or_blocks": 4
+      },
+      "supporting_evidence": [
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 9,
+            "quote": "Acquired transmission tower manufacturing facility in mainland Dubai in FY20; Ramped up its production capacity from 36,000 MTs to 50,000 MTs this year",
+            "source_id": "epc-document-KEC-5341d45b01404f135d50"
+          },
+          "evidence_tier": "C",
+          "id": "9570a1bcf7028284ce84f43bf4e3e81da7be28a2267e3c22625b3eec3d3df340",
+          "independently_verified": false,
+          "known_from": "2023-05-16T23:59:59.999999+05:30",
+          "object": "transmission tower manufacturing facility",
+          "quantity_as_reported": "50,000 MTs",
+          "relationship": "has_capacity",
+          "retrieval_score": 0.3,
+          "scope": "Dubai facility",
+          "source_sha256": "ffec8b8df366a0d152eadef2f80a891513f1c3f26a2f1baa663f5e454040a210",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        },
+        {
+          "call_id": "56b05d9010e54468b612e81e9c6ef65b",
+          "company_id": "KPIL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 4,
+            "quote": "KPTL is currently executing projects in over 30 countries and has a global footprint in 70 countries.",
+            "source_id": "epc-document-KPIL-32e47e58cf32762bb47a"
+          },
+          "evidence_tier": "C",
+          "id": "4685eed1073b80ddf9847efc7c9c6d9c0c10b9de6b2f38ba99a5cb1df6f4798b",
+          "independently_verified": false,
+          "known_from": "2023-05-08T23:59:59.999999+05:30",
+          "object": "over 30 countries",
+          "quantity_as_reported": "over 30 countries",
+          "relationship": "operates_in",
+          "retrieval_score": 0.25,
+          "scope": "Global",
+          "source_sha256": "4b61a429e40b71df25d5dab7c2ac15d9cbd05eb18d3e05e946602e3c078bb77a",
+          "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL%20Press%20Release_Q4FY23%20Results_8%20May%2023.docx.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Kalpataru Power Transmission Limited"
+        },
+        {
+          "call_id": "56b05d9010e54468b612e81e9c6ef65b",
+          "company_id": "KPIL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Revenue of LMG (Sweden) of ₹1,002 Crores and Fasttel (Brazil) of ₹439 Crores in FY23",
+            "source_id": "epc-document-KPIL-32e47e58cf32762bb47a"
+          },
+          "evidence_tier": "C",
+          "id": "a281eddc4130cd93b4a13522394c551d22a650e4ccba2b1a2cd2872f5053152f",
+          "independently_verified": false,
+          "known_from": "2023-05-08T23:59:59.999999+05:30",
+          "object": "LMG (Sweden)",
+          "quantity_as_reported": "₹1,002 Crores",
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.25,
+          "scope": "FY23",
+          "source_sha256": "4b61a429e40b71df25d5dab7c2ac15d9cbd05eb18d3e05e946602e3c078bb77a",
+          "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL%20Press%20Release_Q4FY23%20Results_8%20May%2023.docx.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Kalpataru Power Transmission Limited"
+        },
+        {
+          "call_id": "56b05d9010e54468b612e81e9c6ef65b",
+          "company_id": "KPIL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Revenue of LMG (Sweden) of ₹1,002 Crores and Fasttel (Brazil) of ₹439 Crores in FY23",
+            "source_id": "epc-document-KPIL-32e47e58cf32762bb47a"
+          },
+          "evidence_tier": "C",
+          "id": "bae9823fab5e5184ff05991cd07da07626db5eb1ec07c3af0a42965e3c462fe5",
+          "independently_verified": false,
+          "known_from": "2023-05-08T23:59:59.999999+05:30",
+          "object": "Fasttel (Brazil)",
+          "quantity_as_reported": "₹439 Crores",
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.25,
+          "scope": "FY23",
+          "source_sha256": "4b61a429e40b71df25d5dab7c2ac15d9cbd05eb18d3e05e946602e3c078bb77a",
+          "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL%20Press%20Release_Q4FY23%20Results_8%20May%2023.docx.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Kalpataru Power Transmission Limited"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "247e447400bc1fc5736a3110eb1e52a388675e5fc5dd70a1a56726de0118c1cc",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "India",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.2,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Line of business: Design, Development, Engineering, Procurement & Construction of Electrical Transmission Line and Engineering Procurement & Construction of Sub-Station, Underground Cabling, Railway, Solar, Water and Infrastructure Projects",
+            "source_id": "epc-document-KEC-4cb57a3e32f741435617"
+          },
+          "evidence_tier": "C",
+          "id": "caaec0e813b9d3dce336a793867180a9824c6aaa7ca029b2ebb8611a1e404f16",
+          "independently_verified": false,
+          "known_from": "2023-05-15T23:59:59.999999+05:30",
+          "object": "Design, Development, Engineering, Procurement & Construction of Electrical Transmission Line and Engineering Procurement & Construction of Sub-Station, Underground Cabling, Railway, Solar, Water and Infrastructure Projects",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.2,
+          "scope": "Line of business",
+          "source_sha256": "2c14cba48c252df2e7658e08dc55fddf47c286472de12d2e58691c5aadc3f567",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/financial%20results/IntimationRegulation30.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International (Malaysia) Sdn. Bhd."
+        },
+        {
+          "call_id": "fb0734f2fcdd45f78b118b95a394c536",
+          "company_id": "SKIPPER",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Our JV Skipper-Metzer India LLP engaged in the business of manufacturing of drip and micro irrigation system continued to deliver good profitable performance and reported a PAT of Rs.4.5 Crores during the quarter.",
+            "source_id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b"
+          },
+          "evidence_tier": "C",
+          "id": "e1b2cad348947c4742b86402b12bf823ffc4fc20c87fdeecfe3434183e2484bc",
+          "independently_verified": false,
+          "known_from": "2023-08-11T23:59:59.999999+05:30",
+          "object": "Skipper-Metzer India LLP",
+          "quantity_as_reported": null,
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.15384615384615385,
+          "scope": "drip and micro irrigation system manufacturing",
+          "source_sha256": "55c1875fa034b05adf24776b11fda088cf642228e690a705b4e498cb374330ef",
+          "source_url": "https://www.skipperlimited.com/investor/downloadfile/511pdctfile_Skipper-Q124-Concall-Transcript-16aug23.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Skipper Limited"
+        },
+        {
+          "call_id": "fb0734f2fcdd45f78b118b95a394c536",
+          "company_id": "SKIPPER",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "During the quarter we secured export orders from countries of Egypt, Iraq, Bolivia, Australia, Nepal, and major projects of Power Grid Corporation.",
+            "source_id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b"
+          },
+          "evidence_tier": "C",
+          "id": "042bb33aa9e3d46a9f005ec16c0d3cee0c0978b9ca079fc7a9ff1737addc1c13",
+          "independently_verified": false,
+          "known_from": "2023-08-11T23:59:59.999999+05:30",
+          "object": "Nepal",
+          "quantity_as_reported": null,
+          "relationship": "sells_in",
+          "retrieval_score": 0.14285714285714285,
+          "scope": "Engineering export orders",
+          "source_sha256": "55c1875fa034b05adf24776b11fda088cf642228e690a705b4e498cb374330ef",
+          "source_url": "https://www.skipperlimited.com/investor/downloadfile/511pdctfile_Skipper-Q124-Concall-Transcript-16aug23.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Skipper Limited"
+        },
+        {
+          "call_id": "56b05d9010e54468b612e81e9c6ef65b",
+          "company_id": "KPIL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 4,
+            "quote": "KPIL is currently executing projects in over 30 countries and has a global footprint in 73 countries.",
+            "source_id": "epc-document-KPIL-2ca0a5f214cb5f095787"
+          },
+          "evidence_tier": "C",
+          "id": "68d030fe3a532b1df5f4ac54b9f0b9407cba89cfcfa3c2178b6a74d85091a8ef",
+          "independently_verified": false,
+          "known_from": "2023-11-02T23:59:59.999999+05:30",
+          "object": "over 30 countries",
+          "quantity_as_reported": "over 30 countries",
+          "relationship": "operates_in",
+          "retrieval_score": 0.125,
+          "scope": "Global",
+          "source_sha256": "185cafe08a7b14b90770e1ead24d6bf8ab56d965be751560ce18ffda9a819469",
+          "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL%20Press%20Release_Q2%20FY24%20Results.docx.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Kalpataru Projects International Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 25,
+            "quote": "Cables manufacturing plant at Mysuru, Karnataka",
+            "source_id": "epc-document-KEC-5341d45b01404f135d50"
+          },
+          "evidence_tier": "C",
+          "id": "f76c730349142a45f9c9c52817c32d6ec976927a78aaf9741de88fad412061c1",
+          "independently_verified": false,
+          "known_from": "2023-05-16T23:59:59.999999+05:30",
+          "object": "Cables",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.125,
+          "scope": "Mysuru, Karnataka plant",
+          "source_sha256": "ffec8b8df366a0d152eadef2f80a891513f1c3f26a2f1baa663f5e454040a210",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 1,
+            "quote": "We wish to inform you that the Company has today entered into a Share Purchase Agreement with KEC Global Mauritius, its wholly owned subsidiary (\"KEC Global\"), to acquire 100% shares of step down subsidiary KEC International (Malaysia) Sdn. Bhd. a subsidiary of KEC Global.",
+            "source_id": "epc-document-KEC-4cb57a3e32f741435617"
+          },
+          "evidence_tier": "C",
+          "id": "e584fa31a5ab381daa322d2e41eb594e3b3756a170e4d97e6f533655f2cd4337",
+          "independently_verified": false,
+          "known_from": "2023-05-15T23:59:59.999999+05:30",
+          "object": "KEC International (Malaysia) Sdn. Bhd.",
+          "quantity_as_reported": null,
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.1111111111111111,
+          "scope": "Direct subsidiary",
+          "source_sha256": "2c14cba48c252df2e7658e08dc55fddf47c286472de12d2e58691c5aadc3f567",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/financial%20results/IntimationRegulation30.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        }
+      ]
+    },
+    {
+      "affected_companies": [],
+      "analysis_id": "a860fbd0860c9adb3167e10e1d55a50154e2417be046f2d1496874c82bee2ac7",
+      "contradictory_evidence_and_unknowns": {
+        "findings": [
+          "The reasoning correctly abstains from formulating hypotheses due to the absence of company-specific evidence regarding non-alloy and alloy steel flat product imports, production, or procurement in India."
+        ],
+        "missing_inputs": [
+          "Specific HS codes and effective duration for the 12 percent safeguard duty",
+          "Company-specific import volumes and cost exposure for non-alloy and alloy steel flat products in India"
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": []
+      },
+      "decision": "abstain",
+      "decision_reason": "Insufficient evidence connecting the retrieved companies to the production or consumption of the specific non-alloy and alloy steel flat products subject to India's 12 percent safeguard duty.",
+      "evidence_quality": "Tier C provisional, not independently verified",
+      "external_delivery": false,
+      "financial_materiality": "undetermined",
+      "freshness_requests": [
+        {
+          "claims": [
+            {
+              "age_days": 705,
+              "claim_id": "4c0f48c47f875b61dd6d657313abca209cdfe85763ec017935ac3823638bcf04",
+              "known_from": "2023-05-16T23:59:59.999999+05:30",
+              "reported_period_end": null,
+              "scope": "FY22 Total Revenue",
+              "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf"
+            }
+          ],
+          "company_id": "KEC",
+          "event_cutoff": "2025-04-21T15:10:00+00:00",
+          "id": "f50362c98e89a3c7c6ee2fb1627ddba1308101bbe07039a2c088d72d95e4ddae",
+          "maximum_age_days": 180,
+          "reason": "financial_evidence_stale_or_period_unknown",
+          "required_checks": [
+            "Publication strictly before event cutoff",
+            "Financial period and business scope",
+            "Exact source quotations",
+            "Newer document does not automatically establish an updated metric"
+          ],
+          "status": "refresh_required",
+          "usable_as_current_financial_input": false
+        }
+      ],
+      "fundamental_significance": "insufficient_evidence",
+      "historical_evidence": [],
+      "id": "bceea2b02c451a9c674cb38d655e3998d9a13c587c18aedb7e93435e56255f3c",
+      "kind": "paper_research_preview",
+      "market_reaction_probability": null,
+      "mode": "historical_reconstruction_not_a_prospectively_recorded_prediction",
+      "news": {
+        "economic_development": "The Government of India has decided to impose a 12 percent safeguard duty on imports of specific non-alloy and alloy steel flat products to protect domestic steel producers against surges in imports.",
+        "effective_dates_as_reported": [],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "Centre imposes 12% safeguard duty to shield Indian steel sector",
+            "source_id": "economic-source-584019d7d03840b79a523394"
+          },
+          {
+            "page": 1,
+            "quote": "decision to impose a 12 percent safeguard duty on the import of certain non-alloy and alloy steel flat products.",
+            "source_id": "economic-source-584019d7d03840b79a523394"
+          }
+        ],
+        "geographies": [
+          "India"
+        ],
+        "industries": [
+          "Steel manufacturing"
+        ],
+        "previously_known_or_anticipated": "not stated",
+        "products": [
+          "non-alloy steel flat products",
+          "alloy steel flat products"
+        ],
+        "status": "final_rule",
+        "title": "India Imposes 12% Safeguard Duty on Certain Steel Flat Product Imports",
+        "unknowns": [
+          "The specific implementation date and duration for the safeguard duty.",
+          "The specific tariff classification or HS codes subject to the duty."
+        ]
+      },
+      "post_event_observations_separate_from_prediction": [],
+      "prepared_at": "2026-12-11T10:12:33.077801+00:00",
+      "real_trading": false,
+      "scope_checks": [
+        "Loan-book composition is not total asset composition.",
+        "Subsidiary activity is not automatically parent geographic exposure.",
+        "Manufacturing presence is not proof of restricted component use.",
+        "US automotive regulation must not be extended to other jurisdictions.",
+        "Publication, effective date, anticipation and incremental information are distinct."
+      ],
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2025-04-21T20:40:00+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "economic-source-584019d7d03840b79a523394",
+        "source_sha256": "584019d7d03840b79a52339455031a40549bc314218c497e00bf7772221d1358",
+        "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2123294&lang=2&reg=48",
+        "total_pages_or_blocks": 1
+      },
+      "supporting_evidence": [
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "17550ae36fc1642bc6cfa6687c3fde8739963cc39c33379eb2555a25986837ca",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "China",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.05263157894736842,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "247e447400bc1fc5736a3110eb1e52a388675e5fc5dd70a1a56726de0118c1cc",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "India",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.05263157894736842,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "6e5a94c01b8133cb5f10c7436f0cc20df64308e53d19a0441328361f1667bda6",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "Slovakia",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.05263157894736842,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "b8e29de43b9456221a377a7e264237a767843032cab59a7096f07dc56beee5d3",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "Brazil",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.05263157894736842,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "fb0734f2fcdd45f78b118b95a394c536",
+          "company_id": "SKIPPER",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Our JV Skipper-Metzer India LLP engaged in the business of manufacturing of drip and micro irrigation system continued to deliver good profitable performance and reported a PAT of Rs.4.5 Crores during the quarter.",
+            "source_id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b"
+          },
+          "evidence_tier": "C",
+          "id": "e1b2cad348947c4742b86402b12bf823ffc4fc20c87fdeecfe3434183e2484bc",
+          "independently_verified": false,
+          "known_from": "2023-08-11T23:59:59.999999+05:30",
+          "object": "Skipper-Metzer India LLP",
+          "quantity_as_reported": null,
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.046511627906976744,
+          "scope": "drip and micro irrigation system manufacturing",
+          "source_sha256": "55c1875fa034b05adf24776b11fda088cf642228e690a705b4e498cb374330ef",
+          "source_url": "https://www.skipperlimited.com/investor/downloadfile/511pdctfile_Skipper-Q124-Concall-Transcript-16aug23.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Skipper Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 25,
+            "quote": "Cables manufacturing plant at Mysuru, Karnataka",
+            "source_id": "epc-document-KEC-5341d45b01404f135d50"
+          },
+          "evidence_tier": "C",
+          "id": "f76c730349142a45f9c9c52817c32d6ec976927a78aaf9741de88fad412061c1",
+          "independently_verified": false,
+          "known_from": "2023-05-16T23:59:59.999999+05:30",
+          "object": "Cables",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.03571428571428571,
+          "scope": "Mysuru, Karnataka plant",
+          "source_sha256": "ffec8b8df366a0d152eadef2f80a891513f1c3f26a2f1baa663f5e454040a210",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Revenue from Operations during the Q2FY25 stands at Rs.2447.5 crore as against Rs.3033.3 crore in Q2FY24.",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "3eb1d93b462a6bdec8b1e3e5c14af0d8acc9f0a24e5460cd681b3f3339a710bf",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Rs.2447.5 crore",
+          "quantity_as_reported": "Rs.2447.5 crore",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.03225806451612903,
+          "scope": "Q2FY25 Consolidated Revenue from Operations",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "d77418f906494d1391d0ec4d6cd8a556",
+          "company_id": "IRCON",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "Profit After Tax stands at Rs.205.9 crore in Q2FY25 as against Rs.250.8 crore in Q2FY24.",
+            "source_id": "epc-document-IRCON-60cf80fa39302f3c8477"
+          },
+          "evidence_tier": "C",
+          "id": "88e3c767d6e0f0df8d6ce33a72006cb7926cfd20f3dfd307a49c311ef062ddbf",
+          "independently_verified": false,
+          "known_from": "2024-11-07T23:59:59.999999+05:30",
+          "object": "Rs.205.9 crore",
+          "quantity_as_reported": "Rs.205.9 crore",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.03225806451612903,
+          "scope": "Q2FY25 Consolidated Profit After Tax",
+          "source_sha256": "21de129e780c6d5186807afad11ee7d47cb0dd6a75bc391a88c758dbbafc964e",
+          "source_url": "https://www.ircon.org/sites/default/files/2025-06/411.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Ircon International Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 8,
+            "quote": "Revenue Rs. 13,742 Crores Quantum Leap in Non T&D Revenues – Share increased to 50%",
+            "source_id": "epc-document-KEC-5341d45b01404f135d50"
+          },
+          "evidence_tier": "C",
+          "id": "4c0f48c47f875b61dd6d657313abca209cdfe85763ec017935ac3823638bcf04",
+          "independently_verified": false,
+          "known_from": "2023-05-16T23:59:59.999999+05:30",
+          "object": "Rs. 13,742 Crores",
+          "quantity_as_reported": "Rs. 13,742 Crores",
+          "relationship": "reports_financial",
+          "retrieval_score": 0.03125,
+          "scope": "FY22 Total Revenue",
+          "source_sha256": "ffec8b8df366a0d152eadef2f80a891513f1c3f26a2f1baa663f5e454040a210",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        },
+        {
+          "call_id": "6432a7fc7dfb46bdbc23bc3cdf192bfb",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 1,
+            "quote": "ICICI BANK LIMITED (Exact name of Registrant as specified in its charter) India (Jurisdiction of incorporation or organization)",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "48aca2358abb091a883d174b701271268b68244af225a7d92c1d136fb87e3a72",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "India",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.029411764705882353,
+          "scope": "standalone",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank Limited"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 9,
+            "quote": "Acquired transmission tower manufacturing facility in mainland Dubai in FY20; Ramped up its production capacity from 36,000 MTs to 50,000 MTs this year",
+            "source_id": "epc-document-KEC-5341d45b01404f135d50"
+          },
+          "evidence_tier": "C",
+          "id": "9570a1bcf7028284ce84f43bf4e3e81da7be28a2267e3c22625b3eec3d3df340",
+          "independently_verified": false,
+          "known_from": "2023-05-16T23:59:59.999999+05:30",
+          "object": "transmission tower manufacturing facility",
+          "quantity_as_reported": "50,000 MTs",
+          "relationship": "has_capacity",
+          "retrieval_score": 0.02857142857142857,
+          "scope": "Dubai facility",
+          "source_sha256": "ffec8b8df366a0d152eadef2f80a891513f1c3f26a2f1baa663f5e454040a210",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/stockExchange/SEIntimation_Investorppt.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International Limited"
+        },
+        {
+          "call_id": "8ae60164ee0b43ba9c7511fa5362b591",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 12,
+            "quote": "In the face of difficulties in the Indian banking sector, the Reserve Bank of India has been increasing the intensity of its scrutiny of Indian banks",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "b06ca6088bfd335eff2fc38576d4c0956b2a2208cf928d4cb97755951f1eb934",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "Reserve Bank of India",
+          "quantity_as_reported": null,
+          "relationship": "subject_to",
+          "retrieval_score": 0.02702702702702703,
+          "scope": "banking regulatory oversight",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank Limited"
+        }
+      ]
+    },
+    {
+      "affected_companies": [],
+      "analysis_id": "746f98b2daa83490966364d09399edf5c4367449198e2a3c72caf1c6f1c74c75",
+      "contradictory_evidence_and_unknowns": {
+        "findings": [
+          "The input development contains only ceremonial greetings from the President of India for the Onam festival and lacks economic, regulatory, or corporate financial content.",
+          "The reasoning correctly abstained from generating financial hypotheses given the lack of economic development."
+        ],
+        "missing_inputs": [
+          "Financial data",
+          "Revenue exposure metrics",
+          "Cost inputs",
+          "Quantified economic or regulatory impact metrics"
+        ],
+        "quantitative_impact_available": false,
+        "unsupported_or_overstated_claims": []
+      },
+      "decision": "abstain",
+      "decision_reason": "The development consists solely of ceremonial greetings for the Onam festival and contains no economic, regulatory, or trade content, rendering the economic scope insufficient to infer corporate hypotheses.",
+      "evidence_quality": "Tier C provisional, not independently verified",
+      "external_delivery": false,
+      "financial_materiality": "undetermined",
+      "freshness_requests": [],
+      "fundamental_significance": "insufficient_evidence",
+      "historical_evidence": [],
+      "id": "242a911bdcd5cab5adde4d34f7370260d72c63d25063d6c9608d1401beec9a63",
+      "kind": "paper_research_preview",
+      "market_reaction_probability": null,
+      "mode": "historical_reconstruction_not_a_prospectively_recorded_prediction",
+      "news": {
+        "economic_development": "The press release conveys greetings from the President of India on the occasion of Onam and does not contain any economic, regulatory, or trade development.",
+        "effective_dates_as_reported": [],
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "This festival of joy and enthusiasm is celebrated to mark the harvesting of crops.",
+            "source_id": "external-control-343e8baea913fc4c86c7df1d"
+          }
+        ],
+        "geographies": [
+          "India",
+          "Kerala"
+        ],
+        "industries": [],
+        "previously_known_or_anticipated": "Not specified",
+        "products": [],
+        "status": "irrelevant",
+        "title": "President of India's Greetings on the Eve of Onam",
+        "unknowns": [
+          "None"
+        ]
+      },
+      "post_event_observations_separate_from_prediction": [],
+      "prepared_at": "2026-12-11T10:12:33.095408+00:00",
+      "real_trading": false,
+      "scope_checks": [
+        "Loan-book composition is not total asset composition.",
+        "Subsidiary activity is not automatically parent geographic exposure.",
+        "Manufacturing presence is not proof of restricted component use.",
+        "US automotive regulation must not be extended to other jurisdictions.",
+        "Publication, effective date, anticipation and incremental information are distinct."
+      ],
+      "source": {
+        "location_kind": "html_text_block",
+        "public_at": "2024-09-14T18:38:00+05:30",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "selected_pages_or_blocks": [
+          1
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+        "source_id": "external-control-343e8baea913fc4c86c7df1d",
+        "source_sha256": "343e8baea913fc4c86c7df1d4def11a3092d29d229894a6b722717358763ac42",
+        "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2055008&lang=2&reg=48",
+        "total_pages_or_blocks": 1
+      },
+      "supporting_evidence": [
+        {
+          "call_id": "8ae60164ee0b43ba9c7511fa5362b591",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 12,
+            "quote": "In the face of difficulties in the Indian banking sector, the Reserve Bank of India has been increasing the intensity of its scrutiny of Indian banks",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "b06ca6088bfd335eff2fc38576d4c0956b2a2208cf928d4cb97755951f1eb934",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "Reserve Bank of India",
+          "quantity_as_reported": null,
+          "relationship": "subject_to",
+          "retrieval_score": 0.0625,
+          "scope": "banking regulatory oversight",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank Limited"
+        },
+        {
+          "call_id": "6432a7fc7dfb46bdbc23bc3cdf192bfb",
+          "company_id": "icici_bank",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 1,
+            "quote": "ICICI BANK LIMITED (Exact name of Registrant as specified in its charter) India (Jurisdiction of incorporation or organization)",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          },
+          "evidence_tier": "C",
+          "id": "48aca2358abb091a883d174b701271268b68244af225a7d92c1d136fb87e3a72",
+          "independently_verified": false,
+          "known_from": "2024-07-31T23:59:59-04:00",
+          "object": "India",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.03333333333333333,
+          "scope": "standalone",
+          "source_sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "ICICI Bank Limited"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "17550ae36fc1642bc6cfa6687c3fde8739963cc39c33379eb2555a25986837ca",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "China",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.02857142857142857,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "247e447400bc1fc5736a3110eb1e52a388675e5fc5dd70a1a56726de0118c1cc",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "India",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.02857142857142857,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "6e5a94c01b8133cb5f10c7436f0cc20df64308e53d19a0441328361f1667bda6",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "Slovakia",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.02857142857142857,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "32b294fab5054c7bbc2c91be92cef1e3",
+          "company_id": "TATAMOTORS_HISTORICAL",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 2,
+            "quote": "We also have vehicle plants in China (a joint venture), Slovakia, Austria (contract manufacturing with Magna Steyr), India (contract manufacturing with Tata Motors Ltd) and Brazil",
+            "source_id": "economic-source-20ef4a55ba5c21d16ab39c63"
+          },
+          "evidence_tier": "C",
+          "id": "b8e29de43b9456221a377a7e264237a767843032cab59a7096f07dc56beee5d3",
+          "independently_verified": false,
+          "known_from": "2024-04-08T23:59:59+01:00",
+          "object": "Brazil",
+          "quantity_as_reported": null,
+          "relationship": "operates_in",
+          "retrieval_score": 0.02857142857142857,
+          "scope": "JLR vehicle plants",
+          "source_sha256": "20ef4a55ba5c21d16ab39c634aa5767a39dd3ee9f4110b920fbf35a7d5f9cbb2",
+          "source_url": "https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2024/04/JLR-global-sales-Q4-FY24.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "JLR"
+        },
+        {
+          "call_id": "6e42cb0776824b57a228e7a83fae95a0",
+          "company_id": "KEC",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Line of business: Design, Development, Engineering, Procurement & Construction of Electrical Transmission Line and Engineering Procurement & Construction of Sub-Station, Underground Cabling, Railway, Solar, Water and Infrastructure Projects",
+            "source_id": "epc-document-KEC-4cb57a3e32f741435617"
+          },
+          "evidence_tier": "C",
+          "id": "caaec0e813b9d3dce336a793867180a9824c6aaa7ca029b2ebb8611a1e404f16",
+          "independently_verified": false,
+          "known_from": "2023-05-15T23:59:59.999999+05:30",
+          "object": "Design, Development, Engineering, Procurement & Construction of Electrical Transmission Line and Engineering Procurement & Construction of Sub-Station, Underground Cabling, Railway, Solar, Water and Infrastructure Projects",
+          "quantity_as_reported": null,
+          "relationship": "produces",
+          "retrieval_score": 0.025,
+          "scope": "Line of business",
+          "source_sha256": "2c14cba48c252df2e7658e08dc55fddf47c286472de12d2e58691c5aadc3f567",
+          "source_url": "https://www.kecrpg.com/KEC%20data/Investor%20relations/financial%20results/IntimationRegulation30.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "KEC International (Malaysia) Sdn. Bhd."
+        },
+        {
+          "call_id": "fb0734f2fcdd45f78b118b95a394c536",
+          "company_id": "SKIPPER",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence": {
+            "page": 3,
+            "quote": "Our JV Skipper-Metzer India LLP engaged in the business of manufacturing of drip and micro irrigation system continued to deliver good profitable performance and reported a PAT of Rs.4.5 Crores during the quarter.",
+            "source_id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b"
+          },
+          "evidence_tier": "C",
+          "id": "e1b2cad348947c4742b86402b12bf823ffc4fc20c87fdeecfe3434183e2484bc",
+          "independently_verified": false,
+          "known_from": "2023-08-11T23:59:59.999999+05:30",
+          "object": "Skipper-Metzer India LLP",
+          "quantity_as_reported": null,
+          "relationship": "owns_subsidiary",
+          "retrieval_score": 0.025,
+          "scope": "drip and micro irrigation system manufacturing",
+          "source_sha256": "55c1875fa034b05adf24776b11fda088cf642228e690a705b4e498cb374330ef",
+          "source_url": "https://www.skipperlimited.com/investor/downloadfile/511pdctfile_Skipper-Q124-Concall-Transcript-16aug23.pdf",
+          "status": "generated_exact_span_supported_not_semantically_verified",
+          "subject": "Skipper Limited"
+        }
+      ]
+    }
+  ],
+  "search_capability": "Runtime SEC issuer-index lookup and official IR links/feeds; general web/product-to-company search unavailable.",
+  "free_search_api_quota": "No paid/general search API configured; public source availability and site rules govern requests.",
+  "unseen_20_case_evaluation": "Not executed or independently reviewed; no quality metrics claimed.",
+  "external_delivery": false,
+  "real_trading": false,
+  "server_started": false,
+  "retained_official_source_receipts": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005159/dp227938_6k-3.htm",
+      "sha256": "ba51465ca3158da1504b7aaa0c977fdc0b1d749964e1d5363396c460aaf0e527",
+      "collected_at": "2026-12-11T10:12:46.227453+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005160/dp227939_6k-2.htm",
+      "sha256": "67ff0fea6a1c6f60fa7365b8211f92acb05c038fc3a99fe0003b42ddb70b2078",
+      "collected_at": "2026-12-11T10:12:45.058050+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005161/dp227941_6k-4.htm",
+      "sha256": "8589ba58639512caf22798b28f81365fb0059822f798f3cb0593e59402221c18",
+      "collected_at": "2026-12-11T10:12:43.805713+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005162/dp227940_6k-1.htm",
+      "sha256": "78b74eea74d958b9f604ae5e8dd44a6ba4a047e98c02d2fac37d1d0d16fe0cb2",
+      "collected_at": "2026-12-11T10:12:42.607945+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005269/dp228093_6k.htm",
+      "sha256": "a2342ec96a4372823ce18ff3837ca768878333df158baa8e9f4cc3aced0576ee",
+      "collected_at": "2026-12-11T10:12:39.371624+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005728/dp228511_6k.htm",
+      "sha256": "68171fff9db7a93d18e1aebfe97bebc44d5666670bad9e99dd7037b0b88fcfb7",
+      "collected_at": "2026-12-11T10:12:38.250814+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325005930/dp228695_6k.htm",
+      "sha256": "41b99e0b1b05a8345f413bd064eba0fc35d0b950a06507c86ffb0ccb232af2f0",
+      "collected_at": "2026-12-11T10:12:37.103234+00:00"
+    },
+    {
+      "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+      "sha256": "234b4da1aa0945a067a644a2222faea5f2f4f87c13a77b7248b411ae3c1dfec9",
+      "collected_at": "2026-12-11T10:09:36.846154+00:00"
+    },
+    {
+      "url": "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml",
+      "sha256": "7df0c125917875c00c4a17ca6342f5c8ad3391197af8cc85c5e6ca4a0ade8e4a",
+      "collected_at": "2026-12-11T10:09:35.580129+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006255/dp228994_6k.htm",
+      "sha256": "358cf975193177ae857ce39bd6690903cc48f4e6a0dccec682044af45d43626e",
+      "collected_at": "2026-12-11T10:09:33.715584+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006257/dp228997_6k.htm",
+      "sha256": "4fec8a934ca868690ec4ab183dc14cd55d8f00f0bd5ac4cd7cad917533a6c264",
+      "collected_at": "2026-12-11T10:09:32.512135+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010325006736/dp229429_6k.htm",
+      "sha256": "dd7e972dc80ad38b723815e02d40f9d35ef4290a70315305af5c033825bac52d",
+      "collected_at": "2026-12-11T10:09:31.404323+00:00"
+    },
+    {
+      "url": "https://data.sec.gov/submissions/CIK0001103838.json",
+      "sha256": "d82ce84cff518459fdff0abcc5dd3c675703aaa5e3c2dd367989d1b4bc10584a",
+      "collected_at": "2026-12-11T10:09:29.547113+00:00"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+      "sha256": "1bb95d06376e592504b295f71c874aecf4a3aed8878f89f47eef2aa69f535e24",
+      "collected_at": "2026-12-11T07:34:11.019140+00:00"
+    }
+  ],
+  "receipt_note": "Retained source receipts are audit evidence, not fresh requests in this run."
+}

@@ -1,0 +1,27 @@
+symbol,day,field,cached,official,matches,source_id
+KEC-EQ,2025-01-27,open,838.0,838.0,True,market-reference-9513cb9510858cd0
+KEC-EQ,2025-01-27,high,841.9,841.9,True,market-reference-9513cb9510858cd0
+KEC-EQ,2025-01-27,low,777.05,777.05,True,market-reference-9513cb9510858cd0
+KEC-EQ,2025-01-27,close,795.6,795.6,True,market-reference-9513cb9510858cd0
+KEC-EQ,2025-01-27,volume,2202857.0,2202857.0,True,market-reference-9513cb9510858cd0
+Nifty 50,2025-01-27,open,22940.15,22940.15,True,market-reference-685c51822358f021
+Nifty 50,2025-01-27,high,23007.45,23007.45,True,market-reference-685c51822358f021
+Nifty 50,2025-01-27,low,22786.9,22786.9,True,market-reference-685c51822358f021
+Nifty 50,2025-01-27,close,22829.15,22829.15,True,market-reference-685c51822358f021
+Nifty Infra,2025-01-27,open,8204.65,8204.65,True,market-reference-685c51822358f021
+Nifty Infra,2025-01-27,high,8207.25,8207.25,True,market-reference-685c51822358f021
+Nifty Infra,2025-01-27,low,8083.2,8083.2,True,market-reference-685c51822358f021
+Nifty Infra,2025-01-27,close,8112.3,8112.3,True,market-reference-685c51822358f021
+KEC-EQ,2025-01-28,open,795.6,795.6,True,market-reference-b8ffe01db6a4a298
+KEC-EQ,2025-01-28,high,806.95,806.95,True,market-reference-b8ffe01db6a4a298
+KEC-EQ,2025-01-28,low,744.65,744.65,True,market-reference-b8ffe01db6a4a298
+KEC-EQ,2025-01-28,close,776.15,776.15,True,market-reference-b8ffe01db6a4a298
+KEC-EQ,2025-01-28,volume,1431839.0,1431839.0,True,market-reference-b8ffe01db6a4a298
+Nifty 50,2025-01-28,open,22960.45,22960.45,True,market-reference-db69ae3aae42f225
+Nifty 50,2025-01-28,high,23137.95,23137.95,True,market-reference-db69ae3aae42f225
+Nifty 50,2025-01-28,low,22857.65,22857.65,True,market-reference-db69ae3aae42f225
+Nifty 50,2025-01-28,close,22957.25,22957.25,True,market-reference-db69ae3aae42f225
+Nifty Infra,2025-01-28,open,8149.05,8149.05,True,market-reference-db69ae3aae42f225
+Nifty Infra,2025-01-28,high,8179.85,8179.85,True,market-reference-db69ae3aae42f225
+Nifty Infra,2025-01-28,low,8033.35,8033.35,True,market-reference-db69ae3aae42f225
+Nifty Infra,2025-01-28,close,8116.05,8116.05,True,market-reference-db69ae3aae42f225

@@ -1,0 +1,4151 @@
+{
+  "captured_at": "2026-12-12T06:36:41.176098+00:00",
+  "states": {
+    "pending_instrument_identity": 52,
+    "pending_intraday_series": 77,
+    "pending_future_market_data": 331
+  },
+  "genuine_observed_count": 0,
+  "tasks": [
+    {
+      "id": "b715891eb0ad05d8a8570988a713c0a0aee51715c247e9ff0661d1a6e359d232",
+      "state": "pending_instrument_identity",
+      "assessment_id": "b57a363460117aa39607001c84b20075d926fb146b313bc254d290b3fdbc768f",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T14:12:23.686597+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "93490982556d8bd16e97813f7cb485d7d913e9eed8f87e1c58f3bd42ae49245f",
+      "state": "pending_instrument_identity",
+      "assessment_id": "b57a363460117aa39607001c84b20075d926fb146b313bc254d290b3fdbc768f",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T14:12:23.686597+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "db3dcb52671bc8a4cf0288ba9a9c2fcd31c7ec218dc1f847db12a2c8e199f47c",
+      "state": "pending_instrument_identity",
+      "assessment_id": "b57a363460117aa39607001c84b20075d926fb146b313bc254d290b3fdbc768f",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T14:12:23.686597+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4bec655076a1a57adf55cecc121408cd36fa6508c82345e08cba87a3c20f60ef",
+      "state": "pending_instrument_identity",
+      "assessment_id": "b57a363460117aa39607001c84b20075d926fb146b313bc254d290b3fdbc768f",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T14:12:23.686597+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2bacbaf283261eb4027f21d8c984e19db29dcb906075cabb3df1d373cae750c8",
+      "state": "pending_instrument_identity",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b2734909f68967c16caaf8f5e60b25c80a418cd47fe42744e0373409de058fbf",
+      "state": "pending_instrument_identity",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "45f92a3de178b1e5dcd2135cbb60555cc5ac45b78abd987c6dfe45243024d4cb",
+      "state": "pending_instrument_identity",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "581be98bd65e776168c48396a6db18706ee50abe7a65a5af83709979bcc5f553",
+      "state": "pending_instrument_identity",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "77708aa3c1a8c21a91a06d9ebf13b21e63ecb598fd63470eb22424adf06e02a1",
+      "state": "pending_intraday_series",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6423fed2a49469b0382ebc722587d3fbfb5d8456fca87f3cfec16813f46daeb1",
+      "state": "pending_future_market_data",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e9f64909f01395149d1797d6a9441d5eea3c6f8713ddf0bf8162978f137ba654",
+      "state": "pending_future_market_data",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8549f26a25917b601d30b97606bfdb750a214f2e728a450ec58ff983db70c592",
+      "state": "pending_future_market_data",
+      "assessment_id": "5b2ddadfb15cce77af8de3517fde82a950e9356c45f7922b48db7cf439ad406f",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-11T14:14:29.708968+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f959b3a1e86a258c8b1f63c1d9cc7c953350ca0d87ea08c1f3b6dd52d029e20b",
+      "state": "pending_instrument_identity",
+      "assessment_id": "823b55ff49754a923936726647111711af4a4687ae4ced39a72c6e461968a014",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:16:25.854729+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "488cade649997be1eb11929184a317b68c3ec81be716d7273ffe0877231f7871",
+      "state": "pending_instrument_identity",
+      "assessment_id": "823b55ff49754a923936726647111711af4a4687ae4ced39a72c6e461968a014",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:16:25.854729+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0352b06bccd3c962e978ad179cc745d479325df235eeca112b55c28e2064073d",
+      "state": "pending_instrument_identity",
+      "assessment_id": "823b55ff49754a923936726647111711af4a4687ae4ced39a72c6e461968a014",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:16:25.854729+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3ec6dd1f890b658259bd44528075fdb2837532c3c92a63ee86fd1e5194f87f51",
+      "state": "pending_instrument_identity",
+      "assessment_id": "823b55ff49754a923936726647111711af4a4687ae4ced39a72c6e461968a014",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:16:25.854729+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ba7ebc3ee68466665991794feb1a892d568c7fa2f61af1812861dda157deab20",
+      "state": "pending_instrument_identity",
+      "assessment_id": "387cbae15cae141e82b5ed44fc1130b17f7e72ccf85f27cb7b3c93395208125a",
+      "company": "DISCOVERED_ca69c1fdbf5b",
+      "entry_not_before": "2026-12-11T14:17:21.748100+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b093c11e252867212b337308fc168bd3602cc84471e5a9cec98b97a0dc3a2e1e",
+      "state": "pending_instrument_identity",
+      "assessment_id": "387cbae15cae141e82b5ed44fc1130b17f7e72ccf85f27cb7b3c93395208125a",
+      "company": "DISCOVERED_ca69c1fdbf5b",
+      "entry_not_before": "2026-12-11T14:17:21.748100+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3f63b14347c9c705a61e3b9ee812aa9e24833b877842b67923d4bc2ec290a9e9",
+      "state": "pending_instrument_identity",
+      "assessment_id": "387cbae15cae141e82b5ed44fc1130b17f7e72ccf85f27cb7b3c93395208125a",
+      "company": "DISCOVERED_ca69c1fdbf5b",
+      "entry_not_before": "2026-12-11T14:17:21.748100+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "001787f7721e66387bc12606fbc1950329d22685241cedfcb890bd8541d16088",
+      "state": "pending_instrument_identity",
+      "assessment_id": "387cbae15cae141e82b5ed44fc1130b17f7e72ccf85f27cb7b3c93395208125a",
+      "company": "DISCOVERED_ca69c1fdbf5b",
+      "entry_not_before": "2026-12-11T14:17:21.748100+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cf7c1839e91ac585227b751e0a083ebd55720ca9e420c4a1640844d4207c7367",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_631add1bb741",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7f78ff0d7b8255cce1eb538bc9cc74d90377658ef4d1cf65bf2dc8c80663e197",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_631add1bb741",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "86e8589a95f3f56a0e7949ded5f4edb47b110a636b7a576231ec606de5688782",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_631add1bb741",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d1fb592d6f3970eefaeafa97030e6a72ae16565ef2a213579aa5c6f23825ec65",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_631add1bb741",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1a280bc487b3b9c21dee56db693c847328d5eadd36e764fbd8504f50ed60da8a",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "459ee9efed052ea3e5fad71962e37a0179d82923f262af8f77bfbde5bab48dd6",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "21146ff4c0c63f63167246eb798aeb1378611103817e8b6616fb69d92b03d53e",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "382c7cc3cd5e2bc28a514bef9ce2dc179255c6cad430c13bd47da42f8c1fc6b7",
+      "state": "pending_instrument_identity",
+      "assessment_id": "652d8e57be2e6d7fe1c824d7380868d796d2f9013ee75bc3053ae120c7ebd123",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T14:20:24.395998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "02c56078c04a0ca0d861545b477116bd597bc09bb4507a7fd9388ffdf3af8066",
+      "state": "pending_instrument_identity",
+      "assessment_id": "bc49de69d192104072a11d73d4eb4b42abf60f363788398559a2ff86f334e336",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:21:24.724876+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "72e450240c1ab993f4bc44efc70755aa50f3779b3f5f1c1a46891c5afe3effff",
+      "state": "pending_instrument_identity",
+      "assessment_id": "bc49de69d192104072a11d73d4eb4b42abf60f363788398559a2ff86f334e336",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:21:24.724876+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "46f8a6ab0af9f26bca63fca018a651bf4c07f638db3d90317fc99868169b77b2",
+      "state": "pending_instrument_identity",
+      "assessment_id": "bc49de69d192104072a11d73d4eb4b42abf60f363788398559a2ff86f334e336",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:21:24.724876+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5f7381653fcb3c56234d0899f64b7bd0196a2b9ed340a81678cb1ad07d82e0d7",
+      "state": "pending_instrument_identity",
+      "assessment_id": "bc49de69d192104072a11d73d4eb4b42abf60f363788398559a2ff86f334e336",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T14:21:24.724876+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e1c4aadbdfa5d7a59fe34c8ebcee2b509cd5ebee46523c1b6516620cda1acfb4",
+      "state": "pending_intraday_series",
+      "assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:24:13.130680+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "667750d7fa3c4c182e6f17e5279e5087b35782880cf96fc322892209af731752",
+      "state": "pending_future_market_data",
+      "assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:24:13.130680+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d22e30c6a732680c89783338fd611ddb77bc56e6effc268534f8c7a38258a107",
+      "state": "pending_future_market_data",
+      "assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:24:13.130680+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d4c8460374c59d3fe0934cf6607e70623dca540690cfe208f892965cdcfbe2c4",
+      "state": "pending_future_market_data",
+      "assessment_id": "684bc53a6fc7afa908e140b1cec3f6fe510989516c32b7ab4bf4846bd1bd86ea",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:24:13.130680+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c39328bbddf62ab36886cdce82ee2c9bbbd63fce779d2b5daee0dfb69df3f2f5",
+      "state": "pending_instrument_identity",
+      "assessment_id": "a38bb303cd52d04393e4f5e4160c4df80f4dd361f21fe0a489c42cbf946775c1",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T16:26:54.763212+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5b00a68d05ade660374bec19a67d54f7c75288813abeb453ba1da2c722e21dca",
+      "state": "pending_instrument_identity",
+      "assessment_id": "a38bb303cd52d04393e4f5e4160c4df80f4dd361f21fe0a489c42cbf946775c1",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T16:26:54.763212+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "43b922849c57f01cad5a76e1b316ccfa908b603c02e350bf376914100017554f",
+      "state": "pending_instrument_identity",
+      "assessment_id": "a38bb303cd52d04393e4f5e4160c4df80f4dd361f21fe0a489c42cbf946775c1",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T16:26:54.763212+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "043193bfe3c53364cd7db40bfa68f8a7ea0cd3fb82857cebb6227519216e04c4",
+      "state": "pending_instrument_identity",
+      "assessment_id": "a38bb303cd52d04393e4f5e4160c4df80f4dd361f21fe0a489c42cbf946775c1",
+      "company": "DISCOVERED_ac8d346d7538",
+      "entry_not_before": "2026-12-11T16:26:54.763212+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9fe6eb272c8b7ca3a9c33b174679647315e9073267c4d9a581a6fc1dda702be1",
+      "state": "pending_intraday_series",
+      "assessment_id": "6a1fd9216541abbbc6e0b5b1763578111d0d42d003e74b5d53e3d103d2c2d770",
+      "company": "INDSWFTLAB",
+      "entry_not_before": "2026-12-11T16:27:27.772463+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0ccb58cc586fd9165cb5bd9f4bb793e344552a686b04046c2a09f9e1f888789a",
+      "state": "pending_future_market_data",
+      "assessment_id": "6a1fd9216541abbbc6e0b5b1763578111d0d42d003e74b5d53e3d103d2c2d770",
+      "company": "INDSWFTLAB",
+      "entry_not_before": "2026-12-11T16:27:27.772463+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9912fdd02cacd69e833bd25b843450d78aaeadebd9e0deac777574477a630b26",
+      "state": "pending_future_market_data",
+      "assessment_id": "6a1fd9216541abbbc6e0b5b1763578111d0d42d003e74b5d53e3d103d2c2d770",
+      "company": "INDSWFTLAB",
+      "entry_not_before": "2026-12-11T16:27:27.772463+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f5da8ee36fbce35de250fa5afa12a049e5ef193cb84d09c9d01dce93589d0dc0",
+      "state": "pending_future_market_data",
+      "assessment_id": "6a1fd9216541abbbc6e0b5b1763578111d0d42d003e74b5d53e3d103d2c2d770",
+      "company": "INDSWFTLAB",
+      "entry_not_before": "2026-12-11T16:27:27.772463+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d54b083eaff86be7a298c2f93d2ccc916641f94e8fd12bd272a80a54d2866c66",
+      "state": "pending_instrument_identity",
+      "assessment_id": "12a1504598deb1140fc680ff28a1265d4c7c6165e1421aba6439e397a3bfeb45",
+      "company": "DISCOVERED_d0ab67dae130",
+      "entry_not_before": "2026-12-11T16:29:12.109819+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b9f608e4b3f6498c7f842edd0e0f6c15e8b1490ae20dec3eb70abdc47915ffed",
+      "state": "pending_instrument_identity",
+      "assessment_id": "12a1504598deb1140fc680ff28a1265d4c7c6165e1421aba6439e397a3bfeb45",
+      "company": "DISCOVERED_d0ab67dae130",
+      "entry_not_before": "2026-12-11T16:29:12.109819+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "31b5dd4bd087f86c3d024d50501afa657df87f47288e39c630277b0a4f15a8f3",
+      "state": "pending_instrument_identity",
+      "assessment_id": "12a1504598deb1140fc680ff28a1265d4c7c6165e1421aba6439e397a3bfeb45",
+      "company": "DISCOVERED_d0ab67dae130",
+      "entry_not_before": "2026-12-11T16:29:12.109819+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e713dbc48baf5ebe3ca93cbf8bdb5c815aa4e235c8efa708287e56fa43983ada",
+      "state": "pending_instrument_identity",
+      "assessment_id": "12a1504598deb1140fc680ff28a1265d4c7c6165e1421aba6439e397a3bfeb45",
+      "company": "DISCOVERED_d0ab67dae130",
+      "entry_not_before": "2026-12-11T16:29:12.109819+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "333e17d3d40d48146dd58f8a177afc1545f8e80fd079929d3e6b5870ea93254e",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8a960f4eeb0786497db1ad1f01345fa94954741c96095f3d94d4b1d97400e393",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a52c7b386753dbe06d1853b8d915e150a96e9b923c690ccd7b6c60e6e77ebe46",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2c09da8130cd7cc08a42fcb0152aedb2b74a76079ed5a9b44e92dc6610a4bc23",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_fbaba639239f",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "dd1417e4d9bb7c675425709420a04349fc3be91a66c50c0ac0fd2e359267756d",
+      "state": "pending_intraday_series",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "80e8607bdbd052439ef2150aa24128ae8b62a6831c1dc4641b64365819de2841",
+      "state": "pending_future_market_data",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e4d1dc6607f8a27f68a6e6a92b7d561192c675d86ea6437df7136a48f93b5088",
+      "state": "pending_future_market_data",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "895e3ab97d8b9965c940acfdd85c8a87bc08ef876a5e5e7ea8a5a7a711978f72",
+      "state": "pending_future_market_data",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d7dff073080650a03df9f0c26a335f11591557613803e5bf0801d48ba0e08c97",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d1a13b1caf959bcc0df4c7314afe0c3d8589083c34de4de517bf29a1f73cb883",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c1ef2a6a04060f3be8f9af5a582e2af556f5809f0c2a3ad4d4e1c1ae1b8cf022",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3341a767a0a29164d18a109aa6bd8732e8c3b59d5585a5c8b1f3413174a9fa9b",
+      "state": "pending_instrument_identity",
+      "assessment_id": "466eb79417a97530486075266f968128f0c562a9f577aa1d0f960a94771630a5",
+      "company": "DISCOVERED_716b6a15e9cc",
+      "entry_not_before": "2026-12-11T16:33:40.733277+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8084a30549d68e60d3e51bd702e2477df75fe418e931e6451fc144282c2fd2ce",
+      "state": "pending_instrument_identity",
+      "assessment_id": "93d163c31f162a20254d8160805f88a7632cefeef1befc0fbf0b4ca77ee38de2",
+      "company": "DISCOVERED_bfcb689cf956",
+      "entry_not_before": "2026-12-11T16:33:47.443748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "33ca05a557613d281a2af246457ec4062834beffbd7f51e725ccf5925658baf7",
+      "state": "pending_instrument_identity",
+      "assessment_id": "93d163c31f162a20254d8160805f88a7632cefeef1befc0fbf0b4ca77ee38de2",
+      "company": "DISCOVERED_bfcb689cf956",
+      "entry_not_before": "2026-12-11T16:33:47.443748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "55bf4d3514722d6f2c0b68f4cfbe4562767a4c4f1a8381654d574e3fc2c9b8ca",
+      "state": "pending_instrument_identity",
+      "assessment_id": "93d163c31f162a20254d8160805f88a7632cefeef1befc0fbf0b4ca77ee38de2",
+      "company": "DISCOVERED_bfcb689cf956",
+      "entry_not_before": "2026-12-11T16:33:47.443748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "00256e83bad7c44e5aaa105f9e724e0095994e257ba4357345dfd159e2279673",
+      "state": "pending_instrument_identity",
+      "assessment_id": "93d163c31f162a20254d8160805f88a7632cefeef1befc0fbf0b4ca77ee38de2",
+      "company": "DISCOVERED_bfcb689cf956",
+      "entry_not_before": "2026-12-11T16:33:47.443748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b96fc4a5a2fd2cb97db23b264005c19b582338ffa4a6cf036df94db65c0e49a2",
+      "state": "pending_intraday_series",
+      "assessment_id": "0663bbe8ff60447ed94d2bb743af87f9d49dc14881fa84db61d4c33737cf281f",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T16:38:47.979034+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "98dbdc6bfe47a9fbac44acfbbe0baa0032203b083c97a1e3ee35f1f35b7f8818",
+      "state": "pending_future_market_data",
+      "assessment_id": "0663bbe8ff60447ed94d2bb743af87f9d49dc14881fa84db61d4c33737cf281f",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T16:38:47.979034+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a1ce6142026388c0879425f8cc08f08ef5599cc5198da73a5ed980dbf46f6a39",
+      "state": "pending_future_market_data",
+      "assessment_id": "0663bbe8ff60447ed94d2bb743af87f9d49dc14881fa84db61d4c33737cf281f",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T16:38:47.979034+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "48201092c60fdd696de789260a4ebf5ae8278a07733784f76f530bacb4ef5f1b",
+      "state": "pending_future_market_data",
+      "assessment_id": "0663bbe8ff60447ed94d2bb743af87f9d49dc14881fa84db61d4c33737cf281f",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T16:38:47.979034+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cc5cbe7e67e4cf222d5600482f80550877d99996158144009849bd3eace0e0d4",
+      "state": "pending_intraday_series",
+      "assessment_id": "0b76d984b65210bda123d01a4f0a86211de7466f7248553c1a0ac3a72ca5b3e2",
+      "company": "SOCL",
+      "entry_not_before": "2026-12-11T16:42:07.840409+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "64fe12716e6ba3db7e1103fa4dad559a453b1afc934d9476f22729074ed97116",
+      "state": "pending_future_market_data",
+      "assessment_id": "0b76d984b65210bda123d01a4f0a86211de7466f7248553c1a0ac3a72ca5b3e2",
+      "company": "SOCL",
+      "entry_not_before": "2026-12-11T16:42:07.840409+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7e82834bc42c51baacb7270eca9b378d30196b142cc8f2e3d7353a62fc8d3347",
+      "state": "pending_future_market_data",
+      "assessment_id": "0b76d984b65210bda123d01a4f0a86211de7466f7248553c1a0ac3a72ca5b3e2",
+      "company": "SOCL",
+      "entry_not_before": "2026-12-11T16:42:07.840409+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "fd9669444c19337334e7a9106284db88507156d3c014a5223e31a39b551f582c",
+      "state": "pending_future_market_data",
+      "assessment_id": "0b76d984b65210bda123d01a4f0a86211de7466f7248553c1a0ac3a72ca5b3e2",
+      "company": "SOCL",
+      "entry_not_before": "2026-12-11T16:42:07.840409+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6d483d7fc4bfbfc2eaf1195561a6d1ab99912ec8dcf231412e4174aa0b42d119",
+      "state": "pending_intraday_series",
+      "assessment_id": "caeba8d9de0db05baf2e5e8ad517cfda8b5907f9acd733d4c46e3e890a9ad4ba",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:44:50.950470+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4924a23989e2b78667f75ce79ec84a1e0de81ffe0167db47c6c24635c4ef9a13",
+      "state": "pending_future_market_data",
+      "assessment_id": "caeba8d9de0db05baf2e5e8ad517cfda8b5907f9acd733d4c46e3e890a9ad4ba",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:44:50.950470+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "44285cf1d3778250f3179e6b1af686103268d7b8edae40a5083d547512e87a64",
+      "state": "pending_future_market_data",
+      "assessment_id": "caeba8d9de0db05baf2e5e8ad517cfda8b5907f9acd733d4c46e3e890a9ad4ba",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:44:50.950470+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c4c5b75684632c649f7a70bf77317b2b5aa96c2abbe09f109af9496010814999",
+      "state": "pending_future_market_data",
+      "assessment_id": "caeba8d9de0db05baf2e5e8ad517cfda8b5907f9acd733d4c46e3e890a9ad4ba",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:44:50.950470+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0e371b6d99cf691ac4140147e19080dfd39c5c06100352d3683d8438fc325b18",
+      "state": "pending_intraday_series",
+      "assessment_id": "f023066d034a316821e3faf2627a86405160b5d17b0bae7231557a6151b2d0b3",
+      "company": "FUSIONCX",
+      "entry_not_before": "2026-12-11T16:45:15.042646+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4973ef55a935467a459300bb6622d86884ae052571dcf45e09370cb5f90eea3f",
+      "state": "pending_future_market_data",
+      "assessment_id": "f023066d034a316821e3faf2627a86405160b5d17b0bae7231557a6151b2d0b3",
+      "company": "FUSIONCX",
+      "entry_not_before": "2026-12-11T16:45:15.042646+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "697d4d8a310c75a53b841d6d1ef758993ea7dc1d388dc534a857f06a9c9fb563",
+      "state": "pending_future_market_data",
+      "assessment_id": "f023066d034a316821e3faf2627a86405160b5d17b0bae7231557a6151b2d0b3",
+      "company": "FUSIONCX",
+      "entry_not_before": "2026-12-11T16:45:15.042646+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5531c34908c1a5934d54a38ed8eec8390d98c3b2818ff1dd6746faa93b51f854",
+      "state": "pending_future_market_data",
+      "assessment_id": "f023066d034a316821e3faf2627a86405160b5d17b0bae7231557a6151b2d0b3",
+      "company": "FUSIONCX",
+      "entry_not_before": "2026-12-11T16:45:15.042646+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ab26382d29c753e97d7c3a1c59a5923c8510787dfd13694acd37be25e645eeaf",
+      "state": "pending_intraday_series",
+      "assessment_id": "87c9735524b0287a5db83ab59492c474f77f180f56ab9e7d7a08546cf8142c9f",
+      "company": "CUPID",
+      "entry_not_before": "2026-12-11T16:46:05.346144+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4dc64bf46730e181ebc5119a3e95e47dd7cc6d88071faa696e10fe03d383382a",
+      "state": "pending_future_market_data",
+      "assessment_id": "87c9735524b0287a5db83ab59492c474f77f180f56ab9e7d7a08546cf8142c9f",
+      "company": "CUPID",
+      "entry_not_before": "2026-12-11T16:46:05.346144+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "90076213409fe078faa976a957d8ee5552d0af9949153bb33487919d415781a8",
+      "state": "pending_future_market_data",
+      "assessment_id": "87c9735524b0287a5db83ab59492c474f77f180f56ab9e7d7a08546cf8142c9f",
+      "company": "CUPID",
+      "entry_not_before": "2026-12-11T16:46:05.346144+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b390d70328ceb41e9b7fecef93c2b43a73be6f4a211075d0ec7e716e121958b2",
+      "state": "pending_future_market_data",
+      "assessment_id": "87c9735524b0287a5db83ab59492c474f77f180f56ab9e7d7a08546cf8142c9f",
+      "company": "CUPID",
+      "entry_not_before": "2026-12-11T16:46:05.346144+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "aa6b41d8222e20124e4ae1abe7815c0fd20af6a25b96d3449154c29b8c3501c3",
+      "state": "pending_intraday_series",
+      "assessment_id": "aa103860db9ed2e4f7e3000a64d9442edb57d53f170cba2237a7e3523c4d8d92",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:48:08.783270+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "881e19d1cd41ad26161a8c68f3e74972ac1f416688c7ad6159446cfebcd03c45",
+      "state": "pending_future_market_data",
+      "assessment_id": "aa103860db9ed2e4f7e3000a64d9442edb57d53f170cba2237a7e3523c4d8d92",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:48:08.783270+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c9f0dd9bcc3fe10d1fe17277ee19d4f6f59d214ab7570166d434f6d35ddb2df3",
+      "state": "pending_future_market_data",
+      "assessment_id": "aa103860db9ed2e4f7e3000a64d9442edb57d53f170cba2237a7e3523c4d8d92",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:48:08.783270+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ef800e881e70e6613738b9e6f31b332b6ccaff507cb6087180520fe273983e69",
+      "state": "pending_future_market_data",
+      "assessment_id": "aa103860db9ed2e4f7e3000a64d9442edb57d53f170cba2237a7e3523c4d8d92",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:48:08.783270+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "367b3ba7f7d23aadcae51306b6ea67b9b68b87d151685197bd809c92e183027f",
+      "state": "pending_intraday_series",
+      "assessment_id": "c5039ce957b98a3de3aef2997e7751c535b3279535c9ec76232c20195af0df0d",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:51:53.126024+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "03677efd9f736517ae85e51423f208d664ff5cc29746c6ec0965082203c0a6a7",
+      "state": "pending_future_market_data",
+      "assessment_id": "c5039ce957b98a3de3aef2997e7751c535b3279535c9ec76232c20195af0df0d",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:51:53.126024+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "fd0b1bae6bc810429a5aba89e4dab41525b44e3c4502687b2f4272049e7f1820",
+      "state": "pending_future_market_data",
+      "assessment_id": "c5039ce957b98a3de3aef2997e7751c535b3279535c9ec76232c20195af0df0d",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:51:53.126024+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f40986095bc48f0e53fb56fac8b03c09d8a7baae54cf03baa4f497784a4ed233",
+      "state": "pending_future_market_data",
+      "assessment_id": "c5039ce957b98a3de3aef2997e7751c535b3279535c9ec76232c20195af0df0d",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:51:53.126024+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "72402648187a94bf15ad3874a2bf814019f4011df1cc96efb2d07982b86cc8c6",
+      "state": "pending_instrument_identity",
+      "assessment_id": "286d6895ffacc8f1d7180c186627e7b1795f2af84c6d6913caa305112b07043f",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T16:52:04.139584+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e86be1a818919cf5f3685af7e1daad2e286ec23f4ff5faa1c4a3d6bd875dfe95",
+      "state": "pending_instrument_identity",
+      "assessment_id": "286d6895ffacc8f1d7180c186627e7b1795f2af84c6d6913caa305112b07043f",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T16:52:04.139584+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e930f851b82d9c2613a7ffa04651a22f288b35dee350af2b10795fbd0cb1563b",
+      "state": "pending_instrument_identity",
+      "assessment_id": "286d6895ffacc8f1d7180c186627e7b1795f2af84c6d6913caa305112b07043f",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T16:52:04.139584+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2c16adea189dd56c726e210030beb0e73415d9fd2f9b3234470940a3bd8280a9",
+      "state": "pending_instrument_identity",
+      "assessment_id": "286d6895ffacc8f1d7180c186627e7b1795f2af84c6d6913caa305112b07043f",
+      "company": "DISCOVERED_e17f9fc9e265",
+      "entry_not_before": "2026-12-11T16:52:04.139584+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e00809c6b3b3378a310429737236fd2c216ec3b629a60089df5a26f6df9707bf",
+      "state": "pending_intraday_series",
+      "assessment_id": "642f555eeb72758d623f75872bd69369c47ce74321d757c29eac9d59a99b0ac6",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T16:52:15.081489+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ecbec7d3dd4d3027ffa69ee1f630dc5e26fbea1ccab3dd60c2ca22465293f7bc",
+      "state": "pending_future_market_data",
+      "assessment_id": "642f555eeb72758d623f75872bd69369c47ce74321d757c29eac9d59a99b0ac6",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T16:52:15.081489+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cb97e0ba81037ab58cd17ba1feb7046f2c0e263640480d4a9380cfb0dc8bb2c5",
+      "state": "pending_future_market_data",
+      "assessment_id": "642f555eeb72758d623f75872bd69369c47ce74321d757c29eac9d59a99b0ac6",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T16:52:15.081489+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "230756d4c0cbd58761446da514ef499e62e26e241b72b6daebd9aa198da82aa1",
+      "state": "pending_future_market_data",
+      "assessment_id": "642f555eeb72758d623f75872bd69369c47ce74321d757c29eac9d59a99b0ac6",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T16:52:15.081489+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "41fbc82448c03a42e6df7722143dbe061b062df2a280c5cbb0284257b6fe1464",
+      "state": "pending_intraday_series",
+      "assessment_id": "eb4a0d527167d6ed58adafc0a982d8c41cdf520c72608c73bc0551d8bc5d8875",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:53:19.566029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1d1a3ae155d8c60cb5d0bf11b6d5ad86022a0f9478f8fa768fbec17846d3141b",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb4a0d527167d6ed58adafc0a982d8c41cdf520c72608c73bc0551d8bc5d8875",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:53:19.566029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "368a93a1aa0d983bb901b2d0aaff0a01f91150a3e1ed6db832934f6e250aea5a",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb4a0d527167d6ed58adafc0a982d8c41cdf520c72608c73bc0551d8bc5d8875",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:53:19.566029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "63501c16896f8b7df01ae8f157a177f4af10e3df6344df514e7ebe614ea9c5a1",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb4a0d527167d6ed58adafc0a982d8c41cdf520c72608c73bc0551d8bc5d8875",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T16:53:19.566029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "60005362c6cd8cd903d0ba2e977a6150bbb9b7999ef1fb27db3656f6260db663",
+      "state": "pending_intraday_series",
+      "assessment_id": "2eab969ec336945e46b334e6b0a2e9fc069f04865ee1734fa3b0ccd13968e340",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T16:56:33.716855+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c8db5264fa9a25186e19c3363698f8663204e86732f71744b945e2c2919baf37",
+      "state": "pending_future_market_data",
+      "assessment_id": "2eab969ec336945e46b334e6b0a2e9fc069f04865ee1734fa3b0ccd13968e340",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T16:56:33.716855+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "163b44d7fb4c274cb6c12e488815f265f2bfac3c1771aa539b51df54d13ff1fe",
+      "state": "pending_future_market_data",
+      "assessment_id": "2eab969ec336945e46b334e6b0a2e9fc069f04865ee1734fa3b0ccd13968e340",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T16:56:33.716855+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "554d306714dcd8f18c5200a246ce12d83391fe933951bb06590f8e48699a8f65",
+      "state": "pending_future_market_data",
+      "assessment_id": "2eab969ec336945e46b334e6b0a2e9fc069f04865ee1734fa3b0ccd13968e340",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T16:56:33.716855+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "407fcd715396d9786ae6c368e6e255356fc9a264f84166c64b63a652ade90206",
+      "state": "pending_intraday_series",
+      "assessment_id": "6830be05af2abc96df627cc1f23a2823a793ec3f5d846faa6e415b7a7b8b9a9f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T16:57:08.525336+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "711db605b36088c2597faaeae08210ac900d1c8fac1a0373277775e2918abafa",
+      "state": "pending_future_market_data",
+      "assessment_id": "6830be05af2abc96df627cc1f23a2823a793ec3f5d846faa6e415b7a7b8b9a9f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T16:57:08.525336+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8540387418f56454ccacd143c4230adc2013808b898dec76b4aa9d26d21efd74",
+      "state": "pending_future_market_data",
+      "assessment_id": "6830be05af2abc96df627cc1f23a2823a793ec3f5d846faa6e415b7a7b8b9a9f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T16:57:08.525336+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ce09b93ec58579ad3d91958f7a12161a5186692e417e634f9b8139978563cc5a",
+      "state": "pending_future_market_data",
+      "assessment_id": "6830be05af2abc96df627cc1f23a2823a793ec3f5d846faa6e415b7a7b8b9a9f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T16:57:08.525336+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8e5012a17219c0beb159082a03da156119e014cc3ef13fb230b42f6d61828040",
+      "state": "pending_intraday_series",
+      "assessment_id": "01e2f6cad47cd0e9349443c33e09bfa46b02b6c504b38f083014eaa7d5623b23",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:58:40.274128+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5b5bcba7a2dafc4272b40a66256add3139487dfe3221dfdb15894b1062b820e8",
+      "state": "pending_future_market_data",
+      "assessment_id": "01e2f6cad47cd0e9349443c33e09bfa46b02b6c504b38f083014eaa7d5623b23",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:58:40.274128+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "35bc991e10699246ba330ec5d3eab5276c6669d510a38bd855e3e8100aa765bf",
+      "state": "pending_future_market_data",
+      "assessment_id": "01e2f6cad47cd0e9349443c33e09bfa46b02b6c504b38f083014eaa7d5623b23",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:58:40.274128+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a037acc040f9af45e08db93065794ee717069dd7bd257a36b092b3d311ad3c0e",
+      "state": "pending_future_market_data",
+      "assessment_id": "01e2f6cad47cd0e9349443c33e09bfa46b02b6c504b38f083014eaa7d5623b23",
+      "company": "DRREDDY",
+      "entry_not_before": "2026-12-11T16:58:40.274128+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a9c6e9566098af58529aa0acac3ec9e1b94a54edb521d182b202f27bff95287f",
+      "state": "pending_intraday_series",
+      "assessment_id": "c242d99712c7320b7ea117c18331ea95e8039e30c1f3f1f326da0aebd1edb157",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:59:36.890564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "477bba573fd98b022c8d6c310edac824ea9bd9c056b678a74348357496d6606d",
+      "state": "pending_future_market_data",
+      "assessment_id": "c242d99712c7320b7ea117c18331ea95e8039e30c1f3f1f326da0aebd1edb157",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:59:36.890564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "58ac2e3fa7d2287eef04c11f4fdccb09abe0e9cd172710f73c81b578174fc02b",
+      "state": "pending_future_market_data",
+      "assessment_id": "c242d99712c7320b7ea117c18331ea95e8039e30c1f3f1f326da0aebd1edb157",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:59:36.890564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ed858204b61318ce4b405329bd0bb23b1df6f7e9f9dc0fb5962239b73297c2a0",
+      "state": "pending_future_market_data",
+      "assessment_id": "c242d99712c7320b7ea117c18331ea95e8039e30c1f3f1f326da0aebd1edb157",
+      "company": "ENTERO",
+      "entry_not_before": "2026-12-11T16:59:36.890564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7bd35283605d37746d8c8723298de0c55eeddc0b08619f6fcac2afed305f6f11",
+      "state": "pending_intraday_series",
+      "assessment_id": "f50ea8a0524926546bdf2a0ce155435efbe085e1ad99113ec4b1f27c7ee2fd86",
+      "company": "VISL",
+      "entry_not_before": "2026-12-11T17:01:16.666290+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "136f4663e73f1b8417d372b78f6a0cc31e547ec0515c6344112571703c3f7b68",
+      "state": "pending_future_market_data",
+      "assessment_id": "f50ea8a0524926546bdf2a0ce155435efbe085e1ad99113ec4b1f27c7ee2fd86",
+      "company": "VISL",
+      "entry_not_before": "2026-12-11T17:01:16.666290+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "090b097a4c7857880cd6293a692d822a0cfd7064f3e4ca006cd6e797e2254d3c",
+      "state": "pending_future_market_data",
+      "assessment_id": "f50ea8a0524926546bdf2a0ce155435efbe085e1ad99113ec4b1f27c7ee2fd86",
+      "company": "VISL",
+      "entry_not_before": "2026-12-11T17:01:16.666290+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ae0eef00374481f301a772f076d5351281ae53a0d007c57444e9040ce292ac80",
+      "state": "pending_future_market_data",
+      "assessment_id": "f50ea8a0524926546bdf2a0ce155435efbe085e1ad99113ec4b1f27c7ee2fd86",
+      "company": "VISL",
+      "entry_not_before": "2026-12-11T17:01:16.666290+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a6b3b62f35b33056c86e2fa539b0982352bfac53029451cf6550713f48206c1b",
+      "state": "pending_intraday_series",
+      "assessment_id": "b465ce252132898b6468b1027a2867840aedafa19f9c8c82e451461dff87992d",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:02:23.619071+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "89dcf2749264e267a70eb13d10b332b6e6e8d80d0a64ac7c0595024a124aa65b",
+      "state": "pending_future_market_data",
+      "assessment_id": "b465ce252132898b6468b1027a2867840aedafa19f9c8c82e451461dff87992d",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:02:23.619071+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b37fa9d4da7e4e9e62e2e63a3a046520be9f9738224750aa459a517cc3ddbe5d",
+      "state": "pending_future_market_data",
+      "assessment_id": "b465ce252132898b6468b1027a2867840aedafa19f9c8c82e451461dff87992d",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:02:23.619071+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "73a096fe532dc8536528cfbaa9d95dc994c74537f8a047fcc66093e9469303b4",
+      "state": "pending_future_market_data",
+      "assessment_id": "b465ce252132898b6468b1027a2867840aedafa19f9c8c82e451461dff87992d",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:02:23.619071+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "be5581ea4d240ee1f9dbb66bb2684216dc7e43fe7d4488131f051e4fdc1a4256",
+      "state": "pending_intraday_series",
+      "assessment_id": "4685545aa405890de2c73d39eb87d4278ee1899c05256d8d54e57267bd58423e",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:02:58.767814+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "532dec6b5a1d18d17bb3a46a139a1b86a5f6bda7a26b0f2d9b8f313db2e64d15",
+      "state": "pending_future_market_data",
+      "assessment_id": "4685545aa405890de2c73d39eb87d4278ee1899c05256d8d54e57267bd58423e",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:02:58.767814+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e8eda906380bf32144d0314bca47f7b027f80102316d75b83f55dd8ceaefa29b",
+      "state": "pending_future_market_data",
+      "assessment_id": "4685545aa405890de2c73d39eb87d4278ee1899c05256d8d54e57267bd58423e",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:02:58.767814+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cb4182b9bff85c2c464d0cea20b3ee4afa69ce6501178188f397a5755e4e976f",
+      "state": "pending_future_market_data",
+      "assessment_id": "4685545aa405890de2c73d39eb87d4278ee1899c05256d8d54e57267bd58423e",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:02:58.767814+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "42e74bd86f7f70e3f56bfbc6a914bb9f3de33c5ad2a6138b49a9e317c621e52a",
+      "state": "pending_intraday_series",
+      "assessment_id": "852245c032a1bd14f4873ca2ff17a5910897220d5675ca808bb926b7847faeff",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:03:58.920196+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "330268152a94413a2a9c279b85e9af5622cacc8c4deb10479ced581370365418",
+      "state": "pending_future_market_data",
+      "assessment_id": "852245c032a1bd14f4873ca2ff17a5910897220d5675ca808bb926b7847faeff",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:03:58.920196+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "afb155770a5095bcdd544dfcec576cc029bbdaaf427098fa87bb344800e5f61a",
+      "state": "pending_future_market_data",
+      "assessment_id": "852245c032a1bd14f4873ca2ff17a5910897220d5675ca808bb926b7847faeff",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:03:58.920196+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8409e16246f0bdf5f1edd35a42c7e20f40a88016f15c205623884aed4531b3c4",
+      "state": "pending_future_market_data",
+      "assessment_id": "852245c032a1bd14f4873ca2ff17a5910897220d5675ca808bb926b7847faeff",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:03:58.920196+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2529c8d362b36f4c3ecfd41fca70ea3e7e1d3c9be749d1be8c26246f671b6c97",
+      "state": "pending_intraday_series",
+      "assessment_id": "a91a9b0cd2e1e37d1baaadc6ec0eeed947ef745d7c0eda2783baa1d6c831ed5c",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T17:05:06.701663+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "07de2de67eb354a79aa01886cbdac02ad886f3b83b1dbd695f41bd0419e18df8",
+      "state": "pending_future_market_data",
+      "assessment_id": "a91a9b0cd2e1e37d1baaadc6ec0eeed947ef745d7c0eda2783baa1d6c831ed5c",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T17:05:06.701663+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d46ed1f33a5a09e6f0d756477e1b31bd6c6bd071fcc2b1643b961385d9e84835",
+      "state": "pending_future_market_data",
+      "assessment_id": "a91a9b0cd2e1e37d1baaadc6ec0eeed947ef745d7c0eda2783baa1d6c831ed5c",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T17:05:06.701663+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "505bcdc0bbc0226689fcf4e96da5d0655f05aff2fe95056086d655aa3f92468e",
+      "state": "pending_future_market_data",
+      "assessment_id": "a91a9b0cd2e1e37d1baaadc6ec0eeed947ef745d7c0eda2783baa1d6c831ed5c",
+      "company": "WIPRO",
+      "entry_not_before": "2026-12-11T17:05:06.701663+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "17cab4d095b5b23e2c753c4374645600b3b7f754da5f65a257b91c0e499a0b72",
+      "state": "pending_intraday_series",
+      "assessment_id": "f1b32d1156d0a34d73006599b3e730c85b35db9b1b086e42de793b4f35cd21f9",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:06:24.745828+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0953575f818aa749acc4e76d11a9b71dc71f76fe1c0e7970785db353fee94acd",
+      "state": "pending_future_market_data",
+      "assessment_id": "f1b32d1156d0a34d73006599b3e730c85b35db9b1b086e42de793b4f35cd21f9",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:06:24.745828+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4c214e297df28abaf14f03585c28a4ec9ceaad966931fcaf236813cdbc64cf77",
+      "state": "pending_future_market_data",
+      "assessment_id": "f1b32d1156d0a34d73006599b3e730c85b35db9b1b086e42de793b4f35cd21f9",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:06:24.745828+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7ace483f1fa9aaf4d5a3ce092f0899699703c51434e9bef4ee3f5bfa7f92a785",
+      "state": "pending_future_market_data",
+      "assessment_id": "f1b32d1156d0a34d73006599b3e730c85b35db9b1b086e42de793b4f35cd21f9",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:06:24.745828+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5bc9e7188b11b9b9ec76f1807b402bf7478347319b7de1f2cc3b9533cf9cd3fc",
+      "state": "pending_intraday_series",
+      "assessment_id": "5c9d9063512052f2154b2a52dcda9badd529bfb701bf480560ed5ebe3d91f4cf",
+      "company": "NTPCGREEN",
+      "entry_not_before": "2026-12-11T17:07:20.924564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ce507235b0244e068a2152bc57fc010e982ec4a1171bd9a425fd402bf78b51b7",
+      "state": "pending_future_market_data",
+      "assessment_id": "5c9d9063512052f2154b2a52dcda9badd529bfb701bf480560ed5ebe3d91f4cf",
+      "company": "NTPCGREEN",
+      "entry_not_before": "2026-12-11T17:07:20.924564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b67138854e94a8c5e9d97e19f5749e2c29feea0e9989cfb90398823082f3a648",
+      "state": "pending_future_market_data",
+      "assessment_id": "5c9d9063512052f2154b2a52dcda9badd529bfb701bf480560ed5ebe3d91f4cf",
+      "company": "NTPCGREEN",
+      "entry_not_before": "2026-12-11T17:07:20.924564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1b5cc6c01c9c409d6ed9ede3e0ef32e087b7007d01499f01d9c324411424cc2d",
+      "state": "pending_future_market_data",
+      "assessment_id": "5c9d9063512052f2154b2a52dcda9badd529bfb701bf480560ed5ebe3d91f4cf",
+      "company": "NTPCGREEN",
+      "entry_not_before": "2026-12-11T17:07:20.924564+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6b0fab6f4a56ebf6157cb511ab266ff105c273b597fd7427e02035347b048c45",
+      "state": "pending_intraday_series",
+      "assessment_id": "067568153c8da4156e53499845faa20bda7f93da92136c05ae82c929dcb6aa06",
+      "company": "MAXVOLT",
+      "entry_not_before": "2026-12-11T17:07:20.998949+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8cb614b21fc2a104284ef4f75696e0961ee27ddac80b41cf04333f706585d2a3",
+      "state": "pending_future_market_data",
+      "assessment_id": "067568153c8da4156e53499845faa20bda7f93da92136c05ae82c929dcb6aa06",
+      "company": "MAXVOLT",
+      "entry_not_before": "2026-12-11T17:07:20.998949+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "406ec6cb7d9bf985fe03ac281849a520456009bd9a66552bc4312a7ee2340994",
+      "state": "pending_future_market_data",
+      "assessment_id": "067568153c8da4156e53499845faa20bda7f93da92136c05ae82c929dcb6aa06",
+      "company": "MAXVOLT",
+      "entry_not_before": "2026-12-11T17:07:20.998949+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d2bab458d09c06b361f7eb01c1c6a5b30fae197161acc53d3ac450851638c647",
+      "state": "pending_future_market_data",
+      "assessment_id": "067568153c8da4156e53499845faa20bda7f93da92136c05ae82c929dcb6aa06",
+      "company": "MAXVOLT",
+      "entry_not_before": "2026-12-11T17:07:20.998949+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "115482bc9f451dde15a39e21a28937492cde85bb63f23f0c18183016acbcfad3",
+      "state": "pending_intraday_series",
+      "assessment_id": "d470a79861c2367d1f492c04bc2b9a55ced292673d051454be3de8a7b6dea495",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:07:25.770355+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8071dcf72cd1dd871117cbcc44375ad82a9c04e2c5e5850ebc7c3f4ec814ba98",
+      "state": "pending_future_market_data",
+      "assessment_id": "d470a79861c2367d1f492c04bc2b9a55ced292673d051454be3de8a7b6dea495",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:07:25.770355+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b367fdd40dd7eda5516ccd4c1d2720caf50006d89a9eb3fcd8b81f1350cb62ed",
+      "state": "pending_future_market_data",
+      "assessment_id": "d470a79861c2367d1f492c04bc2b9a55ced292673d051454be3de8a7b6dea495",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:07:25.770355+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1ade90c73726fc7e338c2be2f03d72d15548cdddbefc959d9cea99377d188a0a",
+      "state": "pending_future_market_data",
+      "assessment_id": "d470a79861c2367d1f492c04bc2b9a55ced292673d051454be3de8a7b6dea495",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:07:25.770355+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "73783148be7967a0dbb034feb4eee43301b21f9cbd83c96fe9b68d8a5d8fb24d",
+      "state": "pending_intraday_series",
+      "assessment_id": "c5fc40e942ee0366ffa262743d4d4e8178961c103f31c974bbd7ce083aad7117",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:07:26.598578+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1a64ca25f87e2a1f2e5af2cdb747845f87f3d8c131c18e1a25b3918ec2649bed",
+      "state": "pending_future_market_data",
+      "assessment_id": "c5fc40e942ee0366ffa262743d4d4e8178961c103f31c974bbd7ce083aad7117",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:07:26.598578+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "97f8577b315b979e285d62a774943c0c089f6fde381ceabcd5cd9503f6a45b71",
+      "state": "pending_future_market_data",
+      "assessment_id": "c5fc40e942ee0366ffa262743d4d4e8178961c103f31c974bbd7ce083aad7117",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:07:26.598578+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5aba2ad80c4a717a940315d7895013a350f12bd525d065c56b2e71b0597d2361",
+      "state": "pending_future_market_data",
+      "assessment_id": "c5fc40e942ee0366ffa262743d4d4e8178961c103f31c974bbd7ce083aad7117",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:07:26.598578+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9aa157148863208b67a17c42ffb82db1becc35c854b24308ef7fa9b02a32ac7e",
+      "state": "pending_intraday_series",
+      "assessment_id": "fcae6c8c3b00992e47f02aad754034ccddff08aa3961773141d2927274bbefe0",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T17:07:30.136333+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6d8d299b1578f815cde80846a057436b4c1d07f1be185f83342b6fea1f22185f",
+      "state": "pending_future_market_data",
+      "assessment_id": "fcae6c8c3b00992e47f02aad754034ccddff08aa3961773141d2927274bbefe0",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T17:07:30.136333+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5b4299cb9f5df3be731a2901fe543fb5da186f9e95dd31dbcb8a83da0284216f",
+      "state": "pending_future_market_data",
+      "assessment_id": "fcae6c8c3b00992e47f02aad754034ccddff08aa3961773141d2927274bbefe0",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T17:07:30.136333+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d7b5d374ef7fb4c9be376ccf7393321c0a832bc3cc53dd12539d7dd06eb4aa37",
+      "state": "pending_future_market_data",
+      "assessment_id": "fcae6c8c3b00992e47f02aad754034ccddff08aa3961773141d2927274bbefe0",
+      "company": "ALKEM",
+      "entry_not_before": "2026-12-11T17:07:30.136333+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "51178e93c261b85272c6f08999d275a9851207eefcf1b8207e4288096a469c4b",
+      "state": "pending_intraday_series",
+      "assessment_id": "7fa6e1594f0d55b95c14f75b272ced45cf7691ae68992603225c593a19310b94",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:08:59.345411+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1fe1034d738f53984a89bc6362a19991977bc236369f14ea314aa6a2d01355d0",
+      "state": "pending_future_market_data",
+      "assessment_id": "7fa6e1594f0d55b95c14f75b272ced45cf7691ae68992603225c593a19310b94",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:08:59.345411+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "bec46fd39784055ac28b6007de947123d255e62d635d6ea5ea0395005effee52",
+      "state": "pending_future_market_data",
+      "assessment_id": "7fa6e1594f0d55b95c14f75b272ced45cf7691ae68992603225c593a19310b94",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:08:59.345411+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b31404b7e9c3c3991e3c260d4169949f2e519118bdad6aba5cee3ddc3489785a",
+      "state": "pending_future_market_data",
+      "assessment_id": "7fa6e1594f0d55b95c14f75b272ced45cf7691ae68992603225c593a19310b94",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:08:59.345411+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d6088fddccb9dff0d824e4888ddd37678a04e60ba8e838bcedafb025f5facfbe",
+      "state": "pending_intraday_series",
+      "assessment_id": "0084ae4f2f14d05e2ce8c3959df2612979c7c395c3a808829004c19dffa27d1f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:11:08.243184+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c7e268bf6718c8f30801901b6c029bca03e4c9a4fb1759b76d52b8bb7ca5129e",
+      "state": "pending_future_market_data",
+      "assessment_id": "0084ae4f2f14d05e2ce8c3959df2612979c7c395c3a808829004c19dffa27d1f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:11:08.243184+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "79c823992c10ffe0c1027f1a55b162211bf6ffebc76c3da8ff29e17cae23a351",
+      "state": "pending_future_market_data",
+      "assessment_id": "0084ae4f2f14d05e2ce8c3959df2612979c7c395c3a808829004c19dffa27d1f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:11:08.243184+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cd4954bfae93cbfec5b4ff7f23cc8adfbb697048341929fd9970811c9a9d19f2",
+      "state": "pending_future_market_data",
+      "assessment_id": "0084ae4f2f14d05e2ce8c3959df2612979c7c395c3a808829004c19dffa27d1f",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:11:08.243184+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4763f3694d6cb86ff9a4711c80b68d732e7a7e88ec2b9601239d1e3089280949",
+      "state": "pending_intraday_series",
+      "assessment_id": "464572aabc87c5b0255d25b3d6f7e211be3a97ad9c0cc038e303cdafec0ea95d",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:11:42.175383+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ba023a9be1ea7334c07987f3d8e17e0bccd8632bed2894131cab9222b9ab1476",
+      "state": "pending_future_market_data",
+      "assessment_id": "464572aabc87c5b0255d25b3d6f7e211be3a97ad9c0cc038e303cdafec0ea95d",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:11:42.175383+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7eda7e63b76da3195b97e7687461bc2e92ad07f7b52afc5fc642703e255310b0",
+      "state": "pending_future_market_data",
+      "assessment_id": "464572aabc87c5b0255d25b3d6f7e211be3a97ad9c0cc038e303cdafec0ea95d",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:11:42.175383+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "04b584b8f854eff3d6ecb202e86a984e4ad386943c8d9800242a6562a6d3450e",
+      "state": "pending_future_market_data",
+      "assessment_id": "464572aabc87c5b0255d25b3d6f7e211be3a97ad9c0cc038e303cdafec0ea95d",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:11:42.175383+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cbf09c060f7f9c9ae75cedc195bdf62768151d76a8e1dd7121ff83485b28de62",
+      "state": "pending_intraday_series",
+      "assessment_id": "77518309bbf8594d5a33ecf513ec383770b4043460a01d779f2fd0e4f80ef5ca",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T17:12:12.486529+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "351347db58d3b189d82655fdcb0bfe43101555c673510b0d2602e0f3b868478a",
+      "state": "pending_future_market_data",
+      "assessment_id": "77518309bbf8594d5a33ecf513ec383770b4043460a01d779f2fd0e4f80ef5ca",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T17:12:12.486529+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a0479fecb98a6132b451d8386d2537caedd58004798136a455bc7465cdbc662c",
+      "state": "pending_future_market_data",
+      "assessment_id": "77518309bbf8594d5a33ecf513ec383770b4043460a01d779f2fd0e4f80ef5ca",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T17:12:12.486529+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f0ae8c4c57e05edf2e7b131f7fe5d8614b139fa91032818a219ecac19c680d74",
+      "state": "pending_future_market_data",
+      "assessment_id": "77518309bbf8594d5a33ecf513ec383770b4043460a01d779f2fd0e4f80ef5ca",
+      "company": "GOKEX",
+      "entry_not_before": "2026-12-11T17:12:12.486529+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "efde5f03aa61c3470ecef974a30b3b1b36b465c704096ecafc6aeea13b1bdc2d",
+      "state": "pending_intraday_series",
+      "assessment_id": "07583c744ad7bb6c572030d765c33c04d62c414f564f0d2351ef5b551363f986",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T17:12:29.209339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5dafd95ed56b63a55424de526cc42f82db2a6f0cd916ee0da7d37eb87dbaa753",
+      "state": "pending_future_market_data",
+      "assessment_id": "07583c744ad7bb6c572030d765c33c04d62c414f564f0d2351ef5b551363f986",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T17:12:29.209339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6f198025e5b23056a44aa5ba0eb45f3df2cd765a24057207e896effef85ced0f",
+      "state": "pending_future_market_data",
+      "assessment_id": "07583c744ad7bb6c572030d765c33c04d62c414f564f0d2351ef5b551363f986",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T17:12:29.209339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e2f286ff3fb9ee6c2646258d12250b9a63d0f74a0405dfd4565f4329bf2a6eeb",
+      "state": "pending_future_market_data",
+      "assessment_id": "07583c744ad7bb6c572030d765c33c04d62c414f564f0d2351ef5b551363f986",
+      "company": "BIRLAMONEY",
+      "entry_not_before": "2026-12-11T17:12:29.209339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b13d5ff85bbb09c2bec7a4e66a06d053eaf947f73988f11b6c24f9575a082fb1",
+      "state": "pending_intraday_series",
+      "assessment_id": "ffa8547861ae079099df14954241d28f0fa5a6f43dbe5507cc6aaa6eeba3c426",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.017421+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0aa9c774e83b29c88d9708be15bd557676099bba508a8f6c9e047960948a20ba",
+      "state": "pending_future_market_data",
+      "assessment_id": "ffa8547861ae079099df14954241d28f0fa5a6f43dbe5507cc6aaa6eeba3c426",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.017421+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cd967159a01db97fdf667becce9ce077eb94dba1a686ed89c6d1b7896880bb83",
+      "state": "pending_future_market_data",
+      "assessment_id": "ffa8547861ae079099df14954241d28f0fa5a6f43dbe5507cc6aaa6eeba3c426",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.017421+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7df738c86759b192208576def4b27613c6bfc5834e372784f36cd7bf4d19ee41",
+      "state": "pending_future_market_data",
+      "assessment_id": "ffa8547861ae079099df14954241d28f0fa5a6f43dbe5507cc6aaa6eeba3c426",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.017421+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "351354e8896b121b0cd4ddb758f034a127bdb0617497337e96b25340cf78dba0",
+      "state": "pending_intraday_series",
+      "assessment_id": "d1137546d02ee476d5d02b8ded2a8ad2b7dbba03c85e02212aaf6253a00c3f3b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.052003+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3c960ddddcb7e59a5f1a158844d833c3651452390e33b2e93ba2c75e76d8cbe6",
+      "state": "pending_future_market_data",
+      "assessment_id": "d1137546d02ee476d5d02b8ded2a8ad2b7dbba03c85e02212aaf6253a00c3f3b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.052003+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8dde00bac80e92fb39d13f4df4b6f732728674b40864e92eaef0aedaeefe6238",
+      "state": "pending_future_market_data",
+      "assessment_id": "d1137546d02ee476d5d02b8ded2a8ad2b7dbba03c85e02212aaf6253a00c3f3b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.052003+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "812d8ebf3b3e43e87f3434f8ab0d86340c1ebe3bba67de011e3f691c3ecd7ca6",
+      "state": "pending_future_market_data",
+      "assessment_id": "d1137546d02ee476d5d02b8ded2a8ad2b7dbba03c85e02212aaf6253a00c3f3b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:12:40.052003+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0e1bba14133ca6ef808debef3773233f7f0d057c38864fa593ec3da917b1c481",
+      "state": "pending_intraday_series",
+      "assessment_id": "f24f3abaf74924f278a2d81e7cc72cab0dc84e8718f1bc50b85283f0b76ef180",
+      "company": "POLICYBZR",
+      "entry_not_before": "2026-12-11T17:15:02.405565+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "268a220be9dd34baaa71c34c5ece9b70135afa777ba756e767ed9887f7a15075",
+      "state": "pending_future_market_data",
+      "assessment_id": "f24f3abaf74924f278a2d81e7cc72cab0dc84e8718f1bc50b85283f0b76ef180",
+      "company": "POLICYBZR",
+      "entry_not_before": "2026-12-11T17:15:02.405565+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c03e11336b3f7a25d84374b8940a29695fba74e5f3db9c3f9158564fbe37af33",
+      "state": "pending_future_market_data",
+      "assessment_id": "f24f3abaf74924f278a2d81e7cc72cab0dc84e8718f1bc50b85283f0b76ef180",
+      "company": "POLICYBZR",
+      "entry_not_before": "2026-12-11T17:15:02.405565+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "880c0075a65048f76d54a62080d590949841922327f935f194940c0859a1ac1a",
+      "state": "pending_future_market_data",
+      "assessment_id": "f24f3abaf74924f278a2d81e7cc72cab0dc84e8718f1bc50b85283f0b76ef180",
+      "company": "POLICYBZR",
+      "entry_not_before": "2026-12-11T17:15:02.405565+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "15bbefe01a45cbadecd20d315a6e76f4d196450c4541dff15d4c2baabb433f44",
+      "state": "pending_intraday_series",
+      "assessment_id": "ab16102a2849f6779502ffeb4c24c44595d76c6464df1e7d0455de7bf1223884",
+      "company": "KAPSTON",
+      "entry_not_before": "2026-12-11T17:15:19.518420+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e19dcb3955de6b7e7d3b2909a3c7eb235f906d133b05f98a813062e1c61b17de",
+      "state": "pending_future_market_data",
+      "assessment_id": "ab16102a2849f6779502ffeb4c24c44595d76c6464df1e7d0455de7bf1223884",
+      "company": "KAPSTON",
+      "entry_not_before": "2026-12-11T17:15:19.518420+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4ec2693bfc500e02e7def41339ad12ccb9b5d3c9a4b7d7278466e6ab08234e3a",
+      "state": "pending_future_market_data",
+      "assessment_id": "ab16102a2849f6779502ffeb4c24c44595d76c6464df1e7d0455de7bf1223884",
+      "company": "KAPSTON",
+      "entry_not_before": "2026-12-11T17:15:19.518420+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "70a64fae270e688ac4148c275567a29aaf1e43f03dbfa9ef8cc070fd572345d5",
+      "state": "pending_future_market_data",
+      "assessment_id": "ab16102a2849f6779502ffeb4c24c44595d76c6464df1e7d0455de7bf1223884",
+      "company": "KAPSTON",
+      "entry_not_before": "2026-12-11T17:15:19.518420+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b05746ee8bb8cd9f53f7ef4f4d7f8fdb57e086b074af11ff370e1d95bda0a7d2",
+      "state": "pending_intraday_series",
+      "assessment_id": "922a6d15452065adfa342aa549d2f04316776f1a84aaf1ec58c0f9cc0a4634c1",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:17:02.678197+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e377deaf7e75704d4dee57c322f70b209798642321db6886c98d30abdf779164",
+      "state": "pending_future_market_data",
+      "assessment_id": "922a6d15452065adfa342aa549d2f04316776f1a84aaf1ec58c0f9cc0a4634c1",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:17:02.678197+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5d86b7eb659c80c0bf6ecce56ed75164572e127945e2a68f2ea1520312af9858",
+      "state": "pending_future_market_data",
+      "assessment_id": "922a6d15452065adfa342aa549d2f04316776f1a84aaf1ec58c0f9cc0a4634c1",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:17:02.678197+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9d6e27ab0e48cec197c34ce9a2a991ce3796c422142e1e6169f3bbc020a4108f",
+      "state": "pending_future_market_data",
+      "assessment_id": "922a6d15452065adfa342aa549d2f04316776f1a84aaf1ec58c0f9cc0a4634c1",
+      "company": "HEALTHX",
+      "entry_not_before": "2026-12-11T17:17:02.678197+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0733e19822836023d10de28fc6e968190319ceb827b0bc07bb8a49ca4be8fddf",
+      "state": "pending_intraday_series",
+      "assessment_id": "9c113fc1a5e6f72f8e44b0a53c782ff10bf8777141893715cc67e85f1a02c48d",
+      "company": "UNICHEMLAB",
+      "entry_not_before": "2026-12-11T17:17:40.224998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d867831a3a63c64b252c965f96949e0d2720a92e754d20c7478fb663d8836b31",
+      "state": "pending_future_market_data",
+      "assessment_id": "9c113fc1a5e6f72f8e44b0a53c782ff10bf8777141893715cc67e85f1a02c48d",
+      "company": "UNICHEMLAB",
+      "entry_not_before": "2026-12-11T17:17:40.224998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e4a217e999cf866ad919516d9fcf1f89343c89fef06ebeb994c51d79e93626e6",
+      "state": "pending_future_market_data",
+      "assessment_id": "9c113fc1a5e6f72f8e44b0a53c782ff10bf8777141893715cc67e85f1a02c48d",
+      "company": "UNICHEMLAB",
+      "entry_not_before": "2026-12-11T17:17:40.224998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1ffee8e6bd938f10a408762afb581727b9d38a1734427390c3dc000049b7befe",
+      "state": "pending_future_market_data",
+      "assessment_id": "9c113fc1a5e6f72f8e44b0a53c782ff10bf8777141893715cc67e85f1a02c48d",
+      "company": "UNICHEMLAB",
+      "entry_not_before": "2026-12-11T17:17:40.224998+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3a2c2469565eb900bca34c1c4d395bafcbec7e2583d60ce7d8f51c8667647e61",
+      "state": "pending_intraday_series",
+      "assessment_id": "dfb0a426211a8507fcf220c44435ec5b2fdf73083c024bbd35dd61418fc816e6",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:17:40.308935+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c1d5b96950a2a2cbd3415c886ecdd2e85f40b749dc10c9fbf12e770aa7ece8f4",
+      "state": "pending_future_market_data",
+      "assessment_id": "dfb0a426211a8507fcf220c44435ec5b2fdf73083c024bbd35dd61418fc816e6",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:17:40.308935+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "364f7dd180b6ce0271a4197c185623658a734aae8188f3c2b3ee901c5952d746",
+      "state": "pending_future_market_data",
+      "assessment_id": "dfb0a426211a8507fcf220c44435ec5b2fdf73083c024bbd35dd61418fc816e6",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:17:40.308935+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ee0f330dafb5ce8d3da5608298e74acdc3f051b77575dcfc45de27afa5b14d9d",
+      "state": "pending_future_market_data",
+      "assessment_id": "dfb0a426211a8507fcf220c44435ec5b2fdf73083c024bbd35dd61418fc816e6",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:17:40.308935+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a9ee82c4e9a35239da0184188163a656764d9d6f0f33d65497e1d05982810eb6",
+      "state": "pending_intraday_series",
+      "assessment_id": "24499512632a3d600a42247da11b511a2652d5b9fbee669f1b35c43b8a57cd74",
+      "company": "HUBTOWN",
+      "entry_not_before": "2026-12-11T17:17:40.391305+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0251a0ab0ffb9720dbf2ea547ed3f3103ecf0ed60d7b1212f282847a600e5cd3",
+      "state": "pending_future_market_data",
+      "assessment_id": "24499512632a3d600a42247da11b511a2652d5b9fbee669f1b35c43b8a57cd74",
+      "company": "HUBTOWN",
+      "entry_not_before": "2026-12-11T17:17:40.391305+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e2508e81c5390b673386df0b0656cdd10c7985e21c169ef9add1a058d161a541",
+      "state": "pending_future_market_data",
+      "assessment_id": "24499512632a3d600a42247da11b511a2652d5b9fbee669f1b35c43b8a57cd74",
+      "company": "HUBTOWN",
+      "entry_not_before": "2026-12-11T17:17:40.391305+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5080bfdd490848d92d6c9bdfcea0762cc523e4e686703d04d700b8d29566395b",
+      "state": "pending_future_market_data",
+      "assessment_id": "24499512632a3d600a42247da11b511a2652d5b9fbee669f1b35c43b8a57cd74",
+      "company": "HUBTOWN",
+      "entry_not_before": "2026-12-11T17:17:40.391305+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ad5148194825621d8156b08a1ac673ef546edc085d0bf690c82b74bbcd5a247e",
+      "state": "pending_intraday_series",
+      "assessment_id": "95fc368f85f4b0d2dd4a988fbaa10b1da9454f3c93f79aadb0f053dc36d1fe47",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:17:44.951015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a61bee4092dbe4c25c3349a7f1e43189141353b5e2259ac99d1f3509e2d342d1",
+      "state": "pending_future_market_data",
+      "assessment_id": "95fc368f85f4b0d2dd4a988fbaa10b1da9454f3c93f79aadb0f053dc36d1fe47",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:17:44.951015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5dbac16f5864560467601299abc73ebfdd8c14bc75ddd586ccc4761654737690",
+      "state": "pending_future_market_data",
+      "assessment_id": "95fc368f85f4b0d2dd4a988fbaa10b1da9454f3c93f79aadb0f053dc36d1fe47",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:17:44.951015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6efa9be6d3e15ee5f99d92c382866c5bdc4921911cf9df0c27f96e66e4e49709",
+      "state": "pending_future_market_data",
+      "assessment_id": "95fc368f85f4b0d2dd4a988fbaa10b1da9454f3c93f79aadb0f053dc36d1fe47",
+      "company": "BGRENERGY",
+      "entry_not_before": "2026-12-11T17:17:44.951015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cfb9b156ea0bfb94eedda364d65f7c21198a73d33764b4a4a71a864820ee18b9",
+      "state": "pending_intraday_series",
+      "assessment_id": "88c319c67772bc2abe42b9997418fc0485549d44857326b170c12f802f7b43b0",
+      "company": "J&KBANK",
+      "entry_not_before": "2026-12-11T17:17:47.040047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5901e4ac0792df079a321b27975189f033452e569a5224d608c40ff1248fb320",
+      "state": "pending_future_market_data",
+      "assessment_id": "88c319c67772bc2abe42b9997418fc0485549d44857326b170c12f802f7b43b0",
+      "company": "J&KBANK",
+      "entry_not_before": "2026-12-11T17:17:47.040047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d595f850c4ef7f0cb78fd89037692c270c0734c60280c2d5a94b413db514e60f",
+      "state": "pending_future_market_data",
+      "assessment_id": "88c319c67772bc2abe42b9997418fc0485549d44857326b170c12f802f7b43b0",
+      "company": "J&KBANK",
+      "entry_not_before": "2026-12-11T17:17:47.040047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8b99766b95dc2cd0c3335ac8d3279bea50e0225d13bb90a40b66bf9ba34cbe16",
+      "state": "pending_future_market_data",
+      "assessment_id": "88c319c67772bc2abe42b9997418fc0485549d44857326b170c12f802f7b43b0",
+      "company": "J&KBANK",
+      "entry_not_before": "2026-12-11T17:17:47.040047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "04a3921fbc74148a0147b23e045b948a265c731b6627fa16cf95712bb54b2e4f",
+      "state": "pending_intraday_series",
+      "assessment_id": "22e5f1f8e6503a4f58796928739158e6213629f6a744175488ebbd6fcbc9c4a7",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:17:48.676356+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4ba2fd4fed40d0c666129d50e007c4ed71bd6a4cdfbb1f1151ca3f1f4e0f922a",
+      "state": "pending_future_market_data",
+      "assessment_id": "22e5f1f8e6503a4f58796928739158e6213629f6a744175488ebbd6fcbc9c4a7",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:17:48.676356+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f2150557f45ea4720f256628936c9e278ae2292f52024c93e6c1ca43f87763ce",
+      "state": "pending_future_market_data",
+      "assessment_id": "22e5f1f8e6503a4f58796928739158e6213629f6a744175488ebbd6fcbc9c4a7",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:17:48.676356+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6b5fcf69ced81210f811059bada3a79d1d650237227f0cb5fe21b4d953d91d80",
+      "state": "pending_future_market_data",
+      "assessment_id": "22e5f1f8e6503a4f58796928739158e6213629f6a744175488ebbd6fcbc9c4a7",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:17:48.676356+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7957226aa31f31b81bc03e5c192e0cdd5676d6c90b5dd3084ec29676e27a6ac1",
+      "state": "pending_intraday_series",
+      "assessment_id": "9a2f1618ce25edbb5777e29ef2fdd18757ee2087880629b5ec03b006c4126091",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:22:31.452497+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6e94fa29d165e2459963f00e7dbc4c04189c49c74080acb0a887c30790e22bd6",
+      "state": "pending_future_market_data",
+      "assessment_id": "9a2f1618ce25edbb5777e29ef2fdd18757ee2087880629b5ec03b006c4126091",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:22:31.452497+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2935a7b769d8f9ac9f226397f9dac116617d16eea3714c040f1f4937a4aea7ed",
+      "state": "pending_future_market_data",
+      "assessment_id": "9a2f1618ce25edbb5777e29ef2fdd18757ee2087880629b5ec03b006c4126091",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:22:31.452497+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "471ff65a67e278b76f86c4f40ce7ed553d941230c64b5d5ee4d8f204c1689088",
+      "state": "pending_future_market_data",
+      "assessment_id": "9a2f1618ce25edbb5777e29ef2fdd18757ee2087880629b5ec03b006c4126091",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:22:31.452497+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "94a4e0890f854e263cfa2f4bcf0e1b518dd17c45468a1482b5c4b883a7d3f21b",
+      "state": "pending_intraday_series",
+      "assessment_id": "ae912e3da08fdf95303921d490c2e723dc0ff3937d1ecf2a39d044765ce7005b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:23:18.399761+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "42b9e2697ab141c68073b19c4d2b77b9322aee6f35224dcb668637db8fef59c9",
+      "state": "pending_future_market_data",
+      "assessment_id": "ae912e3da08fdf95303921d490c2e723dc0ff3937d1ecf2a39d044765ce7005b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:23:18.399761+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4eccecb5a23274203d8bd76e05e8527150059f96e9a095e0d2976518bca60b81",
+      "state": "pending_future_market_data",
+      "assessment_id": "ae912e3da08fdf95303921d490c2e723dc0ff3937d1ecf2a39d044765ce7005b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:23:18.399761+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ed98304b604ef59b12a74fb9a5f1df96f377746a0db0948ef589d8c8ffc4ab83",
+      "state": "pending_future_market_data",
+      "assessment_id": "ae912e3da08fdf95303921d490c2e723dc0ff3937d1ecf2a39d044765ce7005b",
+      "company": "SAMMAANCAP",
+      "entry_not_before": "2026-12-11T17:23:18.399761+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a89aa99b87626adbcbed0b908e2710c29843741033296b77a662e37611031095",
+      "state": "pending_intraday_series",
+      "assessment_id": "031b83a215b56039e47a3594bcccbc419e14b1cf2f3386a94e29dfac846f9917",
+      "company": "MEDIASSIST",
+      "entry_not_before": "2026-12-11T17:28:23.080111+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ea3f37239f6ce427455231be47aa21a5176fb021372472b2dc4cc09648e7ad75",
+      "state": "pending_future_market_data",
+      "assessment_id": "031b83a215b56039e47a3594bcccbc419e14b1cf2f3386a94e29dfac846f9917",
+      "company": "MEDIASSIST",
+      "entry_not_before": "2026-12-11T17:28:23.080111+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c76bc3e2770b6d81f572a56b6ef2c8e3fcbb9017793e02a004883d5ec5c5c58d",
+      "state": "pending_future_market_data",
+      "assessment_id": "031b83a215b56039e47a3594bcccbc419e14b1cf2f3386a94e29dfac846f9917",
+      "company": "MEDIASSIST",
+      "entry_not_before": "2026-12-11T17:28:23.080111+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "23d80bb547df5a6ae55bef6b99d260236b909906909a221bada5211c335fa89f",
+      "state": "pending_future_market_data",
+      "assessment_id": "031b83a215b56039e47a3594bcccbc419e14b1cf2f3386a94e29dfac846f9917",
+      "company": "MEDIASSIST",
+      "entry_not_before": "2026-12-11T17:28:23.080111+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cb71865aa3d8a8bcd6d8a2052231449c8415793ac5b04bdc7f5060e40b454315",
+      "state": "pending_intraday_series",
+      "assessment_id": "a4d4bce832248a228c8579d1ae416be7393a9e45d397d241e23ef8dcf34f2249",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:15.893767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9c63d9d854c33cc3d7e08187ae07164f253a11809889a4e33e49779dc338275e",
+      "state": "pending_future_market_data",
+      "assessment_id": "a4d4bce832248a228c8579d1ae416be7393a9e45d397d241e23ef8dcf34f2249",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:15.893767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f191afc06393fc8bab7711ce96e960be0c0a7dcceee13b88889335f965ee079d",
+      "state": "pending_future_market_data",
+      "assessment_id": "a4d4bce832248a228c8579d1ae416be7393a9e45d397d241e23ef8dcf34f2249",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:15.893767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3a56e8f9e471d43879408f2b2975aa0fcbbbf18b6ff2779514e8fa9dab18c986",
+      "state": "pending_future_market_data",
+      "assessment_id": "a4d4bce832248a228c8579d1ae416be7393a9e45d397d241e23ef8dcf34f2249",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:15.893767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "fe52d80831b51fecbf0ebe93bc902bc0014be50a8b91f64e3d74f91c1bd6d4bd",
+      "state": "pending_intraday_series",
+      "assessment_id": "a04b0869dc0d611df2b8020d100c7add1d6c642bfc6e7ec5072e5d20e6da61e7",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:46.684717+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "fa3ea9afc9aaa2618c0cbbc03851f617905fb454130b51a9aac520624b281520",
+      "state": "pending_future_market_data",
+      "assessment_id": "a04b0869dc0d611df2b8020d100c7add1d6c642bfc6e7ec5072e5d20e6da61e7",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:46.684717+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4a1afe2a0820a1807937c9d50a96a8ba29067f744d49b5b3c05145a496fc909e",
+      "state": "pending_future_market_data",
+      "assessment_id": "a04b0869dc0d611df2b8020d100c7add1d6c642bfc6e7ec5072e5d20e6da61e7",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:46.684717+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "734df0dd331e62da04a8e8f61d6371b709b7558519a6eeefe00f76a50e2f2651",
+      "state": "pending_future_market_data",
+      "assessment_id": "a04b0869dc0d611df2b8020d100c7add1d6c642bfc6e7ec5072e5d20e6da61e7",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-11T17:29:46.684717+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "dc39633f967752b34c9b833470a0dfdeccd0c85ca43cd065356850c175ca85d4",
+      "state": "pending_intraday_series",
+      "assessment_id": "c02aa7c0fdb2a2bd983c0a6d71f886fb703e847585e3f3f56c3735c8a96d5703",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:29:49.559029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7e3e722817d57b1607c62a8310bc3649a7936880f255aa18362a7f9d14f5e05d",
+      "state": "pending_future_market_data",
+      "assessment_id": "c02aa7c0fdb2a2bd983c0a6d71f886fb703e847585e3f3f56c3735c8a96d5703",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:29:49.559029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c3f84b84988a2c54f234fac82b0683bc9166189cecb2b3b7c1fec5a4727e92b1",
+      "state": "pending_future_market_data",
+      "assessment_id": "c02aa7c0fdb2a2bd983c0a6d71f886fb703e847585e3f3f56c3735c8a96d5703",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:29:49.559029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3d80423226e1d23d332bd7aaec95b08f0ec36b768405f0620a733a8629211218",
+      "state": "pending_future_market_data",
+      "assessment_id": "c02aa7c0fdb2a2bd983c0a6d71f886fb703e847585e3f3f56c3735c8a96d5703",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:29:49.559029+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e186907de6d92884288f74e0b6358584886f8f89830cf6e77e9682e0ca2339a1",
+      "state": "pending_intraday_series",
+      "assessment_id": "ba76be602af46d3d5867f2d60867f1cab65880429a404834c9ab223fa06d84cd",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:30:27.273146+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "54316bcb159b4709552b39234791d7f88faa023fb01afed05feec364040a249c",
+      "state": "pending_future_market_data",
+      "assessment_id": "ba76be602af46d3d5867f2d60867f1cab65880429a404834c9ab223fa06d84cd",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:30:27.273146+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "804680787d2bf04271ecf1222fd8bb6c7a6cd4488095d162d904fff23d1df983",
+      "state": "pending_future_market_data",
+      "assessment_id": "ba76be602af46d3d5867f2d60867f1cab65880429a404834c9ab223fa06d84cd",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:30:27.273146+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "847f7cf76e9b97a1d1e9fbe1cbadc365446b081186c44d6d14bfd9b241d2d768",
+      "state": "pending_future_market_data",
+      "assessment_id": "ba76be602af46d3d5867f2d60867f1cab65880429a404834c9ab223fa06d84cd",
+      "company": "DHARARAIL",
+      "entry_not_before": "2026-12-11T17:30:27.273146+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6fbd89f4de0656dacc50fa1f58076b45a54635ac4a40b9899ecc49e1207957a5",
+      "state": "pending_intraday_series",
+      "assessment_id": "d4d981067c8ef40752ae3865885edd05e6940cb260c4cfea3f57b56fee77f572",
+      "company": "BELDING",
+      "entry_not_before": "2026-12-11T17:33:40.340621+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f268c4f63ad9be8f649552108259883a6987bb1983f78c218d2f955e058df10f",
+      "state": "pending_future_market_data",
+      "assessment_id": "d4d981067c8ef40752ae3865885edd05e6940cb260c4cfea3f57b56fee77f572",
+      "company": "BELDING",
+      "entry_not_before": "2026-12-11T17:33:40.340621+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "13710607e76784ac987361b07254487ba8a587d97446b1c45e2dbf6d125fec7c",
+      "state": "pending_future_market_data",
+      "assessment_id": "d4d981067c8ef40752ae3865885edd05e6940cb260c4cfea3f57b56fee77f572",
+      "company": "BELDING",
+      "entry_not_before": "2026-12-11T17:33:40.340621+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "20c960209744db9d0cb526dd1d6fdb24bc9053aaba466d2f3eeaeaab887b3633",
+      "state": "pending_future_market_data",
+      "assessment_id": "d4d981067c8ef40752ae3865885edd05e6940cb260c4cfea3f57b56fee77f572",
+      "company": "BELDING",
+      "entry_not_before": "2026-12-11T17:33:40.340621+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d06324389590308278f26bbb42540a400722733f30a8e906db48d24320bb0344",
+      "state": "pending_intraday_series",
+      "assessment_id": "9bbaf87799731ec4be9ed4098246dd2714224dbb4a6ea98e49ed744615a88323",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:36:22.311188+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8b40fcc6b433d45ca2eed3bba7dd1e46290a81a95e2d2f17f7d112e3831b39ba",
+      "state": "pending_future_market_data",
+      "assessment_id": "9bbaf87799731ec4be9ed4098246dd2714224dbb4a6ea98e49ed744615a88323",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:36:22.311188+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "145e4fc6bced65812924469b9af463839e297d4eb66b5a9777e1c26ef16f8f74",
+      "state": "pending_future_market_data",
+      "assessment_id": "9bbaf87799731ec4be9ed4098246dd2714224dbb4a6ea98e49ed744615a88323",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:36:22.311188+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "edde322509f933b4e8b4bc08ac4278be2c2998367434b4c935886788c52316c1",
+      "state": "pending_future_market_data",
+      "assessment_id": "9bbaf87799731ec4be9ed4098246dd2714224dbb4a6ea98e49ed744615a88323",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:36:22.311188+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "68f81b68cea12ebdcdd4f9c50027782baaa51e35d9f2c120448c7db8efe38a28",
+      "state": "pending_intraday_series",
+      "assessment_id": "e19376b6845d853446ec09f92e1429d72a828029f8e0524972af401befabbabf",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:37:24.848908+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e696fca17b67289234265f518407a06b18edad4a636661ef19c3d4ac9905e701",
+      "state": "pending_future_market_data",
+      "assessment_id": "e19376b6845d853446ec09f92e1429d72a828029f8e0524972af401befabbabf",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:37:24.848908+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "48bc2d4481d3a774477ddb046a40cf48444220585b2ad7be0159aa324ff3f02e",
+      "state": "pending_future_market_data",
+      "assessment_id": "e19376b6845d853446ec09f92e1429d72a828029f8e0524972af401befabbabf",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:37:24.848908+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "41bd6d9e0b1bbb425d38694db2270bda967829d6aaf1f338d045964b590de97f",
+      "state": "pending_future_market_data",
+      "assessment_id": "e19376b6845d853446ec09f92e1429d72a828029f8e0524972af401befabbabf",
+      "company": "CROMPTON",
+      "entry_not_before": "2026-12-11T17:37:24.848908+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cfbb29cf5e237c2aa6a324216f76d0afcf38d1c18e64a9d6f563441d9ffcfc08",
+      "state": "pending_intraday_series",
+      "assessment_id": "b9449a00a6476fa50bc233cce95a294570d464bfec33087de2b778e3912e584d",
+      "company": "STYLEBAAZA",
+      "entry_not_before": "2026-12-11T17:38:56.888179+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c4227b799ec7416e9f268782a9872d042a7ed5750e1b08871cacc29d8e2da146",
+      "state": "pending_future_market_data",
+      "assessment_id": "b9449a00a6476fa50bc233cce95a294570d464bfec33087de2b778e3912e584d",
+      "company": "STYLEBAAZA",
+      "entry_not_before": "2026-12-11T17:38:56.888179+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4f3f42bdb789e7863ce0302bc56a89d7148a751834bae2b261181250f013156b",
+      "state": "pending_future_market_data",
+      "assessment_id": "b9449a00a6476fa50bc233cce95a294570d464bfec33087de2b778e3912e584d",
+      "company": "STYLEBAAZA",
+      "entry_not_before": "2026-12-11T17:38:56.888179+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c5f27f423c8877a62a4c607b40a3dd6e32a8be84bf479b33ce4158c5ed77bd8a",
+      "state": "pending_future_market_data",
+      "assessment_id": "b9449a00a6476fa50bc233cce95a294570d464bfec33087de2b778e3912e584d",
+      "company": "STYLEBAAZA",
+      "entry_not_before": "2026-12-11T17:38:56.888179+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d099fd89c5523065e194c657bc501415af3ee105b166342e7bf0e7dc8e70ab44",
+      "state": "pending_intraday_series",
+      "assessment_id": "ba2ddacd1256f810862d8637dc0e4cf0e111d69daf9e7526436c6cf8af3290e2",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:40:27.783816+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a3b8c7a0fd249748bad6ab18df13a7514605b68ebab31ce12f8d8a1ff02b322a",
+      "state": "pending_future_market_data",
+      "assessment_id": "ba2ddacd1256f810862d8637dc0e4cf0e111d69daf9e7526436c6cf8af3290e2",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:40:27.783816+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8adbbf2a8a9d58ab52418f8378df3c40a03a1518929bc3b8d0dbc42746bcf828",
+      "state": "pending_future_market_data",
+      "assessment_id": "ba2ddacd1256f810862d8637dc0e4cf0e111d69daf9e7526436c6cf8af3290e2",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:40:27.783816+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "81ada26f70a6a3ad91d13cd3ba82ebada21129545e6a53100dfe332d8edae8e7",
+      "state": "pending_future_market_data",
+      "assessment_id": "ba2ddacd1256f810862d8637dc0e4cf0e111d69daf9e7526436c6cf8af3290e2",
+      "company": "TVVISION",
+      "entry_not_before": "2026-12-11T17:40:27.783816+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "369fd02dc626bfd0935e8d0d548a5185b2858b16973b0ab7d14ff88360c1d05d",
+      "state": "pending_intraday_series",
+      "assessment_id": "35722cac585c6d9dced985612db91d18cee86e8ce50041b28037076982a8baa8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.213099+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9cbdb9b978dbafb2331de89a4fa5714a7c8c97d7dc2bec90b410b32e9430975d",
+      "state": "pending_future_market_data",
+      "assessment_id": "35722cac585c6d9dced985612db91d18cee86e8ce50041b28037076982a8baa8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.213099+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1ae84cd87fca56f209010a32d93a2a2f336179797b1a7d5dedea49f85ef2b20e",
+      "state": "pending_future_market_data",
+      "assessment_id": "35722cac585c6d9dced985612db91d18cee86e8ce50041b28037076982a8baa8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.213099+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2c424da9128b0c2e7556b173844c70cc66e376521a40d09b16ffcaf7800e1675",
+      "state": "pending_future_market_data",
+      "assessment_id": "35722cac585c6d9dced985612db91d18cee86e8ce50041b28037076982a8baa8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.213099+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a3e382f885e99d3bfad779d9e762647725f77375b79fb6b3882b0057d0f36bd6",
+      "state": "pending_intraday_series",
+      "assessment_id": "e4160884d6968c40a4a4d714ab3710d47b6615c309d26c8f0b7b7ccfd57c26b8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.473991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "08a35ee0a650081b24c3811597d0559c482681c4b96bf4b970f6b187b8be93e4",
+      "state": "pending_future_market_data",
+      "assessment_id": "e4160884d6968c40a4a4d714ab3710d47b6615c309d26c8f0b7b7ccfd57c26b8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.473991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c1da3c29367ec3fcb264d66096dc37411d0faec23a3ed3bb36db5b7ba5a2b385",
+      "state": "pending_future_market_data",
+      "assessment_id": "e4160884d6968c40a4a4d714ab3710d47b6615c309d26c8f0b7b7ccfd57c26b8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.473991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e5d22e2abe401e546a26aa1ea7713f1359ad62e9b4eec1ff36c988755dc197f2",
+      "state": "pending_future_market_data",
+      "assessment_id": "e4160884d6968c40a4a4d714ab3710d47b6615c309d26c8f0b7b7ccfd57c26b8",
+      "company": "VARROC",
+      "entry_not_before": "2026-12-11T17:44:14.473991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0ec8de97f20955ef8beb31879486e088f9b366cce8eb070ff08a76909c42b27c",
+      "state": "pending_intraday_series",
+      "assessment_id": "3c83cf14b7ee382c457b0b83419524440a4ba07e0237b54bfc78869cf8b3daf2",
+      "company": "ABFRL",
+      "entry_not_before": "2026-12-11T17:44:14.694189+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "22ac12e3ee58b6d19d6a5abcd3dc44aa733f5599eb7259e9fd3a1a3c8b896abf",
+      "state": "pending_future_market_data",
+      "assessment_id": "3c83cf14b7ee382c457b0b83419524440a4ba07e0237b54bfc78869cf8b3daf2",
+      "company": "ABFRL",
+      "entry_not_before": "2026-12-11T17:44:14.694189+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8821abb3bee915aa1d0322f57cd8fb8f1b445af35d4bf485659e6c8ca26a7439",
+      "state": "pending_future_market_data",
+      "assessment_id": "3c83cf14b7ee382c457b0b83419524440a4ba07e0237b54bfc78869cf8b3daf2",
+      "company": "ABFRL",
+      "entry_not_before": "2026-12-11T17:44:14.694189+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c6147a5b09a71acd3c1a83b3f2d1a31a39e72997e909b2fa27112afdaa105449",
+      "state": "pending_future_market_data",
+      "assessment_id": "3c83cf14b7ee382c457b0b83419524440a4ba07e0237b54bfc78869cf8b3daf2",
+      "company": "ABFRL",
+      "entry_not_before": "2026-12-11T17:44:14.694189+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4d50e0bcd7b3bcbd9e275f17c3048948a0cce084c10c8bc15d98ab150fa29de6",
+      "state": "pending_intraday_series",
+      "assessment_id": "a74803db418fd593674d5ee97ab8a914c0d5725cae268a969a7dcfc04eb34e03",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-12T02:36:11.125660+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5dcf899f41fe93fb4b17c6a2eac05b35fd9db58ca9cbb13b291d9c5c6117e459",
+      "state": "pending_future_market_data",
+      "assessment_id": "a74803db418fd593674d5ee97ab8a914c0d5725cae268a969a7dcfc04eb34e03",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-12T02:36:11.125660+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "81703b578516aeaf4ad2ef49069aea98345429b5156114370d71ad8c80b0465b",
+      "state": "pending_future_market_data",
+      "assessment_id": "a74803db418fd593674d5ee97ab8a914c0d5725cae268a969a7dcfc04eb34e03",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-12T02:36:11.125660+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e7525d0551470619e51281184919c6b7e25621e11807e29c91fd2d09e3925d6c",
+      "state": "pending_future_market_data",
+      "assessment_id": "a74803db418fd593674d5ee97ab8a914c0d5725cae268a969a7dcfc04eb34e03",
+      "company": "JNPR",
+      "entry_not_before": "2026-12-12T02:36:11.125660+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7337c3c62d85f0c8bbf0e03bb752a612cc41baa10f52c9791d4fabf369b95c98",
+      "state": "pending_intraday_series",
+      "assessment_id": "9485cc483d958c80fde88a015576dd49f9ad3fd0da4961032720d64693b70bfb",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:33:05.709643+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7f95865eacde052c663d37bb96edca78748a1b12c43792742e056580eacd3f80",
+      "state": "pending_future_market_data",
+      "assessment_id": "9485cc483d958c80fde88a015576dd49f9ad3fd0da4961032720d64693b70bfb",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:33:05.709643+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6993b345a8a2636e2fc3e3020a89a3b51cae90d4188056e71f2fe30f4be02a64",
+      "state": "pending_future_market_data",
+      "assessment_id": "9485cc483d958c80fde88a015576dd49f9ad3fd0da4961032720d64693b70bfb",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:33:05.709643+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8e049e1ed6cc447fb24488df60aba81e94e3feda3e70d2cf368feb51ae8b7679",
+      "state": "pending_future_market_data",
+      "assessment_id": "9485cc483d958c80fde88a015576dd49f9ad3fd0da4961032720d64693b70bfb",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:33:05.709643+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7d23d98430fd86d316fc5d753cd95e92772c8f91985229cd1ae6b56dbe7793f3",
+      "state": "pending_intraday_series",
+      "assessment_id": "6c35c3de9b2c96a71fb3a134d63558ecdf31f87a03e6a3b20f240c449484a14d",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:38:21.845742+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "eb02225bccaf4ad623c3446e18c816a2af8acbed73e2c6ab4419264b0c8a40d5",
+      "state": "pending_future_market_data",
+      "assessment_id": "6c35c3de9b2c96a71fb3a134d63558ecdf31f87a03e6a3b20f240c449484a14d",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:38:21.845742+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3049a3191c16dccc319fccd9fd8477460800d1308aa4219947e0e36f96149208",
+      "state": "pending_future_market_data",
+      "assessment_id": "6c35c3de9b2c96a71fb3a134d63558ecdf31f87a03e6a3b20f240c449484a14d",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:38:21.845742+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7aadaf6e393c02db614b83f7f884c6594c743da6700d85cdadbfa2e851f1b51e",
+      "state": "pending_future_market_data",
+      "assessment_id": "6c35c3de9b2c96a71fb3a134d63558ecdf31f87a03e6a3b20f240c449484a14d",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:38:21.845742+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "58717e9c3306bf39cf782d452937886a9847e6f69c85946af40b688575992618",
+      "state": "pending_intraday_series",
+      "assessment_id": "ce3ee7dcca08848e952b0329bb761c765cdf0f2c651608476e4d86ed40e0401c",
+      "company": "MARCO",
+      "entry_not_before": "2026-12-12T03:40:16.323339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d7f4761d0a6bab52b2cdba4d5e2be664b0b7ba10c5a1c4ac3b512f2b2018e818",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce3ee7dcca08848e952b0329bb761c765cdf0f2c651608476e4d86ed40e0401c",
+      "company": "MARCO",
+      "entry_not_before": "2026-12-12T03:40:16.323339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8489cc3b04317cf2c5831289c864faeab5cc4f61d505d4746b489a25fe8d7861",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce3ee7dcca08848e952b0329bb761c765cdf0f2c651608476e4d86ed40e0401c",
+      "company": "MARCO",
+      "entry_not_before": "2026-12-12T03:40:16.323339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3cc92c6d843d436f2274dc899927d8b5492cb916b47a79fb5e08484bfee95271",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce3ee7dcca08848e952b0329bb761c765cdf0f2c651608476e4d86ed40e0401c",
+      "company": "MARCO",
+      "entry_not_before": "2026-12-12T03:40:16.323339+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9906758409cf6b4ea54056e6947fc1f35b4475ecce27da443233823214df56b2",
+      "state": "pending_intraday_series",
+      "assessment_id": "e837b166624588200d42c1fbf610685ebe22194f79626b0db0870d8d2985617e",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:53:47.748940+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "13328a0fa3a49c70f9bc065d4f47be114bbdf8223eec153f9178ba0ff0ce8255",
+      "state": "pending_future_market_data",
+      "assessment_id": "e837b166624588200d42c1fbf610685ebe22194f79626b0db0870d8d2985617e",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:53:47.748940+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7b54f3998bb0142ae5df4c0bcfcc6b0c8fbbb33bd5a8be725284aa97e599937a",
+      "state": "pending_future_market_data",
+      "assessment_id": "e837b166624588200d42c1fbf610685ebe22194f79626b0db0870d8d2985617e",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:53:47.748940+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "700e12da9a015bee275046002ccb5d905bb19d4a3bec3aa129495f6a2b8347a6",
+      "state": "pending_future_market_data",
+      "assessment_id": "e837b166624588200d42c1fbf610685ebe22194f79626b0db0870d8d2985617e",
+      "company": "RBLBANK",
+      "entry_not_before": "2026-12-12T03:53:47.748940+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "13694327c701bc2a27c39e801f4525734e814a4de2fefe3185de3c6dbe13cfd5",
+      "state": "pending_intraday_series",
+      "assessment_id": "a5f4c99c9d062129172251a7c1f7e64be5028cbcdccc6b61f24828cbf13b6b26",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T04:30:05.006015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b0782c72435b5444adb0a70fe15989c95d717277ac4edb9b0767a76d7bfae15a",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5f4c99c9d062129172251a7c1f7e64be5028cbcdccc6b61f24828cbf13b6b26",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T04:30:05.006015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c9c0ab1cc656e1ddd36346216c2c14495ff3e331eb64eb478bb9b14bbf382a4d",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5f4c99c9d062129172251a7c1f7e64be5028cbcdccc6b61f24828cbf13b6b26",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T04:30:05.006015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2aa5e8c98d260b753a923ed31a5c3e79abb34f7769d66c32371e4d184280691c",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5f4c99c9d062129172251a7c1f7e64be5028cbcdccc6b61f24828cbf13b6b26",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T04:30:05.006015+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "85329dac3f70c262309d8a774ad14db51f1199a83b41476f6edf273839339c9b",
+      "state": "pending_intraday_series",
+      "assessment_id": "5fb6e595d473fe35a94339c9994ad38b3aa02312bff0fe733ccd02c411fbcda0",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:20.580850+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ed43c3635b12c5d1397583e8b4160e3fd711409d2ef1540615fcdc0c3cad926e",
+      "state": "pending_future_market_data",
+      "assessment_id": "5fb6e595d473fe35a94339c9994ad38b3aa02312bff0fe733ccd02c411fbcda0",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:20.580850+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "42bd0f0ff1abe1aa915585869f6e06e0e47eff571c7aac19f38015e3498757d1",
+      "state": "pending_future_market_data",
+      "assessment_id": "5fb6e595d473fe35a94339c9994ad38b3aa02312bff0fe733ccd02c411fbcda0",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:20.580850+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "39bf2943d017c6bf6421ce2476d5d495c37cc054c5afbb75e4229a0423ff00fa",
+      "state": "pending_future_market_data",
+      "assessment_id": "5fb6e595d473fe35a94339c9994ad38b3aa02312bff0fe733ccd02c411fbcda0",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:20.580850+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4a321f7baf47f3daa27ec31e3e815f632ff74faf339dc980b21de4593ce97df5",
+      "state": "pending_intraday_series",
+      "assessment_id": "b8035996e1f32b4399746fdcdf5d01b1095eab8da4f3de02b869522c0165af28",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:39.487984+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0445525c296f48c9892c93c23175960bd935810108183dc5f7212d84231fafe8",
+      "state": "pending_future_market_data",
+      "assessment_id": "b8035996e1f32b4399746fdcdf5d01b1095eab8da4f3de02b869522c0165af28",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:39.487984+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "13fb8b39f1bc45449e9a19a434366e2e56cc53e5fa3992c025db83a4ff99b32c",
+      "state": "pending_future_market_data",
+      "assessment_id": "b8035996e1f32b4399746fdcdf5d01b1095eab8da4f3de02b869522c0165af28",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:39.487984+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5a1bf633a361d5d7480ffb0036b9a48a8e1d738adcb716fc77488b5f8aa8bc8e",
+      "state": "pending_future_market_data",
+      "assessment_id": "b8035996e1f32b4399746fdcdf5d01b1095eab8da4f3de02b869522c0165af28",
+      "company": "MOTHERSON",
+      "entry_not_before": "2026-12-12T04:54:39.487984+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "797b8614be9585180b74ac889b2d6aabc68e7a11e0bceebc1a0efb3b428925dd",
+      "state": "pending_intraday_series",
+      "assessment_id": "b5de0468c7a4ae9f48fa4148ea1748f5fc8ca1ba390e24f87f258dda6e71b539",
+      "company": "PRESTIGE",
+      "entry_not_before": "2026-12-12T05:16:47.450701+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9bff179806c1f96d3a167178fd25bf8b7250fc74d0a49d2d74b20c9dcb44eda8",
+      "state": "pending_future_market_data",
+      "assessment_id": "b5de0468c7a4ae9f48fa4148ea1748f5fc8ca1ba390e24f87f258dda6e71b539",
+      "company": "PRESTIGE",
+      "entry_not_before": "2026-12-12T05:16:47.450701+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b8d6430d0b29b68f10ff783c43d72dc62f6db39f13265ace025906b6c2db8958",
+      "state": "pending_future_market_data",
+      "assessment_id": "b5de0468c7a4ae9f48fa4148ea1748f5fc8ca1ba390e24f87f258dda6e71b539",
+      "company": "PRESTIGE",
+      "entry_not_before": "2026-12-12T05:16:47.450701+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "06c30288bfd5844efb71a4d58c1be011638cb0f37acfa6fb36cc2d6ca2a006bf",
+      "state": "pending_future_market_data",
+      "assessment_id": "b5de0468c7a4ae9f48fa4148ea1748f5fc8ca1ba390e24f87f258dda6e71b539",
+      "company": "PRESTIGE",
+      "entry_not_before": "2026-12-12T05:16:47.450701+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "671a3012b1a02966dc889c3e0a7863f31f5865b7afbf373b1a03a76829615e0c",
+      "state": "pending_intraday_series",
+      "assessment_id": "ad1dacaa13255779fd80be15702aea528639372bafa914841c49019a2646a675",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:16:47.793716+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7f7b2947cb3c1a4f9a29cbed8b7dc4b0103a19d106651a8d38fe55fd82859932",
+      "state": "pending_future_market_data",
+      "assessment_id": "ad1dacaa13255779fd80be15702aea528639372bafa914841c49019a2646a675",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:16:47.793716+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "86909bb6b3ef9752f9a080469483aa11946fe308e4cceab98831e10ad1be67b3",
+      "state": "pending_future_market_data",
+      "assessment_id": "ad1dacaa13255779fd80be15702aea528639372bafa914841c49019a2646a675",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:16:47.793716+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c9446dd1c55a8598505589e651becf38bf7607c333cdc950c993bb97a21235f4",
+      "state": "pending_future_market_data",
+      "assessment_id": "ad1dacaa13255779fd80be15702aea528639372bafa914841c49019a2646a675",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:16:47.793716+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "27a5f953c3464c004878a2332a86df332b2bdafac0a77c7553926dbf463796d4",
+      "state": "pending_intraday_series",
+      "assessment_id": "c1197b1e65a287c9aaa60dd8e3677dd5985110968768712079d6d099e5eeb95b",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:22:01.903384+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b6f950431c6e7b192689120528c001df2c209dd6dc7a64074806ae0e561a449a",
+      "state": "pending_future_market_data",
+      "assessment_id": "c1197b1e65a287c9aaa60dd8e3677dd5985110968768712079d6d099e5eeb95b",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:22:01.903384+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6c01bbd057032b3bd8fe0a4c6858e2fbbb8fcc9aa3372bf4e4feba6ea1a13d1b",
+      "state": "pending_future_market_data",
+      "assessment_id": "c1197b1e65a287c9aaa60dd8e3677dd5985110968768712079d6d099e5eeb95b",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:22:01.903384+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "33cb8573876ca958704463fadd3af61d17b690d148317c9eeaec23f42be6d47a",
+      "state": "pending_future_market_data",
+      "assessment_id": "c1197b1e65a287c9aaa60dd8e3677dd5985110968768712079d6d099e5eeb95b",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:22:01.903384+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ea63abf1c8843efe6922d641974320d598930c68d20dc498ccf6497427bd3746",
+      "state": "pending_intraday_series",
+      "assessment_id": "ef66024cbbc012d5bfa6c64ce4e1c92164ca978bcfe9f81d9f8a7ad6ef5515cb",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:23:42.084626+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "bb6ffcc01e22571050a77e3ad7d03002af8f20a5ae3d823722a57ab6fc81246b",
+      "state": "pending_future_market_data",
+      "assessment_id": "ef66024cbbc012d5bfa6c64ce4e1c92164ca978bcfe9f81d9f8a7ad6ef5515cb",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:23:42.084626+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1c8f8808cf41d599312782ba3e02fc38716a3dfcc7ece96682540478e687f998",
+      "state": "pending_future_market_data",
+      "assessment_id": "ef66024cbbc012d5bfa6c64ce4e1c92164ca978bcfe9f81d9f8a7ad6ef5515cb",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:23:42.084626+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "fa2ab28fd0fdaed72b426b5d339007542f470dda938536d7f24718cc918d133c",
+      "state": "pending_future_market_data",
+      "assessment_id": "ef66024cbbc012d5bfa6c64ce4e1c92164ca978bcfe9f81d9f8a7ad6ef5515cb",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:23:42.084626+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3265e3b923e795c241b7a7d464e36841919f7ec0e6c3e01898bd11a503c78316",
+      "state": "pending_intraday_series",
+      "assessment_id": "7545f098dcb151ead4e18c5a591a6d525a26b9784881ef94197c1681489147d0",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:24:45.846047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9c5cf59173fe86216f92ad5e4ed7439de23195fe76bbd75c288fbef58d7147e9",
+      "state": "pending_future_market_data",
+      "assessment_id": "7545f098dcb151ead4e18c5a591a6d525a26b9784881ef94197c1681489147d0",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:24:45.846047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "26a244b5428f6a8b3208c53976bb43519b5cc2876a1e803c2e180ec2dba383b2",
+      "state": "pending_future_market_data",
+      "assessment_id": "7545f098dcb151ead4e18c5a591a6d525a26b9784881ef94197c1681489147d0",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:24:45.846047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e6677b8b4542a9986393ade70fcfe0da34c40e9458221b23f04b46b855937ac9",
+      "state": "pending_future_market_data",
+      "assessment_id": "7545f098dcb151ead4e18c5a591a6d525a26b9784881ef94197c1681489147d0",
+      "company": "VMM",
+      "entry_not_before": "2026-12-12T05:24:45.846047+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c7f4fec731b1730cc3bcc9f507cff47c3f5c9c72546ce2c65eadb0c7870a9616",
+      "state": "pending_intraday_series",
+      "assessment_id": "fcbbdde335ce0d963346de24a74336625fd3ad33192c6aa6f248137d57aefc63",
+      "company": "ARVINDFASN",
+      "entry_not_before": "2026-12-12T05:27:02.048707+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "3354b46c4476f4b8a8de18d5e7c7d8519a0565a4503d368b090dbc88b2796839",
+      "state": "pending_future_market_data",
+      "assessment_id": "fcbbdde335ce0d963346de24a74336625fd3ad33192c6aa6f248137d57aefc63",
+      "company": "ARVINDFASN",
+      "entry_not_before": "2026-12-12T05:27:02.048707+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8ca78d43f53d8ce5eb124f01138bc516a1a7ed18e9a7aeea54afd32b16bb5b37",
+      "state": "pending_future_market_data",
+      "assessment_id": "fcbbdde335ce0d963346de24a74336625fd3ad33192c6aa6f248137d57aefc63",
+      "company": "ARVINDFASN",
+      "entry_not_before": "2026-12-12T05:27:02.048707+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "96a1440c22beef08ee7c79d0dbd069ffb9796262c6fe96a35fae2211cf1be4c8",
+      "state": "pending_future_market_data",
+      "assessment_id": "fcbbdde335ce0d963346de24a74336625fd3ad33192c6aa6f248137d57aefc63",
+      "company": "ARVINDFASN",
+      "entry_not_before": "2026-12-12T05:27:02.048707+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "de87cb6f5228b58df2c2d0a6831c3f3476cfe401809bc76d7d902a98300e4e6c",
+      "state": "pending_intraday_series",
+      "assessment_id": "e0443cf201aa57d0d785375bdb9e8518fefc7d494dc76c1b3a4ee17780e3cb21",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:26.044991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "95ae564602bb64ec2ed841477879cfd6567fca4c340d2f14cfece7a0100e09d2",
+      "state": "pending_future_market_data",
+      "assessment_id": "e0443cf201aa57d0d785375bdb9e8518fefc7d494dc76c1b3a4ee17780e3cb21",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:26.044991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "452abf7b8d3afb3331fa36b45b9acda66a8e0861cf4ffa52ce1077cd31cce5d4",
+      "state": "pending_future_market_data",
+      "assessment_id": "e0443cf201aa57d0d785375bdb9e8518fefc7d494dc76c1b3a4ee17780e3cb21",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:26.044991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "20e8f87ff113272ef6b997a59324a51c78f58daff990ffe0cb4a79847823711f",
+      "state": "pending_future_market_data",
+      "assessment_id": "e0443cf201aa57d0d785375bdb9e8518fefc7d494dc76c1b3a4ee17780e3cb21",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:26.044991+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "fd69db697646279ff2c2604cb4fd32be949d2c77aa6a63c39ad20f3cb51503d0",
+      "state": "pending_intraday_series",
+      "assessment_id": "d2b7f0877c51832bca11f2acdbbd23f5cd2570f4dfb7f2aaa28d0fae7a71bfa2",
+      "company": "FISCHER",
+      "entry_not_before": "2026-12-12T05:52:26.567934+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "035363bfe551d7bd56b9535725ca33fabbffd01e1e6ce30e3e02c169a7eb2265",
+      "state": "pending_future_market_data",
+      "assessment_id": "d2b7f0877c51832bca11f2acdbbd23f5cd2570f4dfb7f2aaa28d0fae7a71bfa2",
+      "company": "FISCHER",
+      "entry_not_before": "2026-12-12T05:52:26.567934+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "13ee2b0c11130c9a1e2bd311077f518e9c3c69ec979df403f41e5dca9d8659aa",
+      "state": "pending_future_market_data",
+      "assessment_id": "d2b7f0877c51832bca11f2acdbbd23f5cd2570f4dfb7f2aaa28d0fae7a71bfa2",
+      "company": "FISCHER",
+      "entry_not_before": "2026-12-12T05:52:26.567934+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "566b42fa26dc3549830d4c1fd4b72cedfb38bb4bcd86e9e65845b0f8d627408e",
+      "state": "pending_future_market_data",
+      "assessment_id": "d2b7f0877c51832bca11f2acdbbd23f5cd2570f4dfb7f2aaa28d0fae7a71bfa2",
+      "company": "FISCHER",
+      "entry_not_before": "2026-12-12T05:52:26.567934+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "35a5fb127cacc9c55530749dd02fca5eac1ffd16210ce8b0129c21570ac8443f",
+      "state": "pending_intraday_series",
+      "assessment_id": "753ab2e218c13a0b94c9e2710930d786eaecac57a271c5df4bdffbaba34d5db6",
+      "company": "DESTINY",
+      "entry_not_before": "2026-12-12T05:52:26.949610+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d81d01b1fc0d7a54b1c38049775b123aba8f9b33ddd92457d3163f0627ed2806",
+      "state": "pending_future_market_data",
+      "assessment_id": "753ab2e218c13a0b94c9e2710930d786eaecac57a271c5df4bdffbaba34d5db6",
+      "company": "DESTINY",
+      "entry_not_before": "2026-12-12T05:52:26.949610+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c04b7e7dcee39671b49ace9ce27fb69ef4ce58b8f066d8ef9bbe98f2b7a131de",
+      "state": "pending_future_market_data",
+      "assessment_id": "753ab2e218c13a0b94c9e2710930d786eaecac57a271c5df4bdffbaba34d5db6",
+      "company": "DESTINY",
+      "entry_not_before": "2026-12-12T05:52:26.949610+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7aead6b4b132e71b11ded24329cb2d225ca50dc17cd03eec0b4dec1e8fda4072",
+      "state": "pending_future_market_data",
+      "assessment_id": "753ab2e218c13a0b94c9e2710930d786eaecac57a271c5df4bdffbaba34d5db6",
+      "company": "DESTINY",
+      "entry_not_before": "2026-12-12T05:52:26.949610+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "36ec6d81938edbd75ee76edad9d421977dd6e78239573ca688179462d0585b8f",
+      "state": "pending_intraday_series",
+      "assessment_id": "031de97e7681c0fe7f38f30dd9d167b7506cb3b9ae705411a1f773b333438838",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:27.241902+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2f645d9305d05072f887377ef9219d800ee4c8ecf59491292478d3b408b567e6",
+      "state": "pending_future_market_data",
+      "assessment_id": "031de97e7681c0fe7f38f30dd9d167b7506cb3b9ae705411a1f773b333438838",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:27.241902+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2edb0481d388e7a5f7cfc749c1d8532911c4114a5564d58ce8c3fa033c3682f7",
+      "state": "pending_future_market_data",
+      "assessment_id": "031de97e7681c0fe7f38f30dd9d167b7506cb3b9ae705411a1f773b333438838",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:27.241902+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "270be3982d8900fa590b04cd9c7e6639f8a5b87925f295cafb01626335729cd0",
+      "state": "pending_future_market_data",
+      "assessment_id": "031de97e7681c0fe7f38f30dd9d167b7506cb3b9ae705411a1f773b333438838",
+      "company": "TRANSRAILL",
+      "entry_not_before": "2026-12-12T05:52:27.241902+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "955c5ea558718fede260ed798c98c630230d39461eb6a36ad0444bde0556994c",
+      "state": "pending_future_market_data",
+      "assessment_id": "77aac4b1cf8b1e324ceba0c835daa44ff3203bb930894487dbc32ff513bb044b",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:11:25.960785+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d8ed430399933283ced775b6a233d168176cb45350644375ce5888e73dd92ea5",
+      "state": "pending_future_market_data",
+      "assessment_id": "77aac4b1cf8b1e324ceba0c835daa44ff3203bb930894487dbc32ff513bb044b",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:11:25.960785+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4400950deb81b9026c93592161584182aaa40e07faea7d9a407a694bc499df62",
+      "state": "pending_future_market_data",
+      "assessment_id": "77aac4b1cf8b1e324ceba0c835daa44ff3203bb930894487dbc32ff513bb044b",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:11:25.960785+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "407565af3ab9547bd543107b477a2d03cf4cfd43708b4cc8287574bb3c333a5d",
+      "state": "pending_future_market_data",
+      "assessment_id": "77aac4b1cf8b1e324ceba0c835daa44ff3203bb930894487dbc32ff513bb044b",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:11:25.960785+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4038dba380cc2ae637a66f9267084d2fca33f03d6382f1c3b6828f3ec392fc29",
+      "state": "pending_future_market_data",
+      "assessment_id": "c8f036089da9367938e36f51877034880b1726d6137ca5f92685b6faded8997a",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:12:39.183187+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a1d4db753bc291b4304eba4b1203ac4010d4fc5b96b3eede71031f46cfe1a9b9",
+      "state": "pending_future_market_data",
+      "assessment_id": "c8f036089da9367938e36f51877034880b1726d6137ca5f92685b6faded8997a",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:12:39.183187+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "30ac5f7b29b1e3d71ac3a8d9ea3e7dcdfa7b500141679e8ca97ec4506fd5e4cd",
+      "state": "pending_future_market_data",
+      "assessment_id": "c8f036089da9367938e36f51877034880b1726d6137ca5f92685b6faded8997a",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:12:39.183187+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "91ede5ea1c9aaabef1bb177459c0d9f1c4e8f5426422a327967747f81c8d3b68",
+      "state": "pending_future_market_data",
+      "assessment_id": "c8f036089da9367938e36f51877034880b1726d6137ca5f92685b6faded8997a",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:12:39.183187+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e8de912adfb32e4eca099b58134cf0135e3c2a4472c698ef7fb4e5fb9f988a8f",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5e1a2e63b2d05c6d901f2ef63b2c3d5ce13b7f16eaba0cd07ccbe14685ca845",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:14:16.365791+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6376ebea4f15b153637bfea33b2f0129d8d93fef5e9ad8f0488d11351f583871",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5e1a2e63b2d05c6d901f2ef63b2c3d5ce13b7f16eaba0cd07ccbe14685ca845",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:14:16.365791+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b739bedeeb698126224841976148b58dda743496b984a8d4b5af37d60fc08c5e",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5e1a2e63b2d05c6d901f2ef63b2c3d5ce13b7f16eaba0cd07ccbe14685ca845",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:14:16.365791+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "59cc363c9b0ebe3a33a3571b770ca536ca66f2bcf331a869e30de29e638dccb1",
+      "state": "pending_future_market_data",
+      "assessment_id": "a5e1a2e63b2d05c6d901f2ef63b2c3d5ce13b7f16eaba0cd07ccbe14685ca845",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:14:16.365791+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5e74f189d35d9a1e98b92db593d55c7c259ba5348e6a2abde7f7af5db84c35a2",
+      "state": "pending_future_market_data",
+      "assessment_id": "355c73455f69a5ff8c869eb52b682330f7fe9e3a948a54dddd255129e5c5c210",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:16:35.457638+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "13ace04997b30436ed0dcf52cba269f67a58a68732b4d7e28e7902eb4c159bd1",
+      "state": "pending_future_market_data",
+      "assessment_id": "355c73455f69a5ff8c869eb52b682330f7fe9e3a948a54dddd255129e5c5c210",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:16:35.457638+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d6ee6cc2bd43309432a83510e93668d701322e694b35e3ffe250af4c30aec182",
+      "state": "pending_future_market_data",
+      "assessment_id": "355c73455f69a5ff8c869eb52b682330f7fe9e3a948a54dddd255129e5c5c210",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:16:35.457638+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b8531c5facf0688d913ed48f6d45d8a9256b6f734e43970fad8ac9e0fb2c9976",
+      "state": "pending_future_market_data",
+      "assessment_id": "355c73455f69a5ff8c869eb52b682330f7fe9e3a948a54dddd255129e5c5c210",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:16:35.457638+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1e3c9e1c9730abfba36ace1f16d2c83d09f1d97c3c7a1ccdeb93027194211635",
+      "state": "pending_future_market_data",
+      "assessment_id": "1552413033b856c12683261ab3f558b567aa847c7684cd33345fb8031b81b56e",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:19:05.435955+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6899257ac12655d8d164f2f5ff31e78f00266cd7e5fd507a5e099d36fb937e54",
+      "state": "pending_future_market_data",
+      "assessment_id": "1552413033b856c12683261ab3f558b567aa847c7684cd33345fb8031b81b56e",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:19:05.435955+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ca5931e08cd9a6e1f02e4ac0a69468db2bc2e63e1590bb64eda19d0d558cfdd0",
+      "state": "pending_future_market_data",
+      "assessment_id": "1552413033b856c12683261ab3f558b567aa847c7684cd33345fb8031b81b56e",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:19:05.435955+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9182a002e516210bd7cdfac22a4c8e9893eb1590900fdf97b36e298fee432cae",
+      "state": "pending_future_market_data",
+      "assessment_id": "1552413033b856c12683261ab3f558b567aa847c7684cd33345fb8031b81b56e",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:19:05.435955+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "87bd79dbc3848245e01dea25d69f25a2d0b5586a2264a8551e687240c1008701",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb3257b563c8f9c19a49214e5742cf29d7d3ce984ebcc9d9507f619f25dc8079",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:19:05.970219+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8f3f157499a9493b4101357a2fed4152ce11e30b5574e772634932187ee69877",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb3257b563c8f9c19a49214e5742cf29d7d3ce984ebcc9d9507f619f25dc8079",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:19:05.970219+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a531cbe166733639ea0b1db0f1813f25c788f26544a2009871aa472da5171708",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb3257b563c8f9c19a49214e5742cf29d7d3ce984ebcc9d9507f619f25dc8079",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:19:05.970219+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "39e2eb4953b42bbc14d0a3825afdc60e241fff07cc9d0b2c34cf6d146602cd7d",
+      "state": "pending_future_market_data",
+      "assessment_id": "eb3257b563c8f9c19a49214e5742cf29d7d3ce984ebcc9d9507f619f25dc8079",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:19:05.970219+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f06b82f73ddd47ac4e25ccc0fc3576d6fab03e6f087785245afc77d0f587e0d9",
+      "state": "pending_future_market_data",
+      "assessment_id": "9d168cd328ddf8db2201a2d308bf6500e3d1c807dd0405abba9a82cf91ecba62",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:19:54.070572+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ab88d4ebc3887b4318300af77f111e72ba6e602d58acb64ce6f42483a089798d",
+      "state": "pending_future_market_data",
+      "assessment_id": "9d168cd328ddf8db2201a2d308bf6500e3d1c807dd0405abba9a82cf91ecba62",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:19:54.070572+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "5c9f2bc91468cf6cd8ba0ac946171a47b58aca68ee3e3f2f4bbc8715696ebed7",
+      "state": "pending_future_market_data",
+      "assessment_id": "9d168cd328ddf8db2201a2d308bf6500e3d1c807dd0405abba9a82cf91ecba62",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:19:54.070572+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "065218888e96206bae31c0a2494c29a89662f426697a7a1d1dfeb66a3bea130d",
+      "state": "pending_future_market_data",
+      "assessment_id": "9d168cd328ddf8db2201a2d308bf6500e3d1c807dd0405abba9a82cf91ecba62",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:19:54.070572+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e6cb1e941a34f2aaa4c2102ef8f453a6a66686a684987d8eab2c4e06624c7395",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc235997407376295ab83ce2653941eacbe3c12eddb56809c4af6b88c5ce0d07",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:20:56.855008+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4fc8363a3fec4533e753db741ec09750241430fb8e03bd3b26043f5708850f16",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc235997407376295ab83ce2653941eacbe3c12eddb56809c4af6b88c5ce0d07",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:20:56.855008+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4ec7c016bd418fe4f93b789b1583be95eb4108337b70f784e1b918534ddda255",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc235997407376295ab83ce2653941eacbe3c12eddb56809c4af6b88c5ce0d07",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:20:56.855008+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "bb613561fefbad484221b44afe42f93f5c56ad92487689a655c317e7f8a4a7d4",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc235997407376295ab83ce2653941eacbe3c12eddb56809c4af6b88c5ce0d07",
+      "company": "DYNAMIC",
+      "entry_not_before": "2026-12-12T06:20:56.855008+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c0be013ef2785d208bccfbf48e2e495c3d8f4f08da43fc0b6b212fb7f1bcf83f",
+      "state": "pending_future_market_data",
+      "assessment_id": "4531a529a04acf3c937d4a4ae43af59cf6d079605d0db0f052fc757a269ffd70",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:21:45.023381+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e9bc6ddb64dd5d5e39c81f0b4b8d13011dc5ab24bd8d91a6ac1ed817af6dbf6a",
+      "state": "pending_future_market_data",
+      "assessment_id": "4531a529a04acf3c937d4a4ae43af59cf6d079605d0db0f052fc757a269ffd70",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:21:45.023381+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "b5df48249cc8920fd9f5e20caa4beb781314f78f98bc860d51d4624e6cb8d176",
+      "state": "pending_future_market_data",
+      "assessment_id": "4531a529a04acf3c937d4a4ae43af59cf6d079605d0db0f052fc757a269ffd70",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:21:45.023381+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "57d63ad63a6b7af92243a0fb9dd7f8e3a9f7166a8e5bc9e20302571d5aa0f89a",
+      "state": "pending_future_market_data",
+      "assessment_id": "4531a529a04acf3c937d4a4ae43af59cf6d079605d0db0f052fc757a269ffd70",
+      "company": "BHEL",
+      "entry_not_before": "2026-12-12T06:21:45.023381+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "2023a6f79ab0201491f6f78263ecdf3cca05803870ff739b387f69e9eb85845a",
+      "state": "pending_future_market_data",
+      "assessment_id": "6644ce2fe7c77726da7a2cc31c85d0fe820d0b4f08208d92bc028d4def5c2b95",
+      "company": "NTPC",
+      "entry_not_before": "2026-12-12T06:21:48.833243+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c32d10f32f8df97520a85e63e146e712c8807021533eb74df01788d3b09dfc8e",
+      "state": "pending_future_market_data",
+      "assessment_id": "6644ce2fe7c77726da7a2cc31c85d0fe820d0b4f08208d92bc028d4def5c2b95",
+      "company": "NTPC",
+      "entry_not_before": "2026-12-12T06:21:48.833243+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "502a64effab1bcfed457a96449a9e0d831be00f019c14b1d98bad226b4fbdb8f",
+      "state": "pending_future_market_data",
+      "assessment_id": "6644ce2fe7c77726da7a2cc31c85d0fe820d0b4f08208d92bc028d4def5c2b95",
+      "company": "NTPC",
+      "entry_not_before": "2026-12-12T06:21:48.833243+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d64a142b16a9971e73fc0a4e0f545290f5bcb05fa2c93fb171afb5a36f481c8f",
+      "state": "pending_future_market_data",
+      "assessment_id": "6644ce2fe7c77726da7a2cc31c85d0fe820d0b4f08208d92bc028d4def5c2b95",
+      "company": "NTPC",
+      "entry_not_before": "2026-12-12T06:21:48.833243+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "59e1aee485ab8d76d7ddb32b41d2e745077df64f6cb038397e5b1b98265529bd",
+      "state": "pending_future_market_data",
+      "assessment_id": "0497205c2b56e6ccd7428025335efce7e5ab257f46488c1bc9c80bcde5289f45",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:21:59.942347+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f594c3d6696028653036d6810f61805e1dabb989ec26e54abaa50f761d71ce28",
+      "state": "pending_future_market_data",
+      "assessment_id": "0497205c2b56e6ccd7428025335efce7e5ab257f46488c1bc9c80bcde5289f45",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:21:59.942347+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "302507b0ab0917a8fd91a8fc3b5a10f5b421b941b169270c606e4252adf34c83",
+      "state": "pending_future_market_data",
+      "assessment_id": "0497205c2b56e6ccd7428025335efce7e5ab257f46488c1bc9c80bcde5289f45",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:21:59.942347+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4316518adcc0489f45913faedf7d183743541f7e865da417163970061be753d7",
+      "state": "pending_future_market_data",
+      "assessment_id": "0497205c2b56e6ccd7428025335efce7e5ab257f46488c1bc9c80bcde5289f45",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:21:59.942347+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ee42869f0750f82e20e3ceb70a8e821056ca3bc20da08c08978d090ddd9da368",
+      "state": "pending_future_market_data",
+      "assessment_id": "b60b3b16445a48c0439db7cfdaeb88c461dd936262981bf31419a658ad0664ad",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:22:26.518767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4832774abff0c24135bc68ea0688f59804292abc7f5c98428b789b0a19d28cb4",
+      "state": "pending_future_market_data",
+      "assessment_id": "b60b3b16445a48c0439db7cfdaeb88c461dd936262981bf31419a658ad0664ad",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:22:26.518767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "bcdd3cc2b628d13f76a4c60165b1dcd46e1793f7a6680dad65ef60b45c05e705",
+      "state": "pending_future_market_data",
+      "assessment_id": "b60b3b16445a48c0439db7cfdaeb88c461dd936262981bf31419a658ad0664ad",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:22:26.518767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9dc2d5e14f26489bbd7e56243810d568672053323cfd0c99160565be62365e8d",
+      "state": "pending_future_market_data",
+      "assessment_id": "b60b3b16445a48c0439db7cfdaeb88c461dd936262981bf31419a658ad0664ad",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:22:26.518767+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "33a958fba4f0a0ea67414038b2f674649557ca4d0b0f4a4b22b24d12e7ba5546",
+      "state": "pending_future_market_data",
+      "assessment_id": "57c6dc817ffd79c2dc0c78f98e6c92421ddd21ec5400252ac8e1fa17b5213f63",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:23:37.100748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4d17dcd8610ec4d2254950fc7b7cad7e9f4e827879d368b3997599a17f5a504b",
+      "state": "pending_future_market_data",
+      "assessment_id": "57c6dc817ffd79c2dc0c78f98e6c92421ddd21ec5400252ac8e1fa17b5213f63",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:23:37.100748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f82136e585f1581140588007ab6189d5821b36a0671860757650db01c962999d",
+      "state": "pending_future_market_data",
+      "assessment_id": "57c6dc817ffd79c2dc0c78f98e6c92421ddd21ec5400252ac8e1fa17b5213f63",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:23:37.100748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cb0453c4de0a6f84005ba42bb49b1b1ae3d3e049335acc829f923530f20f7725",
+      "state": "pending_future_market_data",
+      "assessment_id": "57c6dc817ffd79c2dc0c78f98e6c92421ddd21ec5400252ac8e1fa17b5213f63",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:23:37.100748+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6b1ee836bc665637cf5f7b980869758961fd94bbd7fe77038e9577bf17b31cff",
+      "state": "pending_future_market_data",
+      "assessment_id": "bd75de3702ed50b353ef3d094f33462507be21715239bec6283a86b4e58615ee",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:24:05.508106+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "513831a80417984c4159675356f8b26c2206ec357e9f0cd4c2325b79e586d71e",
+      "state": "pending_future_market_data",
+      "assessment_id": "bd75de3702ed50b353ef3d094f33462507be21715239bec6283a86b4e58615ee",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:24:05.508106+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ce28e29cecad2442a0b98337782980b9c4cc734c93bc215ba9e57a879920081b",
+      "state": "pending_future_market_data",
+      "assessment_id": "bd75de3702ed50b353ef3d094f33462507be21715239bec6283a86b4e58615ee",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:24:05.508106+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d63df760dac8a88e062088dc04951f0546e4fa34876b6b044a43dcbfd59aab89",
+      "state": "pending_future_market_data",
+      "assessment_id": "bd75de3702ed50b353ef3d094f33462507be21715239bec6283a86b4e58615ee",
+      "company": "HDFCLIFE",
+      "entry_not_before": "2026-12-12T06:24:05.508106+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c603c38b082ed06e71e052f966483aec16954c9957c3c476ca84eaac5df7ca66",
+      "state": "pending_future_market_data",
+      "assessment_id": "2a336a31881408b5f6d73268bf5df5a189972285ae26b27eb965029069a18f4e",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T06:25:10.966014+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d3e8830c20a20b387eafb371e31d2838fddb4e3e775f9c311900d81b16c93ce7",
+      "state": "pending_future_market_data",
+      "assessment_id": "2a336a31881408b5f6d73268bf5df5a189972285ae26b27eb965029069a18f4e",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T06:25:10.966014+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "076368bd03c76c50a10fa3716cad56f29a703da1559ef56ccdafffbf440b28aa",
+      "state": "pending_future_market_data",
+      "assessment_id": "2a336a31881408b5f6d73268bf5df5a189972285ae26b27eb965029069a18f4e",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T06:25:10.966014+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4c3b403d60adfa412168b0a1947bdf0127401e95a6303c0ac6e7cc39d0af2fc3",
+      "state": "pending_future_market_data",
+      "assessment_id": "2a336a31881408b5f6d73268bf5df5a189972285ae26b27eb965029069a18f4e",
+      "company": "ONMOBILE",
+      "entry_not_before": "2026-12-12T06:25:10.966014+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "7708666a182ac9a0d6280880870a178f22eab88c12487489c387c2bc394ff708",
+      "state": "pending_future_market_data",
+      "assessment_id": "0a4abe9f62abe0123e250c66ef85bf8afb35ea2f7b991063e3fe06854cd50c8d",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:26:11.415352+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "ff67c70283d67e36e7e5c86bb7209367a2d32d10bc2bcf5a295bbccad1aa2371",
+      "state": "pending_future_market_data",
+      "assessment_id": "0a4abe9f62abe0123e250c66ef85bf8afb35ea2f7b991063e3fe06854cd50c8d",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:26:11.415352+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1e04841a54f39e94c27b8a0b01006db66945a2e0e45db668726dbffcc439998d",
+      "state": "pending_future_market_data",
+      "assessment_id": "0a4abe9f62abe0123e250c66ef85bf8afb35ea2f7b991063e3fe06854cd50c8d",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:26:11.415352+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "87937287ef544f2f9cb081a1ba5ca41f8375700798595c1a51f4a558ba84ebc5",
+      "state": "pending_future_market_data",
+      "assessment_id": "0a4abe9f62abe0123e250c66ef85bf8afb35ea2f7b991063e3fe06854cd50c8d",
+      "company": "RAILTEL",
+      "entry_not_before": "2026-12-12T06:26:11.415352+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e7e43f81d2a778969a0019a3444b1e313ad9343d7bcac7276ccf3ba5b144e8e4",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc4b6f1fc5d54e6e7a8ea42b9d9b007841c1bd54e005727e2481a05ac1a4e32e",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:29:14.796247+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "0c0702c2fc296df1d0f42dbbe93dda7a14d08834166f4f95d97e3623ea5ca6b0",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc4b6f1fc5d54e6e7a8ea42b9d9b007841c1bd54e005727e2481a05ac1a4e32e",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:29:14.796247+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1e9c1b6e3a39180adb35316c543ede04d12e80190811459f52e51b2185047eea",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc4b6f1fc5d54e6e7a8ea42b9d9b007841c1bd54e005727e2481a05ac1a4e32e",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:29:14.796247+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "bb175c8e0ee8784126668432ef1b347caf0d39efc823ca11c51d20fa4eb0ef8f",
+      "state": "pending_future_market_data",
+      "assessment_id": "dc4b6f1fc5d54e6e7a8ea42b9d9b007841c1bd54e005727e2481a05ac1a4e32e",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:29:14.796247+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c746e906a6f0d83856f90438c86402f2059c99098a50efa7d3fe0304d0db69ee",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_40bfa3424b19",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a6f4d5a192f4d044355692914c430782227c594a88f0e37bf5160f8598cba0f5",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_40bfa3424b19",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "dc303cff66328c15b05f707158cb5d2528f6b17affe1efef402a6ba533875a53",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_40bfa3424b19",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "67da2013e01d617ba9b822e8bc386cb0ad666e773966b5560a45e2684777aca7",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_40bfa3424b19",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "a34d2b2f3c05f871486e8ba2cc912387eb10ec395a2f45bf4b4bf8577391ba59",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_b089208882bc",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e08c05192726e6ea4ad57978cc2cf810c861c32872afcb6da11764321827ea6b",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_b089208882bc",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9922e583219fe3846409ec6a06e762d97c6a9e78cca72aa32bf1cdee829513e5",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_b089208882bc",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "09e7cccec8257211ff99699bdedd953217be869da099f63e00bbaf2ef6ac48f3",
+      "state": "pending_future_market_data",
+      "assessment_id": "1eebca1afab6134c001caa324735fe1edcfa02983f2cdc9da73d8ed28a4aa43e",
+      "company": "DISCOVERED_b089208882bc",
+      "entry_not_before": "2026-12-12T06:29:51.199615+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "01ae8f192c432899352c040505ac88421e6ce0d387b77c01bb649d9a47517c31",
+      "state": "pending_future_market_data",
+      "assessment_id": "fb8c2f3c131863d89e16c1f51a4055c083d3e2d773bd7f778857e9f904e03b0f",
+      "company": "GROBTEA",
+      "entry_not_before": "2026-12-12T06:31:40.049730+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "493991b365b33586e68e1099051e0049bd8e7eedb55d8085427df7253c9f8e2a",
+      "state": "pending_future_market_data",
+      "assessment_id": "fb8c2f3c131863d89e16c1f51a4055c083d3e2d773bd7f778857e9f904e03b0f",
+      "company": "GROBTEA",
+      "entry_not_before": "2026-12-12T06:31:40.049730+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e316bea21eeaa65ddc5fca7e31c4b0c23608a9b561c34667f96f67404f122509",
+      "state": "pending_future_market_data",
+      "assessment_id": "fb8c2f3c131863d89e16c1f51a4055c083d3e2d773bd7f778857e9f904e03b0f",
+      "company": "GROBTEA",
+      "entry_not_before": "2026-12-12T06:31:40.049730+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9de15291c93d068e88cc0141f30af420d7af7370261283ac522f8bdbf9f723f4",
+      "state": "pending_future_market_data",
+      "assessment_id": "fb8c2f3c131863d89e16c1f51a4055c083d3e2d773bd7f778857e9f904e03b0f",
+      "company": "GROBTEA",
+      "entry_not_before": "2026-12-12T06:31:40.049730+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "020a75362631380a1fce234e0fde606dd21da77bf818694e974f7d43820c9024",
+      "state": "pending_future_market_data",
+      "assessment_id": "a81ecb748f0ebba9b92e3c8a5b974c72bc244a8b8a3d62479f1f47e9714b2be9",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.832491+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "74f3a24c3062e971e43a3ce18007b093408e27055a90e45549a1dcf5f8a16c00",
+      "state": "pending_future_market_data",
+      "assessment_id": "a81ecb748f0ebba9b92e3c8a5b974c72bc244a8b8a3d62479f1f47e9714b2be9",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.832491+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "9c269663337b2eac6d7eb7b920a76dcafdbfd12b7b5cac6ab35391d094ea61fd",
+      "state": "pending_future_market_data",
+      "assessment_id": "a81ecb748f0ebba9b92e3c8a5b974c72bc244a8b8a3d62479f1f47e9714b2be9",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.832491+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "cc6e31c180c683222528d9552b34d2f78fdd456ac9415b34802e3179c4765b38",
+      "state": "pending_future_market_data",
+      "assessment_id": "a81ecb748f0ebba9b92e3c8a5b974c72bc244a8b8a3d62479f1f47e9714b2be9",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.832491+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "c9d26bace6e5457a9bd77f96ae69ab2d38f2bdb7d498d9d81a2913fc551e86b6",
+      "state": "pending_future_market_data",
+      "assessment_id": "cee629f3ace2ae204b2a02edc05a0ff05ed4928a59f2bda2c6832d36451a7607",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.855944+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "dd58b0ee7478a98b74593fd775afcbc79fc082dd91fb56f59d51edbbd3880901",
+      "state": "pending_future_market_data",
+      "assessment_id": "cee629f3ace2ae204b2a02edc05a0ff05ed4928a59f2bda2c6832d36451a7607",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.855944+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "374bd063fa63e4f147d68075cb7c3027e6eb28d2ff2c433cc1bbe7343561f2d5",
+      "state": "pending_future_market_data",
+      "assessment_id": "cee629f3ace2ae204b2a02edc05a0ff05ed4928a59f2bda2c6832d36451a7607",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.855944+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "f00fce2d52361ac7521d744bef62afd5c512967eb809ce812d26ca8a07d8bef6",
+      "state": "pending_future_market_data",
+      "assessment_id": "cee629f3ace2ae204b2a02edc05a0ff05ed4928a59f2bda2c6832d36451a7607",
+      "company": "FIEMIND",
+      "entry_not_before": "2026-12-12T06:31:50.855944+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "d8cdfae8d5cfc89002b4311270fa3f150e2ca69bc7c75e8dc73a0b8d234430ee",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce8c96e2456dd4fe559e15cdd69c2a9d6296eec1047517f0675b4e594b54c6c3",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:33:18.295440+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "aae596af0a805cfc46f484c168b4c0e9f00201eda6616a26d1ffe2ca37060f62",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce8c96e2456dd4fe559e15cdd69c2a9d6296eec1047517f0675b4e594b54c6c3",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:33:18.295440+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "1fa9e19fb62f63546cf4f482245db59f65c9e5b0c2c4cbe7303cef6f297c6097",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce8c96e2456dd4fe559e15cdd69c2a9d6296eec1047517f0675b4e594b54c6c3",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:33:18.295440+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "39b6c63c1e815c5374c2235ee72d8f1a91086d3667cec5ee874434474a2fa2bc",
+      "state": "pending_future_market_data",
+      "assessment_id": "ce8c96e2456dd4fe559e15cdd69c2a9d6296eec1047517f0675b4e594b54c6c3",
+      "company": "DISCOVERED_df0251fb46e0",
+      "entry_not_before": "2026-12-12T06:33:18.295440+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "8e2c88ded7cc697d69a62ec09d3501ef48ec8f2306dd2b1d4081e6445a5cadcf",
+      "state": "pending_future_market_data",
+      "assessment_id": "46fda59959c1f815c7ca6c48ef2849801f78ab0fe01b396b1d7ddb16216f5c67",
+      "company": "VISL",
+      "entry_not_before": "2026-12-12T06:34:20.700614+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "12808a392e5055b41df3313356d53ec32cd5031158ad56efe0c90809b7008f7b",
+      "state": "pending_future_market_data",
+      "assessment_id": "46fda59959c1f815c7ca6c48ef2849801f78ab0fe01b396b1d7ddb16216f5c67",
+      "company": "VISL",
+      "entry_not_before": "2026-12-12T06:34:20.700614+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "66f27e2f6f98a98a49516171b64ae1a93c2c064ae63ed33d66661e182b70b40e",
+      "state": "pending_future_market_data",
+      "assessment_id": "46fda59959c1f815c7ca6c48ef2849801f78ab0fe01b396b1d7ddb16216f5c67",
+      "company": "VISL",
+      "entry_not_before": "2026-12-12T06:34:20.700614+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "4550ac79ca2368eaaa070bbede4a3b34f1a4aedc217b86f84ca32992ef7a7424",
+      "state": "pending_future_market_data",
+      "assessment_id": "46fda59959c1f815c7ca6c48ef2849801f78ab0fe01b396b1d7ddb16216f5c67",
+      "company": "VISL",
+      "entry_not_before": "2026-12-12T06:34:20.700614+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "6165fa3034b9cb24647bf0ee47ed336b4b8eafba3cd107343276575ffd087407",
+      "state": "pending_future_market_data",
+      "assessment_id": "b17dbf3155ec7d09496b16578aee5dbf7bf86035c2213010322834fde7c03175",
+      "company": "KIRLPNU",
+      "entry_not_before": "2026-12-12T06:36:54.092104+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "56ebd8b54e3259c7654c6d470df26afc420d238f3f870639358b932a21f41e40",
+      "state": "pending_future_market_data",
+      "assessment_id": "b17dbf3155ec7d09496b16578aee5dbf7bf86035c2213010322834fde7c03175",
+      "company": "KIRLPNU",
+      "entry_not_before": "2026-12-12T06:36:54.092104+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "e2a92ebf164f658298fb04e736dd60f30da78c2f9978ba0604746e1042ce2657",
+      "state": "pending_future_market_data",
+      "assessment_id": "b17dbf3155ec7d09496b16578aee5dbf7bf86035c2213010322834fde7c03175",
+      "company": "KIRLPNU",
+      "entry_not_before": "2026-12-12T06:36:54.092104+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    },
+    {
+      "id": "627da2dbb22713d9421ec94168f94c3d7b4881d801329ae86f3287543e41d3f2",
+      "state": "pending_future_market_data",
+      "assessment_id": "b17dbf3155ec7d09496b16578aee5dbf7bf86035c2213010322834fde7c03175",
+      "company": "KIRLPNU",
+      "entry_not_before": "2026-12-12T06:36:54.092104+00:00",
+      "observed_outcome": null,
+      "independently_verified_label": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "files": {
+    "browser-results.json": "ce20801fc1f01f779a1bad19d56825fec5860faf27e7443c930dd16f089627f2",
+    "scrolled-card.png": "0b6a985b9f3f3b6c71d824423fa0683214c4160bab422404697f869c31dcdb46",
+    "top-card.png": "2a5184565f740c708aea05c3f731b2e9b94af11d133f5303b5fc34db7f90eaac",
+    "served-assets.json": "94fdbc7f70531bed93fcb19cda83a347e5efd2f339ce9fb79f57486dad9b61c0",
+    "unseen-evidence.json": "d9837a9006f392f96db7ae82a23989c394c119124f86825202bb9e6da59be2b4",
+    "unseen-product.json": "28a30bc81e68d6e34c71220329dd88c1c90ad695954aabbf4f5c7775d57b280c",
+    "case19-source-pack.json": "b222fc34791ed17ee8208e521b6994c435288a8e1708c992e26ecec39c813990",
+    "case19-audit-reference.json": "fbebecbf36ecab779ac8d5b51ccf15877d16c5c5f3ededa04c574ef647478469",
+    "case19-results-summary.json": "531ba7bc9cea7f794109006cede8983f9251d0672cbb3d03c8f8be379675333d",
+    "delivery-results.json": "67fb46e559151bc3cfe915b6ac08114065565e0b2405a9da093f83a4962a4e7b",
+    "eligible-alert-preview.html": "91fe325a0b5d9acf650a436444af34a9507ca88314b2207762d7ea71428b31c3",
+    "preservation.json": "51613386fde4ef4f93e009f2b9f0a7a4af1bfe08b2274e7f93cb30c7bc1b2938",
+    "overview-final.json": "41b1f39346ee30e6a0237dccdd06444e8776f9b8b86700dae9794b66597096fe",
+    "preserved-study-hashes.json": "d478d625fc91c3e5c32f5b1e72999dd4cece3679f3c33aa2c944d47c55dd87c7",
+    "unit-tests.log": "ee07a549dd6747fe44994f626bde8a23681e3861353b0c4142dc3e231f7d05c3",
+    "model-availability.json": "20cf781fb33154d94edd01e9c34a39a1fbbf6612e9382c73f035e56d11e0dcfc"
+  },
+  "report": "../current/FINAL_RELEASE_CHECK.md",
+  "audit_harnesses": "../../../runtime/final-release-check",
+  "note": "No production data replaced. Model quota snapshot is local accounting, not verified provider capacity. Screenshots show the actual running application."
+}

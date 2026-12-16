@@ -1,0 +1,638 @@
+{
+  "created_at": "2026-12-11T13:58:46.889534+00:00",
+  "mode": "offline correction, bounded public-source/model probes; no server or Telegram delivery",
+  "counts": {
+    "news": 162,
+    "news_states": {
+      "deferred_relevance_uncertain": 70,
+      "filtered_administrative": 37,
+      "investigate": 4,
+      "official_news_ready": 8,
+      "quarantined_publication": 26,
+      "retained_no_fast_alert": 17
+    },
+    "jobs": [
+      {
+        "stage": "deep",
+        "state": "pending",
+        "n": 23
+      },
+      {
+        "stage": "deep",
+        "state": "suppressed",
+        "n": 2
+      },
+      {
+        "stage": "fast",
+        "state": "completed",
+        "n": 25
+      },
+      {
+        "stage": "fast",
+        "state": "failed",
+        "n": 4
+      },
+      {
+        "stage": "historical_document",
+        "state": "completed",
+        "n": 8
+      },
+      {
+        "stage": "historical_document",
+        "state": "failed",
+        "n": 1
+      }
+    ],
+    "alerts": {
+      "sent": 9
+    },
+    "importance_decisions": {
+      "digest": 1,
+      "investigate": 22,
+      "not_assessed": 137,
+      "suppress": 2
+    },
+    "duplicate_feed_sightings": {
+      "count": 0,
+      "since": null
+    }
+  },
+  "previous_alert_decisions": {
+    "suppress": 2,
+    "investigate": 5,
+    "digest": 1
+  },
+  "retained_documents_reviewed": 25,
+  "exact_document_duplicates_in_retained_ledger": 0,
+  "historical_feed_duplicates_removed": "Not previously counted; future duplicate feed sightings now logged separately.",
+  "new_policy_alerts_selected": 0,
+  "prior_informational_alerts_sent": 8,
+  "informational_alerts_sent_during_correction": 0,
+  "controls": {
+    "collectors": false,
+    "research": false,
+    "historical": false,
+    "telegram": false,
+    "level1": false,
+    "level2": true,
+    "level3": false,
+    "min_order_cr": 100,
+    "max_alert_age_hours": 24,
+    "daily_alert_limit": 20,
+    "delivery_spacing_seconds": 60,
+    "live_capacity_reserve_fraction": 0.25,
+    "alert_preference": "highly_selective"
+  },
+  "models": {
+    "gemma-4-26b-a4b-it": {
+      "qualified_tasks": [
+        "economic_reasoning",
+        "preliminary_reasoning"
+      ],
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 7,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 4,
+      "local_daily_limit": 13680,
+      "configured_provider_rpd": 14400,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 13673,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "smoke_qualified"
+    },
+    "gemma-4-31b-it": {
+      "qualified_tasks": [],
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis",
+        "preliminary_reasoning"
+      ],
+      "local_reserved_requests_today": 6,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 4,
+      "local_daily_limit": 13680,
+      "configured_provider_rpd": 14400,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 13674,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "quality_test_incomplete_or_failed"
+    },
+    "gemini-2.5-flash-lite": {
+      "qualified_tasks": [],
+      "candidate_tasks": [],
+      "local_reserved_requests_today": 0,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 0,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 19,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "pending"
+    },
+    "gemini-3-flash-preview": {
+      "qualified_tasks": [
+        "classification",
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 19,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 12,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 0,
+      "not_before_epoch": 1797062400.0,
+      "reasons": [
+        "local_daily_safety_limit"
+      ],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "smoke_qualified"
+    },
+    "gemini-3.1-flash-lite": {
+      "qualified_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "preliminary_reasoning"
+      ],
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 15,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 11,
+      "local_daily_limit": 475,
+      "configured_provider_rpd": 500,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 460,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "smoke_qualified"
+    },
+    "gemini-3.5-flash-lite": {
+      "qualified_tasks": [
+        "classification",
+        "extraction",
+        "financial_analysis"
+      ],
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis",
+        "preliminary_reasoning"
+      ],
+      "local_reserved_requests_today": 27,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 12,
+      "local_daily_limit": 475,
+      "configured_provider_rpd": 500,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 448,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "quality_test_incomplete_or_failed"
+    },
+    "gemini-3.6-flash": {
+      "qualified_tasks": [
+        "economic_reasoning",
+        "financial_analysis",
+        "extraction",
+        "classification"
+      ],
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 19,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 7,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 0,
+      "not_before_epoch": 1797062400.0,
+      "reasons": [
+        "local_daily_safety_limit"
+      ],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "temporarily_unavailable"
+    },
+    "gemini-3.8-flash": {
+      "qualified_tasks": [],
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 1,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 1,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 18,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "temporarily_unavailable"
+    },
+    "gemini-4-hydrogen": {
+      "qualified_tasks": [],
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "local_reserved_requests_today": 9,
+      "local_unresolved_reservations": 1,
+      "local_failed_requests_today": 5,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 10,
+      "not_before_epoch": 1796997526.6934197,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "temporarily_unavailable"
+    }
+  },
+  "router_observed_statistics": {
+    "gemma-4-26b-a4b-it": {
+      "retained_attempts": 7,
+      "transport_and_schema_successes": 3,
+      "reliability_rate": 0.4286,
+      "mean_observed_latency_seconds": 5.390857142857143,
+      "input_tokens": 2540
+    },
+    "gemma-4-31b-it": {
+      "retained_attempts": 6,
+      "transport_and_schema_successes": 2,
+      "reliability_rate": 0.3333,
+      "mean_observed_latency_seconds": 29.094166666666666,
+      "input_tokens": 2874
+    },
+    "gemini-2.5-flash-lite": {
+      "retained_attempts": 0,
+      "transport_and_schema_successes": 0,
+      "reliability_rate": null,
+      "mean_observed_latency_seconds": null,
+      "input_tokens": 0
+    },
+    "gemini-3-flash-preview": {
+      "retained_attempts": 19,
+      "transport_and_schema_successes": 7,
+      "reliability_rate": 0.3684,
+      "mean_observed_latency_seconds": 19.911631578947368,
+      "input_tokens": 38669
+    },
+    "gemini-3.1-flash-lite": {
+      "retained_attempts": 25,
+      "transport_and_schema_successes": 8,
+      "reliability_rate": 0.32,
+      "mean_observed_latency_seconds": 6.508,
+      "input_tokens": 25879
+    },
+    "gemini-3.5-flash-lite": {
+      "retained_attempts": 47,
+      "transport_and_schema_successes": 33,
+      "reliability_rate": 0.7021,
+      "mean_observed_latency_seconds": 3.435666666666666,
+      "input_tokens": 141436
+    },
+    "gemini-3.6-flash": {
+      "retained_attempts": 43,
+      "transport_and_schema_successes": 32,
+      "reliability_rate": 0.7442,
+      "mean_observed_latency_seconds": 28.49575,
+      "input_tokens": 163176
+    },
+    "gemini-3.8-flash": {
+      "retained_attempts": 5,
+      "transport_and_schema_successes": 0,
+      "reliability_rate": 0.0,
+      "mean_observed_latency_seconds": 30.073,
+      "input_tokens": 0
+    },
+    "gemini-4-hydrogen": {
+      "retained_attempts": 8,
+      "transport_and_schema_successes": 3,
+      "reliability_rate": 0.375,
+      "mean_observed_latency_seconds": 23.159375,
+      "input_tokens": 2980
+    }
+  },
+  "preserved_experiment_hash_checks": {
+    "research/results/current/scorecard.json": true,
+    "research/results/current/experiments.json": true,
+    "research/results/historical-expansion/scorecard.json": true,
+    "research/results/historical-expansion/experiments.json": true
+  },
+  "verification": {
+    "full_suite_run": 197,
+    "passed": 196,
+    "skipped": 1,
+    "production_build": "passed",
+    "browser_runtime_check": "not run; servers stopped"
+  },
+  "bounded_news_investigation": {
+    "created_at": "2026-12-11T13:54:37.196452+00:00",
+    "job": {
+      "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+      "state": "pending",
+      "reason": "Explicit inference call budget exhausted",
+      "payload": {
+        "session_id": "94c0e4f9a94ac140e249cb588f747cb2f71ac23f403d00f21d386309865140f3"
+      }
+    },
+    "prior_attempt": {
+      "created_at": "2026-12-11T13:45:43.557074+00:00",
+      "job": {
+        "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+        "state": "pending",
+        "reason": "gemini-4-hydrogen / routing: deferred_no_qualified_available_model",
+        "payload": {
+          "session_id": "61a713e77184b9f1fb1962b3a5603c0f2000cfbd94d2d82ac7098d839a4a4acc"
+        }
+      },
+      "mode": "One bounded existing worker pass over the real retained Kalpataru Limited news, no server or Telegram delivery."
+    },
+    "mode": "Bounded worker pass using cached completed stages where available. No server or Telegram delivery."
+  },
+  "routing_demonstration": {
+    "created_at": "2026-12-11T13:42:32.059468+00:00",
+    "actual_model": "gemini-3.1-flash-lite",
+    "requested_model": "gemini-4-hydrogen",
+    "fallback_reasons": [
+      {
+        "model": "gemini-4-hydrogen",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996549.9466622
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "reason": "local_daily_safety_limit",
+        "not_before_epoch": 1797062400.0
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996549.9466622
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "reason": "dynamic_quality_capacity_selection",
+        "not_before_epoch": 1796996549.9466622
+      },
+      {
+        "model": "gemma-4-31b-it",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996549.9466622
+      },
+      {
+        "model": "gemma-4-26b-a4b-it",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996549.9466622
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996549.9466622
+      }
+    ],
+    "call_id": "95d2ff66a5c440ecb87abb7be5ef5c9b",
+    "checks": {
+      "exact_source_grounding": true,
+      "no_invented_probability": true,
+      "materiality_unknown": true,
+      "counterarguments_present": true,
+      "unknowns_present": true,
+      "event_classification": true,
+      "sourced_company_discovery": true,
+      "offsetting_economic_channels": true,
+      "financial_scope": true,
+      "no_unjustified_abstention": true
+    },
+    "cache_hit": false,
+    "output": {
+      "abstain": false,
+      "company_candidates": [
+        "ICICI Bank"
+      ],
+      "counterarguments": [
+        "The impact of repo rate changes is dependent on the bank's asset-liability management, specifically the speed and magnitude at which ICICI Bank reprices its deposit base compared to its loan book.",
+        "A reduction in interest rates may stimulate loan demand, potentially offsetting margin compression through higher volume.",
+        "The bank holds 32% of its domestic loan book in fixed-rate assets, which provide a buffer against immediate repricing pressure from the repo rate reduction."
+      ],
+      "direction": "mixed",
+      "essential_unknowns": [
+        "The extent to which ICICI Bank will adjust its deposit rates in response to the 50 bps reduction.",
+        "The impact of changes in competitive market pricing on net interest margin (NIM) after the repo rate cut.",
+        "The specific timing of the repricing of the 49% of the loan book linked to the repo rate."
+      ],
+      "event_kind": "monetary_policy",
+      "facts": [
+        {
+          "quote": "Repo Rate Reduction Policy repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect.",
+          "source_id": "economic-source-5e986c3a073381072bfc46bc"
+        },
+        {
+          "quote": "49% had interest rates linked to the repo rate",
+          "source_id": "active-company-1bb95d06376e592504b295f7"
+        }
+      ],
+      "market_reaction_probability": null,
+      "materiality": "undetermined",
+      "mechanism": "The reduction in the repo rate directly impacts the interest income of 49% of ICICI Bank's domestic loan book. As a large portion of the bank's assets are linked to this benchmark, a rate cut generally exerts downward pressure on the yield on advances. The final impact on profitability depends on the offsetting adjustment in the cost of funds, including deposit rates, which are typically subject to different repricing intervals and competitive pressures."
+    },
+    "application_quality_checks_passed": true,
+    "earlier_demonstration": {
+      "created_at": "2026-12-11T13:41:04.113178+00:00",
+      "actual_model": "gemini-3.1-flash-lite",
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reasons": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1796996457.7563243
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "local_daily_safety_limit",
+          "not_before_epoch": 1797062400.0
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1796996457.7563243
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1796996457.7563243
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1796996457.7563243
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1796996457.7563243
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1796996457.7563243
+        }
+      ],
+      "call_id": "92a8f3970e9c4646a78f44962ba75e07",
+      "checks": {
+        "exact_source_grounding": false,
+        "no_invented_probability": true,
+        "materiality_unknown": true,
+        "counterarguments_present": true,
+        "unknowns_present": true,
+        "event_classification": true,
+        "sourced_company_discovery": true,
+        "offsetting_economic_channels": false,
+        "financial_scope": true,
+        "no_unjustified_abstention": true
+      },
+      "cache_hit": false,
+      "source_case": "Retained real RBI / ICICI excerpts, not a new live prediction",
+      "output": {
+        "abstain": false,
+        "company_candidates": [
+          "ICICI Bank"
+        ],
+        "counterarguments": [
+          "The impact on net interest margins is dependent on the bank's ability to adjust deposit rates concurrently with asset rate repricing.",
+          "Higher liquidity in the banking system may lead to competitive pressure on loan pricing, potentially offsetting the benefits of increased loan demand.",
+          "ICICI Bank's fixed-rate loan portion (32%) and non-repo-linked benchmark loans (19%) are not directly affected by the immediate repo rate change."
+        ],
+        "direction": "undetermined",
+        "essential_unknowns": [
+          "The speed and magnitude of deposit rate adjustments by ICICI Bank compared to the asset-side repricing.",
+          "The overall impact on the bank's net interest margin (NIM) and profitability in the upcoming quarters.",
+          "The extent to which lower interest rates stimulate consumer and corporate demand for new loans."
+        ],
+        "event_kind": "monetary_policy",
+        "facts": [
+          {
+            "quote": "Repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect.",
+            "source_id": "economic-source-5e986c3a073381072bfc46bc"
+          },
+          {
+            "quote": "At March 31, 2024, of the total domestic loan book of ICICI Bank on a standalone basis, 32% had fixed interest rates, 49% had interest rates linked to the repo rate",
+            "source_id": "active-company-1bb95d06376e592504b295f7"
+          }
+        ],
+        "market_reaction_probability": null,
+        "materiality": "undetermined",
+        "mechanism": "A 50 basis point reduction in the repo rate directly affects the interest income generated from 49% of ICICI Bank's domestic loan book which is linked to the repo rate. This creates a downward pressure on interest yields, although it may be partially offset by lower interest expenses if the cost of funds adjusts similarly. The remaining 51% of the loan book, comprising fixed-rate and other benchmark-linked loans, is not immediately affected by the policy change."
+      },
+      "application_quality_checks_passed": false
+    },
+    "source_case": "Retained real RBI / ICICI excerpts, not a new live prediction"
+  },
+  "financial_version_comparison": {
+    "url": "https://nsearchives.nseindia.in/corporate/SAIPARENTERALS_01112026165810_OUTCOMESigned.pdf",
+    "checked_at": "2026-12-11T13:48:10.711708+00:00",
+    "publication_timing": "Original dated 1 Nov 2026 by issuer assertion; original exchange posting not independently corroborated.",
+    "status": "fresh_original_acquired",
+    "source_id": "alert-comparison-14063bfc6441f2191b94d67b",
+    "source_sha256": "14063bfc6441f2191b94d67b6236e01248f60c0d291ed54fad61670c73d66c89",
+    "original_pages": 15,
+    "clarification_pages": 17,
+    "original_page_matches_in_clarification": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "all_original_pages_exact_text_matches": true,
+    "limitation": "Text equality checks document repetition; not independent verification of financial meaning or complete original exchange timing.",
+    "event_id": "cdc62e319264ab4bb57fbc03a9f93107dbb242f456c690eecc2c6db8c1df319f",
+    "clarification_source_sha256": "178d8bc45398cee05889a5d676f8fb0c9ace8831b506a4a1943cbcd7b0a5a716"
+  }
+}

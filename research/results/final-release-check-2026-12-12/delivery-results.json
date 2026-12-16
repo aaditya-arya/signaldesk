@@ -1,0 +1,64 @@
+{
+  "mode": "Current executable gate on retained real evidence; mocked Telegram transport; no external message",
+  "checks": [
+    {
+      "id": "503446969b03ce1f373245a9cbf858f4fcc067964894b192e1919b033a9cc4fb",
+      "title": "Juniper Green Energy Limited",
+      "decision": "deliver",
+      "reason": "Source-supported earnings update passed automated financial critique and event-specific significance checks.",
+      "type": "earnings_update"
+    },
+    {
+      "id": "8539ecee6d8523c1e528a0a094bdd5a8d63fa9230d6f1672f28507b762050730",
+      "title": "Wipro Limited",
+      "decision": "investigate",
+      "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+      "type": "unclassified"
+    },
+    {
+      "id": "5fce8d94ab96cd0252a86bb5b4f1d9875837ccced566aaf75888f0a5b92b085c",
+      "title": "Alkem Laboratories Limited",
+      "decision": "investigate",
+      "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+      "type": "unclassified"
+    },
+    {
+      "id": "04f9d8d29e4d9f9ff20f3ae02b7c8a9652e7f02513d402af55ffc642d9d32c75",
+      "title": "Entero Healthcare Solutions Limited",
+      "decision": "deliver",
+      "reason": "Source-supported acquisition disclosure passed automated financial critique and event-specific significance checks.",
+      "type": "acquisition_disclosure"
+    },
+    {
+      "id": "c3f7512e2043b539ce40cae5e172381df75bbb6f5ffb066e75147ed09182d787",
+      "title": "Dhara Rail Projects Limited",
+      "decision": "investigate",
+      "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+      "type": "unclassified"
+    },
+    {
+      "id": "e2b6b4424fc7eb1feba9d2e3892b3dbc4c5f8b0414bf873a7b9d19c1a79ba493",
+      "title": "PB Fintech Limited",
+      "decision": "investigate",
+      "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+      "type": "unclassified"
+    },
+    {
+      "id": "dbf9773a90cf07fef1141f327b50460aff250906ec668f53d223e509173aa7c6",
+      "title": "Crompton Greaves Consumer Electricals Limited",
+      "decision": "investigate",
+      "reason": "Economic significance has not been established.",
+      "type": "order_win"
+    }
+  ],
+  "mock_send_calls": 1,
+  "dedupe_same_id": true,
+  "isolated_receipts": [
+    {
+      "alert_id": "a9a90e3d067facd8b4989824cbcaa4e446c40e35e1e72931658022726a35a222",
+      "status": "sent"
+    }
+  ],
+  "injected_unsupported_negative_control": "investigate",
+  "external_messages_sent_by_audit": 0
+}

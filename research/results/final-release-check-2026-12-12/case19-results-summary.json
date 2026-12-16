@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "feed_items_collected": 1,
+    "distinct_feed_events": 1,
+    "documents_acquired": 1,
+    "developments_analyzed": 0,
+    "research_candidates": 0,
+    "abstentions": 0,
+    "filtered": 0,
+    "deferred": 1,
+    "prospective_company_hypotheses_frozen": 0,
+    "unique_companies_in_hypotheses": 0
+  },
+  "attempts": [
+    {
+      "role": "classification",
+      "model": "gemini-3.1-flash-lite",
+      "status": "transport_or_response_error",
+      "failure_kind": "invalid_response",
+      "http_status": 200,
+      "sanitized_message": "Citation is not an exact span in the supplied source/page"
+    },
+    {
+      "role": "classification",
+      "model": "gemini-3.5-flash-lite",
+      "status": "generated_pending_application_validation",
+      "failure_kind": null,
+      "http_status": 200,
+      "sanitized_message": null
+    },
+    {
+      "role": "extraction",
+      "model": "gemini-3.1-flash-lite",
+      "status": "transport_or_response_error",
+      "failure_kind": "invalid_response",
+      "http_status": 200,
+      "sanitized_message": "Citation is not an exact span in the supplied source/page"
+    },
+    {
+      "role": "extraction",
+      "model": "gemini-3.5-flash-lite",
+      "status": "transport_or_response_error",
+      "failure_kind": "invalid_response",
+      "http_status": 200,
+      "sanitized_message": "Citation is not an exact span in the supplied source/page"
+    },
+    {
+      "role": "economic_reasoning",
+      "model": "gemma-4-26b-a4b-it",
+      "status": "transport_or_response_error",
+      "failure_kind": "invalid_response",
+      "http_status": 200,
+      "sanitized_message": "Reasoning references an unsupported company/claim"
+    }
+  ],
+  "models_used": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemma-4-26b-a4b-it"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "old_pipe_wait": "reproduced_timeout_despite_fixture_controller_exit",
+  "old_seconds": 8.79,
+  "new_returncode": 0,
+  "new_seconds": 0.75,
+  "new_output": "fixture controller exited",
+  "real_service_started": false
+}

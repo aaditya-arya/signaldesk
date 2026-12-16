@@ -1,0 +1,876 @@
+{
+  "version": 2,
+  "metadata_source": "https://generativelanguage.googleapis.com/v1beta/models",
+  "metadata_snapshot": "runtime/model-metadata-routing.json",
+  "metadata_observed_date": "2026-12-15",
+  "qualification_policy": "experimental task smoke tests only; never validated financial predictions",
+  "routes": {
+    "extraction": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemma-4-31b-it",
+      "gemma-4-26b-a4b-it"
+    ],
+    "classification": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-3.6-flash",
+      "gemma-4-26b-a4b-it",
+      "gemma-4-31b-it",
+      "groq:qwen/qwen3.8-27b"
+    ],
+    "preliminary_reasoning": [
+      "gemma-4-31b-it",
+      "gemma-4-26b-a4b-it",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "economic_reasoning": [
+      "gemini-4-hydrogen",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "gemini-3-flash-preview",
+      "gemma-4-31b-it",
+      "gemma-4-26b-a4b-it",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "groq:openai/gpt-oss-120b"
+    ],
+    "financial_analysis": [
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-3.7-flash",
+      "gemini-3-flash-preview",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+      "gemma-4-31b-it",
+      "gemma-4-26b-a4b-it",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "groq:openai/gpt-oss-120b"
+    ]
+  },
+  "models": {
+    "groq:qwen/qwen3.8-27b": {
+      "provider": "groq",
+      "display_name": "Groq Qwen 3.8 27B",
+      "input_tokens": 131072,
+      "output_tokens": 1200,
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "quota_source": "https://console.groq.com/docs/rate-limits",
+      "free_tier": true,
+      "candidate_tasks": [
+        "classification"
+      ],
+      "qualified_tasks": [
+        "classification"
+      ],
+      "qualification_status": "fallback_only",
+      "qualification": "2026-12-15 source-excerpt smoke checks: RailTel confirmed work order, Patel Engineering pending lowest bid, and MSTC administrative appointment. Experimental classification only."
+    },
+    "groq:openai/gpt-oss-20b": {
+      "provider": "groq",
+      "display_name": "Groq GPT-OSS 20B",
+      "input_tokens": 131072,
+      "output_tokens": 1100,
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "quota_source": "https://console.groq.com/docs/rate-limits",
+      "free_tier": true,
+      "candidate_tasks": [
+        "classification"
+      ],
+      "qualified_tasks": []
+    },
+    "groq:openai/gpt-oss-120b": {
+      "provider": "groq",
+      "display_name": "Groq GPT-OSS 120B",
+      "input_tokens": 131072,
+      "output_tokens": 1400,
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "quota_source": "https://console.groq.com/docs/rate-limits",
+      "free_tier": true,
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualification_status": "fallback_only",
+      "qualification": "2026-12-15 public-source smoke checks: conditional DCX order reasoning, India-Canada trade talks abstention, KRBL recall-scope review, and full SBEC Systems solar loan review. Experimental reasoning and financial review only."
+    },
+    "gemma-4-26b-a4b-it": {
+      "provider": "gemini",
+      "display_name": "Gemma 4 26B A4B IT",
+      "input_tokens": 262144,
+      "output_tokens": 32768,
+      "thinking_level": "minimal",
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ],
+      "structured_output": "local_json_validation",
+      "tools_enabled": false,
+      "rpm": 30,
+      "tpm": 16000,
+      "rpd": 14400,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [
+        "economic_reasoning",
+        "financial_analysis",
+        "preliminary_reasoning"
+      ],
+      "qualification": "Two public-source scope/offsetting-channel and abstention smoke cases passed; experimental use only, independently unvalidated.",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:22:20.164513+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:24:06.756081+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:26:28.831832+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:08.463136+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:36:39.174759+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:55:33.480062+00:00",
+          "passed": true
+        }
+      ],
+      "observed_latency_seconds": [
+        10.487,
+        7.314
+      ],
+      "observed_smoke_successes": 2,
+      "observed_smoke_attempted_cases": 2,
+      "reasoning_complexity": "focused",
+      "qualification_status": "smoke_qualified",
+      "qualification_last_tested_at": "2026-12-11T13:55:33.480062+00:00",
+      "qualification_retry_after_epoch": 1797083733.4801881,
+      "financial_qualification_retry_after_epoch": 1797084651.7120616
+    },
+    "gemma-4-31b-it": {
+      "provider": "gemini",
+      "display_name": "Gemma 4 31B IT",
+      "input_tokens": 262144,
+      "output_tokens": 32768,
+      "thinking_level": "minimal",
+      "min_timeout_seconds": 50,
+      "methods": [
+        "generateContent",
+        "countTokens"
+      ],
+      "structured_output": "local_json_validation",
+      "tools_enabled": false,
+      "rpm": 30,
+      "tpm": 16000,
+      "rpd": 14400,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis",
+        "preliminary_reasoning"
+      ],
+      "qualified_tasks": [
+        "financial_analysis"
+      ],
+      "qualification": "pending capability and quality smoke tests",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:22:18.241216+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:23:54.672090+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:26:20.931741+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:44:18.302852+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:07.716248+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:37:11.813536+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T04:25:35.383602+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T05:25:49.308023+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T07:07:46.840398+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T08:10:46.716338+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T09:12:49.776358+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T10:14:02.454163+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T10:57:19.029374+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T12:00:45.471619+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-16T05:14:07.677216+00:00",
+          "passed": false
+        }
+      ],
+      "observed_latency_seconds": [],
+      "observed_smoke_successes": 0,
+      "observed_smoke_attempted_cases": 2,
+      "reasoning_complexity": "focused",
+      "qualification_status": "quality_test_incomplete_or_failed",
+      "qualification_last_tested_at": "2026-12-16T05:14:07.677216+00:00",
+      "qualification_retry_after_epoch": 1797484447.6772847,
+      "financial_qualification_retry_after_epoch": 1797084601.865021
+    },
+    "gemini-2.5-flash-lite": {
+      "provider": "gemini",
+      "display_name": "Gemini 2.5 Flash-Lite",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 10,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [],
+      "qualified_tasks": [],
+      "qualification": "pending capability and quality smoke tests",
+      "benchmarks": []
+    },
+    "gemini-3-flash-preview": {
+      "provider": "gemini",
+      "display_name": "Gemini 3 Flash Preview",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 5,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [
+        "classification",
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualification": "Two public-source scope/offsetting-channel and abstention smoke cases passed; experimental use only, independently unvalidated.",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:27:37.454357+00:00",
+          "passed": true
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:42.080548+00:00",
+          "passed": true
+        }
+      ],
+      "observed_latency_seconds": [
+        15.62,
+        3.324
+      ],
+      "observed_smoke_successes": 2,
+      "observed_smoke_attempted_cases": 2,
+      "reasoning_complexity": "complex",
+      "qualification_status": "smoke_qualified",
+      "qualification_last_tested_at": "2026-12-11T13:33:42.080548+00:00",
+      "qualification_retry_after_epoch": 1797082422.0806139,
+      "thinking_level": "low"
+    },
+    "gemini-3.1-flash-lite": {
+      "provider": "gemini",
+      "display_name": "Gemini 3.1 Flash Lite",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 15,
+      "tpm": 250000,
+      "rpd": 500,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "preliminary_reasoning"
+      ],
+      "qualification": "Two public-source scope/offsetting-channel and abstention smoke cases passed; experimental use only, independently unvalidated.",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:22:38.212363+00:00",
+          "passed": true
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:10.010915+00:00",
+          "passed": true
+        }
+      ],
+      "observed_latency_seconds": [
+        1.853,
+        7.931
+      ],
+      "observed_smoke_successes": 2,
+      "observed_smoke_attempted_cases": 2,
+      "reasoning_complexity": "focused",
+      "qualification_status": "smoke_qualified",
+      "qualification_last_tested_at": "2026-12-11T13:33:10.010915+00:00",
+      "qualification_retry_after_epoch": 1797082390.0110164,
+      "financial_qualification_retry_after_epoch": 1797434830.1869373,
+      "thinking_level": "minimal"
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "gemini",
+      "display_name": "Gemini 3.5 Flash Lite",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 15,
+      "tpm": 250000,
+      "rpd": 500,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "classification",
+        "economic_reasoning",
+        "extraction",
+        "financial_analysis",
+        "preliminary_reasoning"
+      ],
+      "qualified_tasks": [
+        "classification",
+        "extraction",
+        "financial_analysis"
+      ],
+      "qualification": "existing retained schema/evidence-valid experimental execution; not an independent quality benchmark",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:22:25.748806+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:30:58.601628+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:09.150140+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:37:21.204074+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T04:55:43.972436+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T12:33:09.710376+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T15:26:58.411123+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-16T04:39:08.408912+00:00",
+          "passed": false
+        }
+      ],
+      "observed_latency_seconds": [],
+      "observed_smoke_successes": 0,
+      "observed_smoke_attempted_cases": 2,
+      "reasoning_complexity": "focused",
+      "qualification_status": "quality_test_incomplete_or_failed",
+      "qualification_last_tested_at": "2026-12-16T04:39:08.408912+00:00",
+      "qualification_retry_after_epoch": 1797482348.4089715,
+      "thinking_level": "minimal"
+    },
+    "gemini-3.6-flash": {
+      "provider": "gemini",
+      "display_name": "Gemini 3.6 Flash",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 5,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [
+        "economic_reasoning",
+        "financial_analysis",
+        "extraction",
+        "classification"
+      ],
+      "qualification": "existing retained schema/evidence-valid experimental execution; not an independent quality benchmark",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:41.492084+00:00",
+          "passed": false
+        }
+      ],
+      "reasoning_complexity": "complex",
+      "qualification_status": "temporarily_unavailable",
+      "observed_latency_seconds": [],
+      "observed_smoke_successes": 0,
+      "observed_smoke_attempted_cases": 2,
+      "qualification_last_tested_at": "2026-12-11T13:33:41.492084+00:00",
+      "qualification_retry_after_epoch": 1796999621.4921181,
+      "thinking_level": "low"
+    },
+    "gemini-3.8-flash": {
+      "provider": "gemini",
+      "display_name": "Gemini 3.8 Flash",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 5,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [
+        "economic_reasoning"
+      ],
+      "qualification": "Two public-source scope/offsetting-channel and abstention smoke cases passed; experimental use only, independently unvalidated.",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:33:07.043776+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T16:51:45.811182+00:00",
+          "passed": true
+        }
+      ],
+      "reasoning_complexity": "complex",
+      "qualification_status": "smoke_qualified",
+      "observed_latency_seconds": [
+        36.147,
+        9.176
+      ],
+      "observed_smoke_successes": 2,
+      "observed_smoke_attempted_cases": 2,
+      "qualification_last_tested_at": "2026-12-11T16:51:45.811182+00:00",
+      "qualification_retry_after_epoch": 1797094305.8113134,
+      "financial_qualification_retry_after_epoch": 1797152930.363015,
+      "thinking_level": "low"
+    },
+    "gemini-4-hydrogen": {
+      "provider": "gemini",
+      "display_name": "Gemini 4 Hydrogen",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "tools_enabled": false,
+      "rpm": 5,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "user supplied AI Studio displayed limits, not remaining capacity",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [],
+      "qualification": "pending capability and quality smoke tests",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:21:37.784204+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:23:24.080198+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T08:43:54.516491+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:32:35.696425+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T13:38:17.990155+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T16:20:55.031923+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-11T17:22:47.938842+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-12T02:36:47.679672+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-12T03:37:59.985328+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-12T04:38:29.657901+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-14T03:53:41.667678+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T05:23:28.187908+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T06:25:04.929084+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T07:26:41.355528+00:00",
+          "passed": false
+        }
+      ],
+      "observed_latency_seconds": [
+        20.77
+      ],
+      "observed_smoke_successes": 1,
+      "observed_smoke_attempted_cases": 2,
+      "reasoning_complexity": "complex",
+      "qualification_status": "quality_test_incomplete_or_failed",
+      "qualification_last_tested_at": "2026-12-15T07:26:41.355528+00:00",
+      "qualification_retry_after_epoch": 1797406001.3556435,
+      "financial_qualification_retry_after_epoch": 1797420530.5259461,
+      "thinking_level": "low"
+    },
+    "gemini-3.7-flash": {
+      "provider": "gemini",
+      "display_name": "Gemini 3.7 Flash",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "thinking_level": "low",
+      "tools_enabled": false,
+      "rpm": 5,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "official /v1beta/models metadata observed 2026-12-15; conservative Flash free-tier ceiling",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [],
+      "reasoning_complexity": "complex",
+      "qualification_status": "temporarily_unavailable",
+      "qualification": "pending capability and quality smoke tests",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T16:08:51.952783+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-16T05:10:16.992472+00:00",
+          "passed": false
+        }
+      ],
+      "observed_latency_seconds": [
+        22.916
+      ],
+      "observed_smoke_successes": 1,
+      "observed_smoke_attempted_cases": 2,
+      "qualification_last_tested_at": "2026-12-16T05:10:16.992472+00:00",
+      "qualification_retry_after_epoch": 1797401416.9925833
+    },
+    "gemini-3.5-flash": {
+      "provider": "gemini",
+      "display_name": "Gemini 3.5 Flash",
+      "input_tokens": 1048576,
+      "output_tokens": 65536,
+      "methods": [
+        "generateContent",
+        "countTokens",
+        "createCachedContent",
+        "batchGenerateContent"
+      ],
+      "structured_output": "native_json_schema",
+      "thinking_level": "low",
+      "tools_enabled": false,
+      "rpm": 5,
+      "tpm": 250000,
+      "rpd": 20,
+      "quota_source": "official /v1beta/models metadata observed 2026-12-15; conservative Flash free-tier ceiling",
+      "free_tier": true,
+      "free_evidence": "https://ai.google.dev/gemini-api/docs/pricing",
+      "candidate_tasks": [
+        "economic_reasoning",
+        "financial_analysis"
+      ],
+      "qualified_tasks": [],
+      "reasoning_complexity": "complex",
+      "qualification_status": "temporarily_unavailable",
+      "qualification": "pending capability and quality smoke tests",
+      "benchmarks": [
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T15:38:06.869089+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-15T16:39:35.543006+00:00",
+          "passed": false
+        },
+        {
+          "artifact": "research/results/current/model_benchmarks.json",
+          "created_at": "2026-12-16T02:35:47.001980+00:00",
+          "passed": false
+        }
+      ],
+      "observed_latency_seconds": [
+        6.037
+      ],
+      "observed_smoke_successes": 1,
+      "observed_smoke_attempted_cases": 2,
+      "qualification_last_tested_at": "2026-12-16T02:35:47.001980+00:00",
+      "qualification_retry_after_epoch": 1797392147.0020099
+    }
+  },
+  "separate_investigation": {
+    "gemini-decision-1": {
+      "method": "createDecision",
+      "output_token_limit": 1,
+      "enabled": false,
+      "reason": "Different API, no task quality tests or supplied quota; excluded from generative routing"
+    },
+    "embedding_models": {
+      "enabled_for_generative_tasks": false,
+      "models": {
+        "gemini-embedding-001": {
+          "display_name": "Gemini Embedding 001",
+          "input_tokens": 2048,
+          "output_tokens": 1,
+          "methods": [
+            "embedContent",
+            "countTextTokens",
+            "countTokens",
+            "asyncBatchEmbedContent"
+          ],
+          "rpm": 100,
+          "tpm": 30000,
+          "rpd": 1000,
+          "free_tier": true,
+          "enabled_for_generative_tasks": false
+        },
+        "gemini-embedding-2": {
+          "display_name": "Gemini Embedding 2",
+          "input_tokens": 8192,
+          "output_tokens": 1,
+          "methods": [
+            "embedContent",
+            "countTextTokens",
+            "countTokens",
+            "asyncBatchEmbedContent"
+          ],
+          "rpm": 100,
+          "tpm": 30000,
+          "rpd": 1000,
+          "free_tier": true,
+          "enabled_for_generative_tasks": false
+        }
+      }
+    }
+  },
+  "scheduling": {
+    "daily_fraction": 0.95,
+    "minute_fraction": 0.8,
+    "token_fraction": 0.85,
+    "rationale": "Daily headroom for shared-project uncertainty; minute/token headroom for concurrent callers and token-bound estimation. Submitted failures and unknown receipts count conservatively; locally skipped calls do not. Environment overrides may raise fractions to 1.0, never provider limits."
+  }
+}

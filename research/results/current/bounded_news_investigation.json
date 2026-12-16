@@ -1,0 +1,24 @@
+{
+  "created_at": "2026-12-11T13:54:37.196452+00:00",
+  "job": {
+    "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+    "state": "pending",
+    "reason": "Explicit inference call budget exhausted",
+    "payload": {
+      "session_id": "94c0e4f9a94ac140e249cb588f747cb2f71ac23f403d00f21d386309865140f3"
+    }
+  },
+  "prior_attempt": {
+    "created_at": "2026-12-11T13:45:43.557074+00:00",
+    "job": {
+      "event_id": "a33ab2d03a02c9169c346b3d77e112d2d6e9f699601ca2386e21bbe52aee9b16",
+      "state": "pending",
+      "reason": "gemini-4-hydrogen / routing: deferred_no_qualified_available_model",
+      "payload": {
+        "session_id": "61a713e77184b9f1fb1962b3a5603c0f2000cfbd94d2d82ac7098d839a4a4acc"
+      }
+    },
+    "mode": "One bounded existing worker pass over the real retained Kalpataru Limited news, no server or Telegram delivery."
+  },
+  "mode": "Bounded worker pass using cached completed stages where available. No server or Telegram delivery."
+}

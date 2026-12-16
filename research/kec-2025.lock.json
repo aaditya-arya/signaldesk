@@ -1,0 +1,287 @@
+{
+  "mode": "historical_reconstruction",
+  "archive_id": "kec-archive-e327ab2308a12da4",
+  "selection": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "all_candidates": 18
+  },
+  "sources": [
+    "kec-filing-380-6ab2b8fce671",
+    "kec-filing-381-7b51ed01456f",
+    "kec-filing-385-e023a1ed866c",
+    "kec-filing-393-1d633bf33dc6",
+    "kec-filing-394-cb78c3bafb08",
+    "kec-filing-397-a10ad78b81ad",
+    "kec-filing-400-2c66eea92fde",
+    "kec-filing-412-6c9009e2be74",
+    "kec-filing-417-9f986b976639",
+    "kec-filing-424-030eabf4d75d",
+    "kec-filing-433-2fa98f2fe508",
+    "kec-filing-439-6cae9d7ff3d0",
+    "kec-filing-440-677a26144ec3",
+    "kec-filing-441-60929fc1f8e2",
+    "kec-filing-442-36deefb61195",
+    "kec-filing-444-33608969112e",
+    "kec-filing-453-58c326baf9a3",
+    "kec-filing-460-20e5e7b56bb1",
+    "kec-financial-d98d474065218a44",
+    "kec-financial-18f8e00a3bd64de7",
+    "kec-financial-943ff095ee425599",
+    "kec-financial-5744448f14f20b85",
+    "kec-financial-76290930a80a2096",
+    "kec-financial-21159d700834b582",
+    "kec-exchange-copy-e023a1ed866cb36f"
+  ],
+  "acquisition_errors": [],
+  "protocol": "research/protocol.json",
+  "market_access": {
+    "fresh_requests": "HTTP 403 observed on both documented hosts on 2026-12-09; no new candle data claimed",
+    "source": "existing real SmartAPI cache",
+    "adjustments": "unknown"
+  },
+  "market_batch": "c9046a82d4e77059d5d4ec0cb802c34e3508f584ed9496c645b0fcd201596d1d",
+  "market_source_id": "market-batch-c9046a82d4e77059d5d4ec0cb802c34e3508f584ed9496c645b0fcd201596d1d",
+  "market_reference_sources": [
+    "market-reference-685c51822358f021",
+    "market-reference-9513cb9510858cd0",
+    "market-reference-b8ffe01db6a4a298",
+    "market-reference-db69ae3aae42f225"
+  ],
+  "market_cross_checks": [
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-27",
+      "field": "open",
+      "cached": 838.0,
+      "official": 838.0,
+      "matches": true,
+      "source_id": "market-reference-9513cb9510858cd0"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-27",
+      "field": "high",
+      "cached": 841.9,
+      "official": 841.9,
+      "matches": true,
+      "source_id": "market-reference-9513cb9510858cd0"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-27",
+      "field": "low",
+      "cached": 777.05,
+      "official": 777.05,
+      "matches": true,
+      "source_id": "market-reference-9513cb9510858cd0"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-27",
+      "field": "close",
+      "cached": 795.6,
+      "official": 795.6,
+      "matches": true,
+      "source_id": "market-reference-9513cb9510858cd0"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-27",
+      "field": "volume",
+      "cached": 2202857.0,
+      "official": 2202857.0,
+      "matches": true,
+      "source_id": "market-reference-9513cb9510858cd0"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-27",
+      "field": "open",
+      "cached": 22940.15,
+      "official": 22940.15,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-27",
+      "field": "high",
+      "cached": 23007.45,
+      "official": 23007.45,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-27",
+      "field": "low",
+      "cached": 22786.9,
+      "official": 22786.9,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-27",
+      "field": "close",
+      "cached": 22829.15,
+      "official": 22829.15,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-27",
+      "field": "open",
+      "cached": 8204.65,
+      "official": 8204.65,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-27",
+      "field": "high",
+      "cached": 8207.25,
+      "official": 8207.25,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-27",
+      "field": "low",
+      "cached": 8083.2,
+      "official": 8083.2,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-27",
+      "field": "close",
+      "cached": 8112.3,
+      "official": 8112.3,
+      "matches": true,
+      "source_id": "market-reference-685c51822358f021"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-28",
+      "field": "open",
+      "cached": 795.6,
+      "official": 795.6,
+      "matches": true,
+      "source_id": "market-reference-b8ffe01db6a4a298"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-28",
+      "field": "high",
+      "cached": 806.95,
+      "official": 806.95,
+      "matches": true,
+      "source_id": "market-reference-b8ffe01db6a4a298"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-28",
+      "field": "low",
+      "cached": 744.65,
+      "official": 744.65,
+      "matches": true,
+      "source_id": "market-reference-b8ffe01db6a4a298"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-28",
+      "field": "close",
+      "cached": 776.15,
+      "official": 776.15,
+      "matches": true,
+      "source_id": "market-reference-b8ffe01db6a4a298"
+    },
+    {
+      "symbol": "KEC-EQ",
+      "day": "2025-01-28",
+      "field": "volume",
+      "cached": 1431839.0,
+      "official": 1431839.0,
+      "matches": true,
+      "source_id": "market-reference-b8ffe01db6a4a298"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-28",
+      "field": "open",
+      "cached": 22960.45,
+      "official": 22960.45,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-28",
+      "field": "high",
+      "cached": 23137.95,
+      "official": 23137.95,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-28",
+      "field": "low",
+      "cached": 22857.65,
+      "official": 22857.65,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty 50",
+      "day": "2025-01-28",
+      "field": "close",
+      "cached": 22957.25,
+      "official": 22957.25,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-28",
+      "field": "open",
+      "cached": 8149.05,
+      "official": 8149.05,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-28",
+      "field": "high",
+      "cached": 8179.85,
+      "official": 8179.85,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-28",
+      "field": "low",
+      "cached": 8033.35,
+      "official": 8033.35,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    },
+    {
+      "symbol": "Nifty Infra",
+      "day": "2025-01-28",
+      "field": "close",
+      "cached": 8116.05,
+      "official": 8116.05,
+      "matches": true,
+      "source_id": "market-reference-db69ae3aae42f225"
+    }
+  ]
+}

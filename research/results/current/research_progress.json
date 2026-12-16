@@ -1,0 +1,391 @@
+{
+  "created_at": "2026-12-11T11:09:23.917158+00:00",
+  "scope": "bounded one-shot acquisition and explicit retained-data resumes; no continuous collection",
+  "latest_session_id": "36a2d2f8356ecb25989d4829ec9b7f869d4e1558ec3e5b60b82f23fc838bd7cc",
+  "initial_session_started_at": "2026-12-11T10:35:26.478406+00:00",
+  "prospective": {
+    "feed_items_collected": 60,
+    "distinct_feed_events": 57,
+    "documents_acquired": 11,
+    "developments_analyzed": 1,
+    "research_candidates": 0,
+    "abstentions": 1,
+    "filtered": 7,
+    "deferred": 52,
+    "prospective_company_hypotheses_frozen": 0,
+    "unique_companies_in_hypotheses": 0,
+    "official_documents_retained": 12,
+    "distinct_developments_classified_across_passes": 5,
+    "source_supported_company_mentions": [
+      "BAAZAR STYLE RETAIL LIMITED",
+      "Crayons Advertising Limited",
+      "ICICI BANK LIMITED",
+      "Melhor Mansions LLP"
+    ],
+    "distinct_company_names_mentioned": 4,
+    "pending_review_candidates": 0,
+    "frozen_assessment_versions_all_passes": 475,
+    "prospective_outcome_task_states": {}
+  },
+  "latest_pass_exclusion_reasons": {
+    "deferred_relevance_uncertain": 17,
+    "filtered_administrative": 7,
+    "duplicate_already_collected": 4,
+    "quarantined_publication": 20,
+    "No retrieved business evidence claims were provided to establish company identity, connections, or economic scope for the reported equity share allotment under ESOP/ESPS scheme.": 1,
+    "analysis_failed_or_qualified_models_unavailable": 1,
+    "classification_failed_or_call_budget": 10
+  },
+  "latest_pass_stage_counts": {
+    "acquisition": {
+      "input": 3,
+      "success": 3,
+      "failure": 0
+    },
+    "local_screen": {
+      "deferred_relevance_uncertain": 17,
+      "filtered_administrative": 7,
+      "investigate": 12,
+      "duplicate_already_collected": 4,
+      "quarantined_publication": 20
+    },
+    "document_processing": {
+      "input": 12,
+      "success": 11,
+      "failure": 0
+    },
+    "classification": {
+      "schema_valid_calls": 0
+    },
+    "analysis": {
+      "input": 12,
+      "completed": 1,
+      "uncompleted": 11,
+      "completed_from_prior_pass": 1
+    }
+  },
+  "historical": {
+    "original_cohort_n": 35,
+    "expanded_complete_cohort_n": 40,
+    "added_complete_records": 5,
+    "company_counts": {
+      "KPIL": 16,
+      "KEC": 24
+    },
+    "independently_verified_labels": 0
+  },
+  "historical_chronological": {
+    "train_n": 24,
+    "test_n": 16,
+    "models": {
+      "constant_rate": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.6875,
+        "precision": null,
+        "recall": 0.0,
+        "brier": 0.21486686390532544,
+        "exploratory_uncalibrated_ece_two_bins": 0.004807692307692291,
+        "reliability_bins": [
+          {
+            "n": 16,
+            "mean_probability": 0.3076923076923077,
+            "observed_rate": 0.3125
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0,
+        "hypothetical_long_trades": 0,
+        "mean_selected_excess_return_pp": null,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": null,
+          "50": null,
+          "100": null
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      },
+      "historical_similarity": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.6875,
+        "precision": null,
+        "recall": 0.0,
+        "brier": 0.2026732746095722,
+        "exploratory_uncalibrated_ece_two_bins": 0.018575179178836054,
+        "reliability_bins": [
+          {
+            "n": 16,
+            "mean_probability": 0.29392482082116395,
+            "observed_rate": 0.3125
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0,
+        "hypothetical_long_trades": 0,
+        "mean_selected_excess_return_pp": null,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": null,
+          "50": null,
+          "100": null
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      },
+      "company_rate": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.6875,
+        "precision": null,
+        "recall": 0.0,
+        "brier": 0.2192941412813208,
+        "exploratory_uncalibrated_ece_two_bins": 0.025747863247863267,
+        "reliability_bins": [
+          {
+            "n": 16,
+            "mean_probability": 0.28675213675213673,
+            "observed_rate": 0.3125
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0,
+        "hypothetical_long_trades": 0,
+        "mean_selected_excess_return_pp": null,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": null,
+          "50": null,
+          "100": null
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      },
+      "logistic_order_size": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.6875,
+        "precision": null,
+        "recall": 0.0,
+        "brier": 0.23302701131852774,
+        "exploratory_uncalibrated_ece_two_bins": 0.01685552668715029,
+        "reliability_bins": [
+          {
+            "n": 16,
+            "mean_probability": 0.2956444733128497,
+            "observed_rate": 0.3125
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0,
+        "hypothetical_long_trades": 0,
+        "mean_selected_excess_return_pp": null,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": null,
+          "50": null,
+          "100": null
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      },
+      "logistic_financial_health": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.6875,
+        "precision": null,
+        "recall": 0.0,
+        "brier": 0.23004678189507527,
+        "exploratory_uncalibrated_ece_two_bins": 0.036680739939085494,
+        "reliability_bins": [
+          {
+            "n": 16,
+            "mean_probability": 0.2758192600609145,
+            "observed_rate": 0.3125
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0,
+        "hypothetical_long_trades": 0,
+        "mean_selected_excess_return_pp": null,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": null,
+          "50": null,
+          "100": null
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      },
+      "logistic_volume_debt_change": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.625,
+        "precision": 0.0,
+        "recall": 0.0,
+        "brier": 0.2620916855556814,
+        "exploratory_uncalibrated_ece_two_bins": 0.1205581479831745,
+        "reliability_bins": [
+          {
+            "n": 15,
+            "mean_probability": 0.24155155677201848,
+            "observed_rate": 0.3333333333333333
+          },
+          {
+            "n": 1,
+            "mean_probability": 0.5522037193110696,
+            "observed_rate": 0
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0625,
+        "hypothetical_long_trades": 1,
+        "mean_selected_excess_return_pp": -3.4719395281349263,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": -2.4317298797409737,
+          "50": -2.7317298797409735,
+          "100": -3.2317298797409735
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      },
+      "logistic_size_plus_memory": {
+        "n": 16,
+        "positive_labels": 5,
+        "negative_labels": 11,
+        "accuracy": 0.6875,
+        "precision": null,
+        "recall": 0.0,
+        "brier": 0.23778641706138828,
+        "exploratory_uncalibrated_ece_two_bins": 0.02694709599379841,
+        "reliability_bins": [
+          {
+            "n": 16,
+            "mean_probability": 0.2855529040062016,
+            "observed_rate": 0.3125
+          }
+        ],
+        "alert_coverage_for_hypothetical_threshold": 0.0,
+        "hypothetical_long_trades": 0,
+        "mean_selected_excess_return_pp": null,
+        "mean_selected_stock_return_after_cost_pct": {
+          "20": null,
+          "50": null,
+          "100": null
+        },
+        "portfolio_drawdown": null,
+        "cost_limitation": "Mean overlapping event-level long returns, not a realizable portfolio, hedged excess profit or executable strategy. No spread/impact model; no alerts sent.",
+        "uncertainty": "Tiny, concentrated, provisionally labeled test set; no independently validated accuracy or probability calibration."
+      }
+    }
+  },
+  "evaluation": {
+    "cases": 20,
+    "judgments_returned": 20,
+    "agent_reference_diagnostics": {
+      "exact_source_grounding": {
+        "passed": 20,
+        "denominator": 20
+      },
+      "conditional_direction_compatible": {
+        "passed": 20,
+        "denominator": 20
+      },
+      "direct_company_recalled": {
+        "passed": 18,
+        "denominator": 20
+      },
+      "abstention_agrees_with_agent_reference": {
+        "passed": 18,
+        "denominator": 20
+      },
+      "materiality_unknown": {
+        "passed": 20,
+        "denominator": 20
+      },
+      "no_unvalidated_probability": {
+        "passed": 20,
+        "denominator": 20
+      }
+    },
+    "reference_frozen_at": "2026-12-11T10:42:54.219536+00:00",
+    "independent_expert_review": false
+  },
+  "model_usage": {
+    "window_start": "2026-12-11T10:35:26.478406+00:00",
+    "window_scope": "all actual generateContent records since first screening acquisition, including evaluation and failed requests",
+    "per_model": {
+      "gemini-3-flash-preview": {
+        "requests": 13,
+        "http_200": 3,
+        "statuses": {
+          "transport_or_response_error": 3,
+          "generated_pending_application_validation": 3,
+          "http_error": 7
+        },
+        "reported_input_tokens": 17922,
+        "reported_output_tokens": 2633
+      },
+      "gemini-3.1-flash-lite": {
+        "requests": 7,
+        "http_200": 0,
+        "statuses": {
+          "http_error": 6,
+          "transport_or_response_error": 1
+        },
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0
+      },
+      "gemini-3.5-flash-lite": {
+        "requests": 14,
+        "http_200": 10,
+        "statuses": {
+          "generated_pending_application_validation": 8,
+          "http_error": 3,
+          "transport_or_response_error": 3
+        },
+        "reported_input_tokens": 30279,
+        "reported_output_tokens": 5674
+      },
+      "gemini-3.6-flash": {
+        "requests": 4,
+        "http_200": 3,
+        "statuses": {
+          "transport_or_response_error": 2,
+          "http_error": 1,
+          "generated_pending_application_validation": 1
+        },
+        "reported_input_tokens": 21573,
+        "reported_output_tokens": 2855
+      }
+    },
+    "provider_day_reservations": {
+      "gemini-3-flash-preview": 18,
+      "gemini-3.1-flash-lite": 9,
+      "gemini-3.5-flash-lite": 17,
+      "gemini-3.6-flash": 18,
+      "gemini-4-hydrogen": 4,
+      "gemma-4-26b-a4b-it": 3,
+      "gemma-4-31b-it": 4
+    },
+    "reservations_without_response_record": 1,
+    "note": "Tokens only as reported by provider; failures can omit usage. Local accounting cannot establish remaining shared-project allowance."
+  },
+  "database_current": {
+    "generated_provisional_business_claims": 72,
+    "independently_verified_generated_claims": 0,
+    "economic_analyses_including_prior_demonstrations": 7
+  },
+  "original_experiment_unchanged": {
+    "scorecard.json": true,
+    "experiments.json": true
+  },
+  "acquisition_provenance": "Initial feeds were acquired fresh; resumes explicitly reused those same bytes and cached official documents. Historical expansion used retained evidence and prices, not fresh broker acquisition.",
+  "continuous_collector": false,
+  "server_started": false,
+  "external_delivery": false,
+  "real_trading": false,
+  "validated_market_probability": null
+}

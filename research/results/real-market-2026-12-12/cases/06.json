@@ -1,0 +1,998 @@
+{
+  "case_id": "06",
+  "started_at": "2026-12-12T08:12:38.538423+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "06",
+    "test_category": "earnings",
+    "title": "Heads UP Ventures Limited",
+    "description": "Integrated Filing- Financial financial result for the quarter ended on September 30, 2026.",
+    "url": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+    "public_at": "2026-12-02T11:56:47+00:00",
+    "publication_basis": "publisher_feed_assertion_not_independently_verified",
+    "provider": "nse",
+    "publisher_symbol": "HEADSUP",
+    "publisher_record": {
+      "an_dt": "02-Dec-2026 17:26:47",
+      "attFilePath": null,
+      "attFileSize": "4.24 MB",
+      "attchmntFile": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+      "attchmntText": "financial result for the quarter ended on September 30, 2026.",
+      "bflag": null,
+      "csvName": null,
+      "desc": "Integrated Filing- Financial",
+      "difference": "00:00:01",
+      "dt": "02122026172647",
+      "exchdisstime": "02-Dec-2026 17:26:48",
+      "fileSize": "4.24 MB",
+      "hasXbrl": true,
+      "nasUploadFlag": null,
+      "objUploadFlag": null,
+      "old_new": null,
+      "orgid": null,
+      "seq_id": "106876876",
+      "smIndustry": null,
+      "sm_isin": "INE759V01019",
+      "sm_name": "Heads UP Ventures Limited",
+      "sort_date": "2026-12-02 17:26:47",
+      "symbol": "HEADSUP"
+    },
+    "original_acquisition_error": "TimeoutError: The read operation timed out",
+    "source_recovery": {
+      "source_file": "research\\results\\real-market-2026-12-12\\sources\\06-reacquired.pdf",
+      "sha256": "9309167fe7271260bc5965610a0d08ae6cf6eca3eabe7197eadee58ead26eabe",
+      "url": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+      "content_type": "application/pdf",
+      "retry_of": "original direct urllib timeout; normal official acquisition connector used; not cached"
+    },
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\06-reacquired.pdf",
+    "source_sha256": "9309167fe7271260bc5965610a0d08ae6cf6eca3eabe7197eadee58ead26eabe",
+    "content_type": "application/pdf"
+  },
+  "no_outcomes_revealed": true,
+  "source_pack": {
+    "source_id": "real-market-06-9309167fe7271260bc59",
+    "source_sha256": "9309167fe7271260bc5965610a0d08ae6cf6eca3eabe7197eadee58ead26eabe",
+    "source_url": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+    "public_at": "2026-12-02T11:56:47+00:00",
+    "publication_status": "source_or_archive_bound_not_independent_review",
+    "location_kind": "pdf_page",
+    "total_pages_or_blocks": 11,
+    "selected_pages_or_blocks": [
+      1,
+      8,
+      10,
+      11
+    ],
+    "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+    "pages": [
+      {
+        "page": 1,
+        "text": "HEADS UP VENTURES LIMITED \nCIN: L523950MH2011PLC213349 \nRegistered Office: H. NO. 101, MAHIM ROAD, TEMBHODE, PALGHAR — 401404, \nMAHARASHTRA, INDIA \nTel: 91-22-24117743 ¢ E-mail: cs@huvl.in * Website: www.huvl.in \nDate: 2nd December 2026 \nTo, \nTo, \nBSE Limited \nNational Stock Exchange of India Limited \nPhiroze Jeejeebhoy \nExchange Plaza BandraKurla Complex \nDalal Street, \nBandra (E) \nMumbai-400051 \nMumbai-400051 \nDear Sir/Madam, \nSub: Outcome of Board Meeting held on Wednesday, 2nd December 2026. \nThe Board of Directors (“the Board”) at its meeting held today i.e. 2nd December 2026 \nhas considered and approved the Unaudited Financial Results of the Company for the \nquarter ended as on 30t September, 2026. The said Unaudited Financial Results were \naccompanied by the Limited Review Report given by the statutory auditor of the \ncompany. \nKindly find enclosed herewith Unaudited Financial Results for the quarter ended on 30t \nSeptember, 2026 along with Limited Review Report in compliance of Regulation 33 of \nSecurities and Exchange Board of India (Listing Obligations and Disclosures \nRequirements) Regulations, 2015. \nThe meeting of Board of Directors commenced at 04:30 p.m. and concluded at 05:00 p.m. \nThanking you, \nFor, Heads Up Ventures Limited \nH\\,(’-i’am \nMr. Harshkumar Pravinbhai Patel \nDirector \nDIN: 10856046\n"
+      },
+      {
+        "page": 8,
+        "text": " \n                                                                               SHWETA JAIN & CO LLP \nCHARTERED ACCOUNTANTS, (LLPIN- ACQ-2534) \n(formerly known as Shweta Jain & Co, Chartered Accountants) \n \nHead Office: G-007, Om Sai Enclave, Near Gracious School, Poonam Sagar, Mira Road (E), Thane - 401107. \nContact - +91-9029055198, Email: sjandcom@gmail.com Website: www.cashweta.com \n \nLimited Review Report on Unaudited Quarterly Standalone Financial Results \nof Heads Up Ventures Limited Pursuant to Regulation 33 Of Securities \nExchange Board of India (Listing Obligation and Disclosure Requirements) \nRegulation 2015 For the Quarter Ended 30th September 2026 \n \nReview Report to  \nThe Board of Directors of,  \nHeads Up Ventures Limited \n \nWe have reviewed the accompanying statement of Standalone Un-audited Ind AS \nFinancial Results of Heads-Up Ventures Limited (\"the Company\") for the Second \nQuarter ended September 30, 2026 (the statement) attached herewith, being \nsubmitted by Company pursuant to the requirements of Regulation 33 of SEBI \n(listing Obligations and Disclosure Requirements) Regulations, 2015, as amended \n(the 'Listing Regulations'). \n \nThis Statement, which is the responsibility of the Company's Management and \napproved by the Company's Board of Directors, has been prepared in accordance \nwith the recognition and measurement of principles laid done in Indian Accounting \nStandard 34 (Ind AS 34) \"Interim Financial Reporting\" prescribed under section 133 \nof the Companies Act, 2013 as amended, read with relevant rules issued there under \nand other accounting principles generally accepted in India. Our Responsibility is to \nissue a report on the statement based on our review. \n \nWe conducted our review in accordance with the Standard on Review Engagement \n(SRE) 2410, Review of Interim Financial Information Performed by the Independent \nAuditor of the Entity issued by the Institute of Chartered Accountants of India. This \nstandard requires that we plan and perform the review to obtain moderate \nassurance as to whether the financial statements are free of material misstatement. \nA review is limited primarily to inquiries of company personnel and analytical \nprocedures applied to financial data and thus provide less assurance than an audit. \nWe have not performed an audit and accordingly, we do not express an audit \nopinion. \n \nBased on our review conducted as above, nothing has come to our attention that \ncauses us to believe that the accompanying statement of Standalone unaudited \nfinancial results prepared in accordance with applicable accounting standards and \nother recognized accounting practices and policies has not disclosed the \ninformation required to be disclosed in terms of Regulation 33 of the SEBI (Listing \nObligations and Disclosure Requirements) Regulations, 2015 including the manner \nin which it is to be disclosed, or that it contains any material misstatement. \n \n \n \n"
+      },
+      {
+        "page": 10,
+        "text": " \n                                                                               SHWETA JAIN & CO LLP \nCHARTERED ACCOUNTANTS, (LLPIN- ACQ-2534) \n(formerly known as Shweta Jain & Co, Chartered Accountants) \n \nHead Office: G-007, Om Sai Enclave, Near Gracious School, Poonam Sagar, Mira Road (E), Thane - 401107. \nContact - +91-9029055198, Email: sjandcom@gmail.com Website: www.cashweta.com \n \nLimited Review Report on Unaudited Quarterly Consolidated Financial \nResults of Heads Up Ventures Limited Pursuant to Regulation 33 Of \nSecurities Exchange Board of India (Listing Obligation and Disclosure \nRequirements) Regulation 2015 For the Quarter Ended 30th September \n2026 \n \nReview Report to  \nThe Board of Directors of,  \nHeads Up Ventures Limited \n \nWe have reviewed the accompanying statement of Consolidated Un-audited Ind \nAS Financial Results of Heads Up Ventures Limited (\"the Company\") for the \nSecond Quarter ended September 30, 2026 (the statement) attached herewith, \nbeing submitted by Company pursuant to the requirements of Regulation 33 of \nSEBI (listing Obligations and Disclosure Requirements) Regulations, 2015, as \namended (the 'Listing Regulations'). \n \nThis Statement, which is the responsibility of the Company's Management and \napproved by the Company's Board of Directors, has been prepared in accordance \nwith the recognition and measurement of principles laid done in Indian \nAccounting Standard 34 (Ind AS 34) \"Interim Financial Reporting\" prescribed \nunder section 133 of the Companies Act, 2013 as amended, read with relevant \nrules issued there under and other accounting principles generally accepted in \nIndia. Our Responsibility is to issue a report on the statement based on our \nreview. \n \nWe conducted our review in accordance with the Standard on Review \nEngagement (SRE) 2410, Review of Interim Financial Information Performed by \nthe Independent Auditor of the Entity issued by the Institute of Chartered \nAccountants of India. This standard requires that we plan and perform the review \nto obtain moderate assurance as to whether the financial statements are free of \nmaterial misstatement. A review is limited primarily to inquiries of company \npersonnel and analytical procedures applied to financial data and thus provide \nless assurance than an audit. We have not performed an audit and accordingly, \nwe do not express an audit opinion. \n \nThe Statement includes the result of the following entities: \n \ni. \nKCD Foodies (India) Private Limited - (Subsidiary) \n \n \nBased on our review conducted as above, nothing has come to our attention that \ncauses us to believe that the accompanying statement of Consolidated unaudited \nfinancial results prepared in accordance with applicable accounting standards \n"
+      },
+      {
+        "page": 11,
+        "text": " \n                                                                               SHWETA JAIN & CO LLP \nCHARTERED ACCOUNTANTS, (LLPIN- ACQ-2534) \n(formerly known as Shweta Jain & Co, Chartered Accountants) \n \nHead Office: G-007, Om Sai Enclave, Near Gracious School, Poonam Sagar, Mira Road (E), Thane - 401107. \nContact - +91-9029055198, Email: sjandcom@gmail.com Website: www.cashweta.com \nand other recognized accounting practices and policies has not disclosed the \ninformation required to be disclosed in terms of Regulation 33 of the SEBI \n(Listing Obligations and Disclosure Requirements) Regulations, 2015 including \nthe manner in which it is to be disclosed, or that it contains any material \nmisstatement. \n \n \nFor, Shweta Jain & Co LLP \nChartered Accountants \n[FRN:127673W/W101149] \n \n \n \nRavi Jain \nPartner \nM. No. 125740 \nUDIN: 26125740KZKNQE8063  \n \nDate: 02/12/2026                                                  \nPlace: Mumbai \n \n \n"
+      }
+    ]
+  },
+  "relevance": "investigate_uncertain",
+  "company_mentions": [
+    {
+      "company_name": "Heads Up Ventures Limited",
+      "connection": "direct",
+      "evidence": {
+        "source_id": "real-market-06-9309167fe7271260bc59",
+        "page": 1,
+        "quote": "Heads Up Ventures Limited"
+      }
+    },
+    {
+      "company_name": "KCD Foodies (India) Private Limited",
+      "connection": "indirect",
+      "evidence": {
+        "source_id": "real-market-06-9309167fe7271260bc59",
+        "page": 10,
+        "quote": "KCD Foodies (India) Private Limited - (Subsidiary)"
+      }
+    }
+  ],
+  "direct_company_ids": [
+    "HEADSUP"
+  ],
+  "knowledge_acquisition": [
+    {
+      "company_id": "HEADSUP",
+      "financials": {
+        "company_id": "HEADSUP",
+        "status": "financial_disclosures_acquired_and_extracted_provisional",
+        "documents": [
+          {
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "facts": 8,
+            "segments": 1
+          }
+        ],
+        "facts": [
+          {
+            "company": "HEADSUP",
+            "metric": "quarterly_revenue_cr",
+            "value": 2.8022,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "280.22",
+            "evidence": "Revenue from operations (2026-01-01..2026-03-31): INR 2.80 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "2871028d4471cc31c1a867455a40503387bbfc8d5609bd07754f815ee1b68754"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "annual_revenue_cr",
+            "value": 17.2634,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "1,726.34",
+            "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 17.26 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "4d7e62b30186e4f12d671304772ff05f5431f126c03e68c8ebaa1970b09fa10c"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "pbt_cr",
+            "value": -3.1108,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "(311.08)",
+            "evidence": "Total profit before tax (2026-01-01..2026-03-31): INR -3.11 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "bf286086d1a9407b733864d6cb1fb5f28960795e20c7cca487022271f8caf66e"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "pbt_cr",
+            "value": 0.2376,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "23.76",
+            "evidence": "Total profit before tax (2025-04-01..2026-03-31): INR 0.24 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "2b5f6b92c110c33bdcc2c5b0e4fb1133fd6cfca41783e817358ef4428f35a588"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "pat_cr",
+            "value": -3.1168,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2026-01-01",
+            "period_end": "2026-03-31",
+            "period_days": 90,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "(311.68)",
+            "evidence": "Net Profit Loss for the period from continuing operations (2026-01-01..2026-03-31): INR -3.12 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "67a551a8a8be98dcfb6a65d40aaea4c3e035b03d628f646a05f4d337941537ad"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "pat_cr",
+            "value": -0.0326,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "(3.26)",
+            "evidence": "Net Profit Loss for the period from continuing operations (2025-04-01..2026-03-31): INR -0.03 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "96ae8240c7ac5dee4450f51babec4cb90cf05de8393d8a9434e7c7d96c3f7283"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "equity_cr",
+            "value": 15.3309,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "period_days": 365,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "raw_value_str": "1,533.09",
+            "evidence": "Total equity (2025-04-01..2026-03-31): INR 15.33 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "c99415db3904314d6e9890fb4a5d63b1aecc5439d912132b7acc106211b8918a"
+          },
+          {
+            "company": "HEADSUP",
+            "metric": "borrowings_cr",
+            "value": 0.0,
+            "unit": "INR_crore",
+            "basis": "consolidated",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_days": null,
+            "public_at": "2026-05-28T14:05:26+00:00",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "evidence": "Borrowings total as on 2026-03-31: INR 0.00 crore",
+            "extraction_method": "official_nse_ixbrl_deterministic",
+            "evidence_tier": "B",
+            "independently_verified": false,
+            "id": "c422c1205c9e7ecbd6e2ca314c4e4c6aa1d362a29466edbe1c0cf3f867829a6a"
+          }
+        ],
+        "segment_claims": [
+          {
+            "subject": "HEADSUP",
+            "relationship": "operates_in",
+            "object": "Single segment",
+            "scope": "consolidated single segment declaration",
+            "quantity_as_reported": null,
+            "evidence": {
+              "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+              "page": 1,
+              "quote": "Description of single segment Single segment"
+            },
+            "company_id": "HEADSUP",
+            "call_id": "deterministic-ixbrl-segment",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "known_from": "2026-05-28T14:05:26+00:00",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence_tier": "B",
+            "status": "official_nse_ixbrl_segment_claim",
+            "independently_verified": false,
+            "id": "85d40e3c0b83d96ad8d5541f95640b4ade7ffe8d0299cfd6e12b89aad31d8c55"
+          }
+        ],
+        "requests": 2
+      },
+      "reused_cached_claims": 1,
+      "profile_docs_acquired": 0,
+      "claims_extracted": 0
+    }
+  ],
+  "product_discovery": [],
+  "financial_context": {
+    "annual_revenue_cr": 17.2634,
+    "revenue_evidence": {
+      "basis": "consolidated",
+      "company": "HEADSUP",
+      "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 17.26 crore",
+      "evidence_tier": "B",
+      "extraction_method": "official_nse_ixbrl_deterministic",
+      "id": "4d7e62b30186e4f12d671304772ff05f5431f126c03e68c8ebaa1970b09fa10c",
+      "independently_verified": false,
+      "metric": "annual_revenue_cr",
+      "period_days": 365,
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "public_at": "2026-05-28T14:05:26+00:00",
+      "raw_value_str": "1,726.34",
+      "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+      "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+      "unit": "INR_crore",
+      "value": 17.2634
+    },
+    "scope": "consolidated",
+    "verification": "source_span_checked_provisional_not_independent"
+  },
+  "assessment": {
+    "event_id": "a03d7a26cd791678a3b04a6a26710b5596879826ce27bcc92f450df5d8970cae",
+    "news_publication_at": "2026-12-02T11:56:47+00:00",
+    "acquired_at": "2026-12-12T08:12:38.538423+00:00",
+    "analysis_completed_at": "2026-12-12T08:13:36.435439+00:00",
+    "frozen_at": "2026-12-12T08:13:36.437661+00:00",
+    "publication_basis": null,
+    "original_news": {
+      "id": "a03d7a26cd791678a3b04a6a26710b5596879826ce27bcc92f450df5d8970cae",
+      "title": "Heads UP Ventures Limited",
+      "description": "Integrated Filing- Financial financial result for the quarter ended on September 30, 2026.",
+      "url": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+      "provider": "nse",
+      "published_at": "2026-12-02T11:56:47+00:00",
+      "acquired_at": "2026-12-12T08:12:38.538423+00:00",
+      "source_sha256": "9309167fe7271260bc5965610a0d08ae6cf6eca3eabe7197eadee58ead26eabe",
+      "document_source_id": "real-market-06-9309167fe7271260bc59",
+      "historical_replay": true
+    },
+    "decision": "retain_critique_flagged",
+    "decision_reason": "Historical replay; not a prospective or independently verified prediction",
+    "analysis": {
+      "created_at": "2026-12-12T08:13:36.209644+00:00",
+      "knowledge_cutoff": "2026-12-02T11:56:47+00:00",
+      "analysis_mode": "historical_replay_controlled_inputs_not_prospective",
+      "development": {
+        "title": "Heads Up Ventures Q2 2026 Financial Results Approval",
+        "status": "reported_development",
+        "economic_development": "The board approved the standalone and consolidated unaudited financial results for the second quarter of the 2026-27 fiscal year.",
+        "products": [
+          "Financial Results"
+        ],
+        "industries": [
+          "Unspecified"
+        ],
+        "geographies": [
+          "India"
+        ],
+        "effective_dates_as_reported": [
+          "September 30, 2026"
+        ],
+        "previously_known_or_anticipated": "unknown",
+        "evidence": [
+          {
+            "source_id": "real-market-06-9309167fe7271260bc59",
+            "page": 1,
+            "quote": "approved the Unaudited Financial Results of the Company"
+          }
+        ],
+        "unknowns": []
+      },
+      "event_source": {
+        "source_id": "real-market-06-9309167fe7271260bc59",
+        "source_sha256": "9309167fe7271260bc5965610a0d08ae6cf6eca3eabe7197eadee58ead26eabe",
+        "source_url": "https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf",
+        "public_at": "2026-12-02T11:56:47+00:00",
+        "publication_status": "source_or_archive_bound_not_independent_review",
+        "location_kind": "pdf_page",
+        "total_pages_or_blocks": 11,
+        "selected_pages_or_blocks": [
+          1,
+          8,
+          10,
+          11
+        ],
+        "selection": "bounded_generic_business_keyword_ranking; pages may be truncated"
+      },
+      "classification_call_id": "fc1a7c1bc80843b19c0143459bae202f",
+      "retrieval": {
+        "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+        "claims": [
+          {
+            "call_id": "deterministic-ixbrl-segment",
+            "company_id": "HEADSUP",
+            "effective_from": null,
+            "effective_to": null,
+            "evidence": {
+              "page": 1,
+              "quote": "Description of single segment Single segment",
+              "source_id": "nse-ixbrl-a135c162d6918e273421034a"
+            },
+            "evidence_tier": "B",
+            "id": "85d40e3c0b83d96ad8d5541f95640b4ade7ffe8d0299cfd6e12b89aad31d8c55",
+            "independently_verified": false,
+            "known_from": "2026-05-28T14:05:26+00:00",
+            "object": "Single segment",
+            "quantity_as_reported": null,
+            "relationship": "operates_in",
+            "scope": "consolidated single segment declaration",
+            "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+            "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+            "status": "official_nse_ixbrl_segment_claim",
+            "subject": "HEADSUP",
+            "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+            "retrieval_score": 2.04
+          }
+        ],
+        "excluded": {
+          "unknown_date": 0,
+          "future": 2,
+          "stale": 44,
+          "ontology_conflict": 10
+        },
+        "public_at": "2026-12-02T11:56:47+00:00",
+        "maximum_age_days": 730,
+        "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+        "financial_freshness_gaps": []
+      },
+      "reasoning_input_claim_ids": [
+        "85d40e3c0b83d96ad8d5541f95640b4ade7ffe8d0299cfd6e12b89aad31d8c55"
+      ],
+      "reasoning_call_id": "f6049a0f664c4d4cb09ed45e925e7e62",
+      "reasoning": {
+        "hypotheses": [
+          {
+            "company_id": "HEADSUP",
+            "connection_claim_ids": [
+              "85d40e3c0b83d96ad8d5541f95640b4ade7ffe8d0299cfd6e12b89aad31d8c55"
+            ],
+            "direction": "undetermined",
+            "mechanism": "The company has fulfilled a regulatory mandate by filing its quarterly results with the stock exchanges, providing transparency to investors regarding the financial performance of its single business segment.",
+            "assumptions": [
+              "The board's approval of the financial results is a regulatory requirement that signifies the availability of financial data to the market.",
+              "The absence of qualifications in the limited review report by Shweta Jain & Co LLP suggests that the accounting practices align with standard Indian Accounting Standards (Ind AS 34)."
+            ],
+            "counterarguments": [
+              "The disclosure of financial results is a mandatory compliance event and does not inherently reflect positive or negative operational success.",
+              "The market may have already anticipated the filing of quarterly results, rendering the event itself a neutral informational update."
+            ],
+            "unknowns": [
+              "Specific revenue, profit, or loss figures for the quarter ended September 30, 2026.",
+              "Year-over-year or sequential performance comparisons for the quarter.",
+              "The specific nature of the 'single segment' business activities as referred to in the company's prior filings."
+            ],
+            "materiality": "undetermined",
+            "materiality_basis": null
+          }
+        ],
+        "abstention_reason": null,
+        "evidence_limits": [
+          "The provided document only confirms the approval of financial results for the quarter ended September 30, 2026, without disclosing specific numerical performance metrics, profit margins, or revenue growth trends.",
+          "The document contains a Limited Review Report from the auditor which provides negative assurance (no material misstatement) but does not provide details on operating performance or business segment health.",
+          "The company operates in a single segment, meaning there is no information to analyze regarding product-line or geographic diversification of results."
+        ]
+      },
+      "reasoning_origin": "generative_model",
+      "financial_review_call_id": "33e3eacc8f20448ea86fda083ef6b152",
+      "financial_review": {
+        "findings": [
+          "The Board of Directors of Heads Up Ventures Limited approved the standalone and consolidated unaudited financial results for the quarter ended September 30, 2026, during a meeting on December 2, 2026.",
+          "The statutory auditor, Shweta Jain & Co LLP, issued a Limited Review Report providing negative assurance on the financial statements, stating no material misstatements were found."
+        ],
+        "unsupported_or_overstated_claims": [
+          "The claim that the event provides transparency regarding 'financial performance' is unsupported by the provided document, as the specific performance metrics (revenue, profit) are missing from the text.",
+          "The reasoning hypothesis regarding market anticipation ('The market may have already anticipated the filing') is an external assumption not supported by the provided evidence."
+        ],
+        "missing_inputs": [
+          "Numerical revenue figures for the quarter ended September 30, 2026.",
+          "Net profit or loss data for the reported quarter.",
+          "Specific year-over-year or sequential growth percentages.",
+          "Operating expense breakdown for the period.",
+          "Description of the specific business activities within the 'single segment' mentioned in the reasoning."
+        ],
+        "quantitative_impact_available": false
+      },
+      "financial_review_status": "completed",
+      "financial_review_error": null,
+      "financial_review_failure": null,
+      "historical_market_comparables": [],
+      "market_reaction_probability": null,
+      "independent_reasoning_accuracy": null,
+      "independently_verified": false,
+      "external_delivery": false,
+      "real_trading": false,
+      "evidence_refresh_requests": [],
+      "id": "8687e3d564ab870972821d11e1b39032221086bd493fdbfd4a137b034ce205ff",
+      "historical_memory_candidates": []
+    },
+    "error": null,
+    "failure": null,
+    "actual_models": [
+      "gemini-3-flash-preview",
+      "gemini-3.1-flash-lite"
+    ],
+    "market_reaction_probability": null,
+    "independently_verified": false,
+    "earliest_entry_not_before": "2026-12-12T08:14:36.435439+00:00",
+    "entry_policy": "First observed regular-market bar strictly after completion plus at least one minute; no backdated fill.",
+    "entry_time": null,
+    "prospective_status": "frozen_before_future_observation_not_an_assessment_of_returns_since_news",
+    "external_delivery": false,
+    "real_trading": false,
+    "supersedes_assessment_id": null,
+    "id": "82dc866dba334917033b833640975341902427d5946e62831cee2feeba64d4c7"
+  },
+  "fast_fact": null,
+  "importance": {
+    "version": "economic-importance-v2",
+    "assessed_at": "2026-12-12T08:13:36.564562+00:00",
+    "decision": "investigate",
+    "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+    "issuer": {
+      "name": "Heads UP Ventures Limited",
+      "ticker": "HEADSUP",
+      "company_key": "INE759V01019",
+      "isin": "INE759V01019",
+      "exchange": "NSE",
+      "instrument_token": "19205",
+      "status": "official_security_directory",
+      "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+      "company_id": "HEADSUP"
+    },
+    "event_type": "unclassified",
+    "novelty": "unknown",
+    "direction": "uncertain",
+    "financial_materiality": "undetermined",
+    "evidence_quality": "official_source_not_independent_review",
+    "evidence": [],
+    "unknowns": [],
+    "financial_context": {
+      "annual_revenue_cr": 17.2634,
+      "revenue_evidence": {
+        "basis": "consolidated",
+        "company": "HEADSUP",
+        "evidence": "Revenue from operations (2025-04-01..2026-03-31): INR 17.26 crore",
+        "evidence_tier": "B",
+        "extraction_method": "official_nse_ixbrl_deterministic",
+        "id": "4d7e62b30186e4f12d671304772ff05f5431f126c03e68c8ebaa1970b09fa10c",
+        "independently_verified": false,
+        "metric": "annual_revenue_cr",
+        "period_days": 365,
+        "period_end": "2026-03-31",
+        "period_start": "2025-04-01",
+        "public_at": "2026-05-28T14:05:26+00:00",
+        "raw_value_str": "1,726.34",
+        "source_id": "nse-ixbrl-a135c162d6918e273421034a",
+        "source_sha256": "a135c162d6918e273421034a3a09b04b2620cec7ccba2f41a47dc1e53704682f",
+        "source_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163016_28052026193529_iXBRL_WEB.html",
+        "unit": "INR_crore",
+        "value": 17.2634
+      },
+      "scope": "consolidated",
+      "verification": "source_span_checked_provisional_not_independent"
+    },
+    "what_happened": "",
+    "why_it_matters": "",
+    "risks": [],
+    "market_reaction_probability": null,
+    "preference": "highly_selective"
+  },
+  "telegram_preview": "<b>SignalDesk · Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Heads UP Ventures Limited | HEADSUP</b>\nunclassified · 02 Dec 2026 · 05:26 PM IST\n\n<b>What happened?</b>\nCompleted reasoning does not establish notification importance, current exposure or incremental economics.\n\nAnnual revenue: ₹17.26 Cr (consolidated; source extraction)\n<b>Historical intelligence</b>\nNo meaningful historical comparable found for this economic mechanism.\n\n<i>Local preview only · Not eligible for delivery</i>\nCompleted reasoning does not establish notification importance, current exposure or incremental economics.\n<i>Conditional paper research · Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/TMRVL_02122026172627_final_financial.pdf\">View official source</a>",
+  "preview_only": true,
+  "leakage_checks": {
+    "future_retrieved_claims": [],
+    "historical_outcome_labels_hidden_during_reasoning": true,
+    "pretraining_contamination_cannot_be_excluded": true
+  },
+  "frozen_at": "2026-12-12T08:13:36.589080+00:00",
+  "processing_seconds": 58.051,
+  "provider_requests": 6,
+  "model_attempts": [
+    {
+      "id": "22b377e2b11743108f3b064c3ff7584d",
+      "created_at": "2026-12-12T08:12:43.283853+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063163.2547278
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063163.2547278
+        }
+      ],
+      "task_id": "77027bc2ee0bf846e91bed98f9e5de106bdb761c1d8c7e524437058c86f115ba",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 12893,
+      "request_sha256": "e3ef7c1dc3028f00559324a91fbadce03deee291e2c2a6b8e0ba4f0d9024e90e",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "evidence_rejected",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2614,
+        "candidatesTokenCount": 532,
+        "totalTokenCount": 3146,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2614
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "error_type": "EvidenceFailure",
+      "sanitized_message": "Citation is not an exact span in the supplied source/page",
+      "failure_kind": "citation_validation_failed",
+      "validation_result": "rejected",
+      "latency_seconds": 6.41
+    },
+    {
+      "id": "fc1a7c1bc80843b19c0143459bae202f",
+      "created_at": "2026-12-12T08:12:49.721792+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "classification",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemma-4-26b-a4b-it",
+      "explicit_model_override": false,
+      "requested_model": "gemma-4-26b-a4b-it",
+      "fallback_reason": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063163.2547278
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063163.2547278
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "reason": "citation_validation_failed",
+          "attempt_id": "22b377e2b11743108f3b064c3ff7584d",
+          "not_before_epoch": 1797063199.7054946
+        }
+      ],
+      "task_id": "77027bc2ee0bf846e91bed98f9e5de106bdb761c1d8c7e524437058c86f115ba",
+      "router_version": "router-v2",
+      "prompt_version": "ce6bc1e9b9292a8dc7dd07993c0d5441fb69979977bd14e73259b9fd4f8f9169",
+      "schema_version": "59a734cb324dde4aeb4ad54af38c3cd368a36e9c0e954520ace50490076cfaca",
+      "schema_title": "BatchInterpretation",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 12893,
+      "request_sha256": "e3ef7c1dc3028f00559324a91fbadce03deee291e2c2a6b8e0ba4f0d9024e90e",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2614,
+        "candidatesTokenCount": 332,
+        "totalTokenCount": 8115,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2614
+          }
+        ],
+        "thoughtsTokenCount": 5169,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3-flash-preview",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 22.067,
+      "task": "BatchInterpretation",
+      "application_schema_valid": true
+    },
+    {
+      "id": "ab8783b5f0194eebad3a6bf79ec89bb9",
+      "created_at": "2026-12-12T08:13:16.156088+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "extraction",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-3.5-flash-lite",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.5-flash-lite",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063196.128708
+        }
+      ],
+      "task_id": "52f0ecae5771620426957d66a45a1e150e0ada08f7c448cc88d4bcd5949c8770",
+      "router_version": "router-v2",
+      "prompt_version": "a0c8ed144d2a0531aa25d287fc86b17d1b15ba3463e52830a4ac78eaf27c4314",
+      "schema_version": "e8ca1ef791e97b222461f0601fd529e967e977d12575ca3fed4496bf15581ba2",
+      "schema_title": "Profile",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 12366,
+      "request_sha256": "5c6edca678e0235cd85ea006f4376eed427b79073586023419830ff7a9d6cc79",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2691,
+        "candidatesTokenCount": 406,
+        "totalTokenCount": 3097,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2691
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.156,
+      "task": "Profile",
+      "application_schema_valid": true
+    },
+    {
+      "id": "6d096a25dea844ed8923de7d0583687f",
+      "created_at": "2026-12-12T08:13:20.156351+00:00",
+      "provider": "gemini",
+      "model": "gemma-4-26b-a4b-it",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-26b-a4b-it:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063198.430732
+        }
+      ],
+      "task_id": "6a6600ea23117483621876509a2788dea7b2e8c3628f91594fbba664ad474fb1",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 12926,
+      "request_sha256": "7bce16f56f34fb765c2364ee2842ed7cbcd7e0f40e5764980f09173f5244bc08",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "http_error",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 503,
+      "sanitized_response": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "retry_after": null,
+      "retry_delay_seconds": 0,
+      "failure_kind": "transient_service",
+      "latency_seconds": 0.647
+    },
+    {
+      "id": "f6049a0f664c4d4cb09ed45e925e7e62",
+      "created_at": "2026-12-12T08:13:24.156622+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "role": "economic_reasoning",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      "configured_primary_model": "gemini-4-hydrogen",
+      "explicit_model_override": false,
+      "requested_model": "gemini-4-hydrogen",
+      "fallback_reason": [
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063198.430732
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797063259.443226
+        }
+      ],
+      "task_id": "6a6600ea23117483621876509a2788dea7b2e8c3628f91594fbba664ad474fb1",
+      "router_version": "router-v2",
+      "prompt_version": "217803d902fc473fb74267de2c930fe4ea35488b0a74f430fa8d3dcf1a0a9f7a",
+      "schema_version": "d42c38bdfde49a62da81c61bd45f2e615bf7962fc2f4cf5e220c61f96f3b9c87",
+      "schema_title": "Reasoning",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 12621,
+      "request_sha256": "dd12bc1bb98c0e9497cc54f7b6549a86f80d7323ec459b8e3074d467cda2466a",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2910,
+        "candidatesTokenCount": 508,
+        "totalTokenCount": 3418,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2910
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3.1-flash-lite",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 2.344,
+      "task": "Reasoning",
+      "application_schema_valid": true
+    },
+    {
+      "id": "33e3eacc8f20448ea86fda083ef6b152",
+      "created_at": "2026-12-12T08:13:28.157276+00:00",
+      "provider": "gemini",
+      "model": "gemini-3-flash-preview",
+      "role": "financial_analysis",
+      "stage": "generateContent",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+      "configured_primary_model": "gemini-3.6-flash",
+      "explicit_model_override": false,
+      "requested_model": "gemini-3.6-flash",
+      "fallback_reason": [
+        {
+          "model": "gemini-3.6-flash",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063206.570268
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063206.570268
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063206.570268
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "reason": "task_not_qualified",
+          "not_before_epoch": 1797063206.570268
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "reason": "dynamic_quality_capacity_selection",
+          "not_before_epoch": 1797063206.570268
+        },
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "reason": "local_minute_or_token_limit",
+          "not_before_epoch": 1797063259.443226
+        }
+      ],
+      "task_id": "4d6f7cf76f1a072a64912b39466275597fac0f13961e3c929256cef32d12cbc6",
+      "router_version": "router-v2",
+      "prompt_version": "356261bae859beab1beecd677c4e65cc442f0ec056a9228fdfe64a68e7bda4c4",
+      "schema_version": "5fffb74eca3a32309d9082849b1026a4ab8fdd46ccf2880bf89cc860754b615f",
+      "schema_title": "FinancialReview",
+      "quality_probe": false,
+      "reserved_input_token_upper_bound": 11883,
+      "request_sha256": "c4b73730ff7ab26c2f2d924cb20c9480c4c08f58f7694a7b3b8c75f7a271edda",
+      "account_tier": "free_user_declared_not_independently_verified",
+      "status": "generated_pending_application_validation",
+      "automatic_retries": 0,
+      "attempt_index": 0,
+      "attempt_count": 1,
+      "configured_timeout_seconds": 45,
+      "external_delivery": false,
+      "http_status": 200,
+      "usage": {
+        "promptTokenCount": 2960,
+        "candidatesTokenCount": 284,
+        "totalTokenCount": 4569,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2960
+          }
+        ],
+        "thoughtsTokenCount": 1325,
+        "serviceTier": "standard"
+      },
+      "returned_model_version": "gemini-3-flash-preview",
+      "validation_result": "schema_and_deterministic_evidence_checks_passed_not_independent_verification",
+      "latency_seconds": 8.011,
+      "task": "FinancialReview",
+      "application_schema_valid": true
+    }
+  ]
+}

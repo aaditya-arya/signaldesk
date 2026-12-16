@@ -1,0 +1,84 @@
+{
+  "exported_at": "2026-12-12T08:22:02.117289+00:00",
+  "records": [
+    {
+      "case_id": "01",
+      "record_id": "74da2f8db8699b3596b0782fb3d035fb193da61d5c818bb832790df65aaa8cd8",
+      "category": "business_closure_restructuring",
+      "horizon_labels": 2,
+      "verified_training_eligible": false
+    },
+    {
+      "case_id": "02",
+      "record_id": "ee7c9b9cd55fb74b8f369c688fc15fd53a470f0e6f780912592fedb4dedbeebd",
+      "category": "order_disclosure",
+      "horizon_labels": 3,
+      "verified_training_eligible": false
+    },
+    {
+      "case_id": "03",
+      "record_id": "b4a05f3f3e8bfec96992808cc211beee5357bf12687857a2cad710517cf63565",
+      "category": "order_disclosure",
+      "horizon_labels": 3,
+      "verified_training_eligible": false
+    },
+    {
+      "case_id": "06",
+      "record_id": "a03e6724b5f7af8e8806bf152f3410a92210d2c809864c7b8979e6948dda7b7a",
+      "category": "earnings",
+      "horizon_labels": 3,
+      "verified_training_eligible": false
+    },
+    {
+      "case_id": "07",
+      "record_id": "1087f3b311dec0fe19c4b919d45b2558508a273f421b4b6f9f7c1b0acce3e947",
+      "category": "debt_financing",
+      "horizon_labels": 2,
+      "verified_training_eligible": false
+    },
+    {
+      "case_id": "09",
+      "record_id": "00d88ecfa731ec48ae0cf5f4255f4abc8056765d18d8a05e0b7ae0fb580afc41",
+      "category": "acquisition_ownership",
+      "horizon_labels": 3,
+      "verified_training_eligible": false
+    },
+    {
+      "case_id": "10",
+      "record_id": "81795afb905323adeeaa883bceac686b79d47315411dcf738ae141e491722028",
+      "category": "administrative",
+      "horizon_labels": 3,
+      "verified_training_eligible": false
+    }
+  ],
+  "statistics": {
+    "indexed_announcement_candidates": 8425,
+    "index_category_counts": {
+      "acquisition_ownership": 276,
+      "administrative": 1333,
+      "business_closure_restructuring": 17,
+      "capacity_capex": 22,
+      "commodity_pricing": 1,
+      "debt_financing": 103,
+      "earnings": 221,
+      "monetary_government_policy": 28,
+      "order_disclosure": 147,
+      "ownership_transaction": 49,
+      "regulatory_approval": 34,
+      "trade_competition_policy": 85,
+      "unclassified": 6109
+    },
+    "document_states": {
+      "collected_needs_ocr": 2,
+      "collected_text": 24,
+      "index_only": 8399
+    },
+    "experimental_records": 7,
+    "observed_experimental_horizon_labels": 19,
+    "independently_verified_training_labels_added": 0,
+    "trained_models_added": 0
+  },
+  "not_a_model_training_run": true,
+  "historical_replay_not_prospective": true,
+  "order_revenue_ratio_required": false
+}

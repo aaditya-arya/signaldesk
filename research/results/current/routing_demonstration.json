@@ -1,0 +1,178 @@
+{
+  "created_at": "2026-12-11T13:42:32.059468+00:00",
+  "actual_model": "gemini-3.1-flash-lite",
+  "requested_model": "gemini-4-hydrogen",
+  "fallback_reasons": [
+    {
+      "model": "gemini-4-hydrogen",
+      "reason": "task_not_qualified",
+      "not_before_epoch": 1796996549.9466622
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "reason": "local_daily_safety_limit",
+      "not_before_epoch": 1797062400.0
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "task_not_qualified",
+      "not_before_epoch": 1796996549.9466622
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "reason": "dynamic_quality_capacity_selection",
+      "not_before_epoch": 1796996549.9466622
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "reason": "task_not_qualified",
+      "not_before_epoch": 1796996549.9466622
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "reason": "task_not_qualified",
+      "not_before_epoch": 1796996549.9466622
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "task_not_qualified",
+      "not_before_epoch": 1796996549.9466622
+    }
+  ],
+  "call_id": "95d2ff66a5c440ecb87abb7be5ef5c9b",
+  "checks": {
+    "exact_source_grounding": true,
+    "no_invented_probability": true,
+    "materiality_unknown": true,
+    "counterarguments_present": true,
+    "unknowns_present": true,
+    "event_classification": true,
+    "sourced_company_discovery": true,
+    "offsetting_economic_channels": true,
+    "financial_scope": true,
+    "no_unjustified_abstention": true
+  },
+  "cache_hit": false,
+  "output": {
+    "abstain": false,
+    "company_candidates": [
+      "ICICI Bank"
+    ],
+    "counterarguments": [
+      "The impact of repo rate changes is dependent on the bank's asset-liability management, specifically the speed and magnitude at which ICICI Bank reprices its deposit base compared to its loan book.",
+      "A reduction in interest rates may stimulate loan demand, potentially offsetting margin compression through higher volume.",
+      "The bank holds 32% of its domestic loan book in fixed-rate assets, which provide a buffer against immediate repricing pressure from the repo rate reduction."
+    ],
+    "direction": "mixed",
+    "essential_unknowns": [
+      "The extent to which ICICI Bank will adjust its deposit rates in response to the 50 bps reduction.",
+      "The impact of changes in competitive market pricing on net interest margin (NIM) after the repo rate cut.",
+      "The specific timing of the repricing of the 49% of the loan book linked to the repo rate."
+    ],
+    "event_kind": "monetary_policy",
+    "facts": [
+      {
+        "quote": "Repo Rate Reduction Policy repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect.",
+        "source_id": "economic-source-5e986c3a073381072bfc46bc"
+      },
+      {
+        "quote": "49% had interest rates linked to the repo rate",
+        "source_id": "active-company-1bb95d06376e592504b295f7"
+      }
+    ],
+    "market_reaction_probability": null,
+    "materiality": "undetermined",
+    "mechanism": "The reduction in the repo rate directly impacts the interest income of 49% of ICICI Bank's domestic loan book. As a large portion of the bank's assets are linked to this benchmark, a rate cut generally exerts downward pressure on the yield on advances. The final impact on profitability depends on the offsetting adjustment in the cost of funds, including deposit rates, which are typically subject to different repricing intervals and competitive pressures."
+  },
+  "application_quality_checks_passed": true,
+  "earlier_demonstration": {
+    "created_at": "2026-12-11T13:41:04.113178+00:00",
+    "actual_model": "gemini-3.1-flash-lite",
+    "requested_model": "gemini-4-hydrogen",
+    "fallback_reasons": [
+      {
+        "model": "gemini-4-hydrogen",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996457.7563243
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "reason": "local_daily_safety_limit",
+        "not_before_epoch": 1797062400.0
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996457.7563243
+      },
+      {
+        "model": "gemini-3-flash-preview",
+        "reason": "dynamic_quality_capacity_selection",
+        "not_before_epoch": 1796996457.7563243
+      },
+      {
+        "model": "gemma-4-31b-it",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996457.7563243
+      },
+      {
+        "model": "gemma-4-26b-a4b-it",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996457.7563243
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "reason": "task_not_qualified",
+        "not_before_epoch": 1796996457.7563243
+      }
+    ],
+    "call_id": "92a8f3970e9c4646a78f44962ba75e07",
+    "checks": {
+      "exact_source_grounding": false,
+      "no_invented_probability": true,
+      "materiality_unknown": true,
+      "counterarguments_present": true,
+      "unknowns_present": true,
+      "event_classification": true,
+      "sourced_company_discovery": true,
+      "offsetting_economic_channels": false,
+      "financial_scope": true,
+      "no_unjustified_abstention": true
+    },
+    "cache_hit": false,
+    "source_case": "Retained real RBI / ICICI excerpts, not a new live prediction",
+    "output": {
+      "abstain": false,
+      "company_candidates": [
+        "ICICI Bank"
+      ],
+      "counterarguments": [
+        "The impact on net interest margins is dependent on the bank's ability to adjust deposit rates concurrently with asset rate repricing.",
+        "Higher liquidity in the banking system may lead to competitive pressure on loan pricing, potentially offsetting the benefits of increased loan demand.",
+        "ICICI Bank's fixed-rate loan portion (32%) and non-repo-linked benchmark loans (19%) are not directly affected by the immediate repo rate change."
+      ],
+      "direction": "undetermined",
+      "essential_unknowns": [
+        "The speed and magnitude of deposit rate adjustments by ICICI Bank compared to the asset-side repricing.",
+        "The overall impact on the bank's net interest margin (NIM) and profitability in the upcoming quarters.",
+        "The extent to which lower interest rates stimulate consumer and corporate demand for new loans."
+      ],
+      "event_kind": "monetary_policy",
+      "facts": [
+        {
+          "quote": "Repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect.",
+          "source_id": "economic-source-5e986c3a073381072bfc46bc"
+        },
+        {
+          "quote": "At March 31, 2024, of the total domestic loan book of ICICI Bank on a standalone basis, 32% had fixed interest rates, 49% had interest rates linked to the repo rate",
+          "source_id": "active-company-1bb95d06376e592504b295f7"
+        }
+      ],
+      "market_reaction_probability": null,
+      "materiality": "undetermined",
+      "mechanism": "A 50 basis point reduction in the repo rate directly affects the interest income generated from 49% of ICICI Bank's domestic loan book which is linked to the repo rate. This creates a downward pressure on interest yields, although it may be partially offset by lower interest expenses if the cost of funds adjusts similarly. The remaining 51% of the loan book, comprising fixed-rate and other benchmark-linked loans, is not immediately affected by the policy change."
+    },
+    "application_quality_checks_passed": false
+  },
+  "source_case": "Retained real RBI / ICICI excerpts, not a new live prediction"
+}

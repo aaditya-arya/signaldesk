@@ -1,0 +1,31 @@
+{
+  "case_id": "01",
+  "started_at": "2026-12-12T07:59:40.275518+00:00",
+  "mode": "historical_replay_not_prospective_or_independent_prediction_validation",
+  "input": {
+    "id": "01",
+    "test_category": "business_closure",
+    "title": "Exclusive: Swiggy Instamart Plans To Exit 10 Cities Amid Business Restructuring",
+    "description": "Original publisher report; anonymous-source plans and attributed company statements require separate evidential treatment.",
+    "url": "https://inc42.com/buzz/swiggy-instamart-plans-to-exit-10-cities-amid-business-restructuring/",
+    "public_at": "2026-12-08T18:29:59+00:00",
+    "publication_basis": "conservative_end_of_publication_day_IST; HTML published 16:32:59 and modified 17:23:36 IST; archived bytes unavailable",
+    "provider": "journalism",
+    "pre_acquired_file": "swiggy-original.html",
+    "source_file": "research\\results\\real-market-2026-12-12\\sources\\01.html",
+    "source_sha256": "204ce3f899fecff9fee20ba8e8cb7c494ca4e349c3989380467d5f3d6a8e27c0",
+    "content_type": "text/html",
+    "acquisition_origin": "fresh_public_HTTP_acquisition_stored_before_manifest",
+    "acquired_at": "2026-12-12T07:58:16.792561+00:00"
+  },
+  "no_outcomes_revealed": true,
+  "failure": {
+    "kind": "invalid_schema",
+    "retryable": false,
+    "message": "FOREIGN KEY constraint failed"
+  },
+  "frozen_at": "2026-12-12T07:59:42.345464+00:00",
+  "processing_seconds": 2.07,
+  "provider_requests": 0,
+  "model_attempts": []
+}

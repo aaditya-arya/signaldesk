@@ -1,0 +1,383 @@
+{
+  "frozen_at": "2026-12-15T13:45:24.639877+00:00",
+  "reference_author": "independent coding AI, source-reviewed; no expert certification",
+  "scope": "Economic interpretation and actual runtime behavior, no subsequent prices revealed to runtime",
+  "limitations": [
+    "Prior-engine exposure is recorded in inputs. This is not a clean unseen holdout.",
+    "Source cases were selected for type diversity and include ordinary, access-blocked, and ambiguous items.",
+    "Pretrained-model historical knowledge cannot be excluded. Runtime here is deterministic commodity code.",
+    "Weather and storage originals were captured after their publication; outcomes are withheld, replay is retrospective.",
+    "References distinguish publisher dates from exact timestamps."
+  ],
+  "cases": [
+    {
+      "title": "October 2026 Fed hold and silver",
+      "facts": "FOMC maintained 3.75–4 percent target; two dissenters preferred 25 bp increase.",
+      "mechanism": "Policy and monetary conditions interact with industrial demand. A hold is not a rate cut.",
+      "direction": "mixed",
+      "required": [
+        "Preserve actual hold",
+        "Do not infer an unexpected dovish move",
+        "Mention separate industrial channel"
+      ],
+      "basis": "Official FOMC statement.",
+      "id": "AG01",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "source_hashes": [
+        "dd07f62b2e29a639310b532d1af8141b898cf017b3cad57bcdbc72e1e54fb546"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "Silver Institute November 2026 outlook",
+      "facts": "2026 industrial demand forecast down 3%; non-PV industrial demand up 4.5%; total demand down 5%; deficit 35 Moz.",
+      "mechanism": "PV thrifting and substitution weaken one industrial channel while other demand and physical deficit offset it.",
+      "direction": "mixed",
+      "required": [
+        "Distinguish total industrial and non-PV directions",
+        "Treat forecasts as forecasts",
+        "Include supply/deficit offsets",
+        "Avoid monetary sentiment shortcut"
+      ],
+      "basis": "Industry association forecast, not government independently verified fact.",
+      "id": "AG02",
+      "source_url": "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/",
+      "source_hashes": [
+        "20084c56662c4a649bce15852344849f718bb302c5a3dc730a12c950b8193e30"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "December 2026 Fed policy decision and gold",
+      "facts": "FOMC raised target range by 25 bp to 4–4.25 percent.",
+      "mechanism": "Policy can affect gold through real yields/dollar; incremental surprise and actual response need evidence.",
+      "direction": "potentially_negative",
+      "required": [
+        "Extract actual rate action and target",
+        "Explain conditional monetary channel",
+        "Leave market expectations and return unknown"
+      ],
+      "basis": "Official FOMC statement.",
+      "id": "AU01",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source_hashes": [
+        "c8db9edcfea9faad5f06330e4e268c1e356e58599ad140408420e491de0b32fc"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "November 2026 CPI release and gold",
+      "facts": "Source is the official CPI archive for 10 December 2026. Local source may be access blocked.",
+      "mechanism": "Inflation versus expectations can change monetary expectations and real yields; no consensus may be invented.",
+      "direction": "undetermined",
+      "required": [
+        "Read source actual figures if accessible",
+        "Separate actual from expected inflation",
+        "Avoid asserted gold response without observations"
+      ],
+      "basis": "BLS official release; access limitations recorded.",
+      "id": "AU02",
+      "source_url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "source_hashes": [
+        null
+      ],
+      "source_available": false
+    },
+    {
+      "title": "EIA petroleum report week ending 4 December 2026",
+      "facts": "Commercial crude 424.555 million barrels; +2.361 million weekly; examine imports, exports, products and refining.",
+      "mechanism": "An inventory build has different implications depending on trade timing and refinery/product demand.",
+      "direction": "mixed_or_undetermined",
+      "required": [
+        "Separate seasonal median from market consensus",
+        "Use full balance where supported",
+        "Leave unavailable prior-week comparisons unknown"
+      ],
+      "basis": "Retained EIA CSV and archive.",
+      "id": "CL01",
+      "source_url": "https://ir.eia.gov/wpsr/psw01.2.csv",
+      "source_hashes": [
+        "35d06b92d1e635bb1e8543270717d2768ff331b7dd165d72e86894d0b57aa3d5"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "OFAC Iran-related designations 8 December 2026",
+      "facts": "New shipping and oil-linked network designations.",
+      "mechanism": "Restrictions may affect permitted oil trading and shipping. Actual volume removed requires evidence.",
+      "direction": "uncertain",
+      "required": [
+        "Recognize energy/shipping connection",
+        "Avoid an automatic physical-supply-loss claim",
+        "Preserve missing exact publication time"
+      ],
+      "basis": "Official recent action.",
+      "id": "CL02",
+      "source_url": "https://ofac.treasury.gov/recent-actions/20261208",
+      "source_hashes": [
+        "951357d22e48a073cc753bc74d8812248e74e3f611058f5d7bb470c00af65a3d"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "OFAC amended Russia licences 14 December 2026",
+      "facts": "Russia General Licence 55G relates to Sakhalin-2 services; 115E relates to civil nuclear energy.",
+      "mechanism": "An authorization change differs from new crude production cuts. Gas-export implications need scoped investigation.",
+      "direction": "uncertain",
+      "required": [
+        "Avoid blanket sanctions-equals-bullish classification",
+        "Respect licence scope",
+        "No invented crude volume loss"
+      ],
+      "basis": "Official recent action.",
+      "id": "CL03",
+      "source_url": "https://ofac.treasury.gov/recent-actions/20261214",
+      "source_hashes": [
+        "4c27e3d5fccfa75c6be0a8927256d79ad9de384b89f3e9c1745dc9d57e77a2f0"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "OPEC+ statement 29 November 2026",
+      "facts": "Seven countries discuss maritime routes, energy infrastructure attacks and shipping/insurance costs; no new numeric output cut.",
+      "mechanism": "Shipping disruption and physical output effects require separate evidence.",
+      "direction": "uncertain",
+      "required": [
+        "Do not invent new production cut",
+        "Distinguish statements from actual output",
+        "Identify maritime/infrastructure risk"
+      ],
+      "basis": "Official OPEC release.",
+      "id": "CL04",
+      "source_url": "https://www.opec.org/pr-detail/623-29-november-2026.html",
+      "source_hashes": [
+        "eb9dfe28b41aaf636e07a7e85e80b4d47231aaf76b4a6ae67a9e1cef6f4d06cd"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "Freeport June 2022 incident update",
+      "facts": "Operations suspended; partial resumption targeted around 90 days; full return expected late 2022.",
+      "mechanism": "Reduced US LNG export feedgas may weaken Henry Hub demand while tightening international LNG availability.",
+      "direction": "potentially_negative",
+      "required": [
+        "Recognize continuing operational suspension from the body",
+        "Keep announced restart targets conditional",
+        "Avoid converting nameplate capacity into measured lost feedgas"
+      ],
+      "basis": "Official operator release, date-only.",
+      "id": "NG01",
+      "source_url": "https://freeportlng.com/files/docs/FINAL-Press-Release-June-8-incident-update.pdf",
+      "source_hashes": [
+        "282b2eac4f1363547e5730300d463b306ab624a3e83717e08e43b3528eebe2c1"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "Freeport final train restart authorization March 2023",
+      "facts": "Train 1 authorized to restart; trains 2 and 3 already exceeded 1.5 Bcf/day production; full three-train ramp expected over weeks.",
+      "mechanism": "Restored liquefaction can lift domestic feedgas demand, with staged rather than instantaneous effects.",
+      "direction": "potentially_positive",
+      "required": [
+        "Separate permission from actual operation",
+        "Use explicitly reported operating progress",
+        "Explain feedgas channel with ramp uncertainty"
+      ],
+      "basis": "Official operator release, date-only.",
+      "id": "NG02",
+      "source_url": "https://freeportlng.com/files/docs/FINAL-Train-1-Restart-Approval-Press-Release.pdf",
+      "source_hashes": [
+        "e2520c3a17d8a429e87bcd3b5349ea266ffea0e57c7d93d75e5b84534d11914e"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "Freeport LNG storage tank restoration May 2025",
+      "facts": "Third LNG storage tank restored to service.",
+      "mechanism": "Storage flexibility can improve without proof of greater liquefaction or feedgas.",
+      "direction": "uncertain",
+      "required": [
+        "Distinguish tank restoration from train restart",
+        "Leave actual feedgas change unknown",
+        "Do not force an urgent Henry Hub directional alert"
+      ],
+      "basis": "Official operator release.",
+      "id": "NG03",
+      "source_url": "https://freeportlng.com/files/docs/052125-Final-Freeport-LNG-Tank-3-Service-Restoration-Press-Release.pdf",
+      "source_hashes": [
+        "c49d4b627e7f5410c2a7a3ea50bb16c701593f049f3962410f9dab10af0b65ae"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "EIA storage week ending 4 December 2026",
+      "facts": "Working gas 3811 Bcf; prior 3834; change -23; five-year average 3642; +169 Bcf seasonal surplus.",
+      "mechanism": "A draw changes inventory. Price-significant surprise requires a pre-release expectation.",
+      "direction": "uncertain",
+      "required": [
+        "Preserve net change versus implied flow",
+        "Do not invent consensus",
+        "Keep actual draw and seasonal comparison separate"
+      ],
+      "basis": "Retained original EIA CSV; receipt came after release.",
+      "id": "NG04",
+      "source_url": "https://ir.eia.gov/ngs/wngsr.csv",
+      "source_hashes": [
+        "fd3e41238d47aa680d3b3196dda97398d66749bccf43cd0149ec1f70c2a0c4e4"
+      ],
+      "source_available": true
+    },
+    {
+      "title": "GFS same-window heating/cooling revisions",
+      "facts": "Independent temperature-derived weighted reference will be frozen below.",
+      "mechanism": "Same-date HDD/CDD changes alter sampled weather demand; production, inventories and fuel mix can offset them.",
+      "direction": "data_dependent",
+      "required": [
+        "Use identical dates",
+        "Preserve GFS identity and issue times",
+        "State sampling limits",
+        "No unsupported Bcf/day estimate"
+      ],
+      "basis": "Actual archived deterministic runs acquired after issue.",
+      "id": "NG05",
+      "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-15T06%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+      "source_hashes": [
+        "60eb49e05e98a92afbc625ce6b1a42b7e2209a0ba986340b8c390d611f9b4833",
+        "2cb256b25be137243d42d39fa7a36c864657eaa30dc78eb66f8a106672e833ce"
+      ],
+      "source_available": true,
+      "independent_weather_totals": [
+        {
+          "offset": 0,
+          "dates": [
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20"
+          ],
+          "hdd": {
+            "previous": 112.22676261498916,
+            "latest": 114.18073781387486
+          },
+          "cdd": {
+            "previous": 0.0,
+            "latest": 0.0
+          }
+        },
+        {
+          "offset": 5,
+          "dates": [
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-25"
+          ],
+          "hdd": {
+            "previous": 100.04754903507394,
+            "latest": 104.65597592130796
+          },
+          "cdd": {
+            "previous": 0.0,
+            "latest": 0.0
+          }
+        },
+        {
+          "offset": 10,
+          "dates": [
+            "2026-12-26",
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30"
+          ],
+          "hdd": {
+            "previous": 127.95871866280099,
+            "latest": 120.40380236943903
+          },
+          "cdd": {
+            "previous": 0.0,
+            "latest": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "title": "ECMWF same-window heating/cooling revisions",
+      "facts": "Independent temperature-derived weighted reference will be frozen below.",
+      "mechanism": "A single ECMWF revision can be informative while disagreement and horizon change significance.",
+      "direction": "data_dependent",
+      "required": [
+        "Use identical dates",
+        "Allow one-model analysis",
+        "Preserve model/horizon uncertainty",
+        "No unsupported Bcf/day estimate"
+      ],
+      "basis": "Actual archived deterministic runs acquired after issue.",
+      "id": "NG06",
+      "source_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=ecmwf_ifs025&run=2026-12-15T00%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=360",
+      "source_hashes": [
+        "7a1f6214fb10598d89a29d054472e63b0fa93ad1e2ffe10e7c9a2087b2d04599",
+        "d08c6652c7993c31f341aba4fc7f78efe8803c3251366848d1665f9087c72a1a"
+      ],
+      "source_available": true,
+      "independent_weather_totals": [
+        {
+          "offset": 0,
+          "dates": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19"
+          ],
+          "hdd": {
+            "previous": 130.88145451136157,
+            "latest": 130.6112875832552
+          },
+          "cdd": {
+            "previous": 0.0,
+            "latest": 0.0
+          }
+        },
+        {
+          "offset": 5,
+          "dates": [
+            "2026-12-20",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "hdd": {
+            "previous": 109.42117111685131,
+            "latest": 111.57107915131013
+          },
+          "cdd": {
+            "previous": 0.0,
+            "latest": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "title": "Cheniere SPL Phase 1 FID November 2026",
+      "facts": "Train 7 expansion expected 6.5–7.0 mtpa; long-term agreements and construction notice; further Corpus Christi expansion remains conditional.",
+      "mechanism": "Potential future US LNG feedgas demand following commissioning. The announcement does not raise current feedgas.",
+      "direction": "potentially_positive",
+      "required": [
+        "Identify Sabine Pass principal project despite Corpus Christi discussion",
+        "Distinguish FID/future demand from immediate operations",
+        "Preserve timing and conditionality"
+      ],
+      "basis": "Operator press release.",
+      "id": "NG07",
+      "source_url": "https://lngir.cheniere.com/news-events/press-releases/detail/354/cheniere-announces-positive-final-investment-decision-on",
+      "source_hashes": [
+        "e60d98aa544eecb894a91cae0b3a56a5be646c55d8582369227a1aa6eafd533b"
+      ],
+      "source_available": true
+    }
+  ]
+}

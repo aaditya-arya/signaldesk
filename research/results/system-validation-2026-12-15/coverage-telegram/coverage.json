@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-15T13:43:32.436942+00:00",
+  "market_cap_baseline": {
+    "acquired_at": "2026-12-14T07:44:09.136234+00:00",
+    "at_least_1000_cr_in_dated_average": 1481,
+    "current_market_cap_coverage": "not_established",
+    "exact_current_directory_isin_matches": 1442,
+    "limitation": "Six-month average through period_end is not the current market cap. ISIN changes, delistings and newer listings need current evidence. Unresolved cap never suppresses otherwise material news.",
+    "news_scope": "All supported listed identities; not restricted to historical research issuers",
+    "next_check_epoch": 1797839049.4377027,
+    "period_end": "2026-06-30",
+    "source_sha256": "8e1256541331be9929abfeb1cd8531d72bd5e610559ef3b4ff77916c790a97ed",
+    "source_url": "https://portal.amfiindia.com/spages/AverageMarketCapitalization30Jun2026.xlsx",
+    "status": "dated_baseline_acquired",
+    "total_companies_in_source": 5427,
+    "unknown_cap_blocks_news": false,
+    "unresolved_isin_matches": 39
+  },
+  "eligible_dated_average": 1481,
+  "directory_matches_now": 1442,
+  "companies_with_observed_intake": 460,
+  "companies_with_documents": 343,
+  "companies_with_retained_financial_facts": 181,
+  "companies_with_retained_annual_revenue": 157,
+  "companies_with_retained_historical_records_or_index_candidates": 1348,
+  "current_cap_universe_count": null,
+  "individual_company_news_access_proven": null,
+  "directory_unique_isins": 5518,
+  "financial_context_qualifier": "Retained facts are a presence measure. Financial freshness/scope at each event still requires individual eligibility checks.",
+  "history_qualifier": "Includes raw index candidates, not necessarily eligible comparable events."
+}

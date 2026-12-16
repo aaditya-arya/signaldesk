@@ -1,0 +1,1445 @@
+"""Authorized paper operations: independent ingestion, factual news and research.
+
+No order endpoints or predictive delivery. Original research studies are read-only.
+"""
+import json
+import math
+import os
+import re
+import sqlite3
+import threading
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from . import business_intelligence as bi, research_store as store, screening
+from .extraction import extract, plain
+from .model_router import RouterState, inference_credentials, reset_epoch
+from .notification_time import filing_publication_line, timing_line
+from .public_research import PublicResearch, SOURCES, utc
+from . import news_importance as importance
+from . import commodity, commodity_alerts, commodity_market, commodity_sources, model_capacity, monitoring, operation
+from . import commodity_news, commodity_outlook
+
+ROOT=bi.ROOT
+DEFAULTS={'collectors':True,'research':True,'historical':True,'telegram':True,
+    'level1':True,'level2':True,'level3':False,'min_order_cr':100,
+    'max_alert_age_hours':24,'daily_alert_limit':20,'delivery_spacing_seconds':60,
+    'live_capacity_reserve_fraction':0.25, 'alert_preference':'highly_selective'}
+
+
+def initialize(path):
+    with store.connect(path) as db:
+        db.execute('PRAGMA journal_mode=WAL')
+        db.executescript('''
+        CREATE TABLE IF NOT EXISTS live_state(key TEXT PRIMARY KEY,payload TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS live_news(id TEXT PRIMARY KEY,provider TEXT,published_at TEXT,acquired_at TEXT,status TEXT,payload TEXT);
+        CREATE TABLE IF NOT EXISTS live_jobs(id TEXT PRIMARY KEY,event_id TEXT,stage TEXT,state TEXT,due REAL,lease REAL,attempts INTEGER,reason TEXT,payload TEXT);
+        CREATE TABLE IF NOT EXISTS live_alerts(id TEXT PRIMARY KEY,event_id TEXT,level INTEGER,state TEXT,due REAL,attempts INTEGER,created_at TEXT,payload TEXT);
+        CREATE TABLE IF NOT EXISTS live_delivery_log(id INTEGER PRIMARY KEY,alert_id TEXT,at TEXT,status TEXT,payload TEXT);
+        ''')
+        db.execute('INSERT OR IGNORE INTO live_state VALUES(?,?)',('controls',store.encode(DEFAULTS)))
+        operation.initialize(db, DEFAULTS)
+        monitoring.initialize(db)
+
+
+def get(path,key,default=None):
+    with store.connect(path,readonly=True) as db:row=db.execute('SELECT payload FROM live_state WHERE key=?',(key,)).fetchone()
+    return json.loads(row[0]) if row else default
+
+
+def put(path,key,value):
+    with store.connect(path) as db:db.execute('INSERT INTO live_state VALUES(?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload',(key,store.encode(value)))
+
+
+def controls(path,updates=None,*,intent=None,origin='local_python',reason='Explicit control change'):
+    if updates:
+        if set(updates)-set(DEFAULTS):raise ValueError('Unknown control')
+        if updates.get('level3'):raise ValueError('Predictive delivery is disabled pending independent validation')
+        for key,v in updates.items():
+            if key=='alert_preference':
+                if v not in importance.PREFERENCES:raise ValueError('Unknown alert preference')
+                continue
+            if isinstance(DEFAULTS[key],bool):
+                if type(v) is not bool:raise ValueError('Boolean control required')
+            elif not isinstance(v,(int,float)) or isinstance(v,bool) or not math.isfinite(v):raise ValueError('Finite numeric threshold required')
+        limits={'min_order_cr':(0,1e7),'max_alert_age_hours':(1,72),'daily_alert_limit':(1,100),
+            'delivery_spacing_seconds':(30,3600),'live_capacity_reserve_fraction':(.1,.8)}
+        for key,(lo,hi) in limits.items():
+            if key in updates and not lo<=updates[key]<=hi:raise ValueError(f'{key} outside allowed range')
+        if 'daily_alert_limit' in updates and not float(updates['daily_alert_limit']).is_integer():raise ValueError('Daily alert limit must be a whole number')
+    if updates or intent is not None:
+        return operation.apply(path,DEFAULTS,updates,intent=intent,origin=origin,reason=reason)
+    return operation.snapshot(path,DEFAULTS)['effective_controls']
+
+
+def queue(path,event_id,stage,*,due=None,payload=None):
+    key=store.fingerprint([event_id,stage])
+    with store.connect(path) as db:db.execute('INSERT OR IGNORE INTO live_jobs VALUES(?,?,?,?,?,?,?,?,?)',
+        (key,event_id,stage,'pending',due or time.time(),0,0,'new',store.encode(payload or {})))
+    return key
+
+
+def claim(path,stage,*,fresh_only=False):
+    now=time.time()
+    settings=controls(path)
+    recent_cutoff=(datetime.fromtimestamp(now,timezone.utc)-timedelta(hours=settings['max_alert_age_hours'])).isoformat()
+    reserve=max(2,round(1/settings['live_capacity_reserve_fraction']))
+    with store.connect(path) as db:
+        db.execute('BEGIN IMMEDIATE')
+        streak_row=db.execute('SELECT payload FROM live_state WHERE key=?',('priority_streak:'+stage,)).fetchone()
+        streak=int(json.loads(streak_row[0])) if streak_row else 0
+        row=db.execute("""WITH jobs AS (SELECT j.*,
+            (julianday(COALESCE(n.published_at,CASE WHEN n.status='awaiting_publication_evidence' THEN n.acquired_at END))>=julianday(?)) AS fresh,
+            CASE WHEN (p.status IN ('long','short') AND COALESCE(json_extract(p.payload,'$.priority'),'normal')<>'low')
+                 OR EXISTS(SELECT 1 FROM json_each(n.payload,'$.related_monitoring_keys') rel JOIN monitor_positions related
+                    ON related.company_key=rel.value WHERE related.status IN ('long','short') AND json_extract(related.payload,'$.priority')<>'low') THEN 0
+                 WHEN ((c.status IN ('pending','confirmed') AND json_extract(c.payload,'$.tracked')=1 AND json_extract(c.payload,'$.priority')<>'low')
+                       OR (j.stage='fast' AND n.status='investigate' AND EXISTS(SELECT 1 FROM monitor_catalysts tracked
+                          WHERE tracked.company_key=json_extract(n.payload,'$.security_identity.company_key') AND tracked.status IN ('pending','confirmed')
+                          AND json_extract(tracked.payload,'$.tracked')=1 AND json_extract(tracked.payload,'$.priority')<>'low'))) THEN 1
+                 ELSE 2 END AS lane,
+            n.status AS news_status,n.payload AS news_payload,n.published_at AS publication
+            FROM live_jobs j LEFT JOIN live_news n ON n.id=j.event_id
+            LEFT JOIN monitor_positions p ON p.company_key=COALESCE(json_extract(n.payload,'$.security_identity.company_key'),json_extract(j.payload,'$.company_key'))
+            LEFT JOIN monitor_catalysts c ON c.id=json_extract(n.payload,'$.catalyst.id')
+            WHERE j.stage=? AND j.state IN ('pending','running') AND j.due<=? AND j.lease<=?
+            ) SELECT * FROM jobs WHERE NOT ? OR fresh=1
+            ORDER BY COALESCE(fresh,0) DESC, CASE WHEN fresh=1 THEN CASE WHEN ? AND lane=2 THEN -1 ELSE lane END ELSE 2 END,
+            CASE WHEN COALESCE(json_extract(payload,'$.priority_until_epoch'),0)>? THEN 0 ELSE 1 END,
+            CASE WHEN news_status='investigate_uncertain' THEN 2
+            WHEN
+            (lower(news_payload) LIKE '%acquisition%' OR lower(news_payload) LIKE '%order%' OR
+             lower(news_payload) LIKE '%ppa%' OR lower(news_payload) LIKE '%financial results%' OR
+             lower(news_payload) LIKE '%default%' OR lower(news_payload) LIKE '%insolvency%' OR
+             lower(news_payload) LIKE '%ibc%' OR lower(news_payload) LIKE '%import alert%' OR
+             lower(news_payload) LIKE '%cease%' OR lower(news_payload) LIKE '%capacity%' OR
+             lower(news_payload) LIKE '%scheme%' OR lower(news_payload) LIKE '%repo rate%') THEN 0 ELSE 1 END,
+            publication DESC,due,id LIMIT 1""",(recent_cutoff,stage,now,now,fresh_only,streak>=reserve-1,now)).fetchone()
+        if not row:return None
+        if stage in ('fast','deep','resolution'):
+            streak=min(reserve-1,streak+1) if row['fresh'] and row['lane']<2 else 0
+            db.execute('INSERT OR REPLACE INTO live_state VALUES(?,?)',('priority_streak:'+stage,store.encode(streak)))
+        payload=json.loads(row['payload']);payload['started_at']=store.stamp()
+        db.execute("UPDATE live_jobs SET state='running',lease=?,attempts=attempts+1,payload=? WHERE id=?",(now+900,store.encode(payload),row['id']))
+        return dict(row)
+
+
+def expire_stale_deep_jobs(path, *, max_age_hours=None):
+    """Expire pending non-monitored deep jobs older than max_alert_age_hours so fresh filings are not starved."""
+    hours = controls(path)['max_alert_age_hours'] if max_age_hours is None else max_age_hours
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+    with store.connect(path) as db:
+        db.execute('BEGIN IMMEDIATE')
+        cur = db.execute("""UPDATE live_jobs
+            SET state='expired_stale', lease=0,
+                reason='Expired pending deep job older than max_alert_age_hours without active monitored position'
+            WHERE stage='deep' AND state='pending'
+              AND event_id IN (
+                SELECT n.id FROM live_news n
+                LEFT JOIN monitor_positions p
+                  ON p.company_key = json_extract(n.payload,'$.security_identity.company_key')
+                 AND p.status IN ('long','short')
+                WHERE p.company_key IS NULL
+                  AND COALESCE(n.published_at, n.acquired_at) < ?
+              )""", (cutoff,))
+        return cur.rowcount
+
+
+def finish(path,job,state,reason='',*,delay=0,payload=None):
+    with store.connect(path) as db:
+        previous=db.execute('SELECT payload FROM live_jobs WHERE id=?',(job['id'],)).fetchone()
+        payload={**(json.loads(previous[0]) if previous else {}),**(payload or {}),'completed_at':store.stamp() if state=='completed' else None}
+        db.execute('UPDATE live_jobs SET state=?,due=?,lease=0,reason=?,payload=? WHERE id=?',
+            (state,time.time()+delay,reason,store.encode(payload),job['id']))
+
+
+def checkpoint(path,job,phase,detail):
+    with store.connect(path) as db:
+        row=db.execute('SELECT payload FROM live_jobs WHERE id=?',(job['id'],)).fetchone()
+        if not row:return
+        payload=json.loads(row[0]);at=store.stamp();steps=payload.get('phase_history',[])
+        if not steps or steps[-1]['phase']!=phase:steps.append({'phase':phase,'started_at':at,'detail':detail})
+        payload.update(phase=phase,phase_detail=detail,phase_started_at=steps[-1]['started_at'],phase_history=steps[-20:])
+        db.execute('UPDATE live_jobs SET payload=? WHERE id=?',(store.encode(payload),job['id']))
+
+
+def factual_news(event,pack,settings):
+    """Source-level disclosure categories; no earnings or stock-direction inference."""
+    text='\n'.join(p['text'] for p in pack['pages'])
+    header=event['title']+' '+event.get('description','')
+    # This publication's cover letter takes precedence over old financial
+    # statements reproduced in attached annexures.
+    cover=header+' '+(pack['pages'][0]['text'] if pack.get('pages') else '')
+    if re.search(r'contents?\s+(?:of the financial results\s+)?remain\s+unchanged|clarification|resubmi|machine.readable|searchable format',cover,re.I):return None
+    if not event.get('published_at'):return None
+    age=(datetime.now(timezone.utc)-utc(event['published_at'])).total_seconds()/3600
+    if not 0<=age<=settings['max_alert_age_hours']:return None
+    category=None;pattern=None
+    extracted=extract(text)
+    if re.search(r'\b(?:not|never)\s+(?:received|secured|awarded|won)|no (?:new )?orders',text,re.I):return None
+    if extracted['kind']=='win' and extracted['contract_status']=='confirmed' and re.search(r'order|contract|award',header,re.I):
+        category='Confirmed order disclosure';pattern=r'.{0,70}(?:secured|awarded|received|won|bagged).{0,230}'
+    elif extracted['kind']=='cancellation' and re.search(r'cancel|terminat',header,re.I):
+        category='Contract cancellation disclosure';pattern=r'.{0,70}(?:cancelled|termination|terminated).{0,230}'
+    elif re.search(r'acquisition',header,re.I) and re.search(r'acqui',text,re.I):
+        category='Acquisition disclosure';pattern=r'.{0,60}acqui.{0,220}'
+    elif re.search(r'financial results',header,re.I) and re.search(r'financial results|profit and loss|revenue from operations',text,re.I):
+        category='Financial results disclosure';pattern=r'.{0,40}(?:financial results|revenue from operations).{0,220}'
+    elif event['provider']=='rbi' and re.search(r'policy rate|repo rate|monetary policy|directions under|responsible adoption|regulatory|restriction',header,re.I):
+        category='Official regulatory/policy release';pattern=r'.{0,45}(?:policy|directions|restriction|responsible adoption).{0,220}'
+    if not category:return None
+    clean=plain(text);match=re.search(pattern,clean,re.I)
+    if not match:return None
+    quote=match[0].strip()
+    order=None
+    # Only one unambiguous explicitly INR-denominated value in the order passage.
+    if category=='Confirmed order disclosure':
+        amounts={float(m[0].replace(',','')) for m in re.findall(r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr)\b',quote,re.I)}
+        if len(amounts)==1:order=amounts.pop()
+        # Preserve even small orders for research. Notification importance now
+        # uses relative company economics, not the legacy absolute-value floor.
+    summary={'Confirmed order disclosure':f"The company disclosed a confirmed order"+(f" worth INR {order:,.2f} crore." if order else '.'),
+        'Contract cancellation disclosure':'The company disclosed a contract cancellation.',
+        'Acquisition disclosure':'The company published an acquisition-related disclosure.',
+        'Financial results disclosure':'The company published financial results.',
+        'Official regulatory/policy release':'RBI published a regulatory or policy development.'}[category]
+    return {'category':category,'company_name':event['title'],'order_value_cr':order,'summary':summary,
+        'annual_revenue_cr':None,'order_revenue_ratio_pct':None,'fundamental_direction':'undetermined',
+        'financial_materiality':'undetermined','source_id':pack['source_id'],'source_url':event['url'],
+        'source_quote':quote,'verification':'official source acquired; deterministic extraction; not independent financial review',
+        'market_reaction_probability':None}
+
+
+def level1_text(event,fact,assessment):
+    return importance.render(event,assessment,fact)
+
+
+def _semantic_alert_category(event_type):
+    raw = (event_type or '').strip().lower()
+    if not raw or raw == 'unclassified':
+        return ''
+    if raw in ('acquisition_disclosure', 'group_acquisition_update'):
+        return 'acquisition'
+    if raw in ('order_win', 'order_cancellation', 'contract_development'):
+        return 'contract'
+    if raw in ('earnings_update', 'financial_results'):
+        return 'earnings'
+    if raw in ('operational_restriction', 'monetary_penalty', 'minor_monetary_penalty'):
+        return 'regulatory'
+    if raw in ('insolvency_or_debt_event', 'business_closure_restructuring'):
+        return 'restructuring_debt'
+    return raw
+
+
+_DEDUP_STOPWORDS = {
+    'the', 'and', 'for', 'with', 'from', 'that', 'this', 'have', 'has', 'had', 'been', 'will', 'into',
+    'about', 'under', 'their', 'limited', 'ltd', 'company', 'informed', 'exchange', 'regarding',
+    'intimation', 'disclosure', 'regulation', 'sebi', 'subject', 'update', 'order', 'contract',
+    'acquisition', 'xbrl', 'scheme', 'sale', 'disposal', 'corporate', 'filing', 'announcement',
+    'india', 'indian', 'private', 'public', 'shares', 'equity', 'value', 'crore', 'crores', 'inr',
+}
+
+
+def _event_dedup_signature(news_payload, importance_decision, monitoring_notice, text):
+    news = news_payload or {}
+    imp = importance_decision or {}
+    mon = monitoring_notice or {}
+    combined = ' '.join(str(x or '') for x in (
+        news.get('title'), news.get('description'), imp.get('what_happened'), text
+    ))
+    stage = mon.get('stage') or (news.get('catalyst') or {}).get('stage')
+    if not stage:
+        if re.search(r'\b(?:lowest bidder|l1 bidder|declared l1|emerged as l1)\b', combined, re.I) and not re.search(r'\b(?:letter of award|loa\b|awarded|contract signed)\b', combined, re.I):
+            stage = 'lowest_bidder'
+        elif re.search(r'\b(?:letter of award|loa\b|formal award|received.*award|contract signed)\b', combined, re.I):
+            stage = 'awarded'
+        elif re.search(r'\b(?:cancell|terminat)\w*\b', combined, re.I):
+            stage = 'cancelled'
+    ref = monitoring.lookup_project(combined)
+    amounts = []
+    fv = (news.get('fast_fact') or {}).get('order_value_cr')
+    if isinstance(fv, (int, float)) and fv > 0:
+        amounts.append(float(fv))
+    for m in re.findall(r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(?:crores?|cr)\b', combined, re.I):
+        try:
+            v = float(m.replace(',', ''))
+            if v > 0:
+                amounts.append(v)
+        except ValueError:
+            pass
+    amount = amounts[0] if amounts else None
+    tokens = {
+        tok for tok in re.findall(r'[a-z0-9]{4,}', combined.lower())
+        if tok not in _DEDUP_STOPWORDS and not tok.isdigit()
+    }
+    return {'stage': stage, 'ref': ref, 'amount': amount, 'tokens': tokens}
+
+
+def _is_same_economic_event(sig_new, sig_prev):
+    # Preserve catalyst-stage transitions (e.g., L1 lowest_bidder -> awarded).
+    if sig_new['stage'] and sig_prev['stage'] and sig_new['stage'] != sig_prev['stage']:
+        return False
+    # Preserve genuinely different project/tender references.
+    if sig_new['ref'] and sig_prev['ref']:
+        return sig_new['ref'] == sig_prev['ref']
+    # Preserve genuinely different disclosed INR contract/deal values (>2% difference).
+    if sig_new['amount'] and sig_prev['amount']:
+        hi = max(sig_new['amount'], sig_prev['amount'])
+        lo = min(sig_new['amount'], sig_prev['amount'])
+        if (hi - lo) / hi > 0.02:
+            return False
+        return True
+    # Otherwise require positive event-content overlap (e.g., PDF + companion XBRL or NSE + BSE dual filing).
+    a, b = sig_new['tokens'], sig_prev['tokens']
+    if not a or not b:
+        return False
+    shared = a & b
+    overlap = len(shared) / max(1, min(len(a), len(b)))
+    return len(shared) >= 2 and overlap >= 0.30
+
+
+def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedupe_key=None,importance_decision=None,monitoring_notice=None,commodity_notice=None,capacity_notice=None):
+    if level not in (0,1,2):raise ValueError('Predictive alerts cannot be enqueued')
+    if level==0:
+        text=re.sub(r'\bSignalDesk \? ','SignalDesk — ',text)
+    key=store.fingerprint([dedupe_key or event_id,level])
+    if len(text.encode('utf-16-le'))//2>3900:raise ValueError('Alert too long; rendered HTML cannot be truncated')
+    payload={'text':text,'source':source,'assessment_id':assessment_id,'probability':None,
+        'parse_mode':'HTML' if level else None,'importance':importance_decision,'monitoring_notice':monitoring_notice}
+    if commodity_notice:
+        payload['commodity_notice']=commodity_notice
+    if capacity_notice:
+        payload['capacity_notice']=capacity_notice
+    with store.connect(path) as db:
+        db.execute('BEGIN IMMEDIATE')
+        if level==2:
+            prior=db.execute("SELECT id,payload FROM live_alerts WHERE event_id=? AND level=1 AND state IN ('sent','pending','retry','sending','delivery_unknown')",(event_id,)).fetchone()
+            if prior:
+                old=json.loads(prior['payload']).get('importance') or {};new=importance_decision or {}
+                old_sources={x.get('source_id') for x in old.get('evidence',[]) if x.get('source_id')}
+                new_sources={x.get('source_id') for x in new.get('evidence',[]) if x.get('source_id')}
+                old_revenue=(old.get('financial_context') or {}).get('annual_revenue_cr')
+                new_revenue=(new.get('financial_context') or {}).get('annual_revenue_cr')
+                if not (new_sources-old_sources) and not (new_revenue and new_revenue!=old_revenue):
+                    return prior['id']
+        if dedupe_key:
+            previous=db.execute("SELECT a.id FROM live_alerts a JOIN live_news n ON n.id=a.event_id WHERE a.level=? AND json_extract(n.payload,'$.source_sha256')=? LIMIT 1",(level,dedupe_key)).fetchone()
+            if previous:return previous['id']
+        if level in (1,2) and not commodity_notice and not capacity_notice and (monitoring_notice or {}).get('kind') not in ('reminder','commodity_reminder'):
+            news_row=db.execute('SELECT payload FROM live_news WHERE id=?',(event_id,)).fetchone()
+            cur_news=json.loads(news_row[0]) if news_row else {}
+            issuer_key=((importance_decision or {}).get('issuer') or {}).get('company_key') or (cur_news.get('security_identity') or {}).get('company_key')
+            sem_cat=_semantic_alert_category((importance_decision or {}).get('event_type'))
+            if issuer_key and sem_cat:
+                cur_sig=_event_dedup_signature(cur_news,importance_decision,monitoring_notice,text)
+                cutoff=(datetime.now(timezone.utc)-timedelta(hours=6)).isoformat()
+                recent=db.execute("""SELECT a.id, a.payload, n.payload AS news_payload
+                    FROM live_alerts a LEFT JOIN live_news n ON n.id=a.event_id
+                    WHERE a.level IN (1,2) AND a.state IN ('sent','pending','retry','sending','delivery_unknown')
+                      AND a.created_at>=?""",(cutoff,)).fetchall()
+                for prev in recent:
+                    prev_payload=json.loads(prev['payload'])
+                    if prev_payload.get('commodity_notice') or prev_payload.get('capacity_notice'):
+                        continue
+                    prev_news=json.loads(prev['news_payload']) if prev['news_payload'] else {}
+                    prev_imp=prev_payload.get('importance') or {}
+                    prev_key=(prev_imp.get('issuer') or {}).get('company_key') or (prev_news.get('security_identity') or {}).get('company_key')
+                    if prev_key==issuer_key and _semantic_alert_category(prev_imp.get('event_type'))==sem_cat:
+                        prev_sig=_event_dedup_signature(prev_news,prev_imp,prev_payload.get('monitoring_notice'),prev_payload.get('text',''))
+                        if _is_same_economic_event(cur_sig,prev_sig):
+                            return prev['id']
+        db.execute('INSERT OR IGNORE INTO live_alerts VALUES(?,?,?,?,?,?,?,?)',
+            (key,event_id,level,'pending',time.time(),0,store.stamp(),store.encode(payload)))
+    return key
+
+
+def telegram_send(text,parse_mode=None):
+    token,chat=os.getenv('TELEGRAM_BOT_TOKEN'),os.getenv('TELEGRAM_CHAT_ID')
+    if not token or not chat:return {'status':'configuration_missing'}
+    # Never return Telegram response bodies, request URLs, token or chat identity.
+    try:
+        fields={'chat_id':chat,'text':text,'disable_web_page_preview':'true'}
+        if parse_mode:fields['parse_mode']=parse_mode
+        req=Request('https://api.telegram.org/bot'+token+'/sendMessage',data=urlencode(fields).encode())
+        with urlopen(req,timeout=20) as response:value=json.load(response)
+        if value.get('ok'):return {'status':'sent','message_id':value['result']['message_id']}
+        return {'status':'permanent_failure','http_status':value.get('error_code')}
+    except HTTPError as exc:
+        retry=60
+        try:retry=int(json.load(exc).get('parameters',{}).get('retry_after',60))
+        except Exception:pass
+        return {'status':'retry' if exc.code==429 else 'permanent_failure' if exc.code in (400,401,403,404) else 'delivery_unknown',
+            'http_status':exc.code,'retry_after':max(30,retry)}
+    except Exception:
+        # Telegram has no sendMessage idempotency key. A timeout may have sent it:
+        # retain for inspection instead of automatically duplicating the message.
+        return {'status':'delivery_unknown','reason':'Transport failure; receipt unknown. No automatic resend.'}
+
+
+def dynamic_critical_reserve(path):
+    """Scale scarce-model critical reserve dynamically from live equity/MCX positions and urgent exposure."""
+    try:
+        with store.connect(path, readonly=True) as db:
+            pos_rows = db.execute(
+                "SELECT company_key, status, payload FROM monitor_positions WHERE status IN ('long','short')"
+            ).fetchall()
+            tracked_catalysts = db.execute(
+                "SELECT COUNT(*) FROM monitor_catalysts WHERE status IN ('pending','confirmed') AND json_extract(payload,'$.tracked')=1"
+            ).fetchone()[0]
+            position_jobs_waiting = db.execute("""SELECT COUNT(*) FROM live_jobs j
+                JOIN live_news n ON n.id=j.event_id
+                JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
+                WHERE j.stage IN ('fast','deep','resolution') AND j.state='pending' AND j.due<=?
+                  AND p.status IN ('long','short')""", (time.time(),)).fetchone()[0]
+        active_positions = len(pos_rows)
+        held_commodities = {
+            (json.loads(r['payload']).get('commodity_contract') or {}).get('asset')
+            for r in pos_rows if r['payload']
+        } - {None}
+        urgent_commodity_risk = False
+        if held_commodities:
+            try:
+                for item in commodity_alerts.assess():
+                    if item.get('fresh') and item.get('asset') in held_commodities and item.get('importance') in ('high', 'watch'):
+                        urgent_commodity_risk = True
+                        break
+            except Exception:
+                pass
+        if (active_positions > 0 and (position_jobs_waiting > 0 or urgent_commodity_risk)):
+            return 0.40, 'active_position_urgent_exposure'
+        if active_positions > 0:
+            return min(0.30, 0.15 + 0.05 * min(active_positions, 3)), 'active_positions_held'
+        if tracked_catalysts > 0:
+            return 0.15, 'tracked_catalysts_pending'
+        return 0.05, 'baseline_breaking_floor'
+    except Exception:
+        return 0.15, 'fallback_default'
+
+
+def capacity():
+    return RouterState(ROOT/'runtime/inference/gemini').availability()
+
+
+class LivePaper:
+    def __init__(self,*,path=None,research_path=None):
+        self.path=Path(path or ROOT/'runtime/live-paper.sqlite3');self.research_path=Path(research_path or bi.DB)
+        initialize(self.path);screening.initialize(self.research_path)
+        with store.connect(self.research_path) as db:db.execute('CREATE TABLE IF NOT EXISTS research_intraday_prices(batch TEXT,symbol TEXT,timestamp TEXT,payload TEXT,PRIMARY KEY(batch,symbol,timestamp))')
+        self.stop_event=threading.Event();self.threads=[];self.lock_handle=None
+        self.worker_guard=threading.RLock();self.worker_threads={};self.worker_stops={};self.worker_recovery={};self.source_threads={}
+        self.authorized_delivery_ids=set()
+
+    def start(self):
+        # Exactly one service may own this live database, including across restarts.
+        h=(self.path.parent/(self.path.name+'.lock')).open('a+b');h.write(b'0');h.flush();h.seek(0)
+        try:
+            if os.name=='nt':
+                import msvcrt
+                msvcrt.locking(h.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(h.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except OSError:
+            h.close();raise RuntimeError('Another live-paper service owns the database')
+        self.lock_handle=h
+        commodity_news.initialize(commodity.DB)
+        commodity_outlook.initialize(commodity.DB)
+        with store.connect(self.path) as db:
+            # Prior owner is gone; release its unfinished research leases, never
+            # resend a Telegram message whose delivery may have completed.
+            db.execute("UPDATE live_jobs SET state='pending',lease=0 WHERE state='running'")
+            db.execute("UPDATE live_alerts SET state='delivery_unknown' WHERE state='sending'")
+        enqueue_alert(self.path,'connectivity-test-v1',0,
+            'SignalDesk — CONNECTIVITY TEST\nLive paper-research mode is starting. Levels 1 (official news) and 2 (provisional fundamental research) are enabled. Level 3 predictions and real trading are disabled. This is a connection test, not a news alert.')
+        self.worker_specs={
+            'collectors':(self.collect,15), 'commodity':(self.collect_commodity,5),
+            'commodity_crude':(self.collect_commodity_crude,5), 'commodity_context':(self.collect_commodity_context,60),
+            'fast':(self.fast,1), 'fast2':(self.fast,2), 'research':(self.deep,2), 'research2':(self.deep,3),
+            'qualification':(self.qualify,90), 'market':(self.market,30), 'delivery':(self.deliver,2),
+            'maintenance':(self.maintain,60), 'telegram_commands':(self.poll_monitor_commands,8),
+            'model_capacity':(self.check_model_capacity,30),
+            'personal_monitoring':(self.monitor_tick,20),
+            'commodity_positions':(self.collect_commodity_positions,60),
+            'outcome_prices':(self.collect_outcome_prices,120),
+        }
+        from functools import partial
+        self.worker_specs.update({f'commodity_news_{name}':(partial(self.collect_commodity_news,name),30)
+                                  for name in commodity_news.FEEDS})
+        for name in self.worker_specs:self.start_worker(name)
+        monitor=threading.Thread(target=self.supervise_workers,name='signaldesk-worker-supervisor',daemon=True)
+        self.threads.append(monitor);monitor.start()
+
+    def start_worker(self,name):
+        with self.worker_guard:
+            if self.stop_event.is_set() or (self.worker_threads.get(name) and self.worker_threads[name].is_alive()):return
+            event=threading.Event();self.worker_stops[name]=event
+            fn,delay=self.worker_specs[name]
+            thread=threading.Thread(target=self.loop,args=(name,fn,delay,event),name='signaldesk-live-'+name,daemon=True)
+            self.worker_threads[name]=thread;self.threads.append(thread);thread.start()
+
+    def recycle_worker(self,name):
+        if name not in self.worker_specs:raise ValueError('Unknown worker')
+        with self.worker_guard:self.worker_stops[name].set()
+        return {'worker':name,'action':'graceful_worker_exit_requested','persistent_controls_changed':False}
+
+    def supervise_workers(self):
+        while not self.stop_event.wait(2):
+            try:
+                with self.worker_guard:
+                    for name,thread in list(self.worker_threads.items()):
+                        if thread.is_alive():continue
+                        now=time.time();state=self.worker_recovery.setdefault(name,{'exits':[],'next_retry':0})
+                        state['exits']=[t for t in state['exits'] if now-t<600]
+                        if not state['next_retry']:
+                            state['next_retry']=now+(600 if len(state['exits'])>=5 else min(60,2**len(state['exits'])))
+                            put(self.path,'worker_recovery:'+name,{'state':'waiting_to_restart','next_retry':state['next_retry'],'exits_in_10_minutes':len(state['exits'])})
+                        elif now>=state['next_retry']:
+                            state['exits'].append(now);state['next_retry']=0
+                            self.start_worker(name)
+                            put(self.path,'worker_recovery:'+name,{'state':'restarted','at':store.stamp(),'exits_in_10_minutes':len(state['exits'])})
+            except Exception as exc:
+                try:put(self.path,'worker_supervisor',{'state':'recovering','error':type(exc).__name__,'at':store.stamp()})
+                except Exception:pass
+
+    def stop(self):
+        self.stop_event.set()
+        for t in self.threads:t.join(timeout=1)
+        put(self.path,'service',{'state':'stopping','at':store.stamp()})
+
+    def loop(self,name,fn,delay,worker_stop=None):
+        while not self.stop_event.is_set() and not (worker_stop and worker_stop.is_set()):
+            try:
+                put(self.path,'worker:'+name,{'status':'running','heartbeat_at':store.stamp()})
+                if name=='research':
+                    settings=controls(self.path);policy=ROOT/'runtime/inference/gemini/live-priority.json'
+                    policy.parent.mkdir(parents=True,exist_ok=True);temporary=policy.with_suffix('.tmp')
+                    crit_frac,crit_reason=dynamic_critical_reserve(self.path)
+                    temporary.write_text(json.dumps({'reserve_fraction':settings['live_capacity_reserve_fraction'],
+                        'critical_reserve_fraction':crit_frac,'critical_reserve_reason':crit_reason,
+                        'expires_at':time.time()+180 if settings['research'] else 0}),encoding='utf-8');temporary.replace(policy)
+                fn()
+            except Exception as exc:
+                try:put(self.path,'worker:'+name,{'status':'error','error':type(exc).__name__,
+                    'error_detail':str(exc)[:240] if isinstance(exc,sqlite3.Error) else None,'heartbeat_at':store.stamp()})
+                except Exception:pass  # Retry after a database outage rather than losing the worker.
+            # Short waits let a single worker exit without interrupting another
+            # component or losing its in-flight provider response/receipt.
+            deadline=time.monotonic()+delay
+            while not self.stop_event.is_set() and not (worker_stop and worker_stop.is_set()) and time.monotonic()<deadline:
+                self.stop_event.wait(min(.5,max(0,deadline-time.monotonic())))
+
+    def collect(self):
+        if not controls(self.path)['collectors']:return
+        for provider in SOURCES:
+            previous=self.source_threads.get(provider)
+            if previous and previous.is_alive():continue
+            if get(self.path,'source:'+provider,{}).get('next_attempt_epoch',0)>time.time():continue
+            thread=threading.Thread(target=self.collect_source_guarded,args=(provider,),name='signaldesk-source-'+provider,daemon=True)
+            self.source_threads[provider]=thread;thread.start()
+
+    def collect_commodity(self):
+        if controls(self.path)['collectors'] and commodity.status().get('next_poll_epoch',0)<=time.time():
+            commodity.refresh(on_release=lambda:self.queue_commodity_alerts(inventory_only=True))
+
+    def collect_commodity_crude(self):
+        if (controls(self.path)['collectors']
+                and commodity_sources.source_state(commodity.DB,'crude_oil').get('next_poll_epoch',0)<=time.time()
+                and commodity_sources.refresh_crude()):
+            self.queue_commodity_alerts(inventory_only=True)
+
+    def collect_commodity_context(self):
+        settings=controls(self.path)
+        if not settings['collectors']:
+            return
+        commodity_sources.refresh_context(include_crude=False,on_alert_sources=self.queue_commodity_alerts)
+        if settings['historical']:
+            commodity_market.refresh()
+
+    def collect_commodity_news(self, name):
+        if (controls(self.path)['collectors']
+                and commodity_sources.source_state(commodity.DB,'news_'+name).get('next_poll_epoch',0)<=time.time()
+                and commodity_news.refresh_source(commodity.DB,name)):
+            self.queue_commodity_alerts()
+
+    def collect_commodity_positions(self):
+        if controls(self.path)['collectors']:
+            now=datetime.now(timezone.utc)
+            positions=commodity_market.active_positions(self.path,now)
+            self.commodity_reminders(positions,now)
+            commodity_market.position_quotes(commodity.DB,positions,now=now)
+
+    def queue_commodity_alerts(self, *, inventory_only=False):
+        settings=controls(self.path)
+        now=datetime.now(timezone.utc)
+        items=commodity_alerts.assess(inventory_only=inventory_only,now=now)
+        positions=commodity_market.active_positions(self.path,now) if self.private_telegram() else []
+        if settings['telegram'] and settings['level2']:
+            from html import escape
+            for item in items:
+                risk=[p for p in positions if p['commodity_contract']['asset']==item['asset'] and
+                      (p['status'],item['direction']) in (('long','potentially_negative'),('short','potentially_positive'))]
+                position_preliminary=bool(risk and item['family']=='fomc_decision' and item['importance']=='watch')
+                if not item['fresh'] or (item['importance']!='high' and not position_preliminary):
+                    continue
+                event_id=store.fingerprint(['commodity',item['asset'],item['key']])
+                text=commodity_alerts.render(item)
+                notice=None
+                if risk:
+                    contracts=' · '.join(escape(p['ticker']) for p in risk[:4])
+                    text=f'<b>Active position risk</b> · {contracts}\n'+text
+                if position_preliminary:
+                    text='<b>Preliminary · Official decision</b>\n'+text
+                    notice={'kind':'commodity_risk','keys':[p['company_key'] for p in risk],
+                            'expires_epoch':utc(item['as_of']).timestamp()+12*3600}
+                enqueue_alert(self.path,event_id,2,text,source=item['links'][0],
+                              importance_decision={'version':importance.VERSION,'decision':'deliver','direction':item['direction'],
+                                'preference':settings['alert_preference'],'reason':item['explanation']},
+                              commodity_notice={'as_of':item['as_of'],'asset':item['asset'],'key':item['key'],
+                                                'urgency':item['urgency'],'position_keys':[p['company_key'] for p in risk]},
+                              monitoring_notice=notice)
+        commodity_outlook.refresh(now=now)
+
+    def collect_source_guarded(self,provider):
+        try:self.collect_source(provider)
+        except Exception as exc:
+            try:
+                state=get(self.path,'source:'+provider,{})
+                put(self.path,'source:'+provider,{**state,'status':'worker_recovering','worker_error':type(exc).__name__,'next_attempt_epoch':time.time()+30})
+            except Exception:pass
+
+    def collect_source(self,provider):
+        state=get(self.path,'source:'+provider,{})
+        if state.get('next_attempt_epoch',0)>time.time():return
+        acq=PublicResearch(self.research_path,max_requests=1);feed=acq.news(provider,limit=250 if provider in ('nse','bse') else 30)
+        ok=feed['status']=='acquired_index';failures=0 if ok else state.get('failures',0)+1
+        interval=45 if provider in ('nse','bse','bs_earnings','bs_companies','bs_markets','et_markets') else 120 if provider=='rbi' else 300
+        retry_interval=max(300,interval)*min(4,2**min(failures,2)) if not ok else interval
+        if not ok and feed.get('failure_kind') in ('dns_failure','source_timeout','transport_failure'):
+            retry_interval=min(120,15*2**min(failures,3))
+        put(self.path,'source:'+provider,{'status':feed['status'],'last_attempt':store.stamp(),'items':len(feed['items']),
+            'failures':failures,'reason':feed.get('reason'),'source_sha256':feed.get('source_sha256'),
+            'http_status':feed.get('http_status',200 if ok else None),'failure_kind':feed.get('failure_kind'),
+            'request_stage':feed.get('request_stage','index'),'endpoint':feed.get('endpoint',SOURCES[provider]['url']),
+            'last_success_at':store.stamp() if ok else state.get('last_success_at'),
+            'next_attempt_epoch':time.time()+retry_interval})
+        with store.connect(self.path,readonly=True) as db:
+            existing={r[0] for r in db.execute('SELECT id FROM live_news')}
+        duplicate_sightings=0
+        for item in feed['items']:
+            if self.stop_event.is_set():return
+            eid=store.fingerprint(item['url'])
+            if eid in existing:
+                duplicate_sightings+=1;continue
+            acquired=feed['acquired_at'];timestamps=screening.live_timestamps(item,provider,acquired)
+            published=timestamps['published_at'];basis=timestamps['publication_basis']
+            eid=store.fingerprint(item['url'])
+            relevance=screening.relevance(item)
+            status=('awaiting_publication_evidence' if relevance in ('investigate','investigate_uncertain') else 'quarantined_publication') if not published else relevance
+            if published and utc(published)<utc(acquired)-timedelta(hours=72):status='retained_historical_not_live'
+            event={**item,**timestamps,'id':eid,'provider':provider,'published_at':published,'publication_basis':basis,
+                'acquired_at':acquired,'feed_source_sha256':feed['source_sha256'],'screen_status':status}
+            event['source_authority']=SOURCES[provider].get('authority','official_source')
+            if published:event['acquisition_delay_seconds']=max(0,(utc(acquired)-utc(published)).total_seconds())
+            from .product import resolve_identity
+            identity=resolve_identity(event)
+            if identity:event['security_identity']=identity
+            if identity and status in ('investigate','investigate_uncertain'):
+                related=monitoring.related_positions(self.path,self.research_path,event)
+                if related:event['related_monitoring_keys']=related
+            with store.connect(self.path) as db:
+                added=db.execute('INSERT OR IGNORE INTO live_news VALUES(?,?,?,?,?,?)',
+                    (eid,provider,published,acquired,status,store.encode(event))).rowcount
+            if not added:
+                duplicate_sightings+=1
+                continue
+            if status in ('investigate','investigate_uncertain','awaiting_publication_evidence'):queue(self.path,eid,'fast',payload={'priority':0 if relevance=='investigate' else 1})
+            else:
+                assessment=screening.freeze(self.research_path,event,decision='filtered' if status.startswith('filtered') else 'deferred',reason=status)
+                if published and identity:self.schedule_news_observation(event,assessment)
+        if duplicate_sightings:
+            with self.worker_guard:
+                counter=get(self.path,'duplicate_feed_sightings',{'count':0,'since':store.stamp()})
+                counter['count']+=duplicate_sightings;put(self.path,'duplicate_feed_sightings',counter)
+
+    def event(self,eid):
+        with store.connect(self.path,readonly=True) as db:row=db.execute('SELECT payload FROM live_news WHERE id=?',(eid,)).fetchone()
+        return json.loads(row[0])
+
+    def request_history_gap(self,event,analysis):
+        from .catalyst_learning import category
+        dev=analysis.get('development') or {}; identity=event.get('security_identity') or {}
+        ticker=identity.get('ticker') or ''
+        family=category(' '.join((dev.get('title',''),dev.get('economic_development',''))))
+        if family in ('unclassified','administrative') and not ticker:return
+        if family=='administrative' or not event.get('published_at'):return
+        queue(self.path,event['id'],'monitor_history',payload={'ticker':ticker,'category':family,'cutoff':event['published_at']})
+
+    def fast(self):
+        if not controls(self.path)['collectors']:return
+        job=claim(self.path,'fast')
+        if not job:return
+        event=self.event(job['event_id'])
+        checkpoint(self.path,job,'document','Acquiring and reading the source document')
+        try:
+            acq=PublicResearch(self.research_path,max_requests=1);content,ctype=acq.fetch(event['url'])
+            document_at=store.stamp()
+            # Repair legacy live date bounds from publisher evidence; never use
+            # intake time as a substitute for original publication.
+            event.update(screening.live_timestamps(event,event['provider'],document_at,
+                content if 'html' in ctype else None))
+            event['acquired_at']=self.event(job['event_id'])['acquired_at']
+            event['document_acquired_at']=document_at
+            sid='prospective-source-'+store.fingerprint([event['url'],store.fingerprint(content)])[:24]
+            store.source(self.research_path,sid,'prospective_official_document',event['url'],content,
+                {'public_at':event['published_at'],'collected_at':store.stamp(),'feed_event_id':event['id']},ctype)
+            if not event.get('published_at'):
+                event.update(document_source_id=sid,source_sha256=store.fingerprint(content))
+                with store.connect(self.path) as db:db.execute('UPDATE live_news SET published_at=?,status=?,payload=? WHERE id=?',(None,'quarantined_publication',store.encode(event),event['id']))
+                finish(self.path,job,'completed','Original publication timestamp not established; source retained, no breaking-news alert.',payload={'timestamp_status':event['timestamp_verification_status']})
+                return
+            event['acquisition_delay_seconds']=max(0,(utc(event['acquired_at'])-utc(event['published_at'])).total_seconds())
+            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8)
+            settings=controls(self.path);fact=factual_news(event,pack,settings)
+            document_relevance=screening.relevance({'title':event['title'],'description':' '.join(p['text'] for p in pack['pages'])})
+            issuer=importance.identity(event,pack)
+            financial=importance.context(self.research_path,issuer['company_id'],event.get('published_at'))
+            decision=importance.assess(event,pack,fact,settings,financial_context=financial)
+            if document_relevance.startswith('filtered_'):
+                decision.update(decision='suppress',reason='Document-level administrative/technical triage: '+document_relevance)
+            with store.connect(self.path,readonly=True) as db:
+                previous=db.execute("SELECT id FROM live_news WHERE id<>? AND json_extract(payload,'$.source_sha256')=? LIMIT 1",(event['id'],store.fingerprint(content))).fetchone()
+            if previous:decision.update(decision='suppress',reason='Exact document duplicate; retained under its own source link.',duplicate_of=previous['id'])
+            event.update(document_source_id=sid,source_sha256=store.fingerprint(content),fast_fact=fact,importance=decision)
+            if not previous and not document_relevance.startswith('filtered_'):
+                catalyst=monitoring.observe(self.path,event,pack)
+                if catalyst:
+                    event['catalyst']={k:catalyst[k] for k in ('id','stage','status','reference','advanced','evidence')}
+            try:event['corrected_preview_html']=importance.render(event,decision,fact)
+            except ValueError:event['preview_error']='Preview exceeds the message bound; evidence retained without notification.'
+            event['initial_analysis_completed_at']=store.stamp()
+            with store.connect(self.path) as db:db.execute('UPDATE live_news SET published_at=?,status=?,payload=? WHERE id=?',
+                (event['published_at'],document_relevance if document_relevance.startswith('filtered_') else 'official_news_ready' if fact else 'retained_no_fast_alert',store.encode(event),event['id']))
+            assessment=screening.freeze(self.research_path,event,decision='official_news' if fact else 'retain_and_observe',
+                reason='Source-backed deterministic news, no economic hypothesis or market prediction' if fact else 'No supported material category for fast delivery')
+            self.schedule_news_observation(event,assessment)
+            if decision['decision']=='deliver':enqueue_alert(self.path,event['id'],1,level1_text(event,fact,decision),source=event['url'],assessment_id=assessment['id'],dedupe_key=store.fingerprint(content),importance_decision=decision)
+            elif event.get('catalyst') and catalyst['notice_warranted']:
+                self.catalyst_notice(event,catalyst,settings)
+            if decision['decision'] not in ('suppress','digest'):
+                # Suppress duplicate deep LLM investigations for the exact same economic event across
+                # PDF+XBRL or NSE+BSE within 6h while preserving distinct contracts and stage transitions.
+                duplicate_deep=False
+                issuer_key=((decision or {}).get('issuer') or {}).get('company_key') or (event.get('security_identity') or {}).get('company_key')
+                if issuer_key:
+                    cur_sig=_event_dedup_signature(event,decision,None,' '.join(p['text'][:800] for p in pack['pages'][:1]))
+                    cutoff_6h=(datetime.now(timezone.utc)-timedelta(hours=6)).isoformat()
+                    with store.connect(self.path,readonly=True) as db:
+                        peers=db.execute("""SELECT n.id, n.payload FROM live_jobs j JOIN live_news n ON n.id=j.event_id
+                            WHERE j.stage='deep' AND j.state IN ('pending','running','completed')
+                              AND n.id<>? AND COALESCE(n.published_at,n.acquired_at)>=?
+                              AND json_extract(n.payload,'$.security_identity.company_key')=?
+                            ORDER BY n.acquired_at DESC LIMIT 12""",(event['id'],cutoff_6h,issuer_key)).fetchall()
+                    for peer in peers:
+                        peer_news=json.loads(peer['payload'])
+                        peer_imp=peer_news.get('importance') or {}
+                        peer_sig=_event_dedup_signature(peer_news,peer_imp,None,peer_news.get('description') or '')
+                        if _is_same_economic_event(cur_sig,peer_sig):
+                            duplicate_deep=True
+                            break
+                if not duplicate_deep:
+                    queue(self.path,event['id'],'deep',payload={'fast_assessment_id':assessment['id']})
+            finish(self.path,job,'completed',decision['reason'],payload={'source_id':sid,'fact':fact,'assessment_id':assessment['id'],'importance':decision})
+        except Exception as exc:
+            from .failures import classify
+            failure=classify(exc);retry=failure['retryable'] and job['attempts']<2
+            finish(self.path,job,'pending' if retry else 'failed','Official acquisition/extraction: '+failure['kind']+' '+str(exc)[:200],delay=900 if retry else 0,
+                payload={'source_url':event['url'],'title':event['title'],'failure':failure,'automatic_retry':retry})
+
+    def deep(self):
+        if not controls(self.path)['research']:return
+        # Share the existing workers: reserve one in four turns for bounded
+        # corrections, so a permanent fresh backlog cannot starve review repair.
+        with store.connect(self.path) as db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute("SELECT payload FROM live_state WHERE key='research_turn'").fetchone()
+            turn=(json.loads(row[0]) if row else 0)+1
+            db.execute('INSERT OR REPLACE INTO live_state VALUES(?,?)',('research_turn',store.encode(turn)))
+        if turn%4==0:
+            with store.connect(self.path,readonly=True) as db:
+                critical_waiting=db.execute("""SELECT 1 FROM live_jobs j JOIN live_news n ON n.id=j.event_id
+                    JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
+                    WHERE j.stage='deep' AND j.state='pending' AND j.due<=? AND p.status IN ('long','short') LIMIT 1""",(time.time(),)).fetchone()
+            if not critical_waiting and self.resolve_flagged(fresh_only=True):return
+        expire_stale_deep_jobs(self.path)
+        job=claim(self.path,'deep')
+        if not job:
+            self.resolve_flagged();return
+        phase=json.loads(job['payload']).get('phase')
+        required={'economic_reasoning'}
+        if phase in (None,'document','classification'):
+            required.add('classification')
+        availability=capacity()
+        eligible=[m for m in availability.values() if required.intersection(m['qualified_tasks'])]
+        ready=min((m['not_before_epoch'] for m in eligible),default=time.time()+3600)
+        if ready>time.time()+1:
+            finish(self.path,job,'pending','Qualified model capacity unavailable; fast pipeline remains active',delay=max(60,ready-time.time()))
+            return
+        event=self.event(job['event_id'])
+        if not event.get('published_at') or event.get('publication_basis')=='official_date_only_conservative_bound':
+            finish(self.path,job,'completed','Publication evidence unresolved; retained without a live inference or breaking-news alert.',payload={'publication_hold':True,'automatic_retry':False})
+            return
+        urgent_types={'order_win','order_cancellation','acquisition_disclosure','operational_restriction',
+            'insolvency_or_debt_event','business_closure_restructuring','earnings_update','financial_results'}
+        is_critical=(job.get('lane',2)<2 or bool(event.get('fast_fact'))
+            or (event.get('importance') or {}).get('event_type') in urgent_types)
+        model_priority='live_critical' if is_critical else 'live'
+        folder=ROOT/'runtime/live-research';folder.mkdir(exist_ok=True)
+        prior={'id':'live-queue-'+event['id'],'feeds':[{'provider':event['provider'],'status':'acquired_index',
+            'items':[event],'acquired_at':event['acquired_at'],'source_sha256':event['feed_source_sha256']}],
+            'events':[{**event,'screen_status':'investigate'}],'assessments':[]}
+        source=folder/(event['id']+'.json');source.write_text(json.dumps(prior),encoding='utf-8')
+        nse_state=get(self.path,'source:nse',{})
+        nse_blocked=nse_state.get('http_status')==403 and nse_state.get('next_attempt_epoch',0)>time.time()
+        result=screening.run_session(path=self.research_path,results=folder/'sessions',max_requests=1,max_documents=1,
+            max_calls=8,providers=(event['provider'],),feed_limit=1,resume=source,model_priority=model_priority,
+            financial_refresh_allowed=not nse_blocked,
+            progress=lambda phase,detail:checkpoint(self.path,job,phase,detail))
+        assessment=result['assessments'][0];analysis=assessment.get('analysis')
+        measurement={'provider_requests':result['model_calls'],
+            'source_checked_local_classifications':(result.get('stage_counts',{}).get('classification',{}) or {}).get('source_checked_local',0),
+            'models':[r['model'] for r in result['actual_model_attempts']],
+            'input_tokens':sum(r.get('usage',{}).get('promptTokenCount',0) for r in result['actual_model_attempts']),
+            'output_tokens':sum(r.get('usage',{}).get('candidatesTokenCount',0) for r in result['actual_model_attempts']),
+            'started_at':result['started_at'],'completed_at':result['completed_at'],
+            'useful_reviewed_completion':bool(analysis and assessment['decision']=='research_candidate')}
+        if not analysis and assessment['decision'] in ('abstain','filtered'):
+            finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,
+                'investigation_metrics':measurement,'automatic_retry':False})
+            return
+        if not analysis:
+            failure=assessment.get('failure') or {'kind':'model_capacity','retryable':True}
+            retryable=failure.get('retryable',False)
+            finish(self.path,job,'pending' if retryable else 'failed',assessment.get('error') or assessment['decision_reason'],
+                delay=max(60,(failure.get('not_before_epoch') or time.time()+1800)-time.time()) if retryable else 0,
+                payload={'session_id':result['id'],'assessment':assessment,'failure':failure,
+                    'investigation_metrics':measurement,'automatic_retry':retryable})
+            return
+        review=analysis.get('financial_review') or {}
+        if assessment['decision']=='research_candidate' and analysis.get('financial_review_status')=='completed' and not review.get('unsupported_or_overstated_claims'):
+            if not analysis.get('historical_memory_candidates'):
+                self.request_history_gap(event,analysis)
+            pack=bi.source_pack(bi.read_source(self.research_path,event['document_source_id']),event['published_at'],max_chars=16000,max_pages=8)
+            prior_decision=event.get('importance') or {}
+            decision=importance.assess(event,pack,event.get('fast_fact'),controls(self.path),
+                financial_context=analysis.get('financial_context') or prior_decision.get('financial_context'),analysis=analysis)
+            event['importance']=decision
+            monitoring.record_thesis_evidence(self.path,event,analysis)
+            with store.connect(self.path) as db:db.execute('UPDATE live_news SET payload=? WHERE id=?',(store.encode(event),event['id']))
+            if decision['decision']=='deliver':
+                text=importance.render(event,decision,event.get('fast_fact'),analysis,
+                    evaluators=importance.evaluator_names(self.research_path,analysis))
+                enqueue_alert(self.path,event['id'],2,text,source=event['url'],assessment_id=assessment['id'],importance_decision=decision)
+        finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,'investigation_metrics':measurement})
+        if analysis.get('financial_review_status')=='pending_provider_or_validation' or review.get('unsupported_or_overstated_claims'):
+            queue(self.path,event['id'],'resolution',payload={'parent_assessment':assessment})
+
+    def resolve_flagged(self, *, fresh_only=False):
+        """One correction per original assessment; fresh jobs have priority."""
+        job=claim(self.path,'resolution',fresh_only=fresh_only)
+        if not job:return False
+        event=self.event(job['event_id']);parent=json.loads(job['payload'])['parent_assessment']
+        try:
+            from .gemini import Gemini, LIVE_REQUEST_OPTIONS
+            res_priority='live_critical' if job.get('lane',2)<2 or bool(event.get('fast_fact')) else 'live'
+            client=Gemini(max_calls=6,max_retries=1,max_output_tokens=4096,priority=res_priority,**LIVE_REQUEST_OPTIONS)
+            assessment=screening.resolve_assessment(self.research_path,event,parent,client,
+                progress=lambda phase,detail:checkpoint(self.path,job,phase,detail),live_path=self.path)
+            analysis=assessment['analysis'];pack=bi.source_pack(bi.read_source(self.research_path,event['document_source_id']),event['published_at'],max_chars=22000,max_pages=12)
+            gate=importance.assess(event,pack,event.get('fast_fact'),controls(self.path),
+                financial_context=(event.get('importance') or {}).get('financial_context'),analysis=analysis)
+            if gate['decision']=='deliver':
+                text=importance.render(event,gate,event.get('fast_fact'),analysis,
+                    evaluators=importance.evaluator_names(self.research_path,analysis))
+                enqueue_alert(self.path,event['id'],2,text,
+                    source=event['url'],assessment_id=assessment['id'],importance_decision=gate)
+            finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,'importance':gate,'model_attempts':client.attempts})
+        except Exception as exc:
+            from .failures import classify
+            finish(self.path,job,'failed','Correction pass blocked: '+type(exc).__name__+' '+str(exc)[:300],
+                payload={'automatic_retry':False,'original_assessment_retained':True,'failure':classify(exc)})
+        return True
+
+    def deliver(self):
+        held=os.getenv('SIGNALDESK_DELIVERY_HOLD')=='1'
+        if held and not self.authorized_delivery_ids:return
+        settings=controls(self.path)
+        if not settings['telegram']:return
+        event_payload={}
+        position_status=None
+        with store.connect(self.path) as db:
+            db.execute('BEGIN IMMEDIATE')
+            rows=db.execute("""SELECT a.*, CASE
+                  WHEN COALESCE(json_extract(a.payload,'$.importance.financial_materiality'),'undetermined') NOT IN ('low','negligible') AND
+                     ((p.status='long' AND json_extract(a.payload,'$.importance.direction')='potentially_negative')
+                   OR (p.status='short' AND json_extract(a.payload,'$.importance.direction')='potentially_positive')) THEN 1
+                  WHEN EXISTS(SELECT 1 FROM json_each(a.payload,'$.commodity_notice.position_keys') AS cp
+                              JOIN monitor_positions held ON held.company_key=cp.value
+                              WHERE (held.status='long' AND json_extract(a.payload,'$.importance.direction')='potentially_negative')
+                                 OR (held.status='short' AND json_extract(a.payload,'$.importance.direction')='potentially_positive')) THEN 1
+                  ELSE 0 END AS position_risk
+                FROM live_alerts a LEFT JOIN live_news n ON n.id=a.event_id
+                LEFT JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
+                WHERE a.state IN ('pending','retry') AND a.due<=?
+                ORDER BY position_risk DESC,
+                  (json_extract(a.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled')
+                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'inventory:%'
+                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'storage:%') IS TRUE DESC,
+                  a.level=0 DESC,a.created_at LIMIT 30""",(time.time(),)).fetchall()
+            row=next((r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])),None)
+            if not row:return
+            payload=json.loads(row['payload']);notice=payload.get('monitoring_notice') or {}
+            capacity_notice=payload.get('capacity_notice')
+            if capacity_notice:
+                router=RouterState(ROOT/'runtime/inference/gemini')
+                blocked=model_capacity.blocked_routes(router,router.availability())
+                current={role:blocked[role] for role in capacity_notice['roles'] if role in blocked}
+                if not current:
+                    db.execute("UPDATE live_alerts SET state='held_capacity_recovered' WHERE id=?",(row['id'],))
+                    return
+                payload['text']=model_capacity.incident_text(router,current,since=capacity_notice['since'],now=time.time())
+            if notice:
+                if not self.private_telegram() or (notice.get('expires_epoch') or 0)<=time.time():
+                    db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
+                if notice['kind']=='reminder' and not any(e['id']==notice['calendar_id'] for e in monitoring.upcoming(self.path)):
+                    db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
+                if notice['kind']=='catalyst':
+                    tracked=db.execute("SELECT 1 FROM monitor_catalysts WHERE id=? AND json_extract(payload,'$.tracked')=1",(notice['catalyst_id'],)).fetchone()
+                    active=db.execute("SELECT 1 FROM monitor_positions WHERE company_key=? AND status IN ('long','short')",(notice['company_key'],)).fetchone()
+                    if not tracked and not active:
+                        db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
+                if notice['kind'] in ('commodity_risk','commodity_reminder'):
+                    current=db.execute("""SELECT 1 FROM monitor_positions WHERE status IN ('long','short')
+                        AND company_key IN (SELECT value FROM json_each(?)) LIMIT 1""",(store.encode(notice['keys']),)).fetchone()
+                    if not current or (notice['kind']=='commodity_risk' and not row['position_risk']):
+                        db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
+            if row['level']:
+                gate=payload.get('importance') or {}
+                if gate.get('version')!=importance.VERSION or gate.get('decision')!='deliver' or gate.get('preference')!=settings['alert_preference']:
+                    db.execute("UPDATE live_alerts SET state='held_importance_review' WHERE id=?",(row['id'],));return
+                last=db.execute("""SELECT l.at FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                    WHERE l.status='sent' AND a.level>0 ORDER BY l.id DESC LIMIT 1""").fetchone()
+                from zoneinfo import ZoneInfo
+                day_start=datetime.now(ZoneInfo('Asia/Kolkata')).replace(hour=0,minute=0,second=0,microsecond=0).astimezone(timezone.utc).isoformat()
+                sent=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                    WHERE l.status='sent' AND a.level>0 AND l.at>=?""",(day_start,)).fetchone()[0]
+                event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(row['event_id'],)).fetchone()
+                commodity_notice=payload.get('commodity_notice') or {}
+                published=commodity_notice.get('as_of') or (event[0] if event else None)
+                max_hours=min(settings['max_alert_age_hours'],12) if commodity_notice else settings['max_alert_age_hours']
+                if notice.get('kind') not in ('reminder','commodity_reminder') and (not published or (datetime.now(timezone.utc)-utc(published)).total_seconds()>max_hours*3600):
+                    db.execute("UPDATE live_alerts SET state='held_age_review' WHERE id=?",(row['id'],));return
+                tracked=db.execute("SELECT 1 FROM monitor_positions WHERE status IN ('long','short') LIMIT 1").fetchone()
+                reserved=min(4,settings['daily_alert_limit']//5) if tracked else 0
+                capacity=settings['daily_alert_limit']-(0 if row['position_risk'] else reserved)
+                if sent>=capacity:
+                    state={'as_of':store.stamp(),'alert_id':row['id'],'sent_today':sent,
+                           'daily_limit':settings['daily_alert_limit'],'position_slots_reserved':reserved,
+                           'reason':'daily_limit_reached' if sent>=settings['daily_alert_limit'] else 'capacity_reserved_for_active_position_risk'}
+                    db.execute("INSERT OR REPLACE INTO live_state VALUES('telegram_delivery_capacity',?)",(store.encode(state),))
+                    return
+                if last and (datetime.now(timezone.utc)-utc(last[0])).total_seconds()<settings['delivery_spacing_seconds']:return
+                if event:
+                    event_payload=json.loads(event['payload'])
+                    key=(event_payload.get('security_identity') or {}).get('company_key')
+                    pos=db.execute("SELECT status FROM monitor_positions WHERE company_key=? AND status IN ('long','short')",(key,)).fetchone()
+                    position_status=pos[0] if pos else None
+            db.execute("UPDATE live_alerts SET state='sending',attempts=attempts+1 WHERE id=?",(row['id'],))
+        text=payload['text']
+        if position_status and not notice and self.private_telegram():
+            gate=payload.get('importance') or {}
+            downside=(position_status,gate.get('direction')) in (('long','potentially_negative'),('short','potentially_positive'))
+            tag='Critical position risk' if downside and gate.get('financial_materiality')=='high' else 'Active position · priority intelligence'
+            decorated=f'<b>{tag}</b>\n'+text
+            if len(decorated.encode('utf-16-le'))//2<=3900:text=decorated
+        result=telegram_send(text,parse_mode=payload.get('parse_mode'))
+        if result['status']=='sent' and row['level'] and notice.get('kind')!='reminder':
+            sent=datetime.now(timezone.utc)
+            try:
+                acquired=utc(event_payload['acquired_at']); published=utc(event_payload['published_at'])
+                analyzed=utc(event_payload['initial_analysis_completed_at']) if row['level']==1 else utc(row['created_at'])
+            except (ValueError,TypeError,KeyError):pass
+            else:
+                result['latency_seconds']={'publication_to_acquisition':(acquired-published).total_seconds(),
+                    'acquisition_to_alert_ready':(analyzed-acquired).total_seconds(),
+                    'alert_ready_to_delivery':(sent-analyzed).total_seconds(),'publication_to_delivery':(sent-published).total_seconds()}
+        status=result['status'];attempts=row['attempts']+1
+        if status=='retry' and attempts>=5:status='retry_exhausted'
+        if status!='retry':self.authorized_delivery_ids.discard(row['id'])
+        with store.connect(self.path) as db:
+            db.execute('UPDATE live_alerts SET state=?,due=? WHERE id=?',(status,time.time()+result.get('retry_after',300),row['id']))
+            db.execute('INSERT INTO live_delivery_log(alert_id,at,status,payload) VALUES(?,?,?,?)',(row['id'],store.stamp(),status,store.encode(result)))
+
+    @staticmethod
+    def private_telegram():
+        chat=os.getenv('TELEGRAM_CHAT_ID','')
+        return bool(re.fullmatch(r'[1-9][0-9]*',chat))
+
+    def catalyst_notice(self,event,catalyst,settings):
+        from html import escape
+        if not self.private_telegram():return
+        e=catalyst['evidence']; stage=catalyst['stage']; previous=catalyst.get('prior_stage')
+        timing=filing_publication_line(event)
+        text=f"<b>Tracked catalyst · {escape(catalyst['ticker'])}</b>\n{escape(catalyst['name'])}\n{timing}\nStage: {escape(stage.replace('_',' '))}"
+        if previous:text+=f" (previously {escape(previous.replace('_',' '))})"
+        if stage=='lowest_bidder':text+='\nThe filing establishes lowest-bidder status. Final award remains pending.'
+        text+=f"\nImportance: {catalyst['importance']['score']:.2f} (monitoring priority)\n{escape(catalyst['economic_mechanism'])}.\nEvidence: {escape(e['quote'])}\n<a href=\"{escape(e['source_url'],quote=True)}\">Official source</a>"
+        gate={'version':importance.VERSION,'decision':'deliver','preference':settings['alert_preference'],'evidence':[e]}
+        enqueue_alert(self.path,event['id'],1,text,source=e['source_url'],importance_decision=gate,
+            dedupe_key=store.fingerprint(['catalyst_stage',catalyst['id'],stage]),monitoring_notice={'kind':'catalyst','catalyst_id':catalyst['id'],
+                'company_key':catalyst['company_key'],'expires_epoch':utc(event['published_at']).timestamp()+settings['max_alert_age_hours']*3600})
+
+    def request_dossier(self,identity,*,notify=False):
+        key=identity['company_key']; now=time.time(); bucket=int(now//3600)
+        return queue(self.path,store.fingerprint(['dossier',key,bucket,notify]),'monitor_dossier',payload={'identity':identity,'notify':notify})
+
+    def monitor_command(self,text):
+        parts=text.strip().split()
+        if not parts:return None
+        cmd=parts[0].lower(); states={'/watch':'watching','/long':'long','/short':'short','/exit':'exited'}
+        if cmd in (*states,'/analyse'):
+            if len(parts)!=2:return f'Usage: {cmd} SYMBOL'
+            if parts[1].upper().startswith('MCX:'):
+                if cmd=='/analyse':
+                    return 'Commodity outlooks are available from the local commodities endpoint.'
+                identity=commodity_market.exact_contract(parts[1][4:])
+            else:
+                identity=monitoring.official_identity(parts[1])
+            if cmd=='/analyse':
+                self.request_dossier(identity,notify=True)
+                return f'{identity["ticker"]}: sourced company analysis queued.'
+            value=monitoring.set_position(self.path,identity,{'status':states[cmd]},origin='telegram_private_owner')
+            return f'{value["ticker"]}: monitoring status is {value["status"]}.'
+        if cmd not in ('/positions','/catalysts','/upcoming') or len(parts)!=1:return None
+        state=monitoring.snapshot(self.path)
+        if cmd=='/positions':
+            items=[f'{p["ticker"]} · {p["status"]}' for p in state['positions'] if p['status'] in ('watching',*monitoring.ACTIVE)]
+            return 'Positions and watchlist\n'+'\n'.join(items[:15] or ['No active monitoring entries.'])
+        if cmd=='/catalysts':
+            items=[f'{c["ticker"]} · {c["stage"].replace("_"," ")} · {c["evidence"]["source_url"]}' for c in state['catalysts'] if c['tracked'] and c['status'] in ('pending','confirmed')]
+            return 'Unresolved tracked catalysts\n'+'\n'.join(items[:8] or ['No unresolved tracked catalysts.'])
+        items=[f'{e["event_date"]} · {e["ticker"]} · {e["kind"].replace("_"," ")} · {e["source_url"]}' for e in monitoring.upcoming(self.path)]
+        return 'Upcoming exchange-scheduled events\n'+'\n'.join(items[:8] or ['No matching confirmed dates in the retained schedule.'])
+
+    def poll_monitor_commands(self):
+        if (not self.private_telegram() or not controls(self.path)['telegram']
+            or os.getenv('SIGNALDESK_DELIVERY_HOLD')=='1'):return
+        token=os.getenv('TELEGRAM_BOT_TOKEN');chat=int(os.environ['TELEGRAM_CHAT_ID'])
+        if not token:return
+        state=get(self.path,'telegram_monitor_poll',{})
+        if state.get('next_attempt_epoch',0)>time.time():return
+        offset=int(state.get('offset',0))
+        req=Request('https://api.telegram.org/bot'+token+'/getUpdates',data=urlencode({'offset':offset,'limit':20,'timeout':4,'allowed_updates':'["message"]'}).encode())
+        try:
+            with urlopen(req,timeout=10) as response:value=json.load(response)
+            if not value.get('ok'):raise ValueError('Telegram polling rejected')
+        except (HTTPError, OSError, ValueError) as exc:
+            code=getattr(exc,'code',None); delay=120 if code in (409,429) else 30
+            put(self.path,'telegram_monitor_poll',{'offset':offset,'status':'poll_deferred','http_status':code,'next_attempt_epoch':time.time()+delay})
+            return
+        for entry in sorted(value.get('result',[]),key=lambda x:x['update_id']):
+            uid=entry['update_id']; msg=entry.get('message') or {}; room=msg.get('chat') or {}; sender=msg.get('from') or {}
+            if (room.get('type')=='private' and room.get('id')==chat and sender.get('id')==chat and not sender.get('is_bot')
+                and 0<=time.time()-msg.get('date',0)<=300 and not msg.get('forward_origin')):
+                with store.connect(self.path,readonly=True) as db:
+                    old=db.execute('SELECT reply FROM monitor_telegram_updates WHERE id=?',(uid,)).fetchone()
+                if old:reply=old[0]
+                else:
+                    try:reply=self.monitor_command(msg.get('text','')) or ''
+                    except ValueError as exc:reply=str(exc)
+                    with store.connect(self.path) as db:db.execute('INSERT OR IGNORE INTO monitor_telegram_updates VALUES(?,?)',(uid,reply))
+                if reply:
+                    enqueue_alert(self.path,'monitor-command-'+str(uid),0,reply[:1600],monitoring_notice={'kind':'command_reply','expires_epoch':msg['date']+300})
+            offset=max(offset,uid+1)
+        put(self.path,'telegram_monitor_poll',{'status':'polling','offset':offset,'at':store.stamp()})
+
+    def monitor_company(self):
+        if not controls(self.path)['research']:return
+        state=monitoring.snapshot(self.path)
+        cutoff=datetime.now(timezone.utc)-timedelta(days=1)
+        dossiers={x['company']['company_key']:x for x in state['dossiers']}
+        for pos in state['positions']:
+            if pos['status'] not in monitoring.ACTIVE or pos.get('commodity_contract'):continue
+            previous=dossiers.get(pos['company_key'])
+            recent_thesis=next((x for x in state['thesis_updates'] if x['company_key']==pos['company_key']),None)
+            if not previous or utc(previous['as_of'])<cutoff or (recent_thesis and utc(recent_thesis['at'])>utc(previous['as_of'])):
+                self.request_dossier({k:pos[k] for k in ('company_key','ticker','name')})
+        job=claim(self.path,'monitor_dossier')
+        if not job:return
+        args=json.loads(job['payload']);identity=args['identity']
+        try:
+            from .public_research import acquire_company_knowledge
+            result=acquire_company_knowledge(self.research_path,identity['ticker'],max_requests=4)
+            dossier=monitoring.company_dossier(self.path,self.research_path,identity,result)
+            if not dossier['historical_precedents']:
+                queue(self.path,store.fingerprint(['dossier_history',identity['company_key'],dossier['as_of'][:10]]),
+                      'monitor_history',payload={'ticker':identity['ticker'],'category':'unclassified','cutoff':dossier['as_of']})
+            finish(self.path,job,'completed','Dated financial dossier refreshed')
+            if args.get('notify') and self.private_telegram():
+                ticker=identity['ticker']; count=sum(len(g) for g in dossier['financial_trends'])
+                enqueue_alert(self.path,job['id'],0,f'Dossier refreshed · {ticker}\n{count} retained financial observations and {len(dossier["historical_precedents"])} historical candidates. Open Personal monitoring for periods, sources and gaps.',
+                    monitoring_notice={'kind':'command_reply','expires_epoch':time.time()+900})
+        except Exception as exc:
+            finish(self.path,job,'failed',f'Dossier refresh: {type(exc).__name__}')
+
+    def monitor_reminders(self):
+        settings=controls(self.path)
+        if not settings['telegram'] or not self.private_telegram():return
+        from html import escape
+        now=datetime.now(monitoring.IST)
+        for event in monitoring.upcoming(self.path):
+            day=datetime.fromisoformat(event['event_date']).date()
+            days=(day-now.date()).days
+            if days not in (0,2):continue
+            label='Today' if days==0 else 'In two calendar days'
+            if now.hour<8:continue
+            expires=datetime.combine(now.date()+timedelta(days=1),datetime.min.time(),monitoring.IST).timestamp()
+            published=event.get('announcement_at')
+            text=f"<b>Upcoming event · {escape(event['ticker'])}</b>\n{label}: {escape(event['event_date'])} (IST date)\n{escape((event.get('purpose') or event['kind'])[:350])}"
+            if published:text+='\n'+timing_line('Exchange announcement',published)
+            text+=f"\n<a href=\"{escape(event['source_url'],quote=True)}\">Exchange schedule</a>"
+            enqueue_alert(self.path,'reminder-'+store.fingerprint([event['id'],days]),1,text,source=event['source_url'],
+                importance_decision={'version':importance.VERSION,'decision':'deliver','preference':settings['alert_preference']},
+                monitoring_notice={'kind':'reminder','calendar_id':event['id'],'expires_epoch':expires})
+
+    def monitor_tick(self):
+        # Market observation can wait on broker throttling for minutes. Keep
+        # private reminders and company dossier requests outside that wait.
+        if operation.snapshot(self.path)['intent']['mode']!='RUNNING':return
+        self.monitor_reminders()
+        self.monitor_company()
+
+    def commodity_reminders(self, positions, now):
+        from html import escape
+        settings=controls(self.path)
+        if not positions or not settings['telegram'] or not settings['level2'] or not self.private_telegram():
+            return
+        today=now.astimezone(commodity.INDIA).date()
+        for position in positions:
+            contract=position['commodity_contract']
+            expiry=datetime.fromisoformat(contract['expiry']).date()
+            days=(expiry-today).days
+            if days not in (0,2,5) or now.astimezone(commodity.INDIA).hour<9:
+                continue
+            text=(f"<b>Commodity · {commodity_alerts.LABELS[contract['asset']]}</b>\n"
+                  f"<b>MCX expiry reminder</b> · {escape(contract['symbol'])}\n"
+                  f"Expiry date · {expiry.isoformat()} IST\nCheck the exchange’s delivery, expiry and rollover schedule.\n"
+                  f"<a href=\"{escape(contract['source_url'],quote=True)}\">MCX specifications</a>")
+            deadline=datetime.combine(today+timedelta(days=1),datetime.min.time(),commodity.INDIA).timestamp()
+            enqueue_alert(self.path,store.fingerprint(['commodity_expiry',contract['symbol'],expiry.isoformat(),days]),2,text,
+                source=contract['source_url'],
+                importance_decision={'version':importance.VERSION,'decision':'deliver','preference':settings['alert_preference']},
+                monitoring_notice={'kind':'commodity_reminder','keys':[position['company_key']],'expires_epoch':deadline})
+
+    def authorize_delivery(self, alert_id):
+        """Called only by the writer-authorized route after explicit user approval.
+
+        A single alert is allowed through the process hold. Normal eligibility,
+        level, age, spacing, deduplication and unknown-receipt rules still apply.
+        """
+        with store.connect(self.path,readonly=True) as db:
+            row=db.execute('SELECT level,state FROM live_alerts WHERE id=?',(alert_id,)).fetchone()
+        if not row or row['level']!=2 or row['state'] not in ('pending','retry'):
+            raise ValueError('Only a pending Level 2 paper intelligence alert may be authorized')
+        self.authorized_delivery_ids.add(alert_id)
+        return {'alert_id':alert_id,'authorized':True,'scope':'this_alert_only','all_other_delivery_held':os.getenv('SIGNALDESK_DELIVERY_HOLD')=='1'}
+
+    def check_model_capacity(self):
+        settings=controls(self.path)
+        if not settings['research']:
+            return
+        router=RouterState(ROOT/'runtime/inference/gemini')
+        blocked=model_capacity.blocked_routes(router,router.availability())
+        now=time.time()
+        old=get(self.path,'model_capacity_incident',{})
+        confirmed_seconds=300
+        incident=old.get('incident_id')
+        if not blocked and not old.get('blocked_since') and not incident:
+            return
+        recent=now-old.get('checked_at',0)<=90
+        since={role:(old.get('blocked_since',{}).get(role,now) if recent else now) for role in blocked}
+        healthy_since=None if blocked else ((old.get('healthy_since') or now) if recent else now)
+        if healthy_since and now-healthy_since>=confirmed_seconds:
+            put(self.path,'model_capacity_incident',{})
+            return
+        state={'checked_at':now,'blocked_since':since,'healthy_since':healthy_since,'incident_id':incident}
+        confirmed={role:models for role,models in blocked.items() if now-since[role]>=confirmed_seconds}
+        if confirmed and not incident and settings['telegram'] and os.getenv('SIGNALDESK_DELIVERY_HOLD')!='1':
+            started=min(since[role] for role in confirmed)
+            incident=store.fingerprint(['model-capacity',started])
+            text=model_capacity.incident_text(router,confirmed,since=started,now=now)
+            enqueue_alert(self.path,incident,0,text,capacity_notice={'roles':list(confirmed),'since':started})
+            state['incident_id']=incident
+        put(self.path,'model_capacity_incident',state)
+
+    def maintain(self):
+        if operation.snapshot(self.path)['intent']['mode'] != 'RUNNING':return
+        from tools.observe_prospective import run
+        # Seed existing flagged cases without overwriting their frozen versions.
+        with store.connect(self.path,readonly=True) as db:
+            flagged=[dict(r) for r in db.execute("SELECT event_id,payload FROM live_jobs WHERE stage='deep' AND state='completed'")]
+        for row in flagged:
+            assessment=json.loads(row['payload']).get('assessment');analysis=(assessment or {}).get('analysis') or {}
+            if analysis.get('financial_review_status')=='pending_provider_or_validation' or (analysis.get('financial_review') or {}).get('unsupported_or_overstated_claims'):
+                queue(self.path,row['event_id'],'resolution',payload={'parent_assessment':assessment})
+        state=get(self.path,'observations',{})
+        if state.get('next_check_epoch',0)<=time.time():
+            value=run(self.research_path,limit=200,stop_event=self.stop_event)
+            from .catalyst_learning import sync_observed_prospective
+            feedback=sync_observed_prospective(self.research_path,ROOT/'research/results/live-learning/general-catalysts.sqlite3')
+            put(self.path,'general_learning_feedback',{'at':store.stamp(),**feedback})
+            with store.connect(self.research_path,readonly=True) as db:
+                observed_total=db.execute("SELECT COUNT(*) FROM research_prospective_outcomes WHERE state LIKE 'observed%'").fetchone()[0]
+            put(self.path,'observations',{'checked_at':value['checked_at'],'tasks_checked':len(value['results']),
+                'observed':observed_total,'newly_observed':sum(r['status'].startswith('observed') for r in value['results']),
+                'next_check_epoch':time.time()+(60 if value.get('pending_before_batch',0)>len(value['results']) else 600),
+                'market_acquisition':get(self.path,'market',{'status':'no_identified_pending_company'})})
+        if controls(self.path)['historical']:
+            with store.connect(self.path,readonly=True) as db:
+                cutoff=(datetime.now(timezone.utc)-timedelta(hours=controls(self.path)['max_alert_age_hours'])).isoformat()
+                fresh_waiting=db.execute("""SELECT 1 FROM live_jobs j JOIN live_news n ON n.id=j.event_id
+                    WHERE j.stage IN ('fast','deep') AND j.state='pending' AND j.due<=?
+                    AND julianday(n.published_at)>=julianday(?) LIMIT 1""",(time.time(),cutoff)).fetchone()
+            if not fresh_waiting:
+                self.historical();self.historical_document()
+                job=claim(self.path,'monitor_history')
+                if job:
+                    from .historical_library import backfill_one
+                    args=json.loads(job['payload'])
+                    state=backfill_one(args['ticker'],args['category'],args['cutoff'])
+                    finish(self.path,job,'completed',state)
+        junk_state=get(self.path,'junk_cleanup',{})
+        if junk_state.get('next_check_epoch',0)<=time.time():
+            try:
+                from tools.junk_cleaner import sweep_junk
+                summary=sweep_junk(stale_hours=24,max_temp_files=400)
+                put(self.path,'junk_cleanup',{**summary,'next_check_epoch':time.time()+6*3600})
+            except Exception as exc:
+                put(self.path,'junk_cleanup',{'error':type(exc).__name__,'next_check_epoch':time.time()+3600})
+
+    def market(self):
+        """Independent directory, calendar and batched quotes, no generative dependency."""
+        if not controls(self.path)['collectors']:return
+        from . import product
+        product.initialize()
+        if product.state('sources').get('next_attempt_epoch',0)<=time.time():product.refresh_sources()
+        if product.state('market').get('next_attempt_epoch',0)<=time.time():product.refresh_market()
+        from .market_universe import refresh_if_due
+        refresh_if_due()
+
+    def qualify(self):
+        if not controls(self.path)['research']:return
+        current=get(self.path,'qualification',{})
+        if current.get('next_attempt_epoch',0)>time.time():return
+        with store.connect(self.path,readonly=True) as db:
+            cutoff=(datetime.now(timezone.utc)-timedelta(hours=controls(self.path)['max_alert_age_hours'])).isoformat()
+            fresh_waiting=db.execute("""SELECT 1 FROM live_jobs j JOIN live_news n ON n.id=j.event_id
+                WHERE j.stage IN ('fast','deep','resolution') AND j.state='pending' AND j.due<=?
+                AND julianday(COALESCE(n.published_at,n.acquired_at))>=julianday(?) LIMIT 1""",(time.time(),cutoff)).fetchone()
+        if fresh_waiting:
+            put(self.path,'qualification',{**current,'status':'yielded_to_live_queue','next_attempt_epoch':time.time()+300})
+            return
+        from tools.model_routing import qualify_next_candidate
+        model=qualify_next_candidate(max_calls=2)
+        put(self.path,'qualification',{'last_model':model,'at':store.stamp(),'next_attempt_epoch':time.time()+1800})
+
+    def schedule_news_observation(self,event,assessment):
+        universe=json.loads((ROOT/'research/universe.json').read_text())['companies']
+        normalized=lambda s:re.sub('[^a-z0-9]','',s.lower().replace('limited',''))
+        name=normalized(event['title'])
+        company=next((c['id'] for c in universe if normalized(c['name'])==name),None)
+        if not company and name=='icicibank':company='icici_bank'
+        if not company:
+            from .product import resolve_identity
+            identity=event.get('security_identity') or resolve_identity(event)
+            if identity:company=identity['ticker']
+        if not company:return
+        with store.connect(self.research_path) as db:
+            for horizon in ('30_minutes','1_session','5_sessions','20_sessions'):
+                task={'assessment_id':assessment['id'],'company_id':company,'horizon':horizon,
+                    'entry_not_before':assessment['earliest_entry_not_before'],'entry_time':None,
+                    'status':'pending_future_market_data','benchmark':'Nifty 50','sector_benchmark':'pending',
+                    'costs_bps':[20,50,100],'corporate_action_adjustments':'unverified','independently_verified_label':False,
+                    'observation_kind':'official_news_no_fundamental_hypothesis','market_direction_prediction':None}
+                task['news_disposition']=event.get('importance',{}).get('decision') or event.get('screen_status')
+                db.execute('INSERT OR IGNORE INTO research_prospective_outcomes VALUES(?,?,?,?)',
+                    (store.fingerprint(task),assessment['id'],'pending_future_market_data',store.encode(task)))
+
+    def collect_outcome_prices(self):
+        if controls(self.path)['historical'] and operation.snapshot(self.path)['intent']['mode']=='RUNNING':
+            self.acquire_pending_prices()
+
+    def acquire_pending_prices(self):
+        from .smartapi import SmartAPI,resolve,load_master,sanitized
+        from tools.complete_intelligence_cycles import company_symbols
+        from zoneinfo import ZoneInfo
+        with store.connect(self.research_path,readonly=True) as db:
+            tasks=[json.loads(r[0]) for r in db.execute("SELECT payload FROM research_prospective_outcomes WHERE state NOT LIKE 'observed%'")]
+        now=datetime.now(timezone.utc);symbols=company_symbols()
+        matured=[t for t in tasks if utc(t['entry_not_before'])<=now and t['company_id'] in symbols]
+        if not matured:return
+        earliest=min(utc(t['entry_not_before']) for t in matured)
+        if now<earliest+timedelta(minutes=30):return
+        diagnostic=[]
+        try:
+            master=load_master()
+            api=SmartAPI(base='https://apiconnect-v2.angelone.in',observer=diagnostic.append)
+            pending_symbols=sorted({symbols[t['company_id']] for t in matured})
+            cursor=get(self.path,'outcome_price_rotation',0)%len(pending_symbols)
+            # Acquire the benchmark before a stock can exhaust provider capacity.
+            # One stock per resumable batch limits burst traffic; completed source
+            # receipts survive a later failure without masquerading as fresh data.
+            wanted=['Nifty 50']+(pending_symbols[cursor:]+pending_symbols[:cursor])[:1]
+            put(self.path,'outcome_price_rotation',cursor+1)
+            for symbol in wanted:
+                if self.stop_event.is_set():return
+                exchange='NSE'
+                try:identity=resolve(master,exchange,symbol)
+                except ValueError:
+                    exchange='BSE';identity=resolve(master,exchange,symbol)
+                start=max(earliest-timedelta(days=2),now-timedelta(days=90))
+                if self.stop_event.wait(10):return
+                rows=api.candles(exchange,identity['token'],'ONE_DAY',start,now)
+                batch=store.fingerprint([identity,rows,store.stamp()])
+                payload={'identity':identity,'rows':rows,'fresh_acquisition':True,'adjustment':'unknown'}
+                sid='live-prices-'+batch[:24]
+                sha=store.source(self.research_path,sid,'fresh_market',api.base+'/rest/secure/angelbroking/historical/v1/getCandleData',
+                    store.encode(payload).encode(),{'symbol':symbol,'batch':batch,'fresh':True},'application/json')
+                with store.connect(self.research_path) as db:
+                    for values in rows:
+                        if len(values)!=6:raise ValueError('Unexpected market row')
+                        bar=dict(zip(('timestamp','open','high','low','close','volume'),values))
+                        if not all(isinstance(bar[k],(int,float)) and math.isfinite(bar[k]) and bar[k]>0 for k in ('open','high','low','close')):raise ValueError('Invalid provider price')
+                        day=utc(bar['timestamp']).astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat()
+                        normalized={'symbol':symbol,'day':day,'bar':bar,'source_id':sid,'source_sha256':sha,'adjustment':'unknown'}
+                        db.execute('INSERT OR IGNORE INTO research_prices VALUES(?,?,?,?)',(batch,symbol,day,store.encode(normalized)))
+                if self.stop_event.wait(10):return
+                intraday=api.candles(exchange,identity['token'],'FIVE_MINUTE',max(earliest-timedelta(days=1),now-timedelta(days=10)),now)
+                ibatch=store.fingerprint([identity,intraday,store.stamp()]);isid='live-intraday-'+ibatch[:24]
+                isha=store.source(self.research_path,isid,'fresh_market_intraday',api.base+'/rest/secure/angelbroking/historical/v1/getCandleData',
+                    store.encode({'identity':identity,'rows':intraday,'fresh_acquisition':True}).encode(),{'symbol':symbol,'interval':'FIVE_MINUTE'},'application/json')
+                with store.connect(self.research_path) as db:
+                    for values in intraday:
+                        if len(values)!=6:raise ValueError('Unexpected intraday row')
+                        bar=dict(zip(('timestamp','open','high','low','close','volume'),values));at=utc(bar['timestamp'])
+                        if not all(isinstance(bar[k],(int,float)) and math.isfinite(bar[k]) and bar[k]>0 for k in ('open','high','low','close')):raise ValueError('Invalid intraday price')
+                        if at.second or at.microsecond or at.minute%5:raise ValueError('Off-grid intraday timestamp')
+                        if not '09:15'<=at.astimezone(ZoneInfo('Asia/Kolkata')).strftime('%H:%M')<'15:30' or at+timedelta(minutes=5)>now:continue
+                        normalized={'symbol':symbol,'bar':bar,'source_id':isid,'source_sha256':isha,'adjustment':'unknown'}
+                        db.execute('INSERT OR IGNORE INTO research_intraday_prices VALUES(?,?,?,?)',(ibatch,symbol,at.isoformat(),store.encode(normalized)))
+            put(self.path,'market',{'status':'fresh_daily_acquisition','at':store.stamp(),'diagnostic':diagnostic})
+        except Exception as exc:put(self.path,'market',{'status':'failed_no_cache_fallback','at':store.stamp(),'reason':sanitized(str(exc)),'diagnostic':diagnostic})
+
+    def historical(self):
+        # Slow official issuer-index refresh for underrepresented companies. It is
+        # evidence acquisition, never an automatic approval or model promotion.
+        from tools.epc_backfill import Acquisition,PAGES,links
+        state=get(self.path,'historical',{})
+        if state.get('next_check_epoch',0)>time.time():return
+        companies=('SKIPPER','TRANSRAILL','BAJEL','TECHNOE','IRCON');company=companies[state.get('cursor',0)%len(companies)]
+        acq=Acquisition(self.research_path);url=PAGES[company][0]
+        result={'company':company,'checked_at':store.stamp(),'cursor':state.get('cursor',0)+1,'next_check_epoch':time.time()+3600,
+            'eligible_records_added':0,'independent_approvals_added':0,'model_retrained':False}
+        try:
+            content,ctype,_=acq.fetch(url,reuse=False)
+            sid='live-history-index-'+store.fingerprint(content)[:24]
+            store.source(self.research_path,sid,'live_historical_index',url,content,{'company':company,'collected_at':store.stamp()},ctype)
+            leads=list(links(content,url))[:30];result.update(status='index_acquired_pending_dated_document_verification',leads=len(leads),source_id=sid)
+            for lead in leads:
+                if re.search(r'result|financial|presentation|annual|order|contract',lead.get('title','')+' '+lead.get('context',''),re.I):
+                    queue(self.path,store.fingerprint([company,lead['url']]),'historical_document',payload={'company':company,**lead,'archive_source_id':sid,'publication_verified':False})
+        except Exception as exc:result.update(status='source_failed',reason=type(exc).__name__)
+        put(self.path,'historical',result)
+
+    def historical_document(self):
+        from tools.epc_backfill import Acquisition,MANIFEST,PRIORITY,FINANCIAL
+        job=claim(self.path,'historical_document')
+        if not job:return
+        lead=json.loads(job['payload']);manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))
+        if any(d['url']==lead['url'] for d in manifest['documents']):
+            finish(self.path,job,'completed','Document already retained; no duplicate download');return
+        try:
+            content,ctype,_=Acquisition(self.research_path).fetch(lead['url'],reuse=False)
+            if not content.startswith((b'%PDF',b'PK')):raise ValueError('Expected official PDF or office document')
+            company=next(c for c in manifest['universe']['companies'] if c['id']==lead['company'])
+            candidate={**lead,'symbol':company['symbol'],'segment':company['segment'],
+                'priority':bool(PRIORITY.search(lead['title'])),'financial':bool(FINANCIAL.search(lead['title'])),
+                'id':store.fingerprint([lead['company'],lead['url'],lead['title']]),'outside_title_window':False}
+            sid='epc-document-'+company['id']+'-'+store.fingerprint([lead['url'],store.fingerprint(content)])[:20]
+            sha=store.source(self.research_path,sid,'epc_document',lead['url'],content,{'company':company['id'],'candidate_id':candidate['id']},ctype)
+            manifest['documents'].append({**candidate,'source_id':sid,'sha256':sha,'cache_reused_explicitly':False})
+            manifest['candidates'].append(candidate)
+            temporary=MANIFEST.with_suffix('.live-tmp');temporary.write_text(json.dumps(manifest,ensure_ascii=False),encoding='utf-8');temporary.replace(MANIFEST)
+            finish(self.path,job,'completed','Official document acquired; publication/scope still require eligibility checks',payload={'source_id':sid})
+            put(self.path,'learning_refresh',{'state':'new_document_pending_eligibility','at':store.stamp(),'source_id':sid})
+            self.refresh_learning()
+        except Exception as exc:finish(self.path,job,'failed',type(exc).__name__)
+
+    def refresh_learning(self):
+        import subprocess
+        state=get(self.path,'learning_refresh',{})
+        if state.get('next_check_epoch',0)>time.time():return
+        python=ROOT/'.venv-research/Scripts/python.exe' if os.name=='nt' else ROOT/'.venv-research/bin/python'
+        try:
+            r=subprocess.run([str(python),'-m','tools.refresh_live_learning'],cwd=ROOT,capture_output=True,text=True,timeout=240)
+            subprocess.run([str(python),'-m','tools.train_local_classifier'],cwd=ROOT,capture_output=True,text=True,timeout=180)
+            put(self.path,'learning_refresh',{'state':'checked' if r.returncode==0 else 'failed','at':store.stamp(),
+                'details':r.stdout[-2000:] if r.returncode==0 else 'Research refresh failed; consult retained source eligibility',
+                'next_check_epoch':time.time()+86400})
+        except Exception as exc:put(self.path,'learning_refresh',{'state':type(exc).__name__,'next_check_epoch':time.time()+86400})
+
+    def status(self, *, compact=False):
+        from . import product
+        with store.connect(self.path,readonly=True) as db:
+            if compact:
+                news,jobs,alerts,delivery=[],[],[],[]
+            else:
+                news=[{**json.loads(r['payload']),'status':r['status']} for r in db.execute('SELECT payload,status FROM live_news ORDER BY acquired_at DESC,published_at DESC LIMIT 100')]
+                jobs=[dict(r) for r in db.execute('SELECT * FROM live_jobs ORDER BY due DESC LIMIT 100')]
+                for job in jobs:job['payload']=json.loads(job['payload'])
+                alerts=[dict(r) for r in db.execute('SELECT * FROM live_alerts ORDER BY created_at DESC LIMIT 30')]
+                for alert in alerts:alert['payload']=json.loads(alert['payload'])
+                delivery=[dict(r) for r in db.execute('SELECT * FROM live_delivery_log ORDER BY id DESC LIMIT 30')]
+            states={r['key']:json.loads(r['payload']) for r in db.execute('SELECT * FROM live_state')}
+            counts={'news':db.execute('SELECT COUNT(*) FROM live_news').fetchone()[0],
+                'news_states':dict(db.execute('SELECT status,COUNT(*) FROM live_news GROUP BY status').fetchall()),
+                'jobs':[dict(r) for r in db.execute('SELECT stage,state,COUNT(*) AS n FROM live_jobs GROUP BY stage,state')],
+                'alerts':dict(db.execute('SELECT state,COUNT(*) FROM live_alerts GROUP BY state').fetchall())}
+            counts['importance_decisions']=dict(db.execute("SELECT COALESCE(json_extract(payload,'$.importance.decision'),'not_assessed'),COUNT(*) FROM live_news GROUP BY 1").fetchall())
+            counts['duplicate_feed_sightings']=states.get('duplicate_feed_sightings',{'count':0,'since':None})
+        historical_file=ROOT/'research/results/current/research_progress.json'
+        historical=json.loads(historical_file.read_text(encoding='utf-8')).get('historical') if historical_file.exists() else None
+        learning_file=ROOT/'research/results/live-learning/status.json'
+        learning_status=json.loads(learning_file.read_text(encoding='utf-8')) if learning_file.exists() else None
+        base={'enabled':True,'as_of':store.stamp(),'operation':operation.snapshot(self.path,DEFAULTS),'controls':controls(self.path),'workers':{k[7:]:v for k,v in states.items() if k.startswith('worker:')},
+            'sources':{k[7:]:v for k,v in states.items() if k.startswith('source:')},'counts':counts,'news':news,'jobs':jobs,'alerts':alerts,
+            'delivery_log':delivery,'model_availability':capacity(),'model_capacity_incident':states.get('model_capacity_incident'),
+            'third_gemini':{'configured':bool(os.getenv('premium_api_key','').strip()),
+                            'enabled_for_inference':'premium' in inference_credentials()},
+            'historical_learner':historical,'historical_refresh':states.get('historical'),
+            'telegram_delivery_capacity':states.get('telegram_delivery_capacity'),
+            'market_cap_universe':product.state('market_cap_universe'),
+            'outcomes':states.get('observations'),'limits':['General unfamiliar-company search unavailable','Historical-review leads require dated source and financial-scope verification',
+                'No automatic model promotion; independent labels remain separate','Unknown Telegram receipts are never automatically resent'],
+            'worker_supervision':{'alive':{k:t.is_alive() for k,t in self.worker_threads.items()},'recoveries':{k.split(':',1)[1]:v for k,v in states.items() if k.startswith('worker_recovery:')}},
+            'learning_refresh':states.get('learning_refresh'),'general_learning_feedback':states.get('general_learning_feedback'),'experimental_learning_status':learning_status,'process_id':os.getpid(),
+            'delivery_hold':os.getenv('SIGNALDESK_DELIVERY_HOLD')=='1',
+            'paper_research':True,'real_trading':False,'predictive_alerts':False,'market_reaction_probability':None}
+        if not compact:
+            base.update(natural_gas_storage=commodity.status(),commodity_context=commodity_sources.context_status(),
+                commodity_market=commodity_market.history(),commodity_importance=commodity_alerts.assess(),
+                commodity_outlook=commodity_outlook.history(limit=1))
+        return base

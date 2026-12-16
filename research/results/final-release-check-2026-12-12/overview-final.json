@@ -1,0 +1,4985 @@
+{
+  "as_of": "2026-12-12T05:08:16.349893+00:00",
+  "indices": [
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926000",
+      "ltp": 25921.8,
+      "net_change": 202.35,
+      "percent_change": 0.79,
+      "previous_close": 25719.45,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 25719.45,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 25953.9,
+        "lastTradeQty": 0,
+        "low": 25549.9,
+        "lowerCircuit": 0.0,
+        "ltp": 25921.8,
+        "netChange": 202.35,
+        "open": 25590.35,
+        "opnInterest": 0,
+        "percentChange": 0.79,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926000",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty 50",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty 50",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "BSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "BSE:99919000",
+      "ltp": 84605.19,
+      "net_change": 765.42,
+      "percent_change": 0.91,
+      "previous_close": 83839.77,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:12:25+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 83839.77,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 15:42:25",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "BSE",
+        "high": 84708.39,
+        "lastTradeQty": 0,
+        "low": 83317.45,
+        "lowerCircuit": 0.0,
+        "ltp": 84605.19,
+        "netChange": 765.42,
+        "open": 83547.4,
+        "opnInterest": 0,
+        "percentChange": 0.91,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99919000",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "SENSEX",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SENSEX",
+      "timestamp_as_reported": "11-Dec-2026 15:42:25",
+      "volume": 0
+    }
+  ],
+  "sectors": [
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926019",
+      "ltp": 9374.95,
+      "net_change": 63.2,
+      "percent_change": 0.68,
+      "previous_close": 9311.75,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 9311.75,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 9393.55,
+        "lastTradeQty": 0,
+        "low": 9246.65,
+        "lowerCircuit": 0.0,
+        "ltp": 9374.95,
+        "netChange": 63.2,
+        "open": 9267.0,
+        "opnInterest": 0,
+        "percentChange": 0.68,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926019",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Infra",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Infra",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926023",
+      "ltp": 30224.45,
+      "net_change": -34.55,
+      "percent_change": -0.11,
+      "previous_close": 30259.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 30259.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 30394.9,
+        "lastTradeQty": 0,
+        "low": 30040.15,
+        "lowerCircuit": 0.0,
+        "ltp": 30224.45,
+        "netChange": -34.55,
+        "open": 30161.8,
+        "opnInterest": 0,
+        "percentChange": -0.11,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926023",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Pharma",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Pharma",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926020",
+      "ltp": 36702.1,
+      "net_change": -31.9,
+      "percent_change": -0.09,
+      "previous_close": 36734.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 36734.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 36820.15,
+        "lastTradeQty": 0,
+        "low": 36393.75,
+        "lowerCircuit": 0.0,
+        "ltp": 36702.1,
+        "netChange": -31.9,
+        "open": 36522.5,
+        "opnInterest": 0,
+        "percentChange": -0.09,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926020",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Energy",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Energy",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926029",
+      "ltp": 28700.35,
+      "net_change": 464.45,
+      "percent_change": 1.64,
+      "previous_close": 28235.9,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 28235.9,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 28764.6,
+        "lastTradeQty": 0,
+        "low": 27991.4,
+        "lowerCircuit": 0.0,
+        "ltp": 28700.35,
+        "netChange": 464.45,
+        "open": 28122.5,
+        "opnInterest": 0,
+        "percentChange": 1.64,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926029",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Auto",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Auto",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926009",
+      "ltp": 64552.9,
+      "net_change": 683.35,
+      "percent_change": 1.07,
+      "previous_close": 63869.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 63869.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 64639.85,
+        "lastTradeQty": 0,
+        "low": 63439.95,
+        "lowerCircuit": 0.0,
+        "ltp": 64552.9,
+        "netChange": 683.35,
+        "open": 63536.35,
+        "opnInterest": 0,
+        "percentChange": 1.07,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926009",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty Bank",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty Bank",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T05:06:53.169338+00:00",
+      "company_key": null,
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:99926008",
+      "ltp": 34191.65,
+      "net_change": -303.45,
+      "percent_change": -0.88,
+      "previous_close": 34495.1,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-11T10:38:11+00:00",
+      "raw": {
+        "52WeekHigh": 0.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 0.0,
+        "close": 34495.1,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "11-Dec-2026 16:08:11",
+        "exchTradeTime": "01-Jan-1970 05:30:00",
+        "exchange": "NSE",
+        "high": 34487.55,
+        "lastTradeQty": 0,
+        "low": 33964.2,
+        "lowerCircuit": 0.0,
+        "ltp": 34191.65,
+        "netChange": -303.45,
+        "open": 34307.95,
+        "opnInterest": 0,
+        "percentChange": -0.88,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "99926008",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "Nifty IT",
+        "upperCircuit": 0.0
+      },
+      "relative_volume": null,
+      "role": "sector_index",
+      "source": "SmartAPI FULL quote",
+      "ticker": "Nifty IT",
+      "timestamp_as_reported": "11-Dec-2026 16:08:11",
+      "volume": 0
+    }
+  ],
+  "quote_samples": {
+    "NSE:99926000": [
+      {
+        "at": "2026-12-11T10:38:11+00:00",
+        "value": 25921.8
+      }
+    ],
+    "BSE:99919000": [
+      {
+        "at": "2026-12-11T10:12:25+00:00",
+        "value": 84605.19
+      }
+    ]
+  },
+  "gainers": [
+    {
+      "acquired_at": "2026-12-12T04:44:46.219378+00:00",
+      "company_key": "INE260E01014",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:767441",
+      "ltp": 89.94,
+      "net_change": 14.99,
+      "percent_change": 20.0,
+      "previous_close": 74.95,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 89.94,
+        "52WeekLow": 0.0,
+        "avgPrice": 85.68,
+        "close": 74.95,
+        "depth": {
+          "buy": [
+            {
+              "orders": 13,
+              "price": 89.94,
+              "quantity": 7661
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:21:22",
+        "exchange": "NSE",
+        "high": 89.94,
+        "lastTradeQty": 3,
+        "low": 76.0,
+        "lowerCircuit": 71.96,
+        "ltp": 89.94,
+        "netChange": 14.99,
+        "open": 76.0,
+        "opnInterest": 0,
+        "percentChange": 20.0,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "767441",
+        "totBuyQuan": 7661,
+        "totSellQuan": 0,
+        "tradeVolume": 12815,
+        "tradingSymbol": "SKCIL-EQ",
+        "upperCircuit": 107.92
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SKCIL",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 12815
+    },
+    {
+      "acquired_at": "2026-12-12T04:55:38.050964+00:00",
+      "company_key": "INE1EKW01013",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:767460",
+      "ltp": 770.0,
+      "net_change": 128.0,
+      "percent_change": 19.94,
+      "previous_close": 642.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 770.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 740.45,
+        "close": 642.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 77,
+              "price": 770.0,
+              "quantity": 196481
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:56",
+        "exchange": "NSE",
+        "high": 770.0,
+        "lastTradeQty": 23,
+        "low": 700.0,
+        "lowerCircuit": 693.0,
+        "ltp": 770.0,
+        "netChange": 128.0,
+        "open": 700.0,
+        "opnInterest": 0,
+        "percentChange": 19.94,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "767460",
+        "totBuyQuan": 196481,
+        "totSellQuan": 0,
+        "tradeVolume": 4164686,
+        "tradingSymbol": "TMCINDIA-EQ",
+        "upperCircuit": 847.0
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "TMCINDIA",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 4164686
+    },
+    {
+      "acquired_at": "2026-12-12T04:53:23.067740+00:00",
+      "company_key": "INE014B01011",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:3453",
+      "ltp": 8.38,
+      "net_change": 1.39,
+      "percent_change": 19.89,
+      "previous_close": 6.99,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 21.38,
+        "52WeekLow": 6.9,
+        "avgPrice": 8.11,
+        "close": 6.99,
+        "depth": {
+          "buy": [
+            {
+              "orders": 9,
+              "price": 8.38,
+              "quantity": 35463
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:22:04",
+        "exchange": "NSE",
+        "high": 8.38,
+        "lastTradeQty": 4,
+        "low": 7.37,
+        "lowerCircuit": 6.71,
+        "ltp": 8.38,
+        "netChange": 1.39,
+        "open": 7.4,
+        "opnInterest": 0,
+        "percentChange": 19.89,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "3453",
+        "totBuyQuan": 35463,
+        "totSellQuan": 0,
+        "tradeVolume": 149462,
+        "tradingSymbol": "TECILCHEM-EQ",
+        "upperCircuit": 10.05
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "TECILCHEM",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 149462
+    },
+    {
+      "acquired_at": "2026-12-12T04:04:17.393933+00:00",
+      "company_key": "INE0KZ301010",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:19287",
+      "ltp": 54.4,
+      "net_change": 7.7,
+      "percent_change": 16.49,
+      "previous_close": 46.7,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 87.0,
+        "52WeekLow": 40.0,
+        "avgPrice": 53.1,
+        "close": 46.7,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:29:21",
+        "exchange": "NSE",
+        "high": 54.9,
+        "lastTradeQty": 600,
+        "low": 49.8,
+        "lowerCircuit": 43.55,
+        "ltp": 54.4,
+        "netChange": 7.7,
+        "open": 49.8,
+        "opnInterest": 0,
+        "percentChange": 16.49,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "19287",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 10800,
+        "tradingSymbol": "KONTOR-SM",
+        "upperCircuit": 65.25
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "KONTOR",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 10800
+    },
+    {
+      "acquired_at": "2026-12-12T03:21:47.952893+00:00",
+      "company_key": "INE213C01025",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:13880",
+      "ltp": 798.1,
+      "net_change": 102.55,
+      "percent_change": 14.74,
+      "previous_close": 695.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 834.0,
+        "52WeekLow": 502.0,
+        "avgPrice": 791.02,
+        "close": 695.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 102,
+              "price": 798.1,
+              "quantity": 33966
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:59:13",
+        "exchange": "NSE",
+        "high": 834.0,
+        "lastTradeQty": 10,
+        "low": 689.15,
+        "lowerCircuit": 638.5,
+        "ltp": 798.1,
+        "netChange": 102.55,
+        "open": 691.15,
+        "opnInterest": 0,
+        "percentChange": 14.74,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "13880",
+        "totBuyQuan": 0,
+        "totSellQuan": 33966,
+        "tradeVolume": 22173759,
+        "tradingSymbol": "BANCOINDIA-EQ",
+        "upperCircuit": 957.7
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "BANCOINDIA",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 22173759
+    },
+    {
+      "acquired_at": "2026-12-12T03:53:21.663752+00:00",
+      "company_key": "INE495S01016",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:18679",
+      "ltp": 329.17,
+      "net_change": 40.77,
+      "percent_change": 14.14,
+      "previous_close": 288.4,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 416.5,
+        "52WeekLow": 223.6,
+        "avgPrice": 319.73,
+        "close": 288.4,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 31,
+              "price": 329.17,
+              "quantity": 16678
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:59:56",
+        "exchange": "NSE",
+        "high": 338.67,
+        "lastTradeQty": 129,
+        "low": 297.84,
+        "lowerCircuit": 263.34,
+        "ltp": 329.17,
+        "netChange": 40.77,
+        "open": 300.4,
+        "opnInterest": 0,
+        "percentChange": 14.14,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "18679",
+        "totBuyQuan": 0,
+        "totSellQuan": 16678,
+        "tradeVolume": 45127891,
+        "tradingSymbol": "HPL-EQ",
+        "upperCircuit": 395.0
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "HPL",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 45127891
+    },
+    {
+      "acquired_at": "2026-12-12T04:38:13.408962+00:00",
+      "company_key": "INE0PUC01020",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:19863",
+      "ltp": 64.95,
+      "net_change": 7.7,
+      "percent_change": 13.45,
+      "previous_close": 57.25,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 264.85,
+        "52WeekLow": 50.0,
+        "avgPrice": 63.22,
+        "close": 57.25,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:29:52",
+        "exchange": "NSE",
+        "high": 66.3,
+        "lastTradeQty": 500,
+        "low": 58.45,
+        "lowerCircuit": 52.0,
+        "ltp": 64.95,
+        "netChange": 7.7,
+        "open": 58.45,
+        "opnInterest": 0,
+        "percentChange": 13.45,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "19863",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 179500,
+        "tradingSymbol": "SARTELE-SM",
+        "upperCircuit": 77.9
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SARTELE",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 179500
+    },
+    {
+      "acquired_at": "2026-12-12T04:40:35.968560+00:00",
+      "company_key": "INE414Y01015",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:764885",
+      "ltp": 844.6,
+      "net_change": 99.45,
+      "percent_change": 13.35,
+      "previous_close": 745.15,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 855.0,
+        "52WeekLow": 477.05,
+        "avgPrice": 814.67,
+        "close": 745.15,
+        "depth": {
+          "buy": [
+            {
+              "orders": 1,
+              "price": 844.6,
+              "quantity": 145
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:50:08",
+        "exchange": "NSE",
+        "high": 855.0,
+        "lastTradeQty": 5,
+        "low": 750.0,
+        "lowerCircuit": 675.7,
+        "ltp": 844.6,
+        "netChange": 99.45,
+        "open": 750.0,
+        "opnInterest": 0,
+        "percentChange": 13.35,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "764885",
+        "totBuyQuan": 145,
+        "totSellQuan": 0,
+        "tradeVolume": 145378,
+        "tradingSymbol": "SGRL-EQ",
+        "upperCircuit": 1013.5
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "SGRL",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 145378
+    }
+  ],
+  "losers": [
+    {
+      "acquired_at": "2026-12-12T04:55:33.739742+00:00",
+      "company_key": "INE2S5801018",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:767448",
+      "ltp": 285.3,
+      "net_change": -130.25,
+      "percent_change": -31.34,
+      "previous_close": 415.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 299.0,
+        "52WeekLow": 0.0,
+        "avgPrice": 292.04,
+        "close": 415.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 4,
+              "price": 285.3,
+              "quantity": 623
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:20",
+        "exchange": "NSE",
+        "high": 299.0,
+        "lastTradeQty": 29,
+        "low": 285.3,
+        "lowerCircuit": 271.05,
+        "ltp": 285.3,
+        "netChange": -130.25,
+        "open": 299.0,
+        "opnInterest": 0,
+        "percentChange": -31.34,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "767448",
+        "totBuyQuan": 0,
+        "totSellQuan": 623,
+        "tradeVolume": 102144,
+        "tradingSymbol": "TIERAMET-BE",
+        "upperCircuit": 299.55
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "TIERAMET",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 102144
+    },
+    {
+      "acquired_at": "2026-12-12T04:24:19.251744+00:00",
+      "company_key": "INE619A01035",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:17029",
+      "ltp": 333.5,
+      "net_change": -61.05,
+      "percent_change": -15.47,
+      "previous_close": 394.55,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 582.35,
+        "52WeekLow": 322.75,
+        "avgPrice": 363.61,
+        "close": 394.55,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 1,
+              "price": 333.5,
+              "quantity": 956
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:51",
+        "exchange": "NSE",
+        "high": 397.4,
+        "lastTradeQty": 1,
+        "low": 322.75,
+        "lowerCircuit": 300.15,
+        "ltp": 333.5,
+        "netChange": -61.05,
+        "open": 394.4,
+        "opnInterest": 49563800,
+        "percentChange": -15.47,
+        "referenceLimitPrice": 338.45,
+        "symbolToken": "17029",
+        "totBuyQuan": 0,
+        "totSellQuan": 956,
+        "tradeVolume": 17620224,
+        "tradingSymbol": "PATANJALI-EQ",
+        "upperCircuit": 366.85
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PATANJALI",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 17620224
+    },
+    {
+      "acquired_at": "2026-12-12T04:26:25.521483+00:00",
+      "company_key": "INE603J01030",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:24184",
+      "ltp": 1348.1,
+      "net_change": -242.9,
+      "percent_change": -15.27,
+      "previous_close": 1591.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 3414.8,
+        "52WeekLow": 1342.8,
+        "avgPrice": 1428.39,
+        "close": 1591.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 14,
+              "price": 1348.1,
+              "quantity": 1003
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:59:58",
+        "exchange": "NSE",
+        "high": 1575.9,
+        "lastTradeQty": 15,
+        "low": 1342.8,
+        "lowerCircuit": 1213.3,
+        "ltp": 1348.1,
+        "netChange": -242.9,
+        "open": 1573.0,
+        "opnInterest": 24108550,
+        "percentChange": -15.27,
+        "referenceLimitPrice": 1354.3,
+        "symbolToken": "24184",
+        "totBuyQuan": 0,
+        "totSellQuan": 1003,
+        "tradeVolume": 8287247,
+        "tradingSymbol": "PIIND-EQ",
+        "upperCircuit": 1482.9
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PIIND",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 8287247
+    },
+    {
+      "acquired_at": "2026-12-12T04:28:33.816644+00:00",
+      "company_key": "INE0CQA01020",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:759023",
+      "ltp": 135.9,
+      "net_change": -17.75,
+      "percent_change": -11.55,
+      "previous_close": 153.65,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 222.0,
+        "52WeekLow": 70.4,
+        "avgPrice": 137.76,
+        "close": 153.65,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:29:51",
+        "exchange": "NSE",
+        "high": 151.0,
+        "lastTradeQty": 800,
+        "low": 133.0,
+        "lowerCircuit": 108.75,
+        "ltp": 135.9,
+        "netChange": -17.75,
+        "open": 151.0,
+        "opnInterest": 0,
+        "percentChange": -11.55,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "759023",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 196800,
+        "tradingSymbol": "PRIMECAB-SM",
+        "upperCircuit": 163.05
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PRIMECAB",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 196800
+    },
+    {
+      "acquired_at": "2026-12-12T03:13:01.900684+00:00",
+      "company_key": "INE0MTP01013",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:11939",
+      "ltp": 69.9,
+      "net_change": -9.1,
+      "percent_change": -11.52,
+      "previous_close": 79.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 98.5,
+        "52WeekLow": 52.5,
+        "avgPrice": 0.0,
+        "close": 79.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "04-Dec-2026 12:18:44",
+        "exchange": "NSE",
+        "high": 77.7,
+        "lastTradeQty": 1600,
+        "low": 64.35,
+        "lowerCircuit": 55.95,
+        "ltp": 69.9,
+        "netChange": -9.1,
+        "open": 0.0,
+        "opnInterest": 0,
+        "percentChange": -11.52,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "11939",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 0,
+        "tradingSymbol": "AMIABLE-SM",
+        "upperCircuit": 83.85
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "AMIABLE",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 0
+    },
+    {
+      "acquired_at": "2026-12-12T03:35:32.970080+00:00",
+      "company_key": "INE278R01034",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:759203",
+      "ltp": 0.08,
+      "net_change": -0.01,
+      "percent_change": -11.11,
+      "previous_close": 0.09,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 0.35,
+        "52WeekLow": 0.08,
+        "avgPrice": 0.08,
+        "close": 0.09,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 2,
+              "price": 0.08,
+              "quantity": 361465
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:59:34",
+        "exchange": "NSE",
+        "high": 0.09,
+        "lastTradeQty": 500,
+        "low": 0.08,
+        "lowerCircuit": 0.07,
+        "ltp": 0.08,
+        "netChange": -0.01,
+        "open": 0.09,
+        "opnInterest": 0,
+        "percentChange": -11.11,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "759203",
+        "totBuyQuan": 0,
+        "totSellQuan": 361465,
+        "tradeVolume": 105377109,
+        "tradingSymbol": "DHARAN-BZ",
+        "upperCircuit": 0.09
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "DHARAN",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 105377109
+    },
+    {
+      "acquired_at": "2026-12-12T03:51:15.378787+00:00",
+      "company_key": "INE1B7I01014",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:766373",
+      "ltp": 57.2,
+      "net_change": -6.8,
+      "percent_change": -10.62,
+      "previous_close": 64.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:06+00:00",
+      "raw": {
+        "52WeekHigh": 93.0,
+        "52WeekLow": 51.1,
+        "avgPrice": 58.65,
+        "close": 64.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:06",
+        "exchTradeTime": "11-Dec-2026 15:21:31",
+        "exchange": "NSE",
+        "high": 60.05,
+        "lastTradeQty": 1200,
+        "low": 57.2,
+        "lowerCircuit": 45.8,
+        "ltp": 57.2,
+        "netChange": -6.8,
+        "open": 60.05,
+        "opnInterest": 0,
+        "percentChange": -10.62,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "766373",
+        "totBuyQuan": 0,
+        "totSellQuan": 0,
+        "tradeVolume": 7200,
+        "tradingSymbol": "HIMALAYAN-SM",
+        "upperCircuit": 68.6
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "HIMALAYAN",
+      "timestamp_as_reported": "12-Dec-2026 06:55:06",
+      "volume": 7200
+    },
+    {
+      "acquired_at": "2026-12-12T04:28:33.816644+00:00",
+      "company_key": "INE0XUS01020",
+      "exchange": "NSE",
+      "freshness": "latest_available_provider_quote_not_live",
+      "id": "NSE:29662",
+      "ltp": 48.6,
+      "net_change": -5.4,
+      "percent_change": -10.0,
+      "previous_close": 54.0,
+      "price_is_not_a_prediction": true,
+      "quoted_at": "2026-12-12T01:25:07+00:00",
+      "raw": {
+        "52WeekHigh": 108.0,
+        "52WeekLow": 46.41,
+        "avgPrice": 50.22,
+        "close": 54.0,
+        "depth": {
+          "buy": [
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ],
+          "sell": [
+            {
+              "orders": 3,
+              "price": 48.6,
+              "quantity": 10000
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            },
+            {
+              "orders": 0,
+              "price": 0.0,
+              "quantity": 0
+            }
+          ]
+        },
+        "exchFeedTime": "12-Dec-2026 06:55:07",
+        "exchTradeTime": "11-Dec-2026 15:29:24",
+        "exchange": "NSE",
+        "high": 54.4,
+        "lastTradeQty": 1250,
+        "low": 48.6,
+        "lowerCircuit": 43.75,
+        "ltp": 48.6,
+        "netChange": -5.4,
+        "open": 54.25,
+        "opnInterest": 0,
+        "percentChange": -10.0,
+        "referenceLimitPrice": 0.0,
+        "symbolToken": "29662",
+        "totBuyQuan": 0,
+        "totSellQuan": 10000,
+        "tradeVolume": 127500,
+        "tradingSymbol": "PSRAJ-SM",
+        "upperCircuit": 53.45
+      },
+      "relative_volume": null,
+      "role": "equity",
+      "source": "SmartAPI FULL quote",
+      "ticker": "PSRAJ",
+      "timestamp_as_reported": "12-Dec-2026 06:55:07",
+      "volume": 127500
+    }
+  ],
+  "volume_shockers": [],
+  "market_status": {
+    "checked_at": "2026-12-12T05:06:55.911700+00:00",
+    "diagnostics": [
+      {
+        "at": "2026-12-12T10:36:52.169721+05:30",
+        "authenticated": false,
+        "endpoint": "https://apiconnect-v2.angelone.in/rest/auth/angelbroking/user/v1/loginByPassword",
+        "errorcode": "",
+        "http_status": 200,
+        "provider_status": true,
+        "public_ip_configured": false,
+        "request": {},
+        "response": "SUCCESS",
+        "rows": null,
+        "stage": "login"
+      },
+      {
+        "at": "2026-12-12T10:36:53.028295+05:30",
+        "authenticated": true,
+        "endpoint": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "errorcode": "",
+        "http_status": 200,
+        "provider_status": true,
+        "public_ip_configured": false,
+        "request": {},
+        "response": "SUCCESS",
+        "rows": null,
+        "stage": "quote"
+      },
+      {
+        "at": "2026-12-12T10:36:55.028633+05:30",
+        "authenticated": true,
+        "endpoint": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "errorcode": "",
+        "http_status": 200,
+        "provider_status": true,
+        "public_ip_configured": false,
+        "request": {},
+        "response": "SUCCESS",
+        "rows": null,
+        "stage": "quote"
+      }
+    ],
+    "next_attempt_epoch": 1797052135.9117224,
+    "quotes_returned": 87,
+    "scope": "Rotating quote subset plus indices and news identities; not full-market gainers/losers.",
+    "status": "acquired",
+    "targets_requested": 88,
+    "unfetched_count": 1
+  },
+  "latest_market_acquisition": "2026-12-12T05:06:55.155810+00:00",
+  "market_quotes_n": 3234,
+  "coverage": {
+    "directory_isin_groups": 5514,
+    "exchange_rows": {
+      "BSE": 4726,
+      "NSE": 3232
+    },
+    "quoted_equities": 3226,
+    "identified_live_news": 303,
+    "historical_universe": 12,
+    "sources": [
+      {
+        "kind": "bse_equity_bhavcopy",
+        "acquired_at": "2026-12-11T14:36:17.923980+00:00",
+        "url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "sha256": "7b2596de49b5cbff8959520e3f2262bee116bc92b22beac625c69aa4a70793d4"
+      },
+      {
+        "kind": "nse_equities",
+        "acquired_at": "2026-12-11T16:19:39.860180+00:00",
+        "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0"
+      },
+      {
+        "kind": "nse_sme",
+        "acquired_at": "2026-12-11T16:19:40.760625+00:00",
+        "url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+        "sha256": "ee4fb8c19927368160f2365c1082b59042be19544753a0c7c3db6f8571694db2"
+      },
+      {
+        "kind": "master_fresh",
+        "acquired_at": "2026-12-11T16:21:54.678396+00:00",
+        "url": "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json",
+        "sha256": "fa596515f176f7237141aee4583f0582717ab7fe4b87728bb6100c7143f0f321"
+      },
+      {
+        "kind": "nse_meetings",
+        "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+        "url": "https://www.nseindia.in/api/corporate-board-meetings?index=equities",
+        "sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e"
+      },
+      {
+        "kind": "nse_actions_future",
+        "acquired_at": "2026-12-11T16:21:55.654878+00:00",
+        "url": "https://www.nseindia.in/api/corporates-corporateActions?index=equities",
+        "sha256": "2b66f450c540ae972e6badb1ee0cc3bb5ed45fd49f5110f9b6f2f35676654269"
+      },
+      {
+        "kind": "quote_batch_0",
+        "acquired_at": "2026-12-12T05:06:53.171345+00:00",
+        "url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "sha256": "b66beeed79d7955b3adab62edc8072854a2cd528b1168216bcccef874539ce16"
+      },
+      {
+        "kind": "quote_batch_1",
+        "acquired_at": "2026-12-12T05:06:55.158157+00:00",
+        "url": "https://apiconnect-v2.angelone.in/rest/secure/angelbroking/market/v1/quote",
+        "sha256": "0be060bec1224d37b7a721e0c6844aa189559270af064851150d6ee4deeb825e"
+      }
+    ],
+    "fundamental_company_count": 5,
+    "limitations": [
+      "BSE coverage depends on successfully acquired official equity sources; broker cash rows alone are excluded.",
+      "Market movers describe the quoted subset, not the whole market.",
+      "Current security lists do not establish historical name/demerger continuity."
+    ]
+  },
+  "pipeline": {
+    "collected": 416,
+    "documents": 81,
+    "extracted_facts": 13,
+    "completed_investigations": 43,
+    "useful_hypotheses": 8,
+    "abstentions": 11,
+    "critique_flagged": 13,
+    "pending_critique": 3,
+    "selected_alerts": 0,
+    "identified_news": 303,
+    "pending": 31,
+    "oldest_queue_seconds": 60748.079312,
+    "completed_last_hour": 1,
+    "latency": {
+      "fast": {
+        "measured_n": 28,
+        "median_seconds": 10.388765,
+        "p95_seconds": 140.430405
+      },
+      "deep": {
+        "measured_n": 43,
+        "median_seconds": 2139.161717,
+        "p95_seconds": 34433.221952
+      }
+    },
+    "useful_is_provisional_not_verified": true,
+    "corrections": {
+      "completed": 19,
+      "failed": 14
+    },
+    "stages": [
+      {
+        "key": "collected",
+        "label": "Collected",
+        "count": 416
+      },
+      {
+        "key": "documents",
+        "label": "Documents",
+        "count": 81
+      },
+      {
+        "key": "facts",
+        "label": "Facts extracted",
+        "count": 13
+      },
+      {
+        "key": "investigations",
+        "label": "Investigations completed",
+        "count": 43
+      },
+      {
+        "key": "useful",
+        "label": "Reviewed hypotheses",
+        "count": 8
+      },
+      {
+        "key": "alerts",
+        "label": "Alert eligible",
+        "count": 0
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 17:53:06",
+      "company_key": "INE052I01032",
+      "date_type": "meeting_date",
+      "description": "To consider, discuss and decide various matters in connection with the Rights Issue at the meeting of the Securities Issue and Allotment Committee of the Board to be held on Tuesday, December 15, 2026.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "9c36f84d0c79be25decd6a0c2b04ccf4a0e4fbf75e8f6792878e8a41cac05c89",
+      "kind": "rights",
+      "name": "Camlin Fine Sciences Limited",
+      "payment_date": null,
+      "purpose": "Fund Raising",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/CAMLINFINE_10122026175243_SIAC_SE_Intimation.pdf",
+      "status": "scheduled_not_completed",
+      "ticker": "CAMLINFINE"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 17:50:41",
+      "company_key": "INE052I01032",
+      "date_type": "meeting_date",
+      "description": "Camlin Fine Sciences Limited has informed the Exchange about Board Meeting to be held on 15-Dec-2026 to consider Fund raising.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "d86f4e9b9377d588de10dc712a556f015335565686c453177db3c1ddeb1eaca7",
+      "kind": "fund_raising",
+      "name": "Camlin Fine Sciences Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_11353_WebXMLFile_20261210_175039223.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "CAMLINFINE"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "11-Dec-2026 21:17:57",
+      "company_key": "INE0GGO01015",
+      "date_type": "meeting_date",
+      "description": "KRISHIVAL FOODS LIMITED has informed the Exchange about Board Meeting to be held on 15-Dec-2026 to consider Other business.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "19908c5d99c03e8a63176504ac06ea6b26ad05742eae78006864b91558a43fd7",
+      "kind": "board_meeting",
+      "name": "Krishival Foods Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [
+        {
+          "purpose": "Other business matters",
+          "url": "https://nsearchives.nseindia.in/corporate/EMPYREAN_11122026212114_Intimation11.pdf"
+        }
+      ],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_20442_WebXMLFile_20261211_211755663.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "KRISHIVAL"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 18:33:09",
+      "company_key": "INE586G01017",
+      "date_type": "meeting_date",
+      "description": "GP Petroleums Limited has informed the Exchange about Board Meeting to be held on 15-Dec-2026 to consider and approve Fund raising/Other business.",
+      "dividend_amount": null,
+      "event_date": "2026-12-15",
+      "id": "957ba76f6e58b051596c734abd4f37ab08717570f5a5deb7bb7db407cb23d874",
+      "kind": "fund_raising",
+      "name": "GP Petroleums Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [
+        {
+          "purpose": "Fund Raising/Other business matters",
+          "url": "https://nsearchives.nseindia.in/corporate/GULFPETRO_10122026191034_AnnouncementUR29LODRNSEdscaffixed.pdf"
+        }
+      ],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_2235_WebXMLFile_20261210_183307081.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "GULFPETRO"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 18:20:51",
+      "company_key": "INE04AK01028",
+      "date_type": "meeting_date",
+      "description": "To Consider And Evaluate The Proposal For Raising Of Funds Through The Convertible Securities And/Or Warrants And/Or Other Eligible Securities, On A Rights Basis, Preferential BaTo consider Fund Raising",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "f04d63a190139cc4ce089ffdabbc6c1c1d92814971b64a633f610c893d8b426b",
+      "kind": "rights",
+      "name": "SBC Exports Limited",
+      "payment_date": null,
+      "purpose": "Fund Raising",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SBC_10122026182037_Prior_Intimation_Reg_29_signed.pdf",
+      "status": "scheduled_not_completed",
+      "ticker": "SBC"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "10-Dec-2026 18:14:36",
+      "company_key": "INE04AK01028",
+      "date_type": "meeting_date",
+      "description": "SBC Exports Limited has informed the Exchange about Board Meeting to be held on 16-Dec-2026 to consider and approve Fund raising/Other business.",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "8376f6db59d6350db1d83feed9db035d1b891471c62407cf4b8d9511c379d5c5",
+      "kind": "fund_raising",
+      "name": "SBC Exports Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_20202_WebXMLFile_20261210_181434756.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "SBC"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "11-Dec-2026 16:50:17",
+      "company_key": "INE129A01019",
+      "date_type": "meeting_date",
+      "description": "GAIL (India) Limited has informed the Exchange about Board Meeting to be held on 16-Dec-2026 to consider Dividend.",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "4484825c48c9eb4a90e82e2d35db36435ea2bca0d4c8c81e48734ae009f0ff6f",
+      "kind": "dividend_consideration",
+      "name": "GAIL (India) Limited",
+      "payment_date": null,
+      "purpose": "Board Meeting Intimation",
+      "record_date": null,
+      "references": [
+        {
+          "purpose": "Dividend/Other business matters",
+          "url": "https://nsearchives.nseindia.in/corporate/DEVIKA_11122026171928_Letter.pdf"
+        }
+      ],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1594_WebXMLFile_20261211_165015772.xml",
+      "status": "scheduled_not_completed",
+      "ticker": "GAIL"
+    },
+    {
+      "acquired_at": "2026-12-11T16:21:55.338352+00:00",
+      "announcement_at": "11-Dec-2026 10:39:05",
+      "company_key": "INE141D01018",
+      "date_type": "meeting_date",
+      "description": "To consider other business matters",
+      "dividend_amount": null,
+      "event_date": "2026-12-16",
+      "id": "b18e2343e9aae5a4c4abf9c72aff401afb38bf0b80b11657f8e64806961b7a40",
+      "kind": "board_meeting",
+      "name": "Tamilnadu Telecommunication Limited",
+      "payment_date": null,
+      "purpose": "Other business matters",
+      "record_date": null,
+      "references": [],
+      "source_sha256": "2f9d9165cb8b5b22b9d1cd43c0515783c0c4451f707c4baa57818c99ca31796e",
+      "source_url": "https://nsearchives.nseindia.in/corporate/TNTELE_11122026103853_nse.pdf",
+      "status": "scheduled_not_completed",
+      "ticker": "TNTELE"
+    }
+  ],
+  "news": [
+    {
+      "acquired_at": "2026-12-12T04:29:00.346274+00:00",
+      "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>OnMobile Global Limited | ONMOBILE</b>\nunclassified \u00b7 12 Dec 2026 \u00b7 09:58 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Local preview only \u00b7 Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/ONMOBILE_12122026095757_OnMobile_Stock_Exchange_Intimation_-_Security_Breach.pdf\">View official source</a>",
+      "description": "Pursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 we would like to inform you that the Company has been informed of a cyber security breach incident at one of its subsidiaries. |SUBJECT: Updates",
+      "document_source_id": "prospective-source-2843989c4ea1f347a174f666",
+      "fast_fact": null,
+      "feed_source_sha256": "310c37e9860a6c4ee7028d233b6e3e34eb33ed31ed6c363999257484572e57e4",
+      "id": "2f310b087109df600ed4ae84c5ad8b7a0a506c1dae248c7f729bff383467cdf3",
+      "identity": "e17bd0de2964f608f285764f28804fc55db274131fa8454f93f6f6bdaaf04f68",
+      "importance": {
+        "assessed_at": "2026-12-12T04:29:04.891547+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "ONMOBILE",
+          "company_key": "INE809I01019",
+          "exchange": "NSE",
+          "instrument_token": "15278",
+          "isin": "INE809I01019",
+          "name": "OnMobile Global Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "ONMOBILE"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v1",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 09:58:17",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T04:28:17+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE809I01019",
+        "exchange": "NSE",
+        "instrument_token": "15278",
+        "isin": "INE809I01019",
+        "name": "OnMobile Global Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "ONMOBILE"
+      },
+      "source_sha256": "17f1e93f87b290e012ecb21040ea75a8e2b8dda7c211018a277dfcb9c0d8bcbd",
+      "status": "retained_no_fast_alert",
+      "title": "OnMobile Global Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/ONMOBILE_12122026095757_OnMobile_Stock_Exchange_Intimation_-_Security_Breach.pdf",
+      "company_name": "OnMobile Global Limited",
+      "ticker": "ONMOBILE",
+      "company_key": "INE809I01019",
+      "headline": "Pursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 we would like to inform you that the Company has been informed of a cyber security breach incident at one of its subsidiaries..",
+      "category": "regulatory",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "gemini-3.1-flash-lite / generateContent: transport_or_response_error",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Waiting for retry",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "reasoning",
+        "state": "pending",
+        "elapsed_seconds": 509.345338,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": 1307.4265277385712,
+        "queued_tasks": 31,
+        "blockers": [
+          "gemini-3.1-flash-lite / generateContent: transport_or_response_error"
+        ],
+        "detail": "Analyzing issuer exposure and economic consequences",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:29:18.064520+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:29:18.130702+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T04:29:21.973657+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:29:24.874611+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:59:52.052568+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:59:52.136897+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T04:59:52.592546+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:59:52.953436+00:00"
+          }
+        ],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-12T03:37:14.518862+00:00",
+      "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>RBL Bank Limited | RBLBANK</b>\nunclassified \u00b7 12 Dec 2026 \u00b7 09:02 AM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Local preview only \u00b7 Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_14160_WebXMLFile_20261212_090226208.xml\">View official source</a>",
+      "description": "RBL Bank Limited has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
+      "document_source_id": "prospective-source-6910c403419939e39054dcce",
+      "fast_fact": null,
+      "feed_source_sha256": "3464eb0e4b2848d4896b58ab08b3470ff086c07fe0be4c4429de145034212e4f",
+      "id": "f8ef3fd04940c3347226c380d063dec3494cad5c2542cfa9070fbf12fd348a66",
+      "identity": "0a6b5767f2dd04c96989b959af4dfc1638d9c2d08421b0716ca99f4486745cb3",
+      "importance": {
+        "assessed_at": "2026-12-12T03:37:21.676942+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "RBLBANK",
+          "company_key": "INE976G01028",
+          "exchange": "NSE",
+          "instrument_token": "18391",
+          "isin": "INE976G01028",
+          "name": "RBL Bank Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "RBLBANK"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v1",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "12-Dec-2026 09:02:27",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-12T03:32:27+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE976G01028",
+        "exchange": "NSE",
+        "instrument_token": "18391",
+        "isin": "INE976G01028",
+        "name": "RBL Bank Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "RBLBANK"
+      },
+      "source_sha256": "179a815d5a479c0f2a1ee6ebac81c14311c9534ccfebd6698347ac5c463087aa",
+      "status": "retained_no_fast_alert",
+      "title": "RBL Bank Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_14160_WebXMLFile_20261212_090226208.xml",
+      "company_name": "RBL Bank Limited",
+      "ticker": "RBLBANK",
+      "company_key": "INE976G01028",
+      "headline": "RBL Bank Limited has informed the Exchange regarding Allotment of Securities.",
+      "category": "announcement",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "gemini-3.1-flash-lite / generateContent: transport_or_response_error",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Waiting for retry",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "reasoning",
+        "state": "pending",
+        "elapsed_seconds": 1685.94782,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": 123.92966890335083,
+        "queued_tasks": 31,
+        "blockers": [
+          "gemini-3.1-flash-lite / generateContent: transport_or_response_error"
+        ],
+        "detail": "Analyzing issuer exposure and economic consequences",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T03:37:45.070527+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T03:37:45.624937+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T03:38:09.351891+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T03:38:12.384377+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:08:29.982532+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:08:30.065355+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T04:08:31.491725+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:08:32.280591+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:40:15.234227+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:40:15.275014+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T04:40:15.603949+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:40:15.839472+00:00"
+          }
+        ],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-11T17:22:11.441717+00:00",
+      "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Sammaan Capital Limited | SAMMAANCAP</b>\nunclassified \u00b7 11 Dec 2026 \u00b7 10:49 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Local preview only \u00b7 Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/CIM_7057_WebXMLFile_20261211_224930456.xml\">View official source</a>",
+      "description": "SAMMAAN CAPITAL LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
+      "document_source_id": "prospective-source-3f9a5cdd1f581219329b594d",
+      "fast_fact": null,
+      "feed_source_sha256": "751878fd65a04a9bb8f8187e2b142ac6a1cd0bc5da4a986b290e67a9f02077b3",
+      "id": "1a6d3d688d2ef4ba5e448214454c4e8e11269734061c076c31eef87139ee18de",
+      "identity": "d83f3029ce4910077305db963d9428fb799b4f7cd463215b1127459ab90c9850",
+      "importance": {
+        "assessed_at": "2026-12-11T17:22:18.332056+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "SAMMAANCAP",
+          "company_key": "INE148I01020",
+          "exchange": "NSE",
+          "instrument_token": "30125",
+          "isin": "INE148I01020",
+          "name": "Sammaan Capital Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "SAMMAANCAP"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v1",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "11-Dec-2026 22:49:31",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-11T17:19:31+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE148I01020",
+        "exchange": "NSE",
+        "instrument_token": "30125",
+        "isin": "INE148I01020",
+        "name": "Sammaan Capital Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "SAMMAANCAP"
+      },
+      "source_sha256": "2ebf7716196cc09d9e2e46757e73b8aebca5d3b99e4e2ca95918d7de79469da6",
+      "status": "retained_no_fast_alert",
+      "title": "Sammaan Capital Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_7057_WebXMLFile_20261211_224930456.xml",
+      "company_name": "Sammaan Capital Limited",
+      "ticker": "SAMMAANCAP",
+      "company_key": "INE148I01020",
+      "headline": "SAMMAAN CAPITAL LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA.",
+      "category": "announcement",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "gemini-3.1-flash-lite / generateContent: transport_or_response_error",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Waiting for retry",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "reasoning",
+        "state": "pending",
+        "elapsed_seconds": 1823.650254,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": 49.6170072555542,
+        "queued_tasks": 31,
+        "blockers": [
+          "gemini-3.1-flash-lite / generateContent: transport_or_response_error"
+        ],
+        "detail": "Analyzing issuer exposure and economic consequences",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-11T17:22:32.037140+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-11T17:22:32.359869+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T02:35:28.713820+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T02:35:28.763069+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T03:05:58.787864+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T03:05:58.890646+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T03:06:08.809809+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T03:06:10.689623+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T03:36:37.315059+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T03:36:37.474399+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T03:36:39.352677+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T03:36:49.734108+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:07:18.201380+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:07:18.245014+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T04:07:19.120784+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:07:19.657536+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:38:24.238007+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:38:24.469440+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-12T04:38:30.186531+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:38:33.032891+00:00"
+          }
+        ],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-11T17:16:40.072100+00:00",
+      "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>The Jammu &amp; Kashmir Bank Limited | J&amp;KBANK</b>\nunclassified \u00b7 11 Dec 2026 \u00b7 10:44 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Local preview only \u00b7 Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/TUFAIL_11122026224408_GST_Demand.pdf\">View official source</a>",
+      "description": "The Jammu & Kashmir Bank Limited has informed the Exchange about GST Demand |SUBJECT: General Updates",
+      "document_source_id": "prospective-source-f80302e43699238942444bcb",
+      "fast_fact": null,
+      "feed_source_sha256": "e6d677ca9a46592958a750878f38ab7675ea0a5459727012b0c51dc043799be4",
+      "id": "784106486d45bebdef29158a043e669064e2a4e82819e612bdf194f171588228",
+      "identity": "e5d7870d8af471c517ad42f8c5c58821eadb97d3178b8621a02c9d21e07a0a64",
+      "importance": {
+        "assessed_at": "2026-12-11T17:16:46.995397+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "J&KBANK",
+          "company_key": "INE168A01041",
+          "exchange": "NSE",
+          "instrument_token": "5633",
+          "isin": "INE168A01041",
+          "name": "The Jammu & Kashmir Bank Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "J&KBANK"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v1",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "11-Dec-2026 22:44:43",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-11T17:14:43+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE168A01041",
+        "exchange": "NSE",
+        "instrument_token": "5633",
+        "isin": "INE168A01041",
+        "name": "The Jammu & Kashmir Bank Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "J&KBANK"
+      },
+      "source_sha256": "b6a6f11898738d3d1955fd5f7f42a60b33bc4b7304cef81aecc55f493c0f58ca",
+      "status": "retained_no_fast_alert",
+      "title": "The Jammu & Kashmir Bank Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/TUFAIL_11122026224408_GST_Demand.pdf",
+      "company_name": "The Jammu & Kashmir Bank Limited",
+      "ticker": "J&KBANK",
+      "company_key": "INE168A01041",
+      "headline": "The Jammu & Kashmir Bank Limited has informed the Exchange about GST Demand.",
+      "category": "litigation",
+      "routine": false,
+      "research_status": "investigating",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "",
+      "risks": [],
+      "analysis": null,
+      "investigation_reason": "gemini-4-hydrogen / routing: deferred_no_qualified_available_model",
+      "hypotheses_count": 0,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Waiting for retry",
+        "step": 3,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "reasoning",
+        "state": "pending",
+        "elapsed_seconds": 1666.909777,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": 138.66596269607544,
+        "queued_tasks": 31,
+        "blockers": [
+          "gemini-4-hydrogen / routing: deferred_no_qualified_available_model"
+        ],
+        "detail": "Analyzing issuer exposure and economic consequences",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-11T17:17:10.155401+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-11T17:17:10.193419+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-11T17:17:12.791496+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-11T17:17:18.881516+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T02:35:56.294704+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T02:35:56.380219+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T02:35:56.911465+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T03:06:43.367748+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T03:06:43.541225+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T03:06:45.060286+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T03:38:50.163479+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T03:38:50.508858+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T03:38:53.094453+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:10:25.813138+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:10:25.911110+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:10:26.543653+00:00"
+          },
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-12T04:40:34.219031+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-12T04:40:34.281818+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-12T04:40:34.566028+00:00"
+          }
+        ],
+        "correction_attempted": false,
+        "correction_state": null
+      }
+    },
+    {
+      "acquired_at": "2026-12-11T17:06:20.732814+00:00",
+      "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Juniper Green Energy Limited | JNPR</b>\nunclassified \u00b7 11 Dec 2026 \u00b7 10:34 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Local preview only \u00b7 Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml\">View official source</a>",
+      "description": "Juniper Green Energy Limited has informed the Exchange about Bagging/Receiving of orders/contracts (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts (Sub-para 4-Para B)",
+      "document_source_id": "prospective-source-020517c8d23216f54a2209be",
+      "fast_fact": null,
+      "feed_source_sha256": "d236c63e01667d8f786e89d9343d1ce0e2d67d6fa072e0d4f55595f0b1c30bad",
+      "id": "503446969b03ce1f373245a9cbf858f4fcc067964894b192e1919b033a9cc4fb",
+      "identity": "4c532cb6b5aec608c32426803ce71a466fde07eac62c4b33c1455c82181f31de",
+      "importance": {
+        "assessed_at": "2026-12-11T17:10:08.311850+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "JNPR",
+          "company_key": "INE05C901015",
+          "exchange": "NSE",
+          "instrument_token": "764408",
+          "isin": "INE05C901015",
+          "name": "Juniper Green Energy Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "JNPR"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Completed reasoning does not establish notification importance, current exposure or incremental economics.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v1",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "11-Dec-2026 22:34:27",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-11T17:04:27+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE05C901015",
+        "exchange": "NSE",
+        "instrument_token": "764408",
+        "isin": "INE05C901015",
+        "name": "Juniper Green Energy Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "JNPR"
+      },
+      "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+      "status": "retained_no_fast_alert",
+      "title": "Juniper Green Energy Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+      "company_name": "Juniper Green Energy Limited",
+      "ticker": "JNPR",
+      "company_key": "INE05C901015",
+      "headline": "Execution of Power Purchase Agreement and Commissioning of Additional Wind Power Capacity by Juniper Green Energy Limited",
+      "category": "order",
+      "routine": false,
+      "research_status": "hypothesis",
+      "fundamental_direction": "potentially_positive",
+      "significance": "undetermined",
+      "why_it_matters": "The execution of a Power Purchase Agreement (PPA) with Gujarat Urja Vikas Nigam Limited for a 50 MW capacity Wind Power Project establishes a framework for expected annual revenue of approximately INR 47.00 crore over a 25-year term starting from the SCSD of December 10, 2028.",
+      "risks": [
+        "The revenue is projected over a 25-year term, making the immediate impact on current financial statements undetermined.",
+        "Revenue is based on an 'expected' figure (~INR 47.00 crore annually) and actual realization depends on project completion and operational uptime."
+      ],
+      "analysis": {
+        "analysis_mode": "prospective_revision",
+        "classification_call_id": "2e1d2ebf67f541d7a2d6d2224917c11b",
+        "created_at": "2026-12-11T17:10:07.596576+00:00",
+        "development": {
+          "economic_development": "Amount of the orders or contracts: INR 11750000000. Expected Annual Revenue: ~INR 47.00 crore. Scheduled Commencement-of-Supply Date (SCSD): December 10, 2028; PPA Term: 25 years term from SCSD.",
+          "effective_dates_as_reported": [
+            "2026-12-11"
+          ],
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited has executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited, to undertake and develop 50 MW capacity Wind Power Project",
+              "source_id": "prospective-source-020517c8d23216f54a2209be"
+            },
+            {
+              "page": 1,
+              "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries detailed herein below, has commissioned 26.4 MW wind capacity under their respective Power Purchase Agreements with Maharashtra State Electricity Distribution Company Limited (\u201cMSEDCL\u201d).",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+            }
+          ],
+          "geographies": [
+            "India",
+            "Gujarat",
+            "Maharashtra"
+          ],
+          "industries": [
+            "Renewable Energy",
+            "Wind Power",
+            "Power Generation"
+          ],
+          "previously_known_or_anticipated": "none",
+          "products": [
+            "Wind Power Project",
+            "Wind Capacity",
+            "Wind-Solar Hybrid Power Project"
+          ],
+          "status": "reported_development",
+          "title": "Execution of Power Purchase Agreement and Commissioning of Additional Wind Power Capacity by Juniper Green Energy Limited",
+          "unknowns": []
+        },
+        "event_source": {
+          "location_kind": "xml_fact_projection_v1_block",
+          "public_at": "2026-12-11T17:04:27+00:00",
+          "publication_status": "source_or_archive_bound_not_independent_review",
+          "selected_pages_or_blocks": [
+            1
+          ],
+          "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+          "source_id": "prospective-source-020517c8d23216f54a2209be",
+          "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+          "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+          "total_pages_or_blocks": 1
+        },
+        "evidence_refresh_requests": [],
+        "external_delivery": false,
+        "financial_review": {
+          "findings": [
+            "The corporate disclosure correctly identifies Juniper Green Energy Limited's wholly-owned subsidiary, Juniper Green Gamma Two Private Limited, as executing a PPA with Gujarat Urja Vikas Nigam Limited for a 50 MW wind power project.",
+            "The transaction status is explicitly reported as a new agreement with expected total contract value and annual revenues stated."
+          ],
+          "missing_inputs": [
+            "Parent company denominator for total current revenue to assess full financial materiality.",
+            "Capital expenditure requirements for developing the 50 MW wind project.",
+            "Actual profitability margins."
+          ],
+          "quantitative_impact_available": false,
+          "unsupported_or_overstated_claims": []
+        },
+        "financial_review_call_id": "c547ebd005724fe490f41cc9518221c3",
+        "financial_review_error": null,
+        "financial_review_status": "completed",
+        "historical_market_comparables": [],
+        "historical_memory_candidates": [
+          {
+            "development": {
+              "economic_development": "Crompton Greaves Consumer Electricals Limited received an order worth Rs. 53.17 Crore to solarize 5000 SC & ST Consumers in Andhra Pradesh.",
+              "effective_dates_as_reported": [
+                "2026-12-10"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Crompton has to Solarize 5000 SC & ST Consumers through Utility Led Aggregation",
+                  "source_id": "prospective-source-15594c10b823e5db353f9339"
+                }
+              ],
+              "geographies": [
+                "India",
+                "Andhra Pradesh"
+              ],
+              "industries": [
+                "Energy",
+                "Electrical Goods"
+              ],
+              "previously_known_or_anticipated": "none",
+              "products": [
+                "Solar Rooftop System"
+              ],
+              "status": "implementation",
+              "title": "Solar Rooftop System Installation Contract",
+              "unknowns": []
+            },
+            "event_id": "f4e602bf44d46d5544606cabb78cc46a5dda6ae0523306c020d57f354dbe93cb",
+            "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "JNPR-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T13:44:01+00:00",
+            "retrieval_score": 0.0625,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-15594c10b823e5db353f9339",
+            "source_sha256": "8bb3cd754071b8bf57749554a6c1af2bf0c2617723f362f0bc03444464d47f8a",
+            "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_13786_WebXMLFile_20261211_191400637.xml"
+          },
+          {
+            "development": {
+              "economic_development": "The Ministry of Power reported that hydroelectric power projects with an aggregate capacity of 15 GW are under construction in India, with total hydro capacity projected to increase from 42 GW to 67 GW by 2031-32. Furthermore, Pumped Storage Projects with an aggregate capacity of 2.7 GW are under construction and another 50 GW are under various stages of development.",
+              "effective_dates_as_reported": [
+                "2024-04-05",
+                "2022-08",
+                "2030",
+                "2031-32"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Hydroelectric power projects with aggregate capacity of 15 GW are under construction in the country.",
+                  "source_id": "external-history-cbe6c1a40369faed617fbd28"
+                },
+                {
+                  "page": 1,
+                  "quote": "Currently, PSPs with aggregate capacity of 2.7 GW are under construction in the county and another 50 GW is under various stages of development.",
+                  "source_id": "external-history-cbe6c1a40369faed617fbd28"
+                },
+                {
+                  "page": 2,
+                  "quote": "Subsequent to this, India upgraded its commitments under Nationally Determined Contributions (NDCs) in Glasgow COP26 and in August 2022 communicated its updated NDCs to UNFCCC",
+                  "source_id": "external-history-cbe6c1a40369faed617fbd28"
+                }
+              ],
+              "geographies": [
+                "India"
+              ],
+              "industries": [
+                "Electric Utilities",
+                "Renewable Energy",
+                "Hydropower"
+              ],
+              "previously_known_or_anticipated": "India had previously communicated updated Nationally Determined Contributions to the UNFCCC in August 2022, targeting a 45% reduction in emissions intensity of GDP by 2030 from 2005 levels and achieving 50% cumulative installed electric power capacity from non-fossil sources by 2030.",
+              "products": [
+                "Hydroelectric Power",
+                "Pumped Storage Projects",
+                "Renewable Energy"
+              ],
+              "status": "reported_development",
+              "title": "India Hydroelectric and Pumped Storage Capacity Development Update",
+              "unknowns": [
+                "Specific commissioning timelines for individual power plant projects currently under construction."
+              ]
+            },
+            "event_id": "transmission-earlier-context-2024",
+            "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+            "memory_kind": "retained_external_history",
+            "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "JNPR-EQ"
+              }
+            ],
+            "public_at": "2024-04-05T19:17:00+05:30",
+            "retrieval_score": 0.05454545454545454,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "external-history-cbe6c1a40369faed617fbd28",
+            "source_sha256": "cbe6c1a40369faed617fbd28a06e441a10701a11ce4b5fe3e4f606ce90fb732c",
+            "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2017271&lang=2&reg=48"
+          },
+          {
+            "development": {
+              "economic_development": "Amendment and restatement of a shareholders' agreement to govern terms of ownership of securities of Synthimed Labs Private Limited.",
+              "effective_dates_as_reported": [
+                "2026-12-11"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Amendment and Restatement of the terms of Shareholders\u2019 Agreement",
+                  "source_id": "prospective-source-0e4d57706d2f04908abce760"
+                }
+              ],
+              "geographies": [],
+              "industries": [
+                "Capital Markets"
+              ],
+              "previously_known_or_anticipated": "yes",
+              "products": [
+                "Shareholder agreements"
+              ],
+              "status": "implementation",
+              "title": "Amendment and Restatement of Shareholders' Agreement",
+              "unknowns": []
+            },
+            "event_id": "34b730c1b1ea376748aaee4b1cb603d512e93ac52dbc538615c9755a8a7c4960",
+            "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "JNPR-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T14:38:02+00:00",
+            "retrieval_score": 0.046511627906976744,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-0e4d57706d2f04908abce760",
+            "source_sha256": "ccf9b52876192ababcc6adbff4a6f3e3860eaa0440d860c7038b9fecc16c9051",
+            "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/ANN_AGREEMENT_1622_WebXMLFile_20261211_200801557.xml"
+          }
+        ],
+        "id": "c3d9f74627ee4725f64b58145eb841d6e9c1d1a73af7cf28600cff6cfa72de96",
+        "independent_reasoning_accuracy": null,
+        "independently_verified": false,
+        "knowledge_cutoff": "2026-12-11T17:09:13.685137+00:00",
+        "market_reaction_probability": null,
+        "news_company_mentions": [
+          {
+            "company_name": "Juniper Green Energy Limited",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "Juniper Green Energy Limited has executed a Power Purchase Agreement",
+              "source_id": "prospective-source-020517c8d23216f54a2209be"
+            }
+          },
+          {
+            "company_name": "Gujarat Urja Vikas Nigam Limited",
+            "connection": "indirect",
+            "evidence": {
+              "page": 1,
+              "quote": "executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited",
+              "source_id": "prospective-source-020517c8d23216f54a2209be"
+            }
+          },
+          {
+            "company_name": "Juniper Green Gamma Two Private Limited",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary",
+              "source_id": "prospective-source-020517c8d23216f54a2209be"
+            }
+          }
+        ],
+        "real_trading": false,
+        "reasoning": {
+          "abstention_reason": null,
+          "evidence_limits": [
+            "Financial materiality cannot be determined without the denominator of the parent company's current total revenue.",
+            "Projected revenues are conditional on the project reaching the Scheduled Commencement-of-Supply Date (SCSD) in 2028.",
+            "Economic consequences are based on expected rather than realized figures."
+          ],
+          "hypotheses": [
+            {
+              "assumptions": [
+                "The 50 MW Wind Power Project is developed by Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of the direct issuer (JNPR).",
+                "The project follows the Scheduled Commencement-of-Supply Date (SCSD) of December 10, 2028."
+              ],
+              "company_id": "JNPR",
+              "connection_claim_ids": [
+                "3f9c859c77b5ced829ea733125b69e72706ab639f6291234e46e0b2a66c6dae2",
+                "cfb6a5e79fd1b97bab0fb333bb0951e57d8744a46498d8a93b5bfeecad15e968",
+                "6ea356c6b0abd66781a42d7d11cb25f93e1eec724eba4bfadc66965e51fa9dc8"
+              ],
+              "counterarguments": [
+                "The revenue is projected over a 25-year term, making the immediate impact on current financial statements undetermined.",
+                "Revenue is based on an 'expected' figure (~INR 47.00 crore annually) and actual realization depends on project completion and operational uptime."
+              ],
+              "direction": "potentially_positive",
+              "materiality": "undetermined",
+              "mechanism": "The execution of a Power Purchase Agreement (PPA) with Gujarat Urja Vikas Nigam Limited for a 50 MW capacity Wind Power Project establishes a framework for expected annual revenue of approximately INR 47.00 crore over a 25-year term starting from the SCSD of December 10, 2028.",
+              "unknowns": [
+                "The total current revenue of Juniper Green Energy Limited to determine the relative scale of the ~INR 47.00 crore annual expectation.",
+                "The capital expenditure required to develop the project.",
+                "The actual profitability margins of the project."
+              ]
+            }
+          ]
+        },
+        "reasoning_call_id": "976f130bdc4e4cec9886c9f3927aad9b",
+        "reasoning_input_claim_ids": [
+          "3f9c859c77b5ced829ea733125b69e72706ab639f6291234e46e0b2a66c6dae2",
+          "cfb6a5e79fd1b97bab0fb333bb0951e57d8744a46498d8a93b5bfeecad15e968",
+          "6ea356c6b0abd66781a42d7d11cb25f93e1eec724eba4bfadc66965e51fa9dc8",
+          "fd8da0d13a4163c1dc3fcff6da3e6650461a3091390d8d764f135e5ce810df17",
+          "8cd3cbcd59079c22ecd8d5e6fab1d981e33bf3497ae40811e9f0fc4401151fde",
+          "e1fde5c03528a70a8c38a73633af8c2eb67ac7846053dbc9f8c2f3493d6f8ef4",
+          "dd373739700c4dbb1ea4cd3b979c347220007576f94ed9cba19ec3c5ba66fad8",
+          "9d9349d22149ecb329d7654558cb8cb001e3e8a5550aad002d82466970dc6cde",
+          "7e54cf9bf6885d8d012d382f16d40ed18d6794d49316fdce816107f1c6588c8a",
+          "2345f1c29f73b0cb2088d04a3d67950d696f3b78880f0722a083944b54688681"
+        ],
+        "resolution": {
+          "action": "expanded_retained_source_and_narrowed_analysis",
+          "attempt_limit": 1,
+          "evidence_actions": [
+            {
+              "action": "expanded_original_source_reinspection",
+              "fresh_network_acquisition": false,
+              "selected_blocks": [
+                1
+              ],
+              "source_id": "prospective-source-020517c8d23216f54a2209be",
+              "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea"
+            },
+            {
+              "action": "related_official_disclosure",
+              "fresh_network_acquisition": false,
+              "public_at": "2026-12-11T16:56:50+00:00",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf"
+            },
+            {
+              "action": "reused_existing_issuer_claims_after_ontology_checks",
+              "no_extraction_request": true
+            }
+          ],
+          "evidence_known_as_of": "2026-12-11T17:09:13.685137+00:00",
+          "not_a_backdated_historical_prediction": true,
+          "parent_assessment_id": "7fa6e1594f0d55b95c14f75b272ced45cf7691ae68992603225c593a19310b94",
+          "prior_analysis_id": "14713396ccaa1fb764d2430f4f50f6c24e3f0af47ab2efc3954cc407f82bba51"
+        },
+        "retrieval": {
+          "claims": [
+            {
+              "call_id": "13f222cc2c5645f88141ec4c8e94f02d",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited has executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited, to undertake and develop 50 MW capacity Wind Power Project",
+                "source_id": "prospective-source-020517c8d23216f54a2209be"
+              },
+              "evidence_tier": "C",
+              "id": "3f9c859c77b5ced829ea733125b69e72706ab639f6291234e46e0b2a66c6dae2",
+              "independently_verified": false,
+              "known_from": "2026-12-11T17:04:27+00:00",
+              "object": "Wind Power Project",
+              "quantity_as_reported": "50 MW",
+              "relationship": "produces",
+              "retrieval_score": 2.204081632653061,
+              "scope": "project capacity",
+              "source_id": "prospective-source-020517c8d23216f54a2209be",
+              "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Gamma Two Private Limited"
+            },
+            {
+              "call_id": "13f222cc2c5645f88141ec4c8e94f02d",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited has executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited, to undertake and develop 50 MW capacity Wind Power Project",
+                "source_id": "prospective-source-020517c8d23216f54a2209be"
+              },
+              "evidence_tier": "C",
+              "id": "cfb6a5e79fd1b97bab0fb333bb0951e57d8744a46498d8a93b5bfeecad15e968",
+              "independently_verified": false,
+              "known_from": "2026-12-11T17:04:27+00:00",
+              "object": "Gujarat Urja Vikas Nigam Limited",
+              "quantity_as_reported": "50 MW",
+              "relationship": "supplies_to",
+              "retrieval_score": 2.204081632653061,
+              "scope": "Wind Power Project",
+              "source_id": "prospective-source-020517c8d23216f54a2209be",
+              "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Gamma Two Private Limited"
+            },
+            {
+              "call_id": "13f222cc2c5645f88141ec4c8e94f02d",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited",
+                "source_id": "prospective-source-020517c8d23216f54a2209be"
+              },
+              "evidence_tier": "C",
+              "id": "6ea356c6b0abd66781a42d7d11cb25f93e1eec724eba4bfadc66965e51fa9dc8",
+              "independently_verified": false,
+              "known_from": "2026-12-11T17:04:27+00:00",
+              "object": "Juniper Green Gamma Two Private Limited",
+              "quantity_as_reported": null,
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 2.0697674418604652,
+              "scope": "wholly owned subsidiary",
+              "source_id": "prospective-source-020517c8d23216f54a2209be",
+              "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Energy Limited"
+            },
+            {
+              "call_id": "19e6df32484b473e9ca776f47cdc766e",
+              "company_id": "CROMPTON",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "NameOfTheEntityAwardingTheOrdersOrContracts [contextRef=I_BaggingOrReceivingOfOrdersOrContractsMember]: Eastern Power Distribution Company of AP Limited (APEPDCL)",
+                "source_id": "prospective-source-15594c10b823e5db353f9339"
+              },
+              "evidence_tier": "C",
+              "id": "fd8da0d13a4163c1dc3fcff6da3e6650461a3091390d8d764f135e5ce810df17",
+              "independently_verified": false,
+              "known_from": "2026-12-11T13:44:01+00:00",
+              "object": "Eastern Power Distribution Company of AP Limited (APEPDCL)",
+              "quantity_as_reported": null,
+              "relationship": "buys_from",
+              "retrieval_score": 0.07547169811320754,
+              "scope": "Design, Engineering, Supply, Installation, Testing & Commissioning of 2KW Solar Rooftop System",
+              "source_id": "prospective-source-15594c10b823e5db353f9339",
+              "source_sha256": "8bb3cd754071b8bf57749554a6c1af2bf0c2617723f362f0bc03444464d47f8a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_13786_WebXMLFile_20261211_191400637.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Crompton Greaves Consumer Electricals Limited"
+            },
+            {
+              "call_id": "92e0b461f0844bf486430490be8c64ae",
+              "company_id": "DISCOVERED_716b6a15e9cc",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "which has become effective from the date of listing of the equity shares of the Company on the Stock Exchanges, i.e., 11th December, 2026.",
+                "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5"
+              },
+              "evidence_tier": "C",
+              "id": "8cd3cbcd59079c22ecd8d5e6fab1d981e33bf3497ae40811e9f0fc4401151fde",
+              "independently_verified": false,
+              "known_from": "2026-12-11T13:52:47+00:00",
+              "object": "BSE Limited and National Stock Exchange of India Limited",
+              "quantity_as_reported": null,
+              "relationship": "sells_in",
+              "retrieval_score": 0.061224489795918366,
+              "scope": "Equity Shares",
+              "source_id": "prospective-source-c4513a5233bd8a0e0b5bd3f5",
+              "source_sha256": "1a3797eeb99f5b2f968b3b35cf55803c352fa74721e0b03f01591e90af2f6268",
+              "source_url": "https://nsearchives.nseindia.in/corporate/TMC1234_11122026192224_Code_for_Fair_Disclosure_Intimation-sign.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "TMC Transformers (India) Limited"
+            },
+            {
+              "call_id": "69ebad7fb8304586bb4c45807534fe0b",
+              "company_id": "DISCOVERED_fc0242306fb7",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "received from Sr. Divisional Electrical Engineer/EMU/GZB, ELECTRICAL EMU Car Shed, Chipiyana, Near Lal Kuan Ghaziabad, 201009 Uttar Pradesh, India",
+                "source_id": "prospective-source-3fc40c90c276c5b6bf106997"
+              },
+              "evidence_tier": "C",
+              "id": "e1fde5c03528a70a8c38a73633af8c2eb67ac7846053dbc9f8c2f3493d6f8ef4",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:12:33+00:00",
+              "object": "Sr. Divisional Electrical Engineer/EMU/GZB, ELECTRICAL EMU Car Shed, Chipiyana, Near Lal Kuan Ghaziabad, 201009 Uttar Pradesh, India",
+              "quantity_as_reported": null,
+              "relationship": "supplies_to",
+              "retrieval_score": 0.05172413793103448,
+              "scope": "Work order for overhauling of diesel engines",
+              "source_id": "prospective-source-3fc40c90c276c5b6bf106997",
+              "source_sha256": "7c0f4e04d45e171a98f3415a65e4f73283d75088975c6a67119b477baefaacf1",
+              "source_url": "https://nsearchives.nseindia.in/corporate/DHARA_11122026194225_Dhara_11_dec.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Dhara Rail Projects Limited"
+            },
+            {
+              "call_id": "6e73fbd9d82f472991d2b7f3d6d617bb",
+              "company_id": "DISCOVERED_d0ab67dae130",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 3,
+                "quote": "The Reserve Bank of India (RBI) has, by an order dated December 08, 2026, imposed a monetary penalty of \u20b94.50 Lakh (Rupees Four Lakh Fifty Thousand only) on SRG Housing Finance Limited (the company) for non-compliance with directions issued by RBI on \u2018Asset Classification\u2019.",
+                "source_id": "prospective-source-34ce47b4c974dd2294d0187a"
+              },
+              "evidence_tier": "C",
+              "id": "dd373739700c4dbb1ea4cd3b979c347220007576f94ed9cba19ec3c5ba66fad8",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:01:00+00:00",
+              "object": "Reserve Bank of India",
+              "quantity_as_reported": "\u20b94.50 Lakh",
+              "relationship": "subject_to",
+              "retrieval_score": 0.05084745762711865,
+              "scope": "Asset Classification",
+              "source_id": "prospective-source-34ce47b4c974dd2294d0187a",
+              "source_sha256": "2b1b674de4fd8606bd320bae6b7e4e787eff4a3c518095e13151d0b3df57816a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/SRGHOUSING_11122026193032_Bse_Intimation_-_111226.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "SRG Housing Finance Limited"
+            },
+            {
+              "call_id": "4f93e4049e304ef2a1fb6b10d52a53ac",
+              "company_id": "DHARARAIL",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "received from Sr. Divisional Electrical Engineer/EMU/GZB, ELECTRICAL EMU Car Shed, Chipiyana, Near Lal Kuan Ghaziabad, 201009 Uttar Pradesh, India",
+                "source_id": "prospective-source-3fc40c90c276c5b6bf106997"
+              },
+              "evidence_tier": "C",
+              "id": "9d9349d22149ecb329d7654558cb8cb001e3e8a5550aad002d82466970dc6cde",
+              "independently_verified": false,
+              "known_from": "2026-12-11T14:12:33+00:00",
+              "object": "Sr. Divisional Electrical Engineer/EMU/GZB, ELECTRICAL EMU Car Shed, Chipiyana, Near Lal Kuan Ghaziabad, 201009 Uttar Pradesh, India",
+              "quantity_as_reported": null,
+              "relationship": "supplies_to",
+              "retrieval_score": 0.05,
+              "scope": "Work Order for Overhauling of Cummins Make Diesel Engines",
+              "source_id": "prospective-source-3fc40c90c276c5b6bf106997",
+              "source_sha256": "7c0f4e04d45e171a98f3415a65e4f73283d75088975c6a67119b477baefaacf1",
+              "source_url": "https://nsearchives.nseindia.in/corporate/DHARA_11122026194225_Dhara_11_dec.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "DHARA RAIL PROJECTS LIMITED"
+            },
+            {
+              "call_id": "6f0f2323e2c44fa7878d28da6f0fb5e5",
+              "company_id": "NCC",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 2,
+                "quote": "Design, Manufacture, Supply, Installation, Integration, Testing, and Commissioning of Rolling Stock, Communication-Based Signaling & Train Control, Telecommunication Systems, Platform Screen Doors and Depot Machinery & Plant for Line 6 [Swami Samarth Nagar to Vikhroli \u2013 (EEH)] of the Mumbai Metro Rail Project.",
+                "source_id": "official-seed-NCC-486336f422db1b12"
+              },
+              "evidence_tier": "C",
+              "id": "7e54cf9bf6885d8d012d382f16d40ed18d6794d49316fdce816107f1c6588c8a",
+              "independently_verified": false,
+              "known_from": "2025-07-11T23:59:59.999999+05:30",
+              "object": "Rolling Stock, Communication-Based Signaling & Train Control, Telecommunication Systems, Platform Screen Doors and Depot Machinery & Plant",
+              "quantity_as_reported": null,
+              "relationship": "manufactures",
+              "retrieval_score": 0.045454545454545456,
+              "scope": "Mumbai Metro Rail Project Line 6",
+              "source_id": "official-seed-NCC-486336f422db1b12",
+              "source_sha256": "486336f422db1b12cffb264248f21a01c171a18218d343020e41929caa7ca909",
+              "source_url": "https://ncclimited.com/announcements-disclosures/2025/Reg_30_LoA.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "NCC Limited"
+            },
+            {
+              "call_id": "0fd18670f5514ceca832488c34c5e3d6",
+              "company_id": "TRANSRAILL",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 2,
+                "quote": "Achieves Highest ever quarterly Revenue of Rs. 2,056 Crore",
+                "source_id": "epc-document-TRANSRAILL-2a3ec3d560da74a9589f"
+              },
+              "evidence_tier": "C",
+              "id": "2345f1c29f73b0cb2088d04a3d67950d696f3b78880f0722a083944b54688681",
+              "independently_verified": false,
+              "known_from": "2026-11-03T23:59:59.999999+05:30",
+              "object": "Rs. 2,056 Crore",
+              "quantity_as_reported": "Rs. 2,056 Crore",
+              "relationship": "reports_financial",
+              "retrieval_score": 0.044444444444444446,
+              "scope": "Q2 FY27 Revenue from Operations",
+              "source_id": "epc-document-TRANSRAILL-2a3ec3d560da74a9589f",
+              "source_sha256": "55c8d70bc59a13cdb3285f84706b916d6990ad7eab89d6a1ce10892d09a981b4",
+              "source_url": "https://transrail.in/wp-content/uploads/2026/11/PressreleaseUFRSeptember2026.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Transrail Lighting Limited"
+            }
+          ],
+          "excluded": {
+            "future": 0,
+            "ontology_conflict": 16,
+            "stale": 44,
+            "unknown_date": 0
+          },
+          "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+          "maximum_age_days": 730,
+          "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+          "public_at": "2026-12-11T17:09:13.685137+00:00"
+        }
+      },
+      "investigation_reason": "research_candidate",
+      "hypotheses_count": 1,
+      "useful_hypothesis": true,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Reviewed provisional hypothesis",
+        "step": 5,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "history",
+        "state": "completed",
+        "elapsed_seconds": 43290.80667,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 31,
+        "blockers": [],
+        "detail": "Retrieving prior developments and observed outcomes",
+        "phase_history": [
+          {
+            "detail": "Preparing original official evidence",
+            "phase": "document",
+            "started_at": "2026-12-11T17:06:46.745657+00:00"
+          },
+          {
+            "detail": "Classifying the development and identifying the issuer",
+            "phase": "classification",
+            "started_at": "2026-12-11T17:06:46.772953+00:00"
+          },
+          {
+            "detail": "Extracting issuer facts and financial terms",
+            "phase": "facts",
+            "started_at": "2026-12-11T17:06:49.167458+00:00"
+          },
+          {
+            "detail": "Analyzing issuer exposure and economic consequences",
+            "phase": "reasoning",
+            "started_at": "2026-12-11T17:06:53.013684+00:00"
+          },
+          {
+            "detail": "Checking source support, financial scope and counterarguments",
+            "phase": "critique",
+            "started_at": "2026-12-11T17:07:13.151872+00:00"
+          },
+          {
+            "detail": "Retrieving prior developments and observed outcomes",
+            "phase": "history",
+            "started_at": "2026-12-11T17:07:58.651235+00:00"
+          }
+        ],
+        "correction_attempted": true,
+        "correction_state": "completed"
+      }
+    },
+    {
+      "acquired_at": "2026-12-11T17:01:18.032629+00:00",
+      "corrected_preview_html": "<b>SignalDesk \u00b7 Financial Intelligence</b>\n\n<b>UNCERTAIN FUNDAMENTAL CATALYST</b>\n<b>Juniper Green Energy Limited | JNPR</b>\nunclassified \u00b7 11 Dec 2026 \u00b7 10:26 PM IST\n\n<b>What happened?</b>\nEconomic significance has not been established.\n\n<b>Historical intelligence</b>\nComparable-event evidence remains insufficient for a validated market prediction.\n\n<i>Local preview only \u00b7 Not eligible for delivery</i>\nEconomic significance has not been established.\n<i>Conditional paper research \u00b7 Market prediction not validated</i>\n<a href=\"https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf\">View official source</a>",
+      "description": "Juniper Green Energy Limited has informed the Exchange about commissioning of additional capacity |SUBJECT: Commencement of commercial production/operations",
+      "document_source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+      "fast_fact": null,
+      "feed_source_sha256": "28edaf15f2a6e7b1ba251db5b0c14da89ebbc70700621caac6ec40f2d1813cbd",
+      "id": "1295912bbdbc8518539d3aba5fe7da90c55a2be7ba5ff847fcd08efe65a44f63",
+      "identity": "422e276ea3beae6ad562dcfc69abc233a55b046f89a03a4142b37c4f1f917b41",
+      "importance": {
+        "assessed_at": "2026-12-11T17:01:23.589326+00:00",
+        "decision": "investigate",
+        "direction": "uncertain",
+        "event_type": "unclassified",
+        "evidence": [],
+        "evidence_quality": "official_source_not_independent_review",
+        "financial_context": {},
+        "financial_materiality": "undetermined",
+        "issuer": {
+          "company_id": "JNPR",
+          "company_key": "INE05C901015",
+          "exchange": "NSE",
+          "instrument_token": "764408",
+          "isin": "INE05C901015",
+          "name": "Juniper Green Energy Limited",
+          "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+          "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "status": "official_security_directory",
+          "ticker": "JNPR"
+        },
+        "market_reaction_probability": null,
+        "novelty": "unknown",
+        "preference": "highly_selective",
+        "reason": "Economic significance has not been established.",
+        "risks": [],
+        "unknowns": [],
+        "version": "economic-importance-v1",
+        "what_happened": "",
+        "why_it_matters": ""
+      },
+      "provider": "nse",
+      "publication_assertion": "11-Dec-2026 22:26:50",
+      "publication_basis": "publisher_feed_assertion_not_independently_verified",
+      "published_at": "2026-12-11T16:56:50+00:00",
+      "screen_status": "investigate",
+      "security_identity": {
+        "company_key": "INE05C901015",
+        "exchange": "NSE",
+        "instrument_token": "764408",
+        "isin": "INE05C901015",
+        "name": "Juniper Green Energy Limited",
+        "source_sha256": "1e07ecc2cae21b51191cbe6f5ac1faafeac9e3989a0c551bae80bceeb67b1ee0",
+        "source_url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "status": "official_security_directory",
+        "ticker": "JNPR"
+      },
+      "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+      "status": "retained_no_fast_alert",
+      "title": "Juniper Green Energy Limited",
+      "url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+      "company_name": "Juniper Green Energy Limited",
+      "ticker": "JNPR",
+      "company_key": "INE05C901015",
+      "headline": "Commissioning of additional wind capacity",
+      "category": "capacity",
+      "routine": false,
+      "research_status": "critique_flagged",
+      "fundamental_direction": "uncertain",
+      "significance": "undetermined",
+      "why_it_matters": "Expansion of operational wind power generation capacity through the commissioning of new projects via wholly owned subsidiaries.",
+      "risks": [
+        "The addition of 26.4 MW may be a small fraction relative to the total aggregate operational capacity of ~3,049 MWp, potentially limiting its impact on total capacity figures.",
+        "The commissioning does not account for potential maintenance costs or operational expenses associated with the new capacity."
+      ],
+      "analysis": {
+        "analysis_mode": "prospective_runtime",
+        "classification_call_id": "d81649c558fa40c69cd5809619f99f7f",
+        "created_at": "2026-12-12T02:35:07.941801+00:00",
+        "development": {
+          "economic_development": "Commissioning of 26.4 MW of wind energy capacity across two subsidiaries to expand operational power generation.",
+          "effective_dates_as_reported": [
+            "December 11, 2026"
+          ],
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries detailed herein below, has commissioned 26.4 MW wind capacity",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+            }
+          ],
+          "geographies": [
+            "India",
+            "Maharashtra"
+          ],
+          "industries": [
+            "Renewable Energy"
+          ],
+          "previously_known_or_anticipated": "Not specified",
+          "products": [
+            "Wind power",
+            "Solar power"
+          ],
+          "status": "implementation",
+          "title": "Commissioning of additional wind capacity",
+          "unknowns": [
+            "Future commissioning timeline for remaining planned capacity"
+          ]
+        },
+        "event_source": {
+          "location_kind": "pdf_page",
+          "public_at": "2026-12-11T16:56:50+00:00",
+          "publication_status": "source_or_archive_bound_not_independent_review",
+          "selected_pages_or_blocks": [
+            1
+          ],
+          "selection": "bounded_generic_business_keyword_ranking; pages may be truncated",
+          "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+          "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+          "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+          "total_pages_or_blocks": 1
+        },
+        "evidence_refresh_requests": [],
+        "external_delivery": false,
+        "financial_review": {
+          "findings": [
+            "The hypothesis correctly identifies the increase in operational capacity via subsidiaries.",
+            "The hypothesis identifies that the wind capacity is under existing Power Purchase Agreements (PPAs) with MSEDCL.",
+            "The hypothesis correctly identifies the mechanism of expansion through new project commissioning."
+          ],
+          "missing_inputs": [
+            "Specific PPA tariff rates (pricing) for the 26.4 MW wind capacity.",
+            "Operational and maintenance (O&M) cost data for the new capacity.",
+            "Financial statements to determine the materiality of the 26.4 MW addition relative to total revenue.",
+            "Details regarding the remaining planned capacity for the wind-solar hybrid projects."
+          ],
+          "quantitative_impact_available": false,
+          "unsupported_or_overstated_claims": [
+            "The direction is labeled 'potentially_positive' without quantitative evidence of revenue contribution or margin impact.",
+            "The materiality is labeled 'undetermined' because the specific revenue/cost impact of the 26.4 MW capacity cannot be calculated from the provided text."
+          ]
+        },
+        "financial_review_call_id": "6c97ca6fa11649b5907b30e8ae7676cc",
+        "financial_review_error": null,
+        "financial_review_status": "completed",
+        "historical_market_comparables": [],
+        "historical_memory_candidates": [
+          {
+            "development": {
+              "economic_development": "Juniper Green Gamma Two Private Limited has executed a Power Purchase Agreement (PPA) with Gujarat Urja Vikas Nigam Limited to develop a 50 MW Wind Power Project, with an expected annual revenue of approximately INR 47.00 crore and a 25-year term starting from December 10, 2028. Additionally, the company commissioned 26.4 MW of wind capacity on December 11, 2026, across two projects in Maharashtra, bringing total operational capacity to ~3,049 MWp.",
+              "effective_dates_as_reported": [
+                "2026-12-11",
+                "2028-12-10"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited has executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited, to undertake and develop 50 MW capacity Wind Power Project.",
+                  "source_id": "prospective-source-c124d2606b0e012814be7b84"
+                },
+                {
+                  "page": 1,
+                  "quote": "Scheduled Commencement-of-Supply Date (SCSD): December 10, 2028",
+                  "source_id": "prospective-source-c124d2606b0e012814be7b84"
+                },
+                {
+                  "page": 1,
+                  "quote": "Expected Annual Revenue: ~INR 47.00 crore",
+                  "source_id": "prospective-source-c124d2606b0e012814be7b84"
+                },
+                {
+                  "page": 1,
+                  "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries detailed herein below, has commissioned 26.4 MW wind capacity under their respective Power Purchase Agreements with Maharashtra State Electricity Distribution Company Limited (\u201cMSEDCL\u201d).",
+                  "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+                }
+              ],
+              "geographies": [
+                "India",
+                "Gujarat",
+                "Maharashtra"
+              ],
+              "industries": [
+                "Renewable Energy",
+                "Wind Energy"
+              ],
+              "previously_known_or_anticipated": "None",
+              "products": [
+                "Wind Power",
+                "Wind-solar hybrid power"
+              ],
+              "status": "implementation",
+              "title": "Execution of Power Purchase Agreement and Commissioning of Additional Wind Capacity",
+              "unknowns": []
+            },
+            "event_id": "03a9a2ac01e8f6a31bdbed0d5aef41add7c65d2f4f06e011cab9cb35c7262374",
+            "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "JNPR-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T16:50:22+00:00",
+            "retrieval_score": 0.15217391304347827,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-c124d2606b0e012814be7b84",
+            "source_sha256": "6da0a159564e293376d952df70b3d812e27af74dd0c602b78bf38ae36c1dee2d",
+            "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222008_2026_12_11_Regulation_30_JGEL_GUVNL_PPA_Gamma_2.pdf"
+          },
+          {
+            "development": {
+              "economic_development": "Crompton Greaves Consumer Electricals Limited secured a contract for 5,000 additional solar rooftop units in Andhra Pradesh valued at Rs. 53,17,27,006 (excluding GST), to be executed over a period of approximately 3 months.",
+              "effective_dates_as_reported": [
+                "2026-12-11"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Crompton received an order of 5000 Additional Solar Rooftop Units aggregating to Rs. 53.2 Crore (excluding GST)",
+                  "source_id": "prospective-source-0af2a7d5d041e3a1f01e5f62"
+                },
+                {
+                  "page": 2,
+                  "quote": "10 MW value of Rs. 53,17,27,006/- (Rupees Fifty-Three Crore Seventeen Lakh Twenty-Seven Thousand and Six Only) (excluding GST)",
+                  "source_id": "prospective-source-0af2a7d5d041e3a1f01e5f62"
+                },
+                {
+                  "page": 2,
+                  "quote": "Time period by which the order(s)/contract(s) is to be executed Approx 3 months",
+                  "source_id": "prospective-source-0af2a7d5d041e3a1f01e5f62"
+                }
+              ],
+              "geographies": [
+                "Andhra Pradesh, India"
+              ],
+              "industries": [
+                "Renewable Energy"
+              ],
+              "previously_known_or_anticipated": "Crompton previously received an allotment of 38,699 installations aggregating to Rs. 445 Crores in the APSPDCL region.",
+              "products": [
+                "Solar Rooftop Systems"
+              ],
+              "status": "reported_development",
+              "title": "Crompton Order Receipt for Solar Rooftop Installations in Andhra Pradesh",
+              "unknowns": []
+            },
+            "event_id": "dbf9773a90cf07fef1141f327b50460aff250906ec668f53d223e509173aa7c6",
+            "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "JNPR-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T13:42:33+00:00",
+            "retrieval_score": 0.058823529411764705,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-0af2a7d5d041e3a1f01e5f62",
+            "source_sha256": "e1eaa4615308e975a29c5d764f5ac48f7af161fa14c096f3b2435bfa84f7f930",
+            "source_url": "https://nsearchives.nseindia.in/corporate/Crompton123_11122026191221_SEIntimation.pdf"
+          },
+          {
+            "development": {
+              "economic_development": "Appointment of a new Non-Executive and Non-Independent Director to the Board.",
+              "effective_dates_as_reported": [
+                "2026-12-11"
+              ],
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "have approved the appointment of Mr. Manjit Singh",
+                  "source_id": "prospective-source-1bbd529518769b4366eb333f"
+                }
+              ],
+              "geographies": [
+                "India"
+              ],
+              "industries": [
+                "Energy"
+              ],
+              "previously_known_or_anticipated": "Not previously anticipated.",
+              "products": [],
+              "status": "implementation",
+              "title": "Appointment of Additional Director",
+              "unknowns": []
+            },
+            "event_id": "dde807ebc381b13073081d66c927eac5496993fb4b17ca7e756c6c04b2cbc988",
+            "interpretation": "Prior source context; event identity, mechanism and financial comparability require assessment",
+            "memory_kind": "frozen_observational_news_including_abstentions",
+            "method": "lexical_overlap_not_calibrated_semantic_or_economic_similarity",
+            "outcomes": [
+              {
+                "reason": "No retained price series for this historical company identity",
+                "status": "unavailable",
+                "symbol": "JNPR-EQ"
+              }
+            ],
+            "public_at": "2026-12-11T14:07:14+00:00",
+            "retrieval_score": 0.05555555555555555,
+            "same_policy_chain_caveat": "Related disclosures and duplicate events are not independent samples",
+            "source_id": "prospective-source-1bbd529518769b4366eb333f",
+            "source_sha256": "0d569a46f0d7942ab212999af95e869c8af887191f6164bf11073d2e33238dfc",
+            "source_url": "https://nsearchives.nseindia.in/corporate/SELAN_11122026193554_Reg30.pdf"
+          }
+        ],
+        "id": "39d00cd0a732d4e8873dcbaea87e7b07672ba8c83a19f0d2310657365b691b1b",
+        "independent_reasoning_accuracy": null,
+        "independently_verified": false,
+        "knowledge_cutoff": "2026-12-12T02:34:43.400251+00:00",
+        "market_reaction_probability": null,
+        "news_company_mentions": [
+          {
+            "company_name": "Juniper Green Energy Limited",
+            "connection": "direct",
+            "evidence": {
+              "page": 1,
+              "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+            }
+          },
+          {
+            "company_name": "Maharashtra State Electricity Distribution Company Limited",
+            "connection": "indirect",
+            "evidence": {
+              "page": 1,
+              "quote": "Power Purchase Agreements with Maharashtra State Electricity Distribution Company Limited",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+            }
+          }
+        ],
+        "real_trading": false,
+        "reasoning": {
+          "abstention_reason": null,
+          "evidence_limits": [
+            "The analysis is limited to the provided commissioning update and does not include the full financial statements of Juniper Green Energy Limited.",
+            "Revenue implications and economic materiality cannot be determined without specific contract pricing or financial performance data."
+          ],
+          "hypotheses": [
+            {
+              "assumptions": [
+                "The commissioning of 26.4 MW of wind capacity via subsidiaries increases the total operational capacity of the parent company and its subsidiaries.",
+                "The wind capacity is operational under existing Power Purchase Agreements (PPAs) with Maharashtra State Electricity Distribution Company Limited (MSEDCL)."
+              ],
+              "company_id": "JNPR",
+              "connection_claim_ids": [
+                "b92b7b1fc110ce26b98a68bc09af2a71971a5029d9e80b0481631f4237339ee6",
+                "fcf069a0cd14ca1ed1db4b2cf2b6e66732ba2772e85d1b66ec634b5c576a9e45"
+              ],
+              "counterarguments": [
+                "The addition of 26.4 MW may be a small fraction relative to the total aggregate operational capacity of ~3,049 MWp, potentially limiting its impact on total capacity figures.",
+                "The commissioning does not account for potential maintenance costs or operational expenses associated with the new capacity."
+              ],
+              "direction": "potentially_positive",
+              "materiality": "undetermined",
+              "mechanism": "Expansion of operational wind power generation capacity through the commissioning of new projects via wholly owned subsidiaries.",
+              "unknowns": [
+                "The specific financial impact of the new 26.4 MW capacity on the company's revenue.",
+                "The timeline and status of the remaining planned capacity for the wind-solar hybrid projects."
+              ]
+            }
+          ]
+        },
+        "reasoning_call_id": "acf23962600c4efda9fbe7332bb7e902",
+        "reasoning_input_claim_ids": [
+          "fcf069a0cd14ca1ed1db4b2cf2b6e66732ba2772e85d1b66ec634b5c576a9e45",
+          "e8b70f282b08b019256ded60abb30bc967a616b5163e0f385ac2985c710722dc",
+          "b92b7b1fc110ce26b98a68bc09af2a71971a5029d9e80b0481631f4237339ee6",
+          "3f9c859c77b5ced829ea733125b69e72706ab639f6291234e46e0b2a66c6dae2"
+        ],
+        "retrieval": {
+          "claims": [
+            {
+              "call_id": "21411692ca7d446699fc7de58d03b697",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "the aggregate operational capacity of Juniper \nGreen Energy Limited and its subsidiaries stands at ~3,049 MWp and ~698 MWh BESS",
+                "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+              },
+              "evidence_tier": "C",
+              "id": "fcf069a0cd14ca1ed1db4b2cf2b6e66732ba2772e85d1b66ec634b5c576a9e45",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:56:50+00:00",
+              "object": "~3,049 MWp and ~698 MWh BESS",
+              "quantity_as_reported": "~3,049 MWp and ~698 MWh BESS",
+              "relationship": "has_capacity",
+              "retrieval_score": 2.2222222222222223,
+              "scope": "Juniper Green Energy Limited and its subsidiaries",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Energy Limited"
+            },
+            {
+              "call_id": "21411692ca7d446699fc7de58d03b697",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Power Five Private Limited \n13.2 MW wind \ncapacity",
+                "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+              },
+              "evidence_tier": "C",
+              "id": "e8b70f282b08b019256ded60abb30bc967a616b5163e0f385ac2985c710722dc",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:56:50+00:00",
+              "object": "13.2 MW wind capacity",
+              "quantity_as_reported": "13.2 MW",
+              "relationship": "has_capacity",
+              "retrieval_score": 2.217391304347826,
+              "scope": "Juniper Green Power Five Private Limited",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Power Five Private Limited"
+            },
+            {
+              "call_id": "21411692ca7d446699fc7de58d03b697",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries detailed herein below, has commissioned 26.4 MW wind capacity",
+                "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+              },
+              "evidence_tier": "C",
+              "id": "b92b7b1fc110ce26b98a68bc09af2a71971a5029d9e80b0481631f4237339ee6",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:56:50+00:00",
+              "object": "Juniper Green Power Five Private Limited",
+              "quantity_as_reported": null,
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 2.212121212121212,
+              "scope": "Juniper Green Energy Limited and subsidiaries",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Energy Limited"
+            },
+            {
+              "call_id": "13f222cc2c5645f88141ec4c8e94f02d",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited has executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited, to undertake and develop 50 MW capacity Wind Power Project",
+                "source_id": "prospective-source-020517c8d23216f54a2209be"
+              },
+              "evidence_tier": "C",
+              "id": "3f9c859c77b5ced829ea733125b69e72706ab639f6291234e46e0b2a66c6dae2",
+              "independently_verified": false,
+              "known_from": "2026-12-11T17:04:27+00:00",
+              "object": "Wind Power Project",
+              "quantity_as_reported": "50 MW",
+              "relationship": "produces",
+              "retrieval_score": 2.189189189189189,
+              "scope": "project capacity",
+              "source_id": "prospective-source-020517c8d23216f54a2209be",
+              "source_sha256": "334243c5cecacdcfce251a0e755870895a49f4aaba94df17fb9bc971eec967ea",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26430_WebXMLFile_20261211_223426757.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Gamma Two Private Limited"
+            },
+            {
+              "call_id": "fb8a70554f9f440790679d383b7d0e52",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Gamma Two Private Limited, a wholly owned subsidiary of Juniper Green Energy Limited has executed a Power Purchase Agreement with Gujarat Urja Vikas Nigam Limited, to undertake and develop 50 MW capacity Wind Power Project",
+                "source_id": "prospective-source-c124d2606b0e012814be7b84"
+              },
+              "evidence_tier": "C",
+              "id": "4314da12ce8951b891b375c22024bf698e3ce070530707148774e6ce67d0b31f",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:50:22+00:00",
+              "object": "Gujarat Urja Vikas Nigam Limited",
+              "quantity_as_reported": "50 MW",
+              "relationship": "supplies_to",
+              "retrieval_score": 2.189189189189189,
+              "scope": "Wind Power Project",
+              "source_id": "prospective-source-c124d2606b0e012814be7b84",
+              "source_sha256": "6da0a159564e293376d952df70b3d812e27af74dd0c602b78bf38ae36c1dee2d",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222008_2026_12_11_Regulation_30_JGEL_GUVNL_PPA_Gamma_2.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Gamma Two Private Limited"
+            },
+            {
+              "call_id": "21411692ca7d446699fc7de58d03b697",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green Energy Limited, through its wholly owned subsidiaries detailed herein below, has commissioned 26.4 MW wind capacity",
+                "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+              },
+              "evidence_tier": "C",
+              "id": "51508135b865725612d92fccb312d0085b9a0d83d47d79a42e65c21a369b20e2",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:56:50+00:00",
+              "object": "Juniper Green ETA Five Private Limited",
+              "quantity_as_reported": null,
+              "relationship": "owns_subsidiary",
+              "retrieval_score": 2.176470588235294,
+              "scope": "Juniper Green Energy Limited and subsidiaries",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Energy Limited"
+            },
+            {
+              "call_id": "21411692ca7d446699fc7de58d03b697",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Juniper Green ETA Five \nPrivate Limited \n13.2 MW wind \ncapacity",
+                "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a"
+              },
+              "evidence_tier": "C",
+              "id": "3b76a9fd8cd3ee93365516a840f55861f7b43358f717caa64a5dbc80ffbd17e9",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:56:50+00:00",
+              "object": "13.2 MW wind capacity",
+              "quantity_as_reported": "13.2 MW",
+              "relationship": "has_capacity",
+              "retrieval_score": 2.1666666666666665,
+              "scope": "Juniper Green ETA Five Private Limited",
+              "source_id": "prospective-source-3a8b3e4a9153af2b2ee2de6a",
+              "source_sha256": "f5c4fc010eb9f4dfb5fa3ee8631831e7f243ae60997ac20446006283c60612db",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222630_2026_12_11_JGEL_Reg_30_Comm_ETA_and_Power_5.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green ETA Five Private Limited"
+            },
+            {
+              "call_id": "fb8a70554f9f440790679d383b7d0e52",
+              "company_id": "JNPR",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "Expected Annual Revenue:  ~INR 47.00 crore",
+                "source_id": "prospective-source-c124d2606b0e012814be7b84"
+              },
+              "evidence_tier": "C",
+              "id": "37901f851444300ae52d2d8ddaacc009bcf40eb8f2c331937c63a5044ddf1f29",
+              "independently_verified": false,
+              "known_from": "2026-12-11T16:50:22+00:00",
+              "object": "Wind Power Project",
+              "quantity_as_reported": "INR 47.00 crore",
+              "relationship": "reports_financial",
+              "retrieval_score": 2.161290322580645,
+              "scope": "Expected Annual Revenue",
+              "source_id": "prospective-source-c124d2606b0e012814be7b84",
+              "source_sha256": "6da0a159564e293376d952df70b3d812e27af74dd0c602b78bf38ae36c1dee2d",
+              "source_url": "https://nsearchives.nseindia.in/corporate/JGEL2025_11122026222008_2026_12_11_Regulation_30_JGEL_GUVNL_PPA_Gamma_2.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Juniper Green Gamma Two Private Limited"
+            },
+            {
+              "call_id": "19e6df32484b473e9ca776f47cdc766e",
+              "company_id": "CROMPTON",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 1,
+                "quote": "NameOfTheEntityAwardingTheOrdersOrContracts [contextRef=I_BaggingOrReceivingOfOrdersOrContractsMember]: Eastern Power Distribution Company of AP Limited (APEPDCL)",
+                "source_id": "prospective-source-15594c10b823e5db353f9339"
+              },
+              "evidence_tier": "C",
+              "id": "fd8da0d13a4163c1dc3fcff6da3e6650461a3091390d8d764f135e5ce810df17",
+              "independently_verified": false,
+              "known_from": "2026-12-11T13:44:01+00:00",
+              "object": "Eastern Power Distribution Company of AP Limited (APEPDCL)",
+              "quantity_as_reported": null,
+              "relationship": "buys_from",
+              "retrieval_score": 0.10526315789473684,
+              "scope": "Design, Engineering, Supply, Installation, Testing & Commissioning of 2KW Solar Rooftop System",
+              "source_id": "prospective-source-15594c10b823e5db353f9339",
+              "source_sha256": "8bb3cd754071b8bf57749554a6c1af2bf0c2617723f362f0bc03444464d47f8a",
+              "source_url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_13786_WebXMLFile_20261211_191400637.xml",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Crompton Greaves Consumer Electricals Limited"
+            },
+            {
+              "call_id": "fe41f767b6c4424da9f586ab3f6b8528",
+              "company_id": "CROMPTON",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 2,
+                "quote": "Eastern Power Distribution Company of AP Limited (APEPDCL)",
+                "source_id": "prospective-source-0af2a7d5d041e3a1f01e5f62"
+              },
+              "evidence_tier": "C",
+              "id": "6754cec6f99cdef4f3bfc656d0e687e14064dabecc8e5e7b8a7df0efba2fb837",
+              "independently_verified": false,
+              "known_from": "2026-12-11T13:42:33+00:00",
+              "object": "Eastern Power Distribution Company of AP Limited (APEPDCL)",
+              "quantity_as_reported": null,
+              "relationship": "supplies_to",
+              "retrieval_score": 0.06896551724137931,
+              "scope": "Solarize 5000 SC & ST Consumers in Andhra Pradesh",
+              "source_id": "prospective-source-0af2a7d5d041e3a1f01e5f62",
+              "source_sha256": "e1eaa4615308e975a29c5d764f5ac48f7af161fa14c096f3b2435bfa84f7f930",
+              "source_url": "https://nsearchives.nseindia.in/corporate/Crompton123_11122026191221_SEIntimation.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Crompton"
+            },
+            {
+              "call_id": "0fd18670f5514ceca832488c34c5e3d6",
+              "company_id": "TRANSRAILL",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 3,
+                "quote": "With its headquarters in India, it is a global enterprise with a footprint in 64 countries across 6 continents.",
+                "source_id": "epc-document-TRANSRAILL-2a3ec3d560da74a9589f"
+              },
+              "evidence_tier": "C",
+              "id": "692abf587169c32a2e94890d63c0309a8003958f9c69b11521f8cd43c979df84",
+              "independently_verified": false,
+              "known_from": "2026-11-03T23:59:59.999999+05:30",
+              "object": "64 countries across 6 continents",
+              "quantity_as_reported": "64",
+              "relationship": "operates_in",
+              "retrieval_score": 0.06451612903225806,
+              "scope": "Global enterprise footprint as of Q2 FY27",
+              "source_id": "epc-document-TRANSRAILL-2a3ec3d560da74a9589f",
+              "source_sha256": "55c8d70bc59a13cdb3285f84706b916d6990ad7eab89d6a1ce10892d09a981b4",
+              "source_url": "https://transrail.in/wp-content/uploads/2026/11/PressreleaseUFRSeptember2026.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Transrail Lighting Limited"
+            },
+            {
+              "call_id": "0fd18670f5514ceca832488c34c5e3d6",
+              "company_id": "TRANSRAILL",
+              "effective_from": null,
+              "effective_to": null,
+              "evidence": {
+                "page": 3,
+                "quote": "With its headquarters in India, it is a global enterprise with a footprint in 63 countries across 5 continents.",
+                "source_id": "epc-document-TRANSRAILL-e1013d162313da7e3067"
+              },
+              "evidence_tier": "C",
+              "id": "b19084ac73e4538c4c821be2911dececaf0de9005efd37de923f9684c880e7eb",
+              "independently_verified": false,
+              "known_from": "2026-05-26T23:59:59.999999+05:30",
+              "object": "63 countries across 5 continents",
+              "quantity_as_reported": "63",
+              "relationship": "operates_in",
+              "retrieval_score": 0.06451612903225806,
+              "scope": "Global enterprise footprint as of FY26",
+              "source_id": "epc-document-TRANSRAILL-e1013d162313da7e3067",
+              "source_sha256": "da42ab5a858969903b6b15ee111ca218eb4096e9d4cf69563f186d563c6e6bf2",
+              "source_url": "https://transrail.in/wp-content/uploads/2026/05/PressreleaseAFRMar2026.pdf",
+              "status": "generated_exact_span_supported_not_semantically_verified",
+              "subject": "Transrail Lighting Limited"
+            }
+          ],
+          "excluded": {
+            "future": 0,
+            "ontology_conflict": 16,
+            "stale": 44,
+            "unknown_date": 0
+          },
+          "financial_freshness_gaps": [],
+          "limitation": "Lexical recall is incomplete; no match is not proof of no economic exposure.",
+          "maximum_age_days": 730,
+          "method": "lexical_overlap_v1_not_embeddings_or_causal_similarity",
+          "public_at": "2026-12-12T02:34:43.400251+00:00"
+        }
+      },
+      "investigation_reason": "research_candidate",
+      "hypotheses_count": 1,
+      "useful_hypothesis": false,
+      "abstained": false,
+      "financial_facts": {},
+      "progress": {
+        "label": "Evidence repair blocked",
+        "step": 2,
+        "steps": [
+          "Collected",
+          "Filing",
+          "Facts",
+          "Analysis",
+          "Review",
+          "Decision"
+        ],
+        "phase": "classification",
+        "state": "failed",
+        "elapsed_seconds": 9137.152881,
+        "estimate": null,
+        "timing_note": "Completion time unavailable: too few relevant timings, unusually slow work, queue/provider waits or evidence gaps.",
+        "retry_after_seconds": null,
+        "queued_tasks": 0,
+        "blockers": [
+          "Correction pass blocked: InferenceError gemma-4-26b-a4b-it / routing: deferred_no_qualified_available_model",
+          "The direction is labeled 'potentially_positive' without quantitative evidence of revenue contribution or margin impact.",
+          "The materiality is labeled 'undetermined' because the specific revenue/cost impact of the 26.4 MW capacity cannot be calculated from the provided text."
+        ],
+        "detail": "Correcting transaction status and scope from expanded evidence",
+        "phase_history": [
+          {
+            "detail": "Re-reading the original filing for critique-specific missing inputs",
+            "phase": "evidence_refresh",
+            "started_at": "2026-12-12T02:36:01.258387+00:00"
+          },
+          {
+            "detail": "Extracting financial terms missed in the first bounded reading",
+            "phase": "facts",
+            "started_at": "2026-12-12T02:36:01.631579+00:00"
+          },
+          {
+            "detail": "Correcting transaction status and scope from expanded evidence",
+            "phase": "classification",
+            "started_at": "2026-12-12T02:36:01.710490+00:00"
+          }
+        ],
+        "correction_attempted": true,
+        "correction_state": "failed"
+      }
+    }
+  ],
+  "predictions_validated": false,
+  "real_trading": false
+}

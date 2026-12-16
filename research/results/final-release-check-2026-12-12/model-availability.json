@@ -1,0 +1,248 @@
+{
+  "gemma-4-26b-a4b-it": {
+    "qualified_tasks": [
+      "economic_reasoning",
+      "financial_analysis",
+      "preliminary_reasoning"
+    ],
+    "candidate_tasks": [
+      "classification",
+      "economic_reasoning",
+      "extraction",
+      "financial_analysis"
+    ],
+    "local_reserved_requests_today": 92,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 39,
+    "local_daily_limit": 13680,
+    "configured_provider_rpd": 14400,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 13588,
+    "not_before_epoch": 1797051453.3864727,
+    "reasons": [],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "smoke_qualified"
+  },
+  "gemma-4-31b-it": {
+    "qualified_tasks": [
+      "financial_analysis"
+    ],
+    "candidate_tasks": [
+      "classification",
+      "economic_reasoning",
+      "extraction",
+      "financial_analysis",
+      "preliminary_reasoning"
+    ],
+    "local_reserved_requests_today": 38,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 12,
+    "local_daily_limit": 13680,
+    "configured_provider_rpd": 14400,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 13642,
+    "not_before_epoch": 1797051453.3864727,
+    "reasons": [],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "quality_test_incomplete_or_failed"
+  },
+  "gemini-2.5-flash-lite": {
+    "qualified_tasks": [],
+    "candidate_tasks": [],
+    "local_reserved_requests_today": 0,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 0,
+    "local_daily_limit": 19,
+    "configured_provider_rpd": 20,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 19,
+    "not_before_epoch": 1797051453.3864727,
+    "reasons": [],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "pending"
+  },
+  "gemini-3-flash-preview": {
+    "qualified_tasks": [
+      "classification",
+      "economic_reasoning",
+      "financial_analysis"
+    ],
+    "candidate_tasks": [
+      "economic_reasoning",
+      "financial_analysis"
+    ],
+    "local_reserved_requests_today": 19,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 12,
+    "local_daily_limit": 19,
+    "configured_provider_rpd": 20,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 0,
+    "not_before_epoch": 1797062400.0,
+    "reasons": [
+      "local_daily_safety_limit"
+    ],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "smoke_qualified"
+  },
+  "gemini-3.1-flash-lite": {
+    "qualified_tasks": [
+      "classification",
+      "economic_reasoning",
+      "extraction",
+      "preliminary_reasoning"
+    ],
+    "candidate_tasks": [
+      "classification",
+      "economic_reasoning",
+      "extraction",
+      "financial_analysis"
+    ],
+    "local_reserved_requests_today": 231,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 111,
+    "local_daily_limit": 475,
+    "configured_provider_rpd": 500,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 244,
+    "not_before_epoch": 1797051453.3864727,
+    "reasons": [],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "smoke_qualified"
+  },
+  "gemini-3.5-flash-lite": {
+    "qualified_tasks": [
+      "classification",
+      "extraction",
+      "financial_analysis"
+    ],
+    "candidate_tasks": [
+      "classification",
+      "economic_reasoning",
+      "extraction",
+      "financial_analysis",
+      "preliminary_reasoning"
+    ],
+    "local_reserved_requests_today": 164,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 94,
+    "local_daily_limit": 475,
+    "configured_provider_rpd": 500,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 311,
+    "not_before_epoch": 1797051453.3864727,
+    "reasons": [],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "quality_test_incomplete_or_failed"
+  },
+  "gemini-3.6-flash": {
+    "qualified_tasks": [
+      "economic_reasoning",
+      "financial_analysis",
+      "extraction",
+      "classification"
+    ],
+    "candidate_tasks": [
+      "economic_reasoning",
+      "financial_analysis"
+    ],
+    "local_reserved_requests_today": 19,
+    "local_unresolved_reservations": 0,
+    "local_failed_requests_today": 7,
+    "local_daily_limit": 19,
+    "configured_provider_rpd": 20,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 0,
+    "not_before_epoch": 1797062400.0,
+    "reasons": [
+      "local_daily_safety_limit"
+    ],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "temporarily_unavailable"
+  },
+  "gemini-3.8-flash": {
+    "qualified_tasks": [
+      "economic_reasoning"
+    ],
+    "candidate_tasks": [
+      "economic_reasoning",
+      "financial_analysis"
+    ],
+    "local_reserved_requests_today": 19,
+    "local_unresolved_reservations": 1,
+    "local_failed_requests_today": 14,
+    "local_daily_limit": 19,
+    "configured_provider_rpd": 20,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 0,
+    "not_before_epoch": 1797062400.0,
+    "reasons": [
+      "local_daily_safety_limit"
+    ],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "smoke_qualified"
+  },
+  "gemini-4-hydrogen": {
+    "qualified_tasks": [],
+    "candidate_tasks": [
+      "economic_reasoning",
+      "financial_analysis"
+    ],
+    "local_reserved_requests_today": 14,
+    "local_unresolved_reservations": 1,
+    "local_failed_requests_today": 9,
+    "local_daily_limit": 19,
+    "configured_provider_rpd": 20,
+    "safety_fractions": {
+      "daily_fraction": 0.95,
+      "minute_fraction": 0.8,
+      "token_fraction": 0.85
+    },
+    "estimated_local_remaining_requests": 5,
+    "not_before_epoch": 1797051453.3864727,
+    "reasons": [],
+    "provider_quota_exhausted": false,
+    "provider_remaining_quota_known": false,
+    "qualification_status": "quality_test_incomplete_or_failed"
+  }
+}

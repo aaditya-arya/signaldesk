@@ -1,0 +1,117 @@
+{
+  "mode": "Read-only interaction with actual running application; no delivery or control writes",
+  "before": {
+    "scrollY": 1180,
+    "innerHeight": 1000,
+    "main": {
+      "text": "SignalDesk / Financial intelligenceYour market intelligenceSee the market. Follow the developments. Understand what actually matters.12 Dec 2026Explore newsConnected · refreshes every 10 secondsView refreshed 10:21:19 am IST · Quotes keep their own t",
+      "top": -1086,
+      "bottom": 1990.1875,
+      "height": 3076.1875,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "workspace": {
+      "text": "Connected · refreshes every 10 secondsView refreshed 10:21:19 am IST · Quotes keep their own timestampsYour market, with contextBeyond the headline.Understand the business.Official developments, company exposure and measured consequences. One connect",
+      "top": -916.046875,
+      "bottom": 1940.1875,
+      "height": 2856.234375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "overlay": null,
+    "drawer": null,
+    "title": null
+  },
+  "scrolledDrawer": {
+    "scrollY": 1393,
+    "innerHeight": 1000,
+    "main": {
+      "text": "SignalDesk / Financial intelligenceYour market intelligenceSee the market. Follow the developments. Understand what actually matters.12 Dec 2026Explore newsConnected · refreshes every 10 secondsView refreshed 10:21:19 am IST · Quotes keep their own t",
+      "top": -1299,
+      "bottom": 1777.1875,
+      "height": 3076.1875,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "workspace": {
+      "text": "Connected · refreshes every 10 secondsView refreshed 10:21:19 am IST · Quotes keep their own timestampsYour market, with contextBeyond the headline.Understand the business.Official developments, company exposure and measured consequences. One connect",
+      "top": -1129.046875,
+      "bottom": 1727.1875,
+      "height": 2856.234375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "overlay": {
+      "text": "investigatingNSE · 12 Dec, 09:58 am ISTOnMobile Global LimitedPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 we would like to inform you that the Company has been informed of a cyber security bre",
+      "top": -1129.046875,
+      "bottom": 1727.1875,
+      "height": 2856.234375,
+      "transform": "none",
+      "position": "fixed"
+    },
+    "drawer": {
+      "text": "investigatingNSE · 12 Dec, 09:58 am ISTOnMobile Global LimitedPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 we would like to inform you that the Company has been informed of a cyber security bre",
+      "top": -1129.046875,
+      "bottom": 1727.1875,
+      "height": 2856.234375,
+      "transform": "none",
+      "position": "static"
+    },
+    "title": {
+      "text": "OnMobile Global Limited",
+      "top": -1014.546875,
+      "bottom": -977.046875,
+      "height": 37.5,
+      "transform": "none",
+      "position": "static"
+    },
+    "bodyTextLength": 1542
+  },
+  "topDrawer": {
+    "scrollY": 149,
+    "innerHeight": 1000,
+    "main": {
+      "text": "SignalDesk / Financial intelligenceStocks in NewsOfficial developments connected to companies, financial context and research decisions.12 Dec 2026Connected · refreshes every 10 secondsView refreshed 10:21:22 am IST · Quotes keep their own timestamps",
+      "top": -55,
+      "bottom": 5262.609375,
+      "height": 5317.609375,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "workspace": {
+      "text": "Connected · refreshes every 10 secondsView refreshed 10:21:22 am IST · Quotes keep their own timestampsThe actual official-news ledgerStocks in NewsSources stay visible through every research decision. Routine disclosures are excluded from the defaul",
+      "top": 114.953125,
+      "bottom": 5212.609375,
+      "height": 5097.65625,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "position": "static"
+    },
+    "overlay": {
+      "text": "investigatingNSE · 12 Dec, 09:58 am ISTOnMobile Global LimitedPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 we would like to inform you that the Company has been informed of a cyber security bre",
+      "top": 114.953125,
+      "bottom": 5212.609375,
+      "height": 5097.65625,
+      "transform": "none",
+      "position": "fixed"
+    },
+    "drawer": {
+      "text": "investigatingNSE · 12 Dec, 09:58 am ISTOnMobile Global LimitedPursuant to Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 we would like to inform you that the Company has been informed of a cyber security bre",
+      "top": 114.953125,
+      "bottom": 5212.609375,
+      "height": 5097.65625,
+      "transform": "none",
+      "position": "static"
+    },
+    "title": {
+      "text": "OnMobile Global Limited",
+      "top": 229.453125,
+      "bottom": 266.953125,
+      "height": 37.5,
+      "transform": "none",
+      "position": "static"
+    },
+    "bodyTextLength": 1542
+  },
+  "errors": []
+}
