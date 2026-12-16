@@ -133,8 +133,8 @@ def degree_days(content, issued):
 
 def weather_runs(path, model, cycle_hours):
     now = datetime.now(timezone.utc)
-    # Archived runs lag the nominal issue time (~6h for GFS, ~8h for ECMWF IFS). Poll again when missing.
-    lag_hours = 8 if model.startswith('ecmwf') else 6
+    # Archived runs lag the nominal issue time (~5h for GFS, ~8h for ECMWF IFS). Poll again when missing.
+    lag_hours = 8 if model.startswith('ecmwf') else 5
     bounded = now-timedelta(hours=lag_hours)
     newest = bounded.replace(hour=bounded.hour-bounded.hour%cycle_hours,minute=0,second=0,microsecond=0)
     expected = (newest,newest-timedelta(hours=cycle_hours))
@@ -211,9 +211,10 @@ def parse_fred(raw, today):
     exports=[raw]
     if raw.startswith(b'PK'):
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            members=[entry for entry in archive.infolist() if entry.filename.startswith('daily') and entry.filename.endswith('.csv')]
-            if not members or sum(entry.file_size for entry in members)>2_000_000:
-                raise ValueError('FRED daily export exceeds the observation bound')
+            members=[entry for entry in archive.infolist()
+                     if (entry.filename.startswith('daily') or entry.filename.startswith('monthly')) and entry.filename.endswith('.csv')]
+            if not members or sum(entry.file_size for entry in members)>3_000_000:
+                raise ValueError('FRED export exceeds the observation bound')
             exports=[archive.read(entry) for entry in members]
     observations={key:{} for key in FRED_SERIES}
     for export in exports:
@@ -249,7 +250,8 @@ def parse_fred(raw, today):
 
 def fetch_fred(client):
     today=datetime.now(commodity.EASTERN).date()
-    url=FRED_URL+'?'+urlencode({'id':','.join(FRED_SERIES),'cosd':(today-timedelta(days=30)).isoformat()})
+    # 120-day lookback captures both daily benchmarks (WTI, Brent, HH, USD/INR, DFII10) and monthly copper (PCOPPUSDM)
+    url=FRED_URL+'?'+urlencode({'id':','.join(FRED_SERIES),'cosd':(today-timedelta(days=120)).isoformat()})
     raw,_=client.fetch(url)
     return {'source_url':url,'source_sha256':store.fingerprint(raw),'series':parse_fred(raw,today)}
 

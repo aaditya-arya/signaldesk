@@ -297,3 +297,150 @@ def release_research(path=commodity.DB):
                         'pre_release_weather':inputs,'market_observation':matched,'prior_release_reactions':previous,
                         'interpretation':'Observed returns can include other developments. Forecasts enter the release context only when acquired before it.'}
     return entries
+
+
+def observe_ledger_outcomes(comm_db=commodity.DB, *, corr_db=None, now=None, force=False):
+    """Connect frozen fundamental assessments & independent technical/combined signals to MCX outcomes.
+
+    Contract-specific & rollover-safe:
+      - Uses the exact contract recorded at entry (or nearest unexpired contract at event time).
+      - Flags rollover proximity (<=3 days to expiry), overlapping scheduled releases, and market-closed gaps.
+      - Stores results as experimental historical feedback (no fabricated predictive probabilities).
+    """
+    import time as _time
+    now=now or datetime.now(timezone.utc)
+    commodity.initialize(comm_db)
+    state=sources.source_state(comm_db,'ledger_outcomes')
+    if not force and state.get('next_poll_epoch',0)>now.timestamp():
+        return state.get('summary') or {}
+
+    with store.connect(comm_db) as db:
+        db.executescript("""
+            CREATE TABLE IF NOT EXISTS commodity_ledger_outcomes(
+                source_ledger TEXT NOT NULL,
+                ledger_id TEXT NOT NULL,
+                asset TEXT NOT NULL,
+                contract_symbol TEXT NOT NULL,
+                event_at TEXT NOT NULL,
+                observed_at TEXT NOT NULL,
+                status TEXT NOT NULL,
+                return_30m_pct REAL,
+                return_120m_pct REAL,
+                mfe_120m_pct REAL,
+                mae_120m_pct REAL,
+                rollover_proximity INTEGER NOT NULL DEFAULT 0,
+                overlapping_events TEXT,
+                payload TEXT NOT NULL,
+                PRIMARY KEY (source_ledger, ledger_id)
+            );
+        """)
+        done={(r[0],r[1]) for r in db.execute('SELECT source_ledger,ledger_id FROM commodity_ledger_outcomes')}
+
+    pending=[]
+    # 1. Fundamental assessment ledger (commodity_assessment_ledger)
+    with store.connect(comm_db,readonly=True) as db:
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='commodity_assessment_ledger'").fetchone():
+            for r in db.execute("SELECT id,asset,captured_at,direction,mcx_symbol FROM commodity_assessment_ledger WHERE outcome_status='pending_outcome' ORDER BY captured_at DESC LIMIT 12"):
+                if ('fundamental',r['id']) not in done:
+                    pending.append(('fundamental',r['id'],r['asset'],r['captured_at'],r['direction'],r['mcx_symbol']))
+
+    # 2. Independent technical / combined commodity signal ledger (signal-correlation.sqlite3)
+    cdb=corr_db or (comm_db.parent/'signal-correlation.sqlite3')
+    if cdb.exists():
+        with store.connect(cdb,readonly=True) as db:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='commodity_signal_ledger'").fetchone():
+                for r in db.execute("SELECT id,asset,recorded_at,fundamental_direction,technical_direction,contract_symbol,cohort FROM commodity_signal_ledger WHERE outcome_status='pending_outcome' ORDER BY recorded_at DESC LIMIT 12"):
+                    if ('signal_corr',r['id']) not in done:
+                        d=r['technical_direction'] if r['cohort']=='technical_only' else r['fundamental_direction']
+                        pending.append(('signal_corr',r['id'],r['asset'],r['recorded_at'],d,r['contract_symbol']))
+
+    # Only evaluate items >= 35 minutes old and <= 7 days old
+    eligible=[p for p in pending if timedelta(minutes=35)<=now-utc(p[3])<=timedelta(days=7)]
+    if not eligible:
+        summary={'checked':len(pending),'eligible':0,'observed':0,'at':store.stamp()}
+        sources.save_source_state(comm_db,'ledger_outcomes',{'source_status':'idle','last_attempt_at':store.stamp(),
+                                                             'next_poll_epoch':now.timestamp()+900,'summary':summary})
+        return summary
+
+    # Load scheduled calendar timestamps to flag overlapping macro/EIA releases
+    ctx=sources.context_status(comm_db)
+    sched_times=[]
+    for ev in (ctx.get('calendar') or []):
+        if ev.get('scheduled_at'):
+            try:sched_times.append((ev.get('label','scheduled'),utc(ev['scheduled_at'])))
+            except ValueError:pass
+
+    observed_n=0
+    errors=[]
+    try:
+        load_env(comm_db.parents[1]/'.env')
+        master=load_master()
+        client=SmartAPI()
+        for src_ledger,lid,asset,ts_str,direction,sym in eligible[:6]:
+            ev_dt=utc(ts_str)
+            try:
+                contract=None
+                if sym:
+                    try:contract=exact_contract(sym,master=master)['commodity_contract']
+                    except ValueError:contract=None
+                if not contract:
+                    contract=contract_at(master,asset,ev_dt)
+                days_to_exp=(datetime.fromisoformat(contract['expiry']).date()-ev_dt.astimezone(commodity.INDIA).date()).days
+                rollover_prox=1 if days_to_exp<=3 else 0
+                overlaps=[lbl for lbl,st in sched_times if abs((st-ev_dt).total_seconds())<=7200]
+                bars=client.candles('MCX',str(contract['token']),'FIVE_MINUTE',ev_dt-timedelta(minutes=10),ev_dt+timedelta(minutes=130))
+                _time.sleep(0.9)
+                parsed=[]
+                for row in (bars or []):
+                    if len(row)>=6:
+                        try:
+                            dt=utc(row[0]);hi,lo,cl=float(row[2]),float(row[3]),float(row[4])
+                            if math.isfinite(hi+lo+cl) and cl>0:
+                                parsed.append((dt,hi,lo,cl))
+                        except (TypeError,ValueError):continue
+                parsed.sort(key=lambda x:x[0])
+                pre=[b for b in parsed if b[0]<=ev_dt]
+                post=[b for b in parsed if b[0]>ev_dt]
+                if not pre or not post:
+                    status='market_closed_no_bars'
+                    r30=r120=mfe=mae=None
+                else:
+                    entry_cl=pre[-1][3]
+                    b30=[b for b in post if (b[0]-ev_dt).total_seconds()<=35*60]
+                    b120=[b for b in post if (b[0]-ev_dt).total_seconds()<=125*60]
+                    r30=round((b30[-1][3]/entry_cl-1)*100,4) if b30 else None
+                    r120=round((b120[-1][3]/entry_cl-1)*100,4) if b120 and (now-ev_dt).total_seconds()>=125*60 else None
+                    win=b120 if b120 else b30
+                    up_max=max((b[1]/entry_cl-1)*100 for b in win)
+                    dn_max=max((entry_cl-b[2])/entry_cl*100 for b in win)
+                    if direction in ('potentially_positive','bullish_drift','breakout_up'):
+                        mfe,mae=round(max(0.0,up_max),4),round(max(0.0,dn_max),4)
+                    elif direction in ('potentially_negative','bearish_drift','breakout_down'):
+                        mfe,mae=round(max(0.0,dn_max),4),round(max(0.0,up_max),4)
+                    else:
+                        mfe,mae=round(max(up_max,dn_max),4),round(min(up_max,dn_max),4)
+                    status='observed_120m' if r120 is not None else 'observed_30m'
+                rec={'contract':contract,'direction':direction,'entry_at':ts_str,'status':status,
+                     'return_30m_pct':r30,'return_120m_pct':r120,'mfe_120m_pct':mfe,'mae_120m_pct':mae,
+                     'rollover_proximity':bool(rollover_prox),'days_to_expiry':days_to_exp,
+                     'overlapping_events':overlaps,'market_reaction_probability':None,'experimental':True}
+                with store.connect(comm_db) as db:
+                    db.execute('INSERT OR REPLACE INTO commodity_ledger_outcomes VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                               (src_ledger,lid,asset,contract['symbol'],ts_str,store.stamp(),status,
+                                r30,r120,mfe,mae,rollover_prox,json.dumps(overlaps),store.encode(rec)))
+                    if src_ledger=='fundamental' and status in ('observed_120m','market_closed_no_bars'):
+                        db.execute('UPDATE commodity_assessment_ledger SET outcome_status=? WHERE id=?',(status,lid))
+                if src_ledger=='signal_corr' and cdb.exists() and status in ('observed_120m','market_closed_no_bars'):
+                    with store.connect(cdb) as db:
+                        db.execute('UPDATE commodity_signal_ledger SET outcome_status=? WHERE id=?',(status,lid))
+                observed_n+=1
+            except Exception as exc:
+                errors.append(f"{asset}:{lid[:8]}:{str(exc)[:100]}")
+    except Exception as exc:
+        errors.append(str(exc)[:140])
+
+    summary={'checked':len(pending),'eligible':len(eligible),'observed':observed_n,'errors':errors[:4],'at':store.stamp()}
+    sources.save_source_state(comm_db,'ledger_outcomes',{'source_status':'acquired' if not errors else 'partial',
+                                                         'last_attempt_at':store.stamp(),'error':errors[0] if errors else None,
+                                                         'next_poll_epoch':now.timestamp()+1800,'summary':summary})
+    return summary

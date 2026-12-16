@@ -221,15 +221,51 @@ def build(items, context, *, now):
         stamps = [d['source_time'] or d['source_date'] for d in drivers if d.get('source_time') or d.get('source_date')]
         fresh_n = sum(1 for d in drivers if d.get('fresh'))
         knowledge = COMMODITY_KNOWLEDGE.get(asset) or {}
+        macro_all = context.get('macro') or {}
+        fx_inr = macro_all.get('DEXINUS')
+        intl_refs = {}
+        if fx_inr:
+            intl_refs['usd_inr'] = fx_inr
+        if asset == 'natural_gas' and macro_all.get('DHHNGSP'):
+            intl_refs['henry_hub_spot'] = macro_all['DHHNGSP']
+        elif asset == 'crude_oil':
+            if macro_all.get('DCOILWTICO'):
+                intl_refs['wti_spot'] = macro_all['DCOILWTICO']
+            if macro_all.get('DCOILBRENTEU'):
+                intl_refs['brent_spot'] = macro_all['DCOILBRENTEU']
+        elif asset in ('gold', 'silver'):
+            if macro_all.get('DFII10'):
+                intl_refs['us_10y_real_yield'] = macro_all['DFII10']
+            if macro_all.get('DTWEXBGS'):
+                intl_refs['broad_usd'] = macro_all['DTWEXBGS']
+            if asset == 'silver' and macro_all.get('PCOPPUSDM'):
+                intl_refs['copper_industrial'] = macro_all['PCOPPUSDM']
+        cal_match = {
+            'natural_gas': ('natural gas', 'storage', 'short-term energy'),
+            'crude_oil': ('crude oil', 'petroleum', 'opec', 'short-term energy'),
+            'gold': ('fomc', 'consumer price', 'employment', 'cpi'),
+            'silver': ('fomc', 'consumer price', 'employment', 'cpi'),
+        }[asset]
+        upcoming_cals = [
+            ev for ev in (context.get('calendar') or [])
+            if any(tok in (ev.get('label') or '').lower() for tok in cal_match)
+        ][:4]
         result[asset] = {
             'asset': asset,
             'benchmark': BENCHMARKS[asset]['name'],
             'direction': outlook_direction(material),
             'by_horizon': {h: outlook_direction([item for item in material if item['horizon'] == h]) for h in HORIZONS},
+            'horizons_grouped': {
+                'short_term': [d for d in drivers if d.get('intelligence_horizon') in ('short_term_catalyst', 'daily_development', 'weekly_development')],
+                'medium_term': [d for d in drivers if d.get('intelligence_horizon') == 'medium_term_trend'],
+                'structural': knowledge.get('structural_theses') or [],
+            },
             'supporting_factors': supporting,
             'opposing_factors': opposing,
             'unknowns': _commodity_unknowns(asset, drivers, context, mcx_q),
             'structural_theses': knowledge.get('structural_theses') or [],
+            'upcoming_catalysts': upcoming_cals,
+            'international_reference': intl_refs,
             'economic_framework': {
                 'primary_drivers': knowledge.get('primary_drivers') or [],
                 'additional_drivers': knowledge.get('additional_drivers') or [],
@@ -323,17 +359,29 @@ def refresh(path=commodity.DB, *, now=None):
 
 
 def history(path=commodity.DB, *, limit=5):
+    from .commodity_knowledge import COMMODITY_KNOWLEDGE
     if not path.exists():
         return {}
     with store.connect(path, readonly=True) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='commodity_outlook_snapshots'").fetchone():
             return {}
-        return {
-            asset: [json.loads(row[0]) for row in db.execute(
+        out = {}
+        for asset in BENCHMARKS:
+            rows = [json.loads(row[0]) for row in db.execute(
                 'SELECT payload FROM commodity_outlook_snapshots WHERE asset=? ORDER BY id DESC LIMIT ?', (asset, limit)
             )]
-            for asset in BENCHMARKS
-        }
+            k = COMMODITY_KNOWLEDGE.get(asset) or {}
+            for r in rows:
+                if not r.get('structural_theses'):
+                    r['structural_theses'] = k.get('structural_theses') or []
+                if not r.get('economic_framework'):
+                    r['economic_framework'] = {
+                        'primary_drivers': k.get('primary_drivers') or [],
+                        'additional_drivers': k.get('additional_drivers') or [],
+                        'primary_benchmark': k.get('primary_benchmark'),
+                    }
+            out[asset] = rows
+        return out
 
 
 def ledger_summary(path=commodity.DB):

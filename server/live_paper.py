@@ -581,6 +581,10 @@ class LivePaper:
             pass  # Missing MCX price data must never block commodity fundamental intelligence.
         if settings['historical']:
             commodity_market.refresh()
+            try:
+                commodity_market.observe_ledger_outcomes(commodity.DB)
+            except Exception:
+                pass
 
     def collect_commodity_news(self, name):
         if (controls(self.path)['collectors']
@@ -669,18 +673,26 @@ class LivePaper:
                         oi = td.get('open_interest') or {}
                         oi_str = f" · OI {oi['value']:,.0f}" + (f" ({oi['delta_pct']:+.2f}%)" if oi.get('delta_pct') is not None else '') if oi.get('available') else ''
                         ltp_str = f"₹{oi['ltp']:,.2f}" if oi.get('ltp') else 'N/A'
+                        rel_kind = rel.get('relationship', 'technical_only')
+                        is_combined = rel_kind in ('agreement', 'conflict')
+                        if is_combined:
+                            header_tag = '<b>SignalDesk + DriftWatch · Combined Commodity Assessment</b>'
+                            sub_tag = f"<i>{'Signals AGREE' if rel_kind == 'agreement' else 'Signals CONFLICT — do not inflate confidence'}</i>"
+                        else:
+                            header_tag = '<b>DriftWatch 2.0 · Commodity Technical Signal</b>'
+                            sub_tag = '<i>Independent technical signal · Not waiting on fundamentals</i>'
                         rel_note = (
-                            f"Fundamental alignment: {rel.get('relationship', 'independent').replace('_', ' ')} "
+                            f"Fundamental alignment: {rel_kind.replace('_', ' ')} "
                             f"(Fundamental outlook: {(rel.get('fundamental_direction') or 'undetermined').replace('_', ' ')})"
                         )
                         text = (
-                            f"<b>DriftWatch 2.0 · MCX Technical</b>\n"
+                            f"{header_tag}\n{sub_tag}\n\n"
                             f"{badge} <b>{asset.replace('_', ' ').title()} — {direction.replace('_', ' ').title()}</b>\n"
                             f"Contract: <b>{sym}</b> (exp {contract.get('expiry', '?')}) · {ltp_str}{oi_str}\n"
                             f"Technical strength: {td.get('technical_strength', 0):.2f} / 1.00\n\n"
                             f"<b>Observed patterns</b>\n{sig_lines}\n\n"
                             f"<b>Cross-engine context</b>\n{rel_note}\n"
-                            f"<i>Independent technical signal · No AI · Not a profit probability</i>"
+                            f"<i>Independent technical check · No AI · Price-reaction probability unvalidated</i>"
                         )
                         eid = store.fingerprint(['dw_comm_tech', asset, sym, direction, bucket_4h])
                         enqueue_alert(

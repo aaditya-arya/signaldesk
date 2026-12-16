@@ -36,7 +36,8 @@ HOSTS={'data.sec.gov','www.sec.gov','www.icici.bank.in','www.icicibank.com','ir.
        'www.kecrpg.com','www.ircon.org','ircon.org',
        'nsearchives.nseindia.com','nsearchives.nseindia.in','www.nseindia.in','www.nseindia.com',
        'www.rbi.org.in','www.pib.gov.in','pib.gov.in','www.federalregister.gov','www.govinfo.gov',
-       'www.bseindia.com','api.bseindia.com','www.business-standard.com','economictimes.indiatimes.com'}
+       'www.bseindia.com','api.bseindia.com','www.business-standard.com','economictimes.indiatimes.com',
+       'www.ecb.europa.eu'}
 
 
 def utc(value):

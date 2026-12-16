@@ -507,15 +507,23 @@ def render(item, *, outlook=None, mcx_quote=None):
         mcx_line = f"MCX {escape(mcx_quote['symbol'])} (exp {escape(mcx_quote['expiry'])}) · ₹{mcx_quote['last_price']:,.2f}{pct_s} · {escape(mcx_quote.get('freshness', ''))}"
     else:
         mcx_line = 'MCX price feed unavailable · Price-reaction probability unvalidated'
+    fx_ref = (outlook or {}).get('international_reference', {}).get('usd_inr')
+    if fx_ref and fx_ref.get('value'):
+        mcx_line += f" · USD/INR ₹{fx_ref['value']:.2f}"
 
     links = ' · '.join(
         f'<a href="{escape(url, quote=True)}">Source {index}</a>'
         for index, url in enumerate(item.get('links') or [], 1) if urlsplit(url).scheme == 'https'
     )
 
+    header_line = (
+        f"<b>SignalDesk · Scheduled Reminder · Commodity · {LABELS[item['asset']]}</b>"
+        if cat == 'upcoming_catalyst'
+        else f"<b>SignalDesk · Fundamental Update · Commodity · {LABELS[item['asset']]}</b>"
+    )
     lines = [
-        f"<b>SignalDesk · Commodity · {LABELS[item['asset']]}</b>",
-        f"<i>{escape(cat_label)}</i>",
+        header_line,
+        f"<i>{escape(cat_label)}" + (" · Informational only (not directional)" if cat == 'upcoming_catalyst' else '') + "</i>",
         '',
         f"{direction_badge(item.get('direction'))} <b>{LABELS[item['asset']]} — {escape(item['title'])}</b>",
         f"{escape(item.get('benchmark', BENCHMARKS[item['asset']]['name']))}",

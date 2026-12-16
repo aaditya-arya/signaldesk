@@ -17,7 +17,12 @@ FEEDS = {
     'fed': ('https://www.federalreserve.gov/feeds/press_monetary.xml', 300),
     'freeport': ('https://freeportlng.com/contact-media/newsroom', 600),
     'cheniere': ('https://lngir.cheniere.com/news-events/press-releases/rss', 600),
+    'eia_today': ('https://www.eia.gov/rss/todayinenergy.xml', 1800),
+    'eia_press': ('https://www.eia.gov/rss/press_rss.xml', 900),
+    'ecb': ('https://www.ecb.europa.eu/rss/press.html', 900),
+    'et_commodities': ('https://economictimes.indiatimes.com/markets/commodities/rssfeeds/1808152121.cms', 300),
 }
+SECONDARY_FEEDS = {'et_commodities'}
 FERC_MAP = 'https://www.ferc.gov/sites/default/files/2026-11/LNG%20Maps%20for%20the%20Web%20%282026-11-17%29%20-%20Exports.pdf'
 FACILITIES = {
     'freeport_lng': ('Freeport LNG', 'Freeport, Texas', 2.38, FEEDS['freeport'][0]),
@@ -54,7 +59,7 @@ def clean(value):
 
 def leads(name, raw):
     url=FEEDS[name][0]
-    if name in ('fed','nhc','cheniere'):
+    if name in ('fed','nhc','cheniere','eia_today','eia_press','ecb','et_commodities'):
         if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
             raise ValueError('Unexpected XML declaration in publisher feed')
         root=ET.fromstring(raw)
@@ -180,6 +185,48 @@ def interpret(publisher, item, text):
             return driver(['crude_oil','natural_gas'],'gulf_weather_risk',title,actual,
                 'A Gulf weather threat can create offshore production, coastal refinery or LNG shipping risks.',
                 'Operational notices are needed to establish a shutdown, restart, or actual volume loss.',horizon='immediate')
+    if publisher in ('eia_today','eia_press'):
+        assets=[]
+        if re.search(r'\b(?:natural gas|henry hub|lng|liquefaction|feedgas)\b',combined,re.I):
+            assets.append('natural_gas')
+        if re.search(r'\b(?:crude oil|petroleum|refiner|gasoline|distillate|wti|brent|opec)\b',combined,re.I):
+            assets.append('crude_oil')
+        if assets:
+            fact=sentence(text,r'\b(?:production|exports?|storage|inventories|refiner|demand|lng|crude|natural gas)\b') or title
+            return driver(assets,'eia_briefing',title,fact,
+                'Official US EIA energy supply-demand analysis updates fundamental context for US energy benchmarks.',
+                'Official EIA research briefings provide fundamental context rather than an intraday price shock.',
+                direction='uncertain',urgency='watch',horizon='medium')
+    if publisher=='ecb' and re.search(r'\b(?:monetary policy decisions?|key ecb interest rates?|deposit facility)\b',combined,re.I):
+        fact=sentence(text,r'\b(?:decided to (?:lower|raise|keep)|key ecb interest rates?|deposit facility)\b') or title
+        direction=('potentially_positive' if re.search(r'\b(?:lower|cut|reduce)\b',fact,re.I)
+                   else 'potentially_negative' if re.search(r'\b(?:raise|hike|increase)\b',fact,re.I) else 'mixed')
+        return driver(['gold','silver'],'central_bank_decision',title,fact,
+            'ECB rate decisions shift global sovereign yields and EUR/USD, indirectly affecting gold and silver.',
+            'US real yields, Federal Reserve path, and prior market pricing often dominate precious-metal reactions.',
+            direction=direction,urgency='scheduled',horizon='immediate')
+    if publisher=='et_commodities':
+        # Secondary market reports cover OPEC+, shipping, sanctions, central-bank/ETF flows, and industrial metals
+        # Never treated as official agency proof, but closes real live blind spots (especially while OPEC/BLS return 403).
+        if re.search(r'\b(?:opec\+?|saudi|russia|strait of hormuz|red sea|tanker|shipping|pipeline|refinery fire|sanction|supply cut|output hike)\b',combined,re.I) and re.search(r'\b(?:crude|oil|brent|wti)\b',combined,re.I):
+            bull=bool(re.search(r'\b(?:cut|curb|disrupt|halt|outage|attack|sanction|blockade|tighten|shortage|fire)\b',combined,re.I))
+            bear=bool(re.search(r'\b(?:hike output|raise output|increase production|boost supply|ease sanction|glut|surplus|weak demand)\b',combined,re.I))
+            d='mixed' if (bull and bear) else ('potentially_positive' if bull else 'potentially_negative' if bear else 'uncertain')
+            return driver(['crude_oil'],'opec_or_geopolitical_report',title,item.get('description') or title,
+                'OPEC+ output policy, maritime transit risks, or sanctions can alter global crude oil supply balances.',
+                'Secondary market report; verify against official producer/shipping confirmations and actual cargo flows.',
+                direction=d,urgency='watch',horizon='short')
+        if re.search(r'\b(?:lng|freeport|sabine|pipeline|freeze[- ]off|polar vortex|european gas|henry hub)\b',combined,re.I) and re.search(r'\b(?:natural gas|gas prices?|lng)\b',combined,re.I):
+            return driver(['natural_gas'],'gas_market_report',title,item.get('description') or title,
+                'Supply disruptions, freeze-offs, or LNG export shifts affect Henry Hub and MCX Natural Gas.',
+                'Secondary market report; confirm US Henry Hub relevance vs European TTF and verify official operator notices.',
+                direction='uncertain',urgency='watch',horizon='short')
+        if re.search(r'\b(?:central bank|etf|fed|fomc|cpi|inflation|payroll|treasury yield|real yield|solar|photovoltaic|silver deficit|industrial demand|copper)\b',combined,re.I) and re.search(r'\b(?:gold|silver|bullion)\b',combined,re.I):
+            assets=[a for a in ('gold','silver') if a in combined.lower()] or ['gold','silver']
+            return driver(assets,'precious_metals_macro_report',title,item.get('description') or title,
+                'Macro rate expectations, central-bank/ETF flows, and industrial/solar demand drive gold and silver.',
+                'Secondary market report; confirm against primary FRED yields, USD, and official central-bank/industry releases.',
+                direction='uncertain',urgency='watch',horizon='short')
     return None
 
 
@@ -233,9 +280,12 @@ def refresh_source(path, name, *, force=False):
                 except (OSError,ValueError,RuntimeError):
                     unavailable+=1
                     continue
-            result=interpret(name,item,text) if detail or name=='nhc' else None
+            result=interpret(name,item,text) if detail or name in ('nhc','eia_today','eia_press','ecb','et_commodities') else None
+            verif=('secondary_market_report' if name in SECONDARY_FEEDS
+                   else 'official_publisher_detail' if detail
+                   else 'official_publisher_index')
             entry={**item,'id':key,'publisher':name,'occurrence_at':None,'acquired_at':acquired,
-                   'verification':'official_publisher_detail' if detail else 'official_publisher_index',
+                   'verification':verif,
                    'source_sha256':source_hash,'feed_sha256':store.fingerprint(raw),'feed_url':url,'interpretation':result}
             with store.connect(path) as db:
                 db.execute('INSERT OR IGNORE INTO commodity_developments VALUES(?,?,?,?,?,?)',
