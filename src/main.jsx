@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  Activity, ArrowUpRight, BarChart3, BookOpen, Building2, ChevronDown, Flame, FlaskConical,
-  ListFilter, Radio, RefreshCw, Sparkles,
+  Activity, ArrowUpRight, BarChart3, BookOpen, Building2, ChevronDown, ChevronLeft, ChevronRight,
+  Flame, FlaskConical, ListFilter, Radio, RefreshCw, Sparkles,
 } from 'lucide-react'
 import { EventContext, EventDetail, EventFeed, Metrics, PaperTrace } from './Dashboard'
 import { AlertPreview, Filing, Modal, Outcomes, Simulator } from './Workflows'
@@ -13,12 +13,14 @@ import { ProjectGuide } from './ProjectGuide'
 import { ResearchDashboard } from './Research'
 import { MarketWorkspace } from './MarketWorkspace'
 import { useSnapshot } from './CoreViews'
+import { installGlobalFluidClicks } from './motion'
 import './styles.css'
 import './theme.css'
 import './readability.css'
 import './product.css'
 import './intelligence.css'
 import './studio3d.css'
+import './fluid.css'
 
 const PRIMARY = [
   { route: 'live', label: 'Live', icon: Radio },
@@ -26,15 +28,17 @@ const PRIMARY = [
   { route: 'driftwatch', label: 'DriftWatch 2.0', icon: BarChart3 },
   { route: 'commodities', label: 'Commodities', icon: Flame },
   { route: 'monitoring', label: 'Monitoring', icon: Activity },
+  { route: 'engine', label: 'Engine', icon: Sparkles },
 ]
 
 const SECONDARY = [
   { route: 'memory', label: 'Historical Memory & Learning', icon: BookOpen },
   { route: 'companies', label: 'Companies', icon: Building2 },
-  { route: 'engine', label: 'Engine & Controls', icon: Sparkles },
   { route: 'research', label: 'Historical Research', icon: FlaskConical },
   { route: 'project', label: 'Project Guide', icon: BookOpen },
 ]
+
+const PRIMARY_ROUTES = PRIMARY.map(p => p.route)
 
 const ALL_ROUTES = new Set([
   ...PRIMARY.map(p => p.route),
@@ -86,7 +90,7 @@ function StatusPill({ runtime }) {
         title="System worker status"
       >
         <span className={`s3d-pulse ${allPaused ? 'paused' : ''}`} />
-        <span>{!controls ? 'Connecting…' : allPaused ? 'Paused' : `Live · ${alive}/${total || 22}`}</span>
+        <span>{!controls ? 'Connecting…' : allPaused ? 'Paused' : `Live · ${alive}/${total || 28}`}</span>
       </button>
       {open && (
         <div className="s3d-status-popover" role="dialog" aria-label="Operating status">
@@ -114,6 +118,8 @@ function StatusPill({ runtime }) {
 
 function App() {
   const [active, setActive] = useState(getRoute)
+  const [navDir, setNavDir] = useState('pop')
+  const [swipeToast, setSwipeToast] = useState('')
   const [workspace, setWorkspace] = useState(null)
   const [error, setError] = useState('')
   const [selectedId, setSelectedId] = useState(null)
@@ -121,8 +127,61 @@ function App() {
   const [refreshTick, setRefreshTick] = useState(0)
   const [spinning, setSpinning] = useState(false)
   const details = useRef(null)
+  const navRef = useRef(null)
+  const linkRefs = useRef({})
+  const prevRouteRef = useRef(active)
+  const touchStartRef = useRef(null)
+  const toastTimerRef = useRef(null)
+  const [slider, setSlider] = useState({ left: 0, width: 0, visible: false })
 
   const { data: runtime } = useSnapshot(`/api/live/status?compact=1${refreshTick ? `&t=${refreshTick}` : ''}`, 20000)
+
+  // Install global fluid click ripples, spring press feedback & card spotlight across the entire app
+  useEffect(() => installGlobalFluidClicks(), [])
+
+  const showSwipeToast = useCallback((label) => {
+    setSwipeToast(label)
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = setTimeout(() => setSwipeToast(''), 1100)
+  }, [])
+
+  const navigateStep = useCallback((delta) => {
+    const idx = PRIMARY_ROUTES.indexOf(active)
+    const cur = idx === -1 ? 0 : idx
+    const nextIdx = (cur + delta + PRIMARY_ROUTES.length) % PRIMARY_ROUTES.length
+    const nextRoute = PRIMARY_ROUTES[nextIdx]
+    setNavDir(delta > 0 ? 'forward' : 'backward')
+    window.location.hash = nextRoute
+    const meta = PRIMARY.find(p => p.route === nextRoute)
+    if (meta) showSwipeToast(`${delta > 0 ? '→' : '←'} ${meta.label}`)
+  }, [active, showSwipeToast])
+
+  // Measure active primary tab for morphing sliding pill indicator
+  const syncSlider = useCallback(() => {
+    const navEl = navRef.current
+    const activeEl = linkRefs.current[active]
+    if (!navEl || !activeEl) {
+      setSlider(s => (s.visible ? { ...s, visible: false } : s))
+      return
+    }
+    const navRect = navEl.getBoundingClientRect()
+    const btnRect = activeEl.getBoundingClientRect()
+    setSlider({
+      left: btnRect.left - navRect.left + navEl.scrollLeft,
+      width: btnRect.width,
+      visible: true,
+    })
+  }, [active])
+
+  useLayoutEffect(() => {
+    syncSlider()
+    const navEl = navRef.current
+    if (!navEl || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(syncSlider)
+    ro.observe(navEl)
+    window.addEventListener('resize', syncSlider)
+    return () => { ro.disconnect(); window.removeEventListener('resize', syncSlider) }
+  }, [syncSlider])
 
   async function loadWorkspace() {
     setError('')
@@ -131,17 +190,58 @@ function App() {
   }
 
   useEffect(() => {
-    if (LEGACY_WORKSPACE_ROUTES.has(active) && !workspace) loadWorkspace()
+    if ((LEGACY_WORKSPACE_ROUTES.has(active) || active === 'engine' || active === 'project' || active === 'research') && !workspace) {
+      loadWorkspace()
+    }
   }, [active, workspace])
 
   useEffect(() => {
     const handleRoute = () => {
-      setActive(getRoute())
+      const next = getRoute()
+      const prev = prevRouteRef.current
+      if (next !== prev) {
+        const prevIdx = PRIMARY_ROUTES.indexOf(prev)
+        const nextIdx = PRIMARY_ROUTES.indexOf(next)
+        if (prevIdx !== -1 && nextIdx !== -1) {
+          setNavDir(nextIdx > prevIdx ? 'forward' : 'backward')
+        } else {
+          setNavDir('pop')
+        }
+        prevRouteRef.current = next
+      }
+      setActive(next)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     window.addEventListener('hashchange', handleRoute)
     return () => window.removeEventListener('hashchange', handleRoute)
   }, [])
+
+  // Keyboard Alt + Left / Right quick swipe navigation
+  useEffect(() => {
+    const onKey = (e) => {
+      if (!e.altKey || e.ctrlKey || e.metaKey) return
+      if (e.key === 'ArrowRight') { e.preventDefault(); navigateStep(1) }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); navigateStep(-1) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigateStep])
+
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1) return
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }
+  }
+  const onTouchEnd = (e) => {
+    const start = touchStartRef.current
+    touchStartRef.current = null
+    if (!start || !e.changedTouches.length) return
+    const dx = e.changedTouches[0].clientX - start.x
+    const dy = e.changedTouches[0].clientY - start.y
+    const dt = Date.now() - start.t
+    if (dt < 550 && Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      navigateStep(dx < 0 ? 1 : -1)
+    }
+  }
 
   const triggerRefresh = () => {
     setSpinning(true)
@@ -158,17 +258,27 @@ function App() {
   }
 
   return (
-    <div className="s3d-shell">
+    <div className="s3d-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <header className="s3d-header">
         <a className="s3d-brand" href="#live" aria-label="SignalDesk Live">
           <span className="s3d-brand-cube"><Activity size={16} strokeWidth={2.4} /></span>
           <span>SignalDesk<em>.</em></span>
         </a>
 
-        <nav className="s3d-nav" aria-label="Main navigation">
+        <nav className="s3d-nav" aria-label="Main navigation" ref={navRef}>
+          <span
+            className="s3d-nav-slider"
+            aria-hidden="true"
+            style={{
+              width: `${slider.width}px`,
+              transform: `translate3d(${slider.left}px, 0, 0)`,
+              opacity: slider.visible ? 1 : 0,
+            }}
+          />
           {PRIMARY.map(({ route, label, icon: Icon }) => (
             <a
               key={route}
+              ref={el => { linkRefs.current[route] = el }}
               href={`#${route}`}
               className="s3d-nav-link"
               aria-current={active === route ? 'page' : undefined}
@@ -195,6 +305,14 @@ function App() {
         </nav>
 
         <div className="s3d-header-right">
+          <div className="s3d-swipe-arrows" role="group" aria-label="Swipe between sections">
+            <button type="button" onClick={() => navigateStep(-1)} title="Swipe to previous tab (Alt + Left)" aria-label="Previous tab">
+              <ChevronLeft size={15} />
+            </button>
+            <button type="button" onClick={() => navigateStep(1)} title="Swipe to next tab (Alt + Right)" aria-label="Next tab">
+              <ChevronRight size={15} />
+            </button>
+          </div>
           <StatusPill runtime={runtime} />
           <button
             type="button"
@@ -209,33 +327,37 @@ function App() {
         </div>
       </header>
 
-      <main className="s3d-main" key={active}>
-        {WORKSPACE_ROUTES.has(active) && (
-          <MarketWorkspace route={active} runtime={runtime} refreshTick={refreshTick} />
-        )}
-        {!WORKSPACE_ROUTES.has(active) && !workspace && (
-          <div className="s3d-card s3d-empty" role="status">
-            <Activity size={24} />
-            <p>{error || 'Loading workspace…'}</p>
-          </div>
-        )}
-        {workspace && active === 'imported' && (
-          <>
-            <Metrics events={workspace.events} defaults={workspace.defaults} />
-            <div className="workspace-grid">
-              <EventFeed workspace={workspace} selectedId={selected?.id} onSelect={selectEvent} explore onExplore={() => { window.location.hash = 'imported' }} />
-              <EventDetail event={selected} detailRef={details} onFiling={() => setDialog('filing')} />
+      <main className="s3d-main">
+        <div className="s3d-route-stage" key={active} data-dir={navDir}>
+          {WORKSPACE_ROUTES.has(active) && (
+            <MarketWorkspace route={active} runtime={runtime} refreshTick={refreshTick} />
+          )}
+          {active === 'engine' && <EngineDashboard />}
+          {active === 'project' && <ProjectGuide />}
+          {active === 'research' && <ResearchDashboard />}
+          {LEGACY_WORKSPACE_ROUTES.has(active) && !workspace && (
+            <div className="s3d-card s3d-empty" role="status">
+              <Activity size={24} />
+              <p>{error || 'Loading workspace…'}</p>
             </div>
-            {selected && <EventContext event={selected} onAlert={() => setDialog('alert')} />}
-            {selected?.paper && <PaperTrace event={selected} />}
-          </>
-        )}
-        {workspace && active === 'outcomes' && <Outcomes workspace={workspace} onOpen={id => { setSelectedId(id); window.location.hash = 'imported' }} />}
-        {workspace && active === 'simulator' && <Simulator defaults={workspace.defaults} />}
-        {workspace && active === 'engine' && <EngineDashboard />}
-        {workspace && active === 'project' && <ProjectGuide />}
-        {workspace && active === 'research' && <ResearchDashboard />}
+          )}
+          {workspace && active === 'imported' && (
+            <>
+              <Metrics events={workspace.events} defaults={workspace.defaults} />
+              <div className="workspace-grid">
+                <EventFeed workspace={workspace} selectedId={selected?.id} onSelect={selectEvent} explore onExplore={() => { window.location.hash = 'imported' }} />
+                <EventDetail event={selected} detailRef={details} onFiling={() => setDialog('filing')} />
+              </div>
+              {selected && <EventContext event={selected} onAlert={() => setDialog('alert')} />}
+              {selected?.paper && <PaperTrace event={selected} />}
+            </>
+          )}
+          {workspace && active === 'outcomes' && <Outcomes workspace={workspace} onOpen={id => { setSelectedId(id); window.location.hash = 'imported' }} />}
+          {workspace && active === 'simulator' && <Simulator defaults={workspace.defaults} />}
+        </div>
       </main>
+
+      {swipeToast && <div className="s3d-swipe-toast" role="status">{swipeToast}</div>}
 
       {dialog === 'filing' && selected && <Filing event={selected} demo={workspace.demo} onClose={() => setDialog(null)} />}
       {dialog === 'alert' && selected && <AlertPreview event={selected} demo={workspace.demo} onClose={() => setDialog(null)} />}

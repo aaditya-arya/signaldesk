@@ -14,18 +14,18 @@ function NaturalGasStorage({ data }) {
   const signed = value => (value > 0 ? '+' : '') + number(value)
   return <section className="panel sd-section">
     <div className="sd-section-title"><div><h2>US natural gas storage</h2>
-      {report && <p>Week ending {report.week_ending} ? Released {date(report.released_at)} IST</p>}
+      {report && <p>Week ending {report.week_ending} · Released {date(report.released_at)} IST</p>}
     </div><Activity size={21} aria-hidden="true" /></div>
     {data.source_status === 'unavailable' && <p role="status">EIA refresh failed. The last retained report is shown below.</p>}
     {report ? <div className="sd-source-grid">
-      <div><strong>Weekly change</strong><p>{signed(report.net_change_bcf)} Bcf ? {number(report.working_gas_bcf)} Bcf in storage</p></div>
+      <div><strong>Weekly change</strong><p>{signed(report.net_change_bcf)} Bcf · {number(report.working_gas_bcf)} Bcf in storage</p></div>
       <div><strong>Seasonal context</strong><p>{signed(report.surplus_to_five_year_average_bcf)} Bcf versus the five-year average</p></div>
       <div><strong>Storage surprise</strong><p>{report.surprise.surprise_bcf != null
-        ? `${signed(report.surprise.surprise_bcf)} Bcf ? ${label(report.surprise.inventory_signal)}`
+        ? `${signed(report.surprise.surprise_bcf)} Bcf · ${label(report.surprise.inventory_signal)}`
         : 'Pre-release market consensus unavailable'}</p></div>
-      <div><strong>Next EIA release</strong><p>{next?.scheduled_at ? `${date(next.scheduled_at)} IST` : next?.date_eastern ? `${next.date_eastern} ? time pending` : 'Schedule pending'}</p></div>
+      <div><strong>Next EIA release</strong><p>{next?.scheduled_at ? `${date(next.scheduled_at)} IST` : next?.date_eastern ? `${next.date_eastern} · time pending` : 'Schedule pending'}</p></div>
     </div> : <p>Awaiting the first official EIA report.</p>}
-    {report && <p><a href={report.source_url} target="_blank" rel="noreferrer">Official EIA data</a>{next?.source_url && <> ? <a href={next.source_url} target="_blank" rel="noreferrer">Release schedule</a></>}</p>}
+    {report && <p><a href={report.source_url} target="_blank" rel="noreferrer">Official EIA data</a>{next?.source_url && <> · <a href={next.source_url} target="_blank" rel="noreferrer">Release schedule</a></>}</p>}
   </section>
 }
 

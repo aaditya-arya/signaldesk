@@ -223,7 +223,7 @@ function CleanNewsFeed({ onOpen, initial = 'important' }) {
       </div>
       {!data && !error && <div className="s3d-empty"><Activity size={22} /><p>Loading developments…</p></div>}
       {error && <p role="alert" className="mp-error">{error}</p>}
-      <div className="s3d-clean-list">
+      <div key={`${filter}-${offset}`} className="s3d-clean-list s3d-route-stage" data-dir="pop">
         {data?.items.map(item => (
           <TiltCard key={item.id} className="s3d-clean-row" onClick={() => onOpen(item)}>
             <span className="s3d-avatar">{(item.ticker || item.company_name || 'SD').slice(0, 2).toUpperCase()}</span>

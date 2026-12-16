@@ -1,0 +1,665 @@
+/* ==========================================================================
+   SignalDesk Fluid Motion, Crop Transitions & Unified Studio Polish
+   Elevates EVERY route (#live, #news, #driftwatch, #commodities, #monitoring,
+   #engine, #memory, #companies, #research) with tactile spring clicks,
+   directional swipe + clip-path crop reveals, sliding nav dock, and glass depth.
+   ========================================================================== */
+
+:root {
+  --s3d-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --s3d-ease-bounce: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --s3d-ease-crop: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth page scrolling & sleek custom scrollbars */
+html {
+  scroll-behavior: smooth;
+}
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.48);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ==========================================================================
+   1. GLOBAL FLUID CLICK RIPPLE & SPRING PRESS ON EVERY INTERACTIVE ELEMENT
+   ========================================================================== */
+.s3d-ripple-host {
+  overflow: hidden !important;
+}
+
+.s3d-click-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 20;
+  transform: scale(0.06);
+  opacity: 0.72;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(129, 140, 248, 0.26) 42%,
+    rgba(16, 185, 129, 0.08) 70%,
+    transparent 100%
+  );
+  animation: s3d-ripple-expand 580ms var(--s3d-ease-crop) forwards;
+}
+
+[data-theme='light'] .s3d-click-ripple {
+  background: radial-gradient(
+    circle,
+    rgba(2, 132, 199, 0.28) 0%,
+    rgba(99, 102, 241, 0.18) 45%,
+    transparent 100%
+  );
+}
+
+@keyframes s3d-ripple-expand {
+  0% {
+    transform: scale(0.05);
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.s3d-pressing {
+  transform: scale(0.974) !important;
+  transition: transform 95ms ease-out !important;
+}
+
+.s3d-pressed-pop {
+  animation: s3d-spring-release 320ms var(--s3d-ease-bounce);
+}
+
+@keyframes s3d-spring-release {
+  0% { transform: scale(0.974); }
+  55% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   2. MORPHING SLIDING NAV DOCK INDICATOR
+   ========================================================================== */
+.s3d-nav {
+  position: relative;
+  isolation: isolate;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.s3d-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.s3d-nav-slider {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(135deg, #0284c7, #6366f1 68%, #0ea5e9);
+  box-shadow:
+    0 10px 26px -8px rgba(56, 189, 248, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  transition:
+    transform 420ms var(--s3d-ease-bounce),
+    width 420ms var(--s3d-ease-bounce),
+    opacity 220ms ease;
+  will-change: transform, width;
+}
+
+.s3d-nav-link {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.s3d-more-menu,
+.s3d-more-menu summary {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.s3d-nav-link[aria-current='page'] {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+.s3d-nav-link svg {
+  transition: transform 320ms var(--s3d-ease-bounce);
+}
+.s3d-nav-link:hover svg,
+.s3d-nav-link[aria-current='page'] svg {
+  transform: scale(1.14) rotate(-4deg);
+}
+
+/* ==========================================================================
+   3. DIRECTIONAL SWIPE + CLIP-PATH CROP PAGE TRANSITIONS
+   ========================================================================== */
+.s3d-main {
+  position: relative;
+  will-change: transform, clip-path, opacity;
+}
+
+.s3d-route-stage {
+  animation-duration: 480ms;
+  animation-timing-function: var(--s3d-ease-crop);
+  animation-fill-mode: both;
+  transform-origin: center top;
+}
+
+.s3d-route-stage[data-dir='forward'] {
+  animation-name: s3d-swipe-crop-forward;
+}
+
+.s3d-route-stage[data-dir='backward'] {
+  animation-name: s3d-swipe-crop-backward;
+}
+
+.s3d-route-stage[data-dir='pop'] {
+  animation-name: s3d-crop-zoom-in;
+}
+
+@keyframes s3d-swipe-crop-forward {
+  0% {
+    opacity: 0;
+    transform: translate3d(34px, 6px, 0) scale(0.986);
+    clip-path: inset(0 0 0 14% round 26px);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+}
+
+@keyframes s3d-swipe-crop-backward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-34px, 6px, 0) scale(0.986);
+    clip-path: inset(0 14% 0 0 round 26px);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+}
+
+@keyframes s3d-crop-zoom-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+    clip-path: inset(4% 4% 8% 4% round 28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+}
+
+/* Staggered card & tile crop reveal on mount / filter change */
+.s3d-kpi-grid > *,
+.s3d-feed-grid > *,
+.s3d-clean-list > *,
+.s3d-charts-grid > *,
+.s3d-crop-list > *,
+.sd-source-grid > *,
+.mp-stage-grid > * {
+  animation: s3d-tile-crop-in 420ms var(--s3d-ease-crop) both;
+}
+
+.s3d-kpi-grid > *:nth-child(2),
+.s3d-feed-grid > *:nth-child(2),
+.s3d-clean-list > *:nth-child(2),
+.s3d-charts-grid > *:nth-child(2),
+.s3d-crop-list > *:nth-child(2) { animation-delay: 45ms; }
+
+.s3d-kpi-grid > *:nth-child(3),
+.s3d-feed-grid > *:nth-child(3),
+.s3d-clean-list > *:nth-child(3),
+.s3d-crop-list > *:nth-child(3) { animation-delay: 90ms; }
+
+.s3d-kpi-grid > *:nth-child(4),
+.s3d-feed-grid > *:nth-child(4),
+.s3d-clean-list > *:nth-child(4),
+.s3d-crop-list > *:nth-child(4) { animation-delay: 135ms; }
+
+.s3d-feed-grid > *:nth-child(n+5),
+.s3d-clean-list > *:nth-child(n+5),
+.s3d-crop-list > *:nth-child(n+5) { animation-delay: 170ms; }
+
+@keyframes s3d-tile-crop-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+    clip-path: inset(0 0 18% 0 round 20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 20px);
+  }
+}
+
+/* Focus crop-pulse highlight when jumping to a card/commodity */
+.s3d-crop-focus {
+  animation: s3d-crop-focus-pulse 860ms var(--s3d-ease-crop);
+}
+
+@keyframes s3d-crop-focus-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.72), var(--s3d-shadow-hover);
+    transform: scale(0.992);
+  }
+  40% {
+    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.16), var(--s3d-shadow-hover);
+    transform: scale(1.008);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), var(--s3d-shadow);
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   4. CROP-UNFURL POPOVERS, DRAWERS, MODALS & ACCORDIONS
+   ========================================================================== */
+.s3d-status-popover,
+.s3d-more-pop {
+  transform-origin: top right;
+  animation: s3d-popover-crop 280ms var(--s3d-ease-crop) both;
+}
+
+@keyframes s3d-popover-crop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+    clip-path: inset(0 0 70% 0 round 16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0 round 16px);
+  }
+}
+
+/* News Detail Drawer — buttery crop-swipe from right edge */
+.mp-detail-overlay {
+  animation: s3d-overlay-fade 240ms ease both;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mp-detail {
+  animation: s3d-drawer-crop-in 420ms var(--s3d-ease-crop) both;
+}
+
+@keyframes s3d-overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes s3d-drawer-crop-in {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(56px, 0, 0) scale(0.985);
+    clip-path: inset(0 0 0 28% round 24px 0 0 24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+}
+
+/* Accordion <details> smooth crop reveal on open */
+details[open] > *:not(summary) {
+  animation: s3d-details-crop 340ms var(--s3d-ease-crop) both;
+}
+
+@keyframes s3d-details-crop {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+    clip-path: inset(0 0 60% 0 round 12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0 round 12px);
+  }
+}
+
+/* ==========================================================================
+   5. FLOATING SWIPE PILL BAR (Quick Left/Right Swipe Affordance)
+   ========================================================================== */
+.s3d-swipe-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--s3d-surface-strong);
+  border: 1px solid var(--s3d-border-hi);
+  box-shadow: var(--s3d-shadow-hover);
+  backdrop-filter: blur(22px);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--s3d-text);
+  pointer-events: none;
+  animation: s3d-toast-crop 320ms var(--s3d-ease-bounce) both;
+}
+
+@keyframes s3d-toast-crop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.9);
+    clip-path: inset(0 25% 0 25% round 999px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+/* Subtle bottom swipe switcher on touch / narrow viewports + subtle desktop edge pills */
+.s3d-swipe-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--s3d-surface-soft);
+  border: 1px solid var(--s3d-border);
+}
+
+.s3d-swipe-arrows button {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--s3d-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 180ms, color 180ms, transform 220ms var(--s3d-ease-bounce);
+}
+
+.s3d-swipe-arrows button:hover {
+  background: var(--s3d-surface);
+  color: var(--s3d-accent);
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   6. UNIFIED GLASSMORPHIC STUDIO ELEVATION FOR #engine & ALL LEGACY VIEWS
+   ========================================================================== */
+.s3d-main .engine-dashboard,
+.s3d-main .sd-live-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.s3d-main .panel,
+.s3d-main .sd-section,
+.s3d-main .mp-card,
+.s3d-main .mp-pipeline {
+  position: relative;
+  overflow: hidden;
+  background: var(--s3d-surface) !important;
+  border: 1px solid var(--s3d-border) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--s3d-shadow) !important;
+  backdrop-filter: blur(20px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+  transition:
+    transform 320ms var(--s3d-ease-spring),
+    border-color 240ms ease,
+    box-shadow 320ms ease !important;
+}
+
+.s3d-main .panel::before,
+.s3d-main .sd-section::before,
+.s3d-main .mp-news-card::before,
+.s3d-main .s3d-clean-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--s3d-sheen-color),
+    transparent 68%
+  );
+  transition: opacity 280ms ease;
+}
+
+.s3d-main .panel:hover::before,
+.s3d-main .sd-section:hover::before,
+.s3d-main .mp-news-card:hover::before,
+.s3d-main .s3d-clean-row:hover::before {
+  opacity: 1;
+}
+
+.s3d-main .panel:hover,
+.s3d-main .sd-section:hover,
+.s3d-main .mp-card:hover {
+  border-color: var(--s3d-border-hi) !important;
+  box-shadow: var(--s3d-shadow-hover) !important;
+}
+
+/* Smooth lift + crisp border glow on all clickable rows & tiles */
+.s3d-clean-row,
+.mp-news-card,
+.mp-stage,
+.engine-lead {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid var(--s3d-border) !important;
+  background: var(--s3d-surface) !important;
+  transition:
+    transform 280ms var(--s3d-ease-spring),
+    border-color 220ms ease,
+    box-shadow 280ms ease,
+    background 220ms ease !important;
+}
+
+.s3d-clean-row:hover,
+.mp-news-card:hover,
+.mp-stage:hover,
+.engine-lead:hover {
+  transform: translateY(-2px) scale(1.004);
+  border-color: var(--s3d-border-hi) !important;
+  box-shadow: var(--s3d-shadow-hover) !important;
+}
+
+/* Unified sleek buttons, filter pills & inputs across EVERY page */
+.s3d-main button:not(.s3d-card):not(.mp-news-card):not(.engine-lead),
+.s3d-main .button,
+.s3d-main .text-button {
+  transition:
+    transform 240ms var(--s3d-ease-bounce),
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 240ms ease,
+    color 200ms ease !important;
+}
+
+.s3d-pills {
+  position: relative;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.35) inset;
+}
+
+.s3d-pills button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--s3d-ease-bounce),
+    background 260ms var(--s3d-ease-spring),
+    color 200ms ease,
+    box-shadow 260ms ease !important;
+}
+
+.s3d-pills button:hover:not([aria-pressed='true']) {
+  color: var(--s3d-text);
+  background: var(--s3d-surface-soft);
+}
+
+.s3d-pills button[aria-pressed='true'] {
+  transform: scale(1.02);
+}
+
+.s3d-search-box {
+  transition: border-color 220ms ease, box-shadow 260ms ease, transform 240ms var(--s3d-ease-spring);
+}
+.s3d-search-box:focus-within {
+  border-color: var(--s3d-accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Polished Engine & LiveWorkspace inner cards, toggles, and grids */
+.s3d-main .sd-source-grid > div,
+.s3d-main .sd-metric-grid > *,
+.s3d-main .sd-worker-grid > *,
+.s3d-main .sd-control-card,
+.s3d-main .sd-alert-card,
+.s3d-main .sd-queue-item {
+  border-radius: 16px !important;
+  background: var(--s3d-surface-soft) !important;
+  border: 1px solid var(--s3d-border) !important;
+  transition: transform 240ms var(--s3d-ease-spring), border-color 200ms ease, background 200ms ease;
+}
+
+.s3d-main .sd-source-grid > div:hover,
+.s3d-main .sd-control-card:hover,
+.s3d-main .sd-alert-card:hover {
+  border-color: var(--s3d-border-hi) !important;
+  transform: translateY(-2px);
+}
+
+.s3d-main details.sd-diagnostics,
+.s3d-main details.sd-legacy-workspace,
+.s3d-main details.price-evidence {
+  border-radius: 16px !important;
+  border: 1px solid var(--s3d-border) !important;
+  background: var(--s3d-surface-soft) !important;
+  padding: 12px 16px !important;
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.s3d-main details > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--s3d-text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 4px 6px;
+  transition: color 180ms ease, background 180ms ease;
+}
+.s3d-main details > summary::-webkit-details-marker { display: none; }
+.s3d-main details > summary::after {
+  content: '▾';
+  font-size: 0.85rem;
+  color: var(--s3d-text-soft);
+  transition: transform 260ms var(--s3d-ease-bounce);
+}
+.s3d-main details[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--s3d-accent);
+}
+.s3d-main details > summary:hover {
+  color: var(--s3d-accent);
+  background: var(--s3d-surface-soft);
+}
+
+/* Status badge variants */
+.s3d-status.st-bad {
+  background: rgba(244, 63, 94, 0.16);
+  color: var(--s3d-rose);
+}
+.s3d-status.st-muted {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--s3d-text-muted);
+}
+
+/* Crisp glass tables */
+.s3d-main .paper-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+.s3d-main .paper-table tbody tr {
+  background: var(--s3d-surface-soft);
+  transition: transform 200ms var(--s3d-ease-spring), background 180ms ease;
+}
+.s3d-main .paper-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.08);
+  transform: translateX(2px);
+}
+
+/* Reduced motion guard */
+@media (prefers-reduced-motion: reduce) {
+  .s3d-route-stage,
+  .s3d-kpi-grid > *,
+  .s3d-feed-grid > *,
+  .s3d-clean-list > *,
+  .s3d-charts-grid > *,
+  .s3d-crop-list > *,
+  .mp-detail,
+  .s3d-status-popover,
+  .s3d-more-pop,
+  details[open] > *:not(summary) {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  .s3d-nav-slider {
+    transition: none !important;
+  }
+}

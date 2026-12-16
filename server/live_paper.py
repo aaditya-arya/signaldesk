@@ -40,6 +40,9 @@ def initialize(path):
         CREATE TABLE IF NOT EXISTS live_jobs(id TEXT PRIMARY KEY,event_id TEXT,stage TEXT,state TEXT,due REAL,lease REAL,attempts INTEGER,reason TEXT,payload TEXT);
         CREATE TABLE IF NOT EXISTS live_alerts(id TEXT PRIMARY KEY,event_id TEXT,level INTEGER,state TEXT,due REAL,attempts INTEGER,created_at TEXT,payload TEXT);
         CREATE TABLE IF NOT EXISTS live_delivery_log(id INTEGER PRIMARY KEY,alert_id TEXT,at TEXT,status TEXT,payload TEXT);
+        CREATE INDEX IF NOT EXISTS ln_status ON live_news(status);
+        CREATE INDEX IF NOT EXISTS lj_stage_state ON live_jobs(stage, state);
+        CREATE INDEX IF NOT EXISTS la_state ON live_alerts(state);
         ''')
         db.execute('INSERT OR IGNORE INTO live_state VALUES(?,?)',('controls',store.encode(DEFAULTS)))
         operation.initialize(db, DEFAULTS)
@@ -438,8 +441,18 @@ def dynamic_critical_reserve(path):
         return 0.15, 'fallback_default'
 
 
-def capacity():
-    return RouterState(ROOT/'runtime/inference/gemini').availability()
+_CAPACITY_CACHE = {'at': 0.0, 'val': None}
+_IMP_DECISIONS_CACHE = {'at': 0.0, 'val': None}
+
+
+def capacity(*, max_age=20.0):
+    now = time.monotonic()
+    if _CAPACITY_CACHE['val'] is not None and (now - _CAPACITY_CACHE['at']) < max_age:
+        return _CAPACITY_CACHE['val']
+    val = RouterState(ROOT/'runtime/inference/gemini').availability()
+    _CAPACITY_CACHE['at'] = now
+    _CAPACITY_CACHE['val'] = val
+    return val
 
 
 class LivePaper:
@@ -1855,7 +1868,13 @@ class LivePaper:
                 'news_states':dict(db.execute('SELECT status,COUNT(*) FROM live_news GROUP BY status').fetchall()),
                 'jobs':[dict(r) for r in db.execute('SELECT stage,state,COUNT(*) AS n FROM live_jobs GROUP BY stage,state')],
                 'alerts':dict(db.execute('SELECT state,COUNT(*) FROM live_alerts GROUP BY state').fetchall())}
-            counts['importance_decisions']=dict(db.execute("SELECT COALESCE(json_extract(payload,'$.importance.decision'),'not_assessed'),COUNT(*) FROM live_news GROUP BY 1").fetchall())
+            if _IMP_DECISIONS_CACHE['val'] is not None and (time.monotonic() - _IMP_DECISIONS_CACHE['at']) < 90.0:
+                counts['importance_decisions'] = _IMP_DECISIONS_CACHE['val']
+            else:
+                imp_dec = dict(db.execute("SELECT COALESCE(json_extract(payload,'$.importance.decision'),'not_assessed'),COUNT(*) FROM live_news GROUP BY 1").fetchall())
+                _IMP_DECISIONS_CACHE['at'] = time.monotonic()
+                _IMP_DECISIONS_CACHE['val'] = imp_dec
+                counts['importance_decisions'] = imp_dec
             counts['duplicate_feed_sightings']=states.get('duplicate_feed_sightings',{'count':0,'since':None})
         historical_file=ROOT/'research/results/current/research_progress.json'
         historical=json.loads(historical_file.read_text(encoding='utf-8')).get('historical') if historical_file.exists() else None

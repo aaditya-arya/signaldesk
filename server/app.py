@@ -597,11 +597,12 @@ def product_pipeline():
 
 
 @app.get('/api/system/status')
-def system_status(request:Request):
+async def system_status(request:Request):
     import hashlib
+    ver = _ttl_cache('sys_version', 10.0, runtime_version.status)
     return {'running':True,'pid':os.getpid(),'workspace_id':hashlib.sha256(str(ROOT).casefold().encode()).hexdigest()[:20],
             'live_paper':request.app.state.live_paper is not None,
-            'version':runtime_version.status()}
+            'version':ver}
 
 
 @app.get('/api/product/news')

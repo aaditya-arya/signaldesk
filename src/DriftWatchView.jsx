@@ -251,7 +251,7 @@ export function DriftWatchView({ refreshTick = 0 }) {
 
       {/* MODE 1: Independent DriftWatch 2.0 (All 8 Metrics) */}
       {mode === 'technical' && (
-        <section className="s3d-panel s3d-card" style={{ padding: '20px 22px' }}>
+        <section key={`tech-${windowKey}-${pattern}-${capFilter}`} className="s3d-panel s3d-card s3d-route-stage" data-dir="pop" style={{ padding: '20px 22px' }}>
           <div className="s3d-panel-head">
             <div>
               <span className="s3d-eyebrow">Independent Technical Engine · All 8 Behaviour Metrics</span>
@@ -343,7 +343,7 @@ export function DriftWatchView({ refreshTick = 0 }) {
 
       {/* MODE 2: Independent & Combined Correlation Layer */}
       {mode === 'correlated' && (
-        <section className="s3d-panel s3d-card" style={{ padding: '20px 22px' }}>
+        <section key={`corr-${windowKey}-${cohortFilter}`} className="s3d-panel s3d-card s3d-route-stage" data-dir="pop" style={{ padding: '20px 22px' }}>
           <div className="s3d-panel-head">
             <div>
               <span className="s3d-eyebrow">Non-Blocking Correlation Layer · SignalDesk + DriftWatch 2.0</span>

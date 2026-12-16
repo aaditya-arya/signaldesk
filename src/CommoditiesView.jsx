@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import { useSnapshot } from './CoreViews'
 import { AnimatedNumber, TiltCard } from './LiveCommandCenter'
+import { pulseCropFocus } from './motion'
 
 const fmt = (v, d = 0) => v == null ? '—' : Number(v).toLocaleString('en-IN', { maximumFractionDigits: d })
 const signed = (v, d = 1) => v == null ? '—' : `${Number(v) > 0 ? '+' : ''}${Number(v).toLocaleString('en-IN', { maximumFractionDigits: d })}`
@@ -116,8 +117,15 @@ export function CommoditiesView({ refreshTick = 0 }) {
         {assetCards.map(c => {
           const Icon = c.icon
           const dirMeta = DIR_META[c.ol?.direction] || DIR_META.undetermined
+          const jumpToAnalyst = () => {
+            const el = document.getElementById(`commodity-analyst-${c.key}`)
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+              pulseCropFocus(el)
+            }
+          }
           return (
-            <TiltCard key={c.key} className={`s3d-kpi ${c.tone}`}>
+            <TiltCard key={c.key} className={`s3d-kpi ${c.tone}`} onClick={jumpToAnalyst}>
               <div className="s3d-kpi-head">
                 <span className="s3d-icon-orb"><Icon size={18} /></span>
                 <span className="s3d-kpi-label">{c.label}</span>
@@ -159,7 +167,7 @@ export function CommoditiesView({ refreshTick = 0 }) {
             const changes = ol.changes_since_previous || []
             const fresh = ol.evidence_freshness || {}
             return (
-              <TiltCard key={c.key} className="s3d-panel" style={{ gap: 10 }}>
+              <TiltCard key={c.key} id={`commodity-analyst-${c.key}`} className="s3d-panel" style={{ gap: 10 }}>
                 <div className="s3d-panel-head" style={{ marginBottom: 0 }}>
                   <div>
                     <span className="s3d-eyebrow">{c.bench}</span>

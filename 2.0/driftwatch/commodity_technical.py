@@ -802,6 +802,43 @@ def resample_bars(bars: list[dict], minutes: int = 15) -> list[dict]:
     return out
 
 
+_SHARED_SMARTAPI = None
+
+
+def _get_shared_client():
+    """Reuse one authenticated SmartAPI session across fast quote & 5m candle ticks (re-auth on failure)."""
+    global _SHARED_SMARTAPI
+    from server.smartapi import SmartAPI, load_env
+    if _SHARED_SMARTAPI is None:
+        load_env(REPO_ROOT / '.env')
+        _SHARED_SMARTAPI = SmartAPI()
+    return _SHARED_SMARTAPI
+
+
+def _reset_shared_client():
+    global _SHARED_SMARTAPI
+    _SHARED_SMARTAPI = None
+
+
+def load_active_contracts_cached(now: datetime | None = None) -> dict[str, dict]:
+    """Load the 4 active MCX contracts from a tiny 1 KB daily cache (avoids loading 43 MB master into RAM!)."""
+    now_dt = now or datetime.now(timezone.utc)
+    today_ist = now_dt.astimezone(IST).date().isoformat()
+    cache_path = OUT_DIR / 'contracts_cache.json'
+    if cache_path.exists():
+        try:
+            cached = json.loads(cache_path.read_text(encoding='utf-8'))
+            if cached.get('date_ist') == today_ist and cached.get('contracts'):
+                return cached['contracts']
+        except Exception:
+            pass
+    from server.smartapi import load_master
+    contracts = select_active_contracts(load_master(), now_dt)
+    if contracts:
+        _atomic_write_json(cache_path, {'date_ist': today_ist, 'contracts': contracts})
+    return contracts
+
+
 def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1d'),
                          spacing_seconds: float = 0.85, save_bars: bool = True,
                          fast_5m_only: bool = False) -> dict:
@@ -812,13 +849,10 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
       - Live SmartAPI FULL quotes + forming 5m bars drive Stage 1 provisional early warnings separately.
       - fast_5m_only=True fetches ONLY 5m bars (4 calls, ~4-5s total) and reuses cached closed 1h/1d bars!
     """
-    from server.smartapi import SmartAPI, load_env, load_master
     t0 = time.perf_counter()
-    load_env(REPO_ROOT / '.env')
-    master = load_master()
     now = datetime.now(timezone.utc)
-    contracts = select_active_contracts(master, now)
-    client = SmartAPI()
+    contracts = load_active_contracts_cached(now)
+    client = _get_shared_client()
 
     # Fetch 1 batch FULL quote for Open Interest, feed_time, & live LTP across all 4 contracts
     oi_by_token = {}
@@ -1007,8 +1041,11 @@ def fast_quote_early_warning_pass(*, episode_db: Path | None = None) -> dict:
             tok_map[str(c['token'])] = (asset, entry)
     if not tok_map:
         return {'status': 'no_contracts', 'warnings': []}
-    load_env(REPO_ROOT / '.env')
-    q = SmartAPI().quotes({'MCX': list(tok_map)})
+    try:
+        q = _get_shared_client().quotes({'MCX': list(tok_map)})
+    except Exception:
+        _reset_shared_client()
+        q = _get_shared_client().quotes({'MCX': list(tok_map)})
     now_dt = datetime.now(timezone.utc)
     warnings = []
     quotes_seen = {}
