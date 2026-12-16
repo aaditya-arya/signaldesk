@@ -653,14 +653,18 @@ def natural_gas_storage_status():
 @app.get('/api/commodities')
 def commodity_status():
     def _build():
-        from . import commodity, commodity_alerts, commodity_market, commodity_news, commodity_outlook, commodity_sources
+        from . import commodity, commodity_alerts, commodity_market, commodity_news, commodity_outlook, commodity_sources, market_schedule, signal_correlation as sc
         from .commodity_benchmarks import BENCHMARKS, daily_reference
         context=commodity_sources.context_status()
+        tech_path=ROOT/'2.0/runtime/commodities-tech/latest.json'
+        tech=json.loads(tech_path.read_text(encoding='utf-8')) if tech_path.exists() else None
         return {'natural_gas_storage':commodity.status(),'context':context,
                 'market':commodity_market.history(),'release_research':commodity_market.release_research(),
                 'importance':commodity_alerts.assess(),'benchmarks':BENCHMARKS,'daily_reference':daily_reference(context),
                 'continuous_news':commodity_news.recent(),'facilities':commodity_news.facility_registry(),
-                'outlook':commodity_outlook.history(),'outlook_ledger':commodity_outlook.ledger_summary()}
+                'outlook':commodity_outlook.history(),'outlook_ledger':commodity_outlook.ledger_summary(),
+                'market_schedule':market_schedule.current_regime(calendar_events=context.get('calendar')),
+                'technical':tech,'commodity_correlation':sc.sync_commodity_correlations()}
     return _ttl_cache('commodities', 30.0, _build)
 
 

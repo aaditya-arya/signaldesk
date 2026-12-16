@@ -619,23 +619,89 @@ class LivePaper:
             except Exception as exc:
                 scan_error = f'{type(exc).__name__}: {exc}'
             state['last_scan_seconds'] = round(time.perf_counter() - t0, 2)
-        # Always sync non-blocking SignalDesk <-> DriftWatch 2.0 correlations & pre-outcome learner ledger
+        # Run contract-aware MCX Commodity Technical Scanner on market-session-aware cadence (independent of fundamentals!)
+        from . import market_schedule
+        pacing = market_schedule.worker_pacing()
+        last_ct = float(state.get('last_commodity_tech_epoch') or 0.0)
+        ct_interval = float(pacing['commodity_technical_interval_seconds'])
+        if market_schedule.is_mcx_open() and (now_t - last_ct >= ct_interval) and (dw_root / 'driftwatch' / 'commodity_technical.py').exists():
+            try:
+                ct_res = subprocess.run(
+                    [sys.executable, 'app.py', 'commodity-tech'],
+                    cwd=dw_root, capture_output=True, text=True, timeout=150,
+                )
+                if ct_res.returncode == 0:
+                    last_ct = now_t
+            except Exception as exc:
+                scan_error = scan_error or f'commodity_tech:{type(exc).__name__}'
+        # Always sync non-blocking SignalDesk <-> DriftWatch 2.0 correlations (equities + commodities) & pre-outcome learner ledger
         corr_summary = None
+        comm_corr = None
         try:
             from . import signal_correlation as sc
             corr = sc.sync_correlations(live_db=self.path)
+            comm_corr = sc.sync_commodity_correlations()
             corr_summary = {
                 'synced_at': corr['synced_at'],
                 'active_cohort_counts': corr['active_cohort_counts'],
                 'ledger_total_signals': corr['ledger_total_signals'],
                 'ledger_cohort_counts': corr['ledger_cohort_counts'],
+                'commodity_cohorts': comm_corr.get('active_cohort_counts'),
+                'commodity_ledger_total': comm_corr.get('ledger_total'),
             }
+            # Independent DriftWatch 2.0 Commodity Technical alerts (never blocked by fundamental outlook!)
+            settings = controls(self.path)
+            if settings['telegram'] and settings['level2'] and comm_corr:
+                tech_file = dw_root / 'runtime' / 'commodities-tech' / 'latest.json'
+                if tech_file.exists():
+                    tech_all = json.loads(tech_file.read_text(encoding='utf-8')).get('assets') or {}
+                    bucket_4h = f"{datetime.now(timezone.utc).date().isoformat()}-b{datetime.now(timezone.utc).hour // 4}"
+                    for asset, td in tech_all.items():
+                        if not td.get('alert_worthy'):
+                            continue
+                        contract = td.get('contract') or {}
+                        direction = td.get('technical_direction')
+                        sym = contract.get('symbol', asset)
+                        rel = (comm_corr.get('assets') or {}).get(asset) or {}
+                        t_dir_mapped = 'potentially_positive' if direction in ('breakout_up', 'bullish_drift') else 'potentially_negative'
+                        badge = '🟢' if t_dir_mapped == 'potentially_positive' else '🔴'
+                        sig_lines = '\n'.join(f"• {s}" for s in (td.get('signals') or [])[:3])
+                        oi = td.get('open_interest') or {}
+                        oi_str = f" · OI {oi['value']:,.0f}" + (f" ({oi['delta_pct']:+.2f}%)" if oi.get('delta_pct') is not None else '') if oi.get('available') else ''
+                        ltp_str = f"₹{oi['ltp']:,.2f}" if oi.get('ltp') else 'N/A'
+                        rel_note = (
+                            f"Fundamental alignment: {rel.get('relationship', 'independent').replace('_', ' ')} "
+                            f"(Fundamental outlook: {(rel.get('fundamental_direction') or 'undetermined').replace('_', ' ')})"
+                        )
+                        text = (
+                            f"<b>DriftWatch 2.0 · MCX Technical</b>\n"
+                            f"{badge} <b>{asset.replace('_', ' ').title()} — {direction.replace('_', ' ').title()}</b>\n"
+                            f"Contract: <b>{sym}</b> (exp {contract.get('expiry', '?')}) · {ltp_str}{oi_str}\n"
+                            f"Technical strength: {td.get('technical_strength', 0):.2f} / 1.00\n\n"
+                            f"<b>Observed patterns</b>\n{sig_lines}\n\n"
+                            f"<b>Cross-engine context</b>\n{rel_note}\n"
+                            f"<i>Independent technical signal · No AI · Not a profit probability</i>"
+                        )
+                        eid = store.fingerprint(['dw_comm_tech', asset, sym, direction, bucket_4h])
+                        enqueue_alert(
+                            self.path, eid, 2, text,
+                            source=f"https://www.mcxindia.com/market-data/spot-market-price",
+                            importance_decision={'version': importance.VERSION, 'decision': 'deliver',
+                                                 'direction': t_dir_mapped, 'preference': settings['alert_preference'],
+                                                 'reason': f'Independent DriftWatch 2.0 MCX technical signal ({direction})',
+                                                 'alert_category': 'breaking_material'},
+                            commodity_notice={'as_of': td.get('as_of') or store.stamp(), 'asset': asset,
+                                              'key': f'dw_tech:{sym}:{direction}:{bucket_4h}',
+                                              'alert_category': 'breaking_material', 'urgency': 'breaking',
+                                              'position_keys': []},
+                        )
         except Exception as exc:
             scan_error = scan_error or f'correlation:{type(exc).__name__}'
         put(self.path, 'driftwatch_engine', {
             'status': 'degraded' if scan_error else 'running',
             'checked_at': store.stamp(),
             'last_scan_epoch': last_scan,
+            'last_commodity_tech_epoch': last_ct,
             'last_scan_seconds': state.get('last_scan_seconds'),
             'last_error': scan_error,
             'correlation': corr_summary,
@@ -916,6 +982,20 @@ class LivePaper:
                     WHERE j.stage='deep' AND j.state='pending' AND j.due<=? AND p.status IN ('long','short') LIMIT 1""",(time.time(),)).fetchone()
             if not critical_waiting and self.resolve_flagged(fresh_only=True):return
         expire_stale_deep_jobs(self.path)
+        # Market-session-aware pacing: during evening commodity priority (18:00-04:00 IST),
+        # keep critical equity overrides (open positions / lane<2) immediate, while pacing
+        # non-critical background equity investigations (1 of every 4 turns) so commodities stay primary.
+        from . import market_schedule
+        sched_regime = market_schedule.current_regime()
+        if sched_regime['primary_engine'] == 'commodities' and turn % 4 != 1:
+            with store.connect(self.path, readonly=True) as db:
+                critical_eq = db.execute("""SELECT 1 FROM live_jobs j JOIN live_news n ON n.id=j.event_id
+                    LEFT JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
+                    WHERE j.stage='deep' AND j.state='pending' AND j.due<=?
+                      AND (p.status IN ('long','short') OR json_extract(j.payload,'$.priority')=0)
+                    LIMIT 1""", (time.time(),)).fetchone()
+            if not critical_eq:
+                return
         job=claim(self.path,'deep')
         if not job:
             self.resolve_flagged();return
@@ -1021,6 +1101,8 @@ class LivePaper:
         if not settings['telegram']:return
         event_payload={}
         position_status=None
+        from . import market_schedule
+        comm_primary = market_schedule.worker_pacing()['commodity_delivery_first']
         with store.connect(self.path) as db:
             db.execute('BEGIN IMMEDIATE')
             rows=db.execute("""SELECT a.*, CASE
@@ -1036,13 +1118,18 @@ class LivePaper:
                 LEFT JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
                 WHERE a.state IN ('pending','retry') AND a.due<=?
                 ORDER BY position_risk DESC,
-                  (json_extract(a.payload,'$.commodity_notice') IS NOT NULL) DESC,
+                  (json_extract(a.payload,'$.commodity_notice.alert_category')='breaking_material'
+                   OR json_extract(a.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled','breaking')
+                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'inventory:%'
+                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'storage:%') DESC,
+                  CASE WHEN ? THEN (json_extract(a.payload,'$.commodity_notice') IS NOT NULL)
+                       ELSE (json_extract(a.payload,'$.commodity_notice') IS NULL) END DESC,
                   CASE json_extract(a.payload,'$.commodity_notice.alert_category')
                     WHEN 'breaking_material' THEN 0
                     WHEN 'evolving_fundamental' THEN 1
                     WHEN 'upcoming_catalyst' THEN 2
                     ELSE 3 END,
-                  a.level=0 DESC,a.created_at LIMIT 30""",(time.time(),)).fetchall()
+                  a.level=0 DESC,a.created_at LIMIT 30""",(time.time(), 1 if comm_primary else 0)).fetchall()
             row=next((r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])),None)
             if not row:return
             payload=json.loads(row['payload']);notice=payload.get('monitoring_notice') or {}
@@ -1577,7 +1664,8 @@ class LivePaper:
         historical=json.loads(historical_file.read_text(encoding='utf-8')).get('historical') if historical_file.exists() else None
         learning_file=ROOT/'research/results/live-learning/status.json'
         learning_status=json.loads(learning_file.read_text(encoding='utf-8')) if learning_file.exists() else None
-        base={'enabled':True,'as_of':store.stamp(),'operation':operation.snapshot(self.path,DEFAULTS),'controls':controls(self.path),'workers':{k[7:]:v for k,v in states.items() if k.startswith('worker:')},
+        from . import market_schedule
+        base={'enabled':True,'as_of':store.stamp(),'market_schedule':market_schedule.current_regime(),'operation':operation.snapshot(self.path,DEFAULTS),'controls':controls(self.path),'workers':{k[7:]:v for k,v in states.items() if k.startswith('worker:')},
             'sources':{k[7:]:v for k,v in states.items() if k.startswith('source:')},'counts':counts,'news':news,'jobs':jobs,'alerts':alerts,
             'delivery_log':delivery,'model_availability':capacity(),'model_capacity_incident':states.get('model_capacity_incident'),
             'third_gemini':{'configured':bool(os.getenv('premium_api_key','').strip()),

@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORR_DB = ROOT / "runtime" / "signal-correlation.sqlite3"
 LIVE_DB = ROOT / "runtime" / "live-paper.sqlite3"
 DW_LATEST = ROOT / "2.0" / "runtime" / "volume-surge" / "latest.json"
+DW_COMM_TECH = ROOT / "2.0" / "runtime" / "commodities-tech" / "latest.json"
 
 FUNDAMENTAL_VALID_HOURS = 72.0
 TECHNICAL_VALID_HOURS = 48.0
@@ -439,3 +440,115 @@ def enrich_fundamental_alert(company_key: str | None, ticker: str | None, fundam
         }
     except Exception:
         return None
+
+
+def sync_commodity_correlations(
+    *,
+    corr_db: Path = CORR_DB,
+    comm_db: Path | None = None,
+    tech_latest: Path = DW_COMM_TECH,
+) -> dict:
+    """Correlate independent Commodity Fundamental Outlook + DriftWatch 2.0 MCX Technical signals.
+
+    Neither engine blocks or invalidates the other. Freezes every non-neutral signal
+    into commodity_signal_ledger BEFORE subsequent MCX price outcomes occur.
+    """
+    from . import commodity, commodity_outlook
+    initialize(corr_db)
+    cdb = comm_db or commodity.DB
+    with store.connect(corr_db) as db:
+        db.executescript("""
+            CREATE TABLE IF NOT EXISTS commodity_signal_ledger(
+                id TEXT PRIMARY KEY,
+                recorded_at TEXT NOT NULL,
+                asset TEXT NOT NULL,
+                contract_symbol TEXT,
+                entry_price REAL,
+                fundamental_direction TEXT,
+                technical_direction TEXT,
+                technical_strength REAL,
+                relationship TEXT NOT NULL,
+                cohort TEXT NOT NULL,
+                outcome_status TEXT NOT NULL DEFAULT 'pending_outcome',
+                payload TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS csl_asset ON commodity_signal_ledger(asset, recorded_at DESC);
+        """)
+
+    outlooks = commodity_outlook.history(cdb, limit=1) if cdb.exists() else {}
+    tech_data = {}
+    if tech_latest.exists():
+        try:
+            tech_data = json.loads(tech_latest.read_text(encoding="utf-8")).get("assets") or {}
+        except Exception:
+            tech_data = {}
+
+    now_iso = store.stamp()
+    day_bucket = now_iso[:10]
+    items = {}
+    cohort_counts = {"fundamental_only": 0, "technical_only": 0, "combined_agree": 0, "combined_conflict": 0, "none": 0}
+
+    for asset in ("natural_gas", "crude_oil", "gold", "silver"):
+        ol = (outlooks.get(asset) or [None])[0] or {}
+        td = tech_data.get(asset) or {}
+        f_dir = ol.get("direction") or "undetermined"
+        t_dir = td.get("technical_direction") or "neutral"
+        t_str = float(td.get("technical_strength") or 0.0)
+        f_active = f_dir in ("potentially_positive", "potentially_negative")
+        t_active = t_dir in ("bullish_drift", "bearish_drift", "breakout_up", "breakout_down") and t_str >= 0.45
+
+        f_sign = 1 if f_dir == "potentially_positive" else (-1 if f_dir == "potentially_negative" else 0)
+        t_sign = 1 if t_dir in ("bullish_drift", "breakout_up") else (-1 if t_dir in ("bearish_drift", "breakout_down") else 0)
+
+        if f_active and t_active:
+            if f_sign == t_sign:
+                rel, cohort = "agreement", "combined_agree"
+            else:
+                rel, cohort = "conflict", "combined_conflict"
+        elif f_active:
+            rel, cohort = ("sequential_watch" if t_dir == "range_compression" else "fundamental_only"), "fundamental_only"
+        elif t_active:
+            rel, cohort = "technical_only", "technical_only"
+        else:
+            rel, cohort = "none", "none"
+
+        cohort_counts[cohort] = cohort_counts.get(cohort, 0) + 1
+        contract = td.get("contract") or {}
+        mcx = ol.get("mcx_context") or {}
+        entry_price = (td.get("open_interest") or {}).get("ltp") or mcx.get("last_price")
+        sym = contract.get("symbol") or mcx.get("symbol")
+
+        record = {
+            "asset": asset,
+            "contract_symbol": sym,
+            "entry_price": entry_price,
+            "fundamental_direction": f_dir,
+            "technical_direction": t_dir,
+            "technical_strength": round(t_str, 3),
+            "relationship": rel,
+            "cohort": cohort,
+            "conflict_warning": rel == "conflict",
+            "signals": td.get("signals") or [],
+            "non_blocking_note": "Fundamental and technical commodity signals operate independently; no fabricated probability.",
+        }
+        items[asset] = record
+
+        if cohort != "none":
+            lid = store.fingerprint(["comm_corr", asset, day_bucket, f_dir, t_dir, cohort])[:24]
+            with store.connect(corr_db) as db:
+                db.execute(
+                    "INSERT OR IGNORE INTO commodity_signal_ledger VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (lid, now_iso, asset, sym, entry_price, f_dir, t_dir, round(t_str, 3), rel, cohort, "pending_outcome", store.encode(record)),
+                )
+
+    with store.connect(corr_db, readonly=True) as db:
+        total = db.execute("SELECT COUNT(*) FROM commodity_signal_ledger").fetchone()[0]
+        by_cohort = dict(db.execute("SELECT cohort, COUNT(*) FROM commodity_signal_ledger GROUP BY cohort").fetchall())
+
+    return {
+        "as_of": now_iso,
+        "assets": items,
+        "active_cohort_counts": cohort_counts,
+        "ledger_total": total,
+        "ledger_by_cohort": by_cohort,
+    }

@@ -268,7 +268,17 @@ def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=
                 forecast_evidence=[{
                     'model': x[0], 'previous': x[3], 'latest': x[4], 'change': x[5],
                     'percent_change': x[6] * 100 if x[6] is not None else None, 'dates': days,
+                    'model_initialized_at': x[1].get('model_initialized_at', x[1].get('latest_issued_at')),
+                    'estimated_available_at': x[1].get('estimated_available_at'),
+                    'collected_at': x[1].get('collected_at', x[1].get('latest_acquired_at')),
+                    'population_weight_total_millions': x[1].get('population_weight_total_millions'),
+                    'division_count': x[1].get('division_count'),
                 } for x in changes],
+                weather_timestamps={
+                    'model_initialized_at': max(x[2] for x in changes).isoformat(),
+                    'estimated_available_at': max((x[1].get('estimated_available_at') for x in changes if x[1].get('estimated_available_at')), default=None),
+                    'collected_at': max((x[1]['latest_acquired_at'] for x in changes), key=utc),
+                },
             )
             yield review
 

@@ -43,20 +43,43 @@ def outlook_direction(drivers):
 
 
 def macro_background(context):
+    from .commodity_knowledge import normalize_monthly_volume
     for key, direction in (('dry_gas_production', 'potentially_negative'), ('lng_exports', 'potentially_positive')):
         row = context.get('gas_flows', {}).get(key) or {}
-        if not row.get('change'):
+        if row.get('value') is None or not row.get('period'):
             continue
-        rising = row['change'] > 0
+        norm = normalize_monthly_volume(
+            row['period'], row['value'], row.get('comparison_period'),
+            row.get('comparison_value'), raw_change=row.get('change'),
+        )
+        if not norm.get('daily_rate'):
+            continue
+        daily_pct = norm.get('daily_change_pct')
+        daily_diff = norm.get('daily_change')
+        material_shift = bool(norm.get('material_daily_shift'))
+        if material_shift and daily_diff is not None:
+            rising = daily_diff > 0
+            resolved_dir = direction if rising else (
+                'potentially_positive' if direction == 'potentially_negative' else 'potentially_negative'
+            )
+            fact_tail = f"daily avg {daily_diff:+.2f} Bcf/day ({daily_pct:+.2f}%)"
+        elif daily_diff is not None and daily_pct is not None:
+            resolved_dir = 'uncertain'
+            fact_tail = f"daily avg {daily_diff:+.2f} Bcf/day ({daily_pct:+.2f}%, essentially flat after {norm['days_in_month']}d vs {norm.get('comparison_days_in_month')}d calendar normalization)"
+        else:
+            resolved_dir = 'uncertain'
+            fact_tail = 'no prior comparison period'
+        prior_str = (
+            f" vs {norm['comparison_daily_rate']:.2f} Bcf/day in {row['comparison_period']} ({norm['comparison_value']:,.0f} Bcf / {norm['comparison_days_in_month']}d)"
+            if norm.get('comparison_daily_rate') is not None else ''
+        )
         yield {
             'asset': 'natural_gas', 'key': key + ':' + row['period'], 'family': key, 'as_of': None,
             'observation_date': row['period'] + '-01', 'title': row['name'],
-            'facts': f"{row['period']}: {row['value']:,.0f} {row['unit']}; {row['change']:+,.0f} versus {row['comparison_period']}.",
-            'why': 'Monthly US supply or export-flow backdrop.',
-            'gaps': 'Monthly observations lag daily operating conditions and do not establish a current disruption.',
-            'links': [row['source_url']], 'direction': direction if rising else (
-                'potentially_positive' if direction == 'potentially_negative' else 'potentially_negative'
-            ),
+            'facts': f"{row['period']}: {norm['daily_rate']:.2f} Bcf/day ({row['value']:,.0f} Bcf / {norm['days_in_month']}d){prior_str}; {fact_tail}.",
+            'why': 'Calendar-normalized monthly US supply or export-flow trend (Bcf/day).',
+            'gaps': 'Monthly EIA flow totals lag daily operating conditions and must be normalized by days in month.',
+            'links': [row['source_url']], 'direction': resolved_dir,
             'importance': 'context', 'alert_category': 'context', 'horizon': 'medium',
             'evidence_confidence': 'official_monthly_observation',
         }
@@ -146,6 +169,7 @@ def _commodity_unknowns(asset, drivers, context, mcx_quote):
 
 
 def build(items, context, *, now):
+    from .commodity_knowledge import COMMODITY_KNOWLEDGE, classify_horizon
     assets = {asset: {} for asset in BENCHMARKS}
     mcx_all = (context.get('mcx_benchmarks') or {}).get('quotes') or {}
     for item in sorted([*items, *macro_background(context)], key=lambda x: timestamp(x) or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
@@ -168,7 +192,8 @@ def build(items, context, *, now):
         assets[item['asset']][key] = {
             'event_key': item['key'], 'family': family, 'title': item['title'], 'fact': item['facts'],
             'source_time': item.get('as_of'), 'source_date': item.get('observation_date'), 'direction': item['direction'],
-            'horizon': horizon, 'confidence': confidence, 'importance': item['importance'],
+            'horizon': horizon, 'intelligence_horizon': classify_horizon(family, horizon),
+            'confidence': confidence, 'importance': item['importance'],
             'alert_category': item.get('alert_category', 'context'), 'urgency': item.get('urgency', 'routine'),
             'fresh': bool(item.get('fresh')), 'mechanism': item['why'], 'uncertainty': item['gaps'],
             'sources': item['links'], 'facility': facility, 'duration': None,
@@ -195,6 +220,7 @@ def build(items, context, *, now):
         mcx_q = mcx_all.get(asset)
         stamps = [d['source_time'] or d['source_date'] for d in drivers if d.get('source_time') or d.get('source_date')]
         fresh_n = sum(1 for d in drivers if d.get('fresh'))
+        knowledge = COMMODITY_KNOWLEDGE.get(asset) or {}
         result[asset] = {
             'asset': asset,
             'benchmark': BENCHMARKS[asset]['name'],
@@ -203,6 +229,12 @@ def build(items, context, *, now):
             'supporting_factors': supporting,
             'opposing_factors': opposing,
             'unknowns': _commodity_unknowns(asset, drivers, context, mcx_q),
+            'structural_theses': knowledge.get('structural_theses') or [],
+            'economic_framework': {
+                'primary_drivers': knowledge.get('primary_drivers') or [],
+                'additional_drivers': knowledge.get('additional_drivers') or [],
+                'primary_benchmark': knowledge.get('primary_benchmark'),
+            },
             'evidence_freshness': {
                 'fresh_drivers': fresh_n,
                 'stale_drivers': len(drivers) - fresh_n,

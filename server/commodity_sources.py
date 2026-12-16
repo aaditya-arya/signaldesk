@@ -156,9 +156,13 @@ def weather_runs(path, model, cycle_hours):
         days, grids = degree_days(content,issued)
         store.artifact(path,url,content,'application/json')
         acquired = store.stamp()
-        run = {'model':model,'issued_at':issued.isoformat(),'acquired_at':acquired,
+        available_est = (issued + timedelta(hours=lag_hours)).isoformat()
+        pop_total = round(sum(w for *_, w in LOCATIONS), 2)
+        run = {'model':model,'issued_at':issued.isoformat(),'model_initialized_at':issued.isoformat(),
+               'estimated_available_at':available_est,'acquired_at':acquired,'collected_at':acquired,
                'days':days,'grid':grids,'source_url':url,'source_sha256':store.fingerprint(content),
                'sampling_version':WEATHER_SAMPLE,'weighting_source':WEATHER_WEIGHTS,
+               'population_weight_total_millions':pop_total,'division_count':len(LOCATIONS),
                'forecast_kind':'deterministic','weighting':'One city grid per U.S. Census division, weighted by 2020 division population.'}
         with store.connect(path) as db:
             db.execute('INSERT OR IGNORE INTO commodity_forecast_runs VALUES(?,?,?,?)',
@@ -179,10 +183,14 @@ def compare_runs(previous, latest):
         metrics[name] = {'previous':round(before,2),'latest':round(after,2),'change':round(after-before,2),
                          'change_pct':round((after-before)/before*100,2) if before else None}
     return {'model':latest['model'],'common_dates':common,'previous_issued_at':previous['issued_at'],
-            'latest_issued_at':latest['issued_at'],'latest_acquired_at':latest['acquired_at'],
+            'latest_issued_at':latest['issued_at'],'model_initialized_at':latest.get('model_initialized_at', latest['issued_at']),
+            'estimated_available_at':latest.get('estimated_available_at'),
+            'latest_acquired_at':latest['acquired_at'],'collected_at':latest.get('collected_at', latest['acquired_at']),
             'latest_source':latest['source_url'],'previous_source':previous['source_url'],
             'weighting':latest.get('weighting','Equal weights across 8 US city grid points. UTC days and 65 °F base.'),
             'weighting_source':latest.get('weighting_source'),
+            'population_weight_total_millions':latest.get('population_weight_total_millions', round(sum(w for *_, w in LOCATIONS), 2)),
+            'division_count':latest.get('division_count', len(LOCATIONS)),
             'sampling_version':latest.get('sampling_version'),
             'forecast_kind':latest.get('forecast_kind','deterministic'),
             'daily':{day:{metric:{'previous':previous['days'][day][metric],'latest':latest['days'][day][metric]}
@@ -400,9 +408,16 @@ def fetch_gas_monthly(client, url, label):
     if not values:
         raise ValueError('EIA monthly table contains no dated volumes')
     periods=sorted(values)[-2:]
+    from .commodity_knowledge import normalize_monthly_volume
+    norm=normalize_monthly_volume(
+        periods[-1], values[periods[-1]],
+        periods[0] if len(periods)==2 else None,
+        values[periods[0]] if len(periods)==2 else None,
+    )
     return {'name':label,'unit':'Bcf per month','period':periods[-1],'value':values[periods[-1]],
             'comparison_period':periods[0] if len(periods)==2 else None,
             'change':round(values[periods[-1]]-values[periods[0]],3) if len(periods)==2 else None,
+            **norm,
             'source_url':url,'source_sha256':store.fingerprint(raw)}
 
 

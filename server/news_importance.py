@@ -109,14 +109,32 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
     issuer = identity(event, pack)
     result = {'version': VERSION, 'assessed_at': store.stamp(), 'decision': 'investigate',
         'reason': 'Economic significance has not been established.', 'issuer': issuer,
-        'event_type': 'unclassified', 'novelty': 'unknown', 'direction': 'uncertain',
+        'event_type': 'unclassified', 'significance': 'undetermined', 'novelty': 'unknown',
+        'direction': 'uncertain', 'urgency': 'routine',
         'financial_materiality': 'undetermined', 'evidence_quality': 'publisher_report_not_independent_review' if event.get('source_authority')=='publisher_report' else 'official_source_not_independent_review',
         'evidence': [], 'unknowns': [], 'financial_context': financial_context or {},
         'what_happened': '', 'why_it_matters': '', 'risks': [],
         'market_reaction_probability': None, 'preference': settings.get('alert_preference', 'highly_selective')}
 
-    def decide(decision, reason, event_type, pattern=None):
+    def decide(decision, reason, event_type, pattern=None, *, significance=None, urgency=None, evidence_quality=None):
         result.update(decision=decision, reason=reason, event_type=event_type)
+        if significance is not None:
+            result['significance'] = significance
+        elif decision == 'suppress':
+            result['significance'] = 'negligible'
+        elif decision == 'digest' and result['significance'] == 'undetermined':
+            result['significance'] = 'low'
+        elif decision == 'deliver' and result['significance'] == 'undetermined':
+            mat_v = result.get('financial_materiality')
+            result['significance'] = mat_v if mat_v in ('high', 'moderate') else 'moderate'
+        if urgency is not None:
+            result['urgency'] = urgency
+        elif decision == 'deliver':
+            result['urgency'] = 'breaking' if result['significance'] == 'high' else 'developing'
+        elif decision == 'digest':
+            result['urgency'] = 'digest'
+        if evidence_quality is not None:
+            result['evidence_quality'] = evidence_quality
         if pattern:
             for page in pack.get('pages', []):
                 match = re.search(pattern, compact(page['text']), re.I)
@@ -227,6 +245,58 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         decide('investigate', 'Group acquisition/completion needs incremental economics; it is not automatically an internal transfer or a material new acquisition.',
                'group_acquisition_update', r'.{0,50}(?:completed the acquisition|step.down subsidiaries|wholly owned subsidiar).{0,150}')
         if not analysis:return result
+    # Pre- & post-LLM gate 1: Localized single-store retail license suspension (e.g. MedPlus single pharmacy outlet)
+    # Must not waste multiple LLM calls or trigger broad alerts unless chain-wide/manufacturing/material revenue impact exists.
+    single_store_susp = bool(re.search(
+        r'\bsuspension\s+of\s+drug\s+licen[cs]e\b|\b(?:single|specific|one)\s+(?:retail\s+)?(?:store|outlet|branch)\b.{0,120}\b(?:suspend|closure|closed|licen[cs]e)\b|\b(?:suspend|closure|licen[cs]e)\b.{0,120}\bstore\s+situated\s+at\b',
+        classification_text + ' ' + cover[:1200], re.I))
+    systemic_scope = bool(re.search(
+        r'\b(?:all\s+stores|chain[- ]wide|multiple\s+stores|manufacturing\s+(?:plant|facility|unit)|warehouse|depot|central\s+licen[cs]e|usfda|import\s+alert|warning\s+letter)\b',
+        classification_text + ' ' + cover[:1200], re.I))
+    if single_store_susp and not systemic_scope:
+        result.update(direction='potentially_negative', novelty='localized_operational_event',
+            financial_materiality='negligible',
+            what_happened='Localized single-store retail license suspension or temporary outlet restriction.',
+            why_it_matters='A single retail store restriction typically has negligible consolidated impact unless part of a wider regulatory action.',
+            risks=['Monitor only if repeated or escalated to multi-store/warehouse/chain-wide regulatory action.'])
+        return decide('digest', 'Localized single-store license/outlet restriction without established systemic or consolidated materiality.',
+                      'localized_store_restriction', r'.{0,40}(?:suspension of drug licen[cs]e|store situated at).{0,140}',
+                      significance='negligible', urgency='digest', evidence_quality='official_source_localized_immaterial')
+    # Pre- & post-LLM gate 2: Internal equity investment / rights issue into an existing wholly-owned subsidiary (e.g. Sky Gold)
+    # Parent-to-100%-subsidiary capital transfer does not by itself establish incremental consolidated economic growth.
+    wos_invest = bool(re.search(
+        r'\b(?:investment|invest(?:ing|ed)?|rights\s+issue|subscri\w+|allotment|capital\s+infusion|infus\w+)\b.{0,140}\bwholly[- ]owned\s+subsidiar|'
+        r'\bwholly[- ]owned\s+subsidiar.{0,140}\b(?:rights\s+issue|equity\s+shares|investment|capital\s+infusion)\b',
+        classification_text + ' ' + cover[:1400], re.I))
+    external_incremental = bool(re.search(
+        r'\b(?:third[- ]party\s+acqui|acqui\w+\s+of\s+(?:a\s+)?new\s+(?:company|business|target)|greenfield\s+(?:plant|capacity|project)|debt\s+default|insolvency|external\s+strategic\s+investor)\b',
+        classification_text + ' ' + cover[:1400], re.I))
+    if wos_invest and not external_incremental:
+        result.update(direction='uncertain', novelty='internal_capital_allocation',
+            financial_materiality='low',
+            what_happened='Internal equity investment or rights issue subscription in an existing wholly-owned subsidiary.',
+            why_it_matters='Capital infusion into a wholly-owned subsidiary is an intra-group allocation and does not alone establish incremental consolidated revenue or profit.',
+            risks=['Incremental return on capital, external growth use of proceeds, and parent liquidity impact are not established.'])
+        return decide('digest', 'Internal wholly-owned subsidiary equity investment/rights issue without established incremental consolidated growth.',
+                      'internal_subsidiary_investment', r'.{0,40}(?:wholly[- ]owned subsidiar).{0,140}',
+                      significance='low', urgency='digest', evidence_quality='official_source_internal_transfer')
+    # Pre- & post-LLM gate 3: Project execution / vessel / delivery milestone on an existing contract (e.g. Titagarh DSC A22)
+    # Distinguish execution milestones from new contract awards!
+    exec_milestone = bool(re.search(
+        r'\b(?:delivery\s+of|delivered\s+(?:to|the)|handed\s+over|inducted\s+into|keel\s+laying|sea\s+trials?|yard\s+\d+|milestone\s+in\s+project\s+execution)\b',
+        classification_text + ' ' + cover[:1200], re.I))
+    new_award_signal = bool(re.search(
+        r'\b(?:new\s+(?:order|contract)|awarded\s+(?:a\s+|an\s+)?(?:new\s+)?(?:order|contract)|letter\s+of\s+award|letter\s+of\s+acceptance|bagged|secured\s+(?:a\s+|an\s+)?(?:order|contract)|purchase\s+order\s+worth|work\s+order\s+worth)\b',
+        classification_text + ' ' + cover[:1200], re.I))
+    if exec_milestone and not new_award_signal:
+        result.update(direction='potentially_positive', novelty='execution_milestone_existing_contract',
+            financial_materiality='low',
+            what_happened=compact((analysis or {}).get('development', {}).get('economic_development') or header)[:360],
+            why_it_matters='Execution or delivery milestone on an existing contract confirms progress but does not represent a new contract award or incremental order book.',
+            risks=['Already-awarded project execution is distinct from new business wins; margin and delivery schedule impact remain unquantified.'])
+        return decide('digest', 'Project execution/delivery milestone on existing contract, not a new contract award.',
+                      'project_execution_milestone', r'.{0,40}(?:delivery of|delivered to|handed over|yard \d+).{0,140}',
+                      significance='low', urgency='digest')
     routine_personnel=r'appointment.{0,80}(?:non.executive|independent director|company secretary|internal auditor)|designation.{0,60}key managerial'
     if re.search(routine_personnel,header,re.I):
         return decide('suppress','Routine governance/personnel update; no incremental financial development established.','administrative')
@@ -390,38 +460,94 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                 directions = {h['direction'] for h in active_hypotheses}
                 resolved_dir = next(iter(directions)) if len(directions) == 1 else 'mixed'
                 financial_unknowns=['Current financial context incomplete: '+compact(str(gap))[:180] for gap in retrieval.get('financial_freshness_gaps',[])]
+                dev_text = compact(analysis['development'].get('economic_development', ''))
+                watch_blob = compact(' '.join([
+                    h0.get('mechanism', ''),
+                    ' '.join(h0.get('counterarguments') or []),
+                    ' '.join(h0.get('unknowns') or []),
+                    str(h0.get('materiality_basis') or ''),
+                ]))
+                # Post-investigation quality gate 1: Reject truncated/incomplete monetary quotes (e.g., "...Purchase Order is Rs.")
+                truncated_currency = bool(re.search(r'(?:Rs\.?|INR|₹|USD)\s*\.?\s*$', dev_text))
+                if truncated_currency:
+                    result.update(direction=resolved_dir, novelty='incomplete_extraction',
+                        financial_materiality='undetermined', what_happened=dev_text,
+                        risks=['Extracted monetary quote is truncated/missing the actual value; blocked from Telegram delivery.'])
+                    return decide('digest', 'Incomplete or truncated financial figure in extracted summary (e.g. missing order value).',
+                                  'incomplete_financial_extraction', significance='undetermined', urgency='digest',
+                                  evidence_quality='official_source_incomplete_text')
+                # Post-investigation quality gate 2: Never deliver alerts whose own analysis/critique concludes negligible or immaterial impact
+                self_immaterial = bool(
+                    mat in ('negligible', 'low')
+                    or re.search(r'\b(?:is\s+negligible|negligible\s+(?:relative|impact|effect)|immaterial|not\s+materially\s+impact|relatively\s+small|minimal\s+financial\s+impact|insignificant\s+impact)\b', watch_blob, re.I)
+                )
+                if self_immaterial:
+                    result.update(direction=resolved_dir, novelty='low_materiality_development',
+                        financial_materiality='negligible' if 'negligible' in watch_blob.lower() else 'low',
+                        what_happened=dev_text, why_it_matters=h0['mechanism'],
+                        risks=h0['counterarguments'], unknowns=h0.get('unknowns', [])+financial_unknowns)
+                    return decide('digest', 'Post-investigation importance gate suppressed low/negligible financial materiality development.',
+                                  'immaterial_corporate_development', significance='negligible' if 'negligible' in watch_blob.lower() else 'low',
+                                  urgency='digest')
+                # Post-investigation quality gate 3: PIB/RBI indirect catalysts require genuine policy/economic impact (not routine execution milestones)
                 if event['provider'] in ('pib', 'rbi') and not re.search(r'penalty|extension', header, re.I):
+                    policy_or_material = (
+                        mat in ('high', 'moderate')
+                        or bool(re.search(r'\b(?:policy|repo\s+rate|tariff|duty|safeguard|anti[- ]dumping|cabinet\s+approv|outlay|scheme|pli|subsidy|export\s+(?:ban|duty|restrict)|import\s+(?:ban|duty|restrict)|budget|auction|gst|rbi\s+direction)\b', classification_text, re.I))
+                    )
+                    if not policy_or_material:
+                        result.update(direction=resolved_dir, novelty='non_policy_government_release',
+                            financial_materiality='low', what_happened=dev_text, why_it_matters=h0['mechanism'],
+                            risks=h0['counterarguments'])
+                        return decide('digest', 'Government press release lacks established policy shift or material new economic catalyst.',
+                                      'routine_government_release', significance='low', urgency='digest')
                     result.update(direction='mixed' if len(directions) > 1 else resolved_dir,
                         novelty='source_supported_development',
                         financial_materiality=mat,
-                        what_happened=analysis['development']['economic_development'],
+                        what_happened=dev_text,
                         why_it_matters=h0['mechanism'], risks=h0['counterarguments'],
                         evidence=analysis['development']['evidence'],unknowns=h0.get('unknowns',[])+financial_unknowns)
-                    return decide('deliver', 'Source-connected indirect mechanism passed automated critique; conditional exposure, no quantified materiality.', 'indirect_economic_catalyst')
+                    return decide('deliver', 'Source-connected indirect mechanism passed automated critique; conditional exposure, no quantified materiality.', 'indirect_economic_catalyst',
+                                  significance=mat if mat in ('high', 'moderate') else 'moderate')
                 # Allow NSE/BSE and reputable non-order corporate developments to qualify when event-specific significance holds.
+                # IMPORTANT: use word boundaries (\bclos(?:ure|ing)\b) so "disclosure" NEVER triggers business_closure_restructuring!
+                is_order_or_po = bool(re.search(r'\b(?:purchase\s+order|work\s+order|letter\s+of\s+award|letter\s+of\s+acceptance|contract\s+award|order\s+(?:win|received|secured|bagged))\b', classification_text + ' ' + dev_text, re.I))
+                is_real_closure = bool(re.search(r'\b(?:plant|factory|unit|business|operations?|division)\s+(?:closure|closing|shutdown|discontinu\w*)\b|\b(?:closure|closing|discontinu\w*)\s+of\s+(?:plant|factory|unit|business|operations?|division)\b|\b(?:corporate|debt)\s+restructuring\b', classification_text, re.I))
+                # For purchase orders / contracts without verified amount or high/moderate materiality, do not deliver unquantified minor POs
+                if is_order_or_po:
+                    has_numeric_amt = bool(re.search(r'(?:Rs\.?|INR|₹|USD|\$)\s*\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s*(?:crores?|cr\b|lakhs?|million|billion)\b', dev_text + ' ' + watch_blob, re.I))
+                    if not has_numeric_amt and mat not in ('high', 'moderate'):
+                        result.update(direction=resolved_dir, novelty='unquantified_contract',
+                            financial_materiality='undetermined', what_happened=dev_text,
+                            why_it_matters=h0['mechanism'], risks=['Order value is missing or unquantified; withheld from broad alert.'])
+                        return decide('digest', 'Order/purchase-order disclosure lacks a verified numeric order value or established materiality.',
+                                      'contract_development', significance='undetermined', urgency='digest',
+                                      evidence_quality='official_source_unquantified')
                 corporate_material = (
                     mat in ('high', 'moderate')
                     or result['event_type'] in ('operational_restriction', 'insolvency_or_debt_event')
-                    or bool(re.search(r'financial results|earnings|net profit|revenue.{0,30}(?:rose|jumped|grew|fell|dropped)|acquisit|merger|demerger|ppa|power purchase|import alert|warning letter|cease.{0,10}desist|insolvency|\bibc\b|clos(?:ure|ing)|discontinu|restructur|refinanc|debt repay|cash burn|competitor|raw material|commodity|commercial production|buy[ -]?back', classification_text, re.I))
+                    or is_real_closure
+                    or bool(re.search(r'financial results|earnings|net profit|revenue.{0,30}(?:rose|jumped|grew|fell|dropped)|acquisit|merger|demerger|\bppa\b|power purchase|import alert|warning letter|cease.{0,10}desist|insolvency|\bibc\b|refinanc|debt repay|cash burn|competitor|raw material|commodity|commercial production|buy[ -]?back', classification_text, re.I))
                 )
                 if corporate_material and not re.search(r'extension', header, re.I):
                     ev_type = result['event_type'] if result['event_type'] != 'unclassified' else (
-                        'earnings_update' if re.search(r'financial results|quarterly results|earnings|net profit', classification_text, re.I)
+                        'contract_development' if is_order_or_po
+                        else 'earnings_update' if re.search(r'financial results|quarterly results|earnings|net profit', classification_text, re.I)
                         else 'acquisition_disclosure' if re.search(r'acquisit|merger|demerger', classification_text, re.I) and not routine_trademark
                         else 'funding_cost_change' if re.search(r'fixed deposits|deposit rates|funding costs', classification_text, re.I)
                         else 'capital_return_consideration' if re.search(r'buy[ -]?back|capital reduction', classification_text, re.I)
                         else 'debt_redemption' if routine_ncd_redemption
-                        else 'business_closure_restructuring' if re.search(r'clos(?:ure|ing)|discontinu|restructur', classification_text, re.I)
-                        else 'contract_development' if re.search(r'contract|order', classification_text, re.I)
+                        else 'business_closure_restructuring' if is_real_closure
                         else 'material_corporate_development'
                     )
                     result.update(direction=resolved_dir, novelty='source_supported_development',
                         financial_materiality=mat if mat != 'undetermined' else (h0.get('materiality_basis') or 'event_specific_corporate_catalyst'),
-                        what_happened=analysis['development']['economic_development'],
+                        what_happened=dev_text,
                         why_it_matters=h0['mechanism'], risks=h0['counterarguments'],
                         unknowns=h0.get('unknowns', [])+financial_unknowns,
                         evidence=analysis['development']['evidence'])
-                    return decide('deliver', f'Source-supported {ev_type.replace("_", " ")} passed automated financial critique and event-specific significance checks.', ev_type)
+                    return decide('deliver', f'Source-supported {ev_type.replace("_", " ")} passed automated financial critique and event-specific significance checks.', ev_type,
+                                  significance=mat if mat in ('high', 'moderate') else 'moderate')
         result['reason'] = 'Completed reasoning does not establish notification importance, current exposure or incremental economics.'
     return result
 
