@@ -544,6 +544,12 @@ class LivePaper:
         put(self.path,'service',{'state':'stopping','at':store.stamp()})
 
     def loop(self,name,fn,delay,worker_stop=None):
+        stagger = {
+            'commodity_technical_fast': 4, 'commodity_context': 14, 'market': 22,
+            'driftwatch_engine': 34, 'maintenance': 46, 'outcome_prices': 54, 'qualification': 62,
+        }.get(name, 0)
+        if stagger:
+            self.stop_event.wait(stagger)
         while not self.stop_event.is_set() and not (worker_stop and worker_stop.is_set()):
             try:
                 put(self.path,'worker:'+name,{'status':'running','heartbeat_at':store.stamp()})
@@ -806,6 +812,16 @@ class LivePaper:
                     # 2. Evaluate confirmed Stage 2 signal against persistent episodes
                     if not td.get('alert_worthy'):
                         continue
+                    # Strict closed-bar freshness guard: NEVER alert on a stale 5m bar (>8 min past its close!)
+                    obs_iso = td.get('observation_time')
+                    if obs_iso:
+                        try:
+                            obs_close_utc = datetime.fromisoformat(obs_iso).astimezone(timezone.utc) + timedelta(minutes=5)
+                            if (eval_now - obs_close_utc).total_seconds() > 8 * 60:
+                                lifecycle_suppressed += 1
+                                continue
+                        except ValueError:
+                            pass
                     dec = se.evaluate_confirmed(ep_db, td, now_dt=eval_now)
                     if not dec.get('should_deliver'):
                         lifecycle_suppressed += 1

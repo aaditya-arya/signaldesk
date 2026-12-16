@@ -172,3 +172,30 @@ class CommodityTests(unittest.TestCase):
         self.assertEqual(g['mtf_structure']['agreement'], 'divergent')
         self.assertIn('1d', g['mtf_structure']['opposing_timeframes'])
         self.assertIn('Longer-term reversal is not established', g['mtf_structure']['interpretation'])
+
+    def test_dead_cat_bounce_and_live_price_contradiction_are_blocked(self):
+        import sys
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import commodity_technical as ct
+
+        # NG 20:13 regression: crashed from 372.20 down to 363.40, then 1 green bounce bar to 365.00, while live LTP dropped back to 363.80
+        ng_tfs = {
+            '1d': {'status': 'ok', 'last_close': 365.0, 'atr_14': 12.0, 'trend_direction': 'flat', 'trend_persistence': 0.2, 'net_move_20_pct': 0.1},
+            '1h': {'status': 'ok', 'last_close': 365.0, 'atr_14': 3.5, 'trend_direction': 'flat', 'trend_persistence': 0.2, 'net_move_20_pct': 0.1},
+            '15m': {'status': 'ok', 'last_close': 363.4, 'atr_14': 1.8, 'trend_direction': 'down', 'trend_persistence': 0.3, 'net_move_20_pct': -0.8,
+                    'support_resistance': {'nearest_resistance': {'level': 364.47, 'touches': 6}, 'nearest_support': {'level': 361.0, 'touches': 2}}},
+            '5m': {'status': 'ok', 'last_bar_time': '2026-12-16T20:00:00+05:30', 'last_close': 365.0, 'atr_14': 1.5,
+                   'rvol_last': 2.14, 'rvol_5bar': 1.5, 'recent_12_high': 372.2, 'recent_12_low': 362.3, 'recent_6_move_pct': -0.9,
+                   'trend_direction': 'down', 'trend_persistence': 0.4, 'net_move_20_pct': -1.4,
+                   'breakout': {'type': 'breakout_up', 'level': 363.64, 'volume_confirmed': True}},
+        }
+        res = ct.synthesize_commodity_technical(
+            'natural_gas', {'asset': 'natural_gas', 'symbol': 'NATURALGAS28DEC26FUT', 'expiry': '2026-12-28', 'rollover_window': False},
+            ng_tfs, oi_info={'available': True, 'ltp': 363.8},
+        )
+        self.assertFalse(res['alert_worthy'])
+        self.assertEqual(res['observation_time'], '2026-12-16T20:00:00+05:30')
+        self.assertNotEqual(res['mtf_structure']['agreement'], 'intraday_aligned')

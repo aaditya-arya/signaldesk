@@ -117,7 +117,7 @@ def detect_provisional_early_warning(asset: str, contract: dict, tf_results: dic
     tick = float(contract.get('tick_size') or 0.1)
     buf = max(0.15 * atr, tick)
     last_closed_5m = float(tf5.get('last_close') or tf15.get('last_close') or live_ltp)
-    obs_bar_time = tf5.get('last_bar') or tf15.get('last_bar')
+    obs_bar_time = tf5.get('last_bar_time') or tf15.get('last_bar_time')
 
     # Check closed 15m and 1h S/R zones first (higher structural significance), then >=3-touch 5m zones
     candidates = []
@@ -361,6 +361,13 @@ def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window:
     trend_dir = 'up' if net_move_pct > 0.25 else ('down' if net_move_pct < -0.25 else 'flat')
     trend_persistence = round(min(1.0, 0.5 * efficiency + 0.5 * r_squared), 3)
 
+    # Recent structural range (last 12 closed bars before latest) & 6-bar momentum to prevent dead-cat bounce mislabeling
+    rec_slice = bars[max(0, n - 13):n - 1] if n >= 4 else bars[:-1]
+    recent_12_high = float(max(b['high'] for b in rec_slice)) if rec_slice else float(highs[-1])
+    recent_12_low = float(min(b['low'] for b in rec_slice)) if rec_slice else float(lows[-1])
+    rec6_start = float(closes[max(0, n - 7)])
+    recent_6_move_pct = round(float((closes[-1] / rec6_start - 1.0) * 100.0), 3) if rec6_start > 0 else 0.0
+
     # Support/Resistance + Breakout & Retest (strictly excluding artificial rollover discontinuities)
     # Build S/R using bars up to -2 so latest close can confirm breakout against prior S/R cleanly
     sr_prior = detect_support_resistance(bars[:-1], atr_val, lookback=80, swing=2)
@@ -372,24 +379,31 @@ def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window:
     # Single-bar jump > 8*ATR in rollover window is flagged as discontinuity guard, never breakout
     bar_jump_atr = abs(last_close - prev_close) / atr_val if (atr_val and atr_val > 0) else 0.0
     discontinuity_guard = bool(rollover_window and bar_jump_atr > 6.0)
+    atr_eff = float(atr_val or (last_close * 0.002))
 
     if not discontinuity_guard:
         res = sr_prior.get('nearest_resistance')
         sup = sr_prior.get('nearest_support')
         if res and last_close > res['level'] and prev_close <= res['level'] * 1.001:
-            breakout = {
-                'type': 'breakout_up',
-                'level': res['level'],
-                'touches': res['touches'],
-                'volume_confirmed': bool((rvol_last or 0) >= 1.3 or (rvol_5 or 0) >= 1.25),
-            }
+            # Anti-dead-cat-bounce guard: reject if price just crashed FROM WAY ABOVE this level in the last 12 bars!
+            crashed_from_above = (recent_12_high > float(res['level']) + 1.5 * atr_eff) and (last_close < recent_12_high - 1.5 * atr_eff)
+            if not crashed_from_above:
+                breakout = {
+                    'type': 'breakout_up',
+                    'level': res['level'],
+                    'touches': res['touches'],
+                    'volume_confirmed': bool((rvol_last or 0) >= 1.3 or (rvol_5 or 0) >= 1.25),
+                }
         elif sup and last_close < sup['level'] and prev_close >= sup['level'] * 0.999:
-            breakout = {
-                'type': 'breakout_down',
-                'level': sup['level'],
-                'touches': sup['touches'],
-                'volume_confirmed': bool((rvol_last or 0) >= 1.3 or (rvol_5 or 0) >= 1.25),
-            }
+            # Mirror guard: reject if price just rallied FROM WAY BELOW this level in the last 12 bars!
+            rallied_from_below = (recent_12_low < float(sup['level']) - 1.5 * atr_eff) and (last_close > recent_12_low + 1.5 * atr_eff)
+            if not rallied_from_below:
+                breakout = {
+                    'type': 'breakout_down',
+                    'level': sup['level'],
+                    'touches': sup['touches'],
+                    'volume_confirmed': bool((rvol_last or 0) >= 1.3 or (rvol_5 or 0) >= 1.25),
+                }
         # Retest check: price broke above prior resistance 2-6 bars ago and just dipped within 0.5*ATR and held above it
         if not breakout and atr_val and n >= 8:
             if res and any(b['close'] > res['level'] for b in bars[-6:-1]) and abs(bars[-1]['low'] - res['level']) <= 0.5 * atr_val and last_close >= res['level']:
@@ -453,6 +467,9 @@ def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window:
         'bars': n,
         'last_bar_time': bars[-1]['time'],
         'last_close': round(last_close, 2),
+        'recent_12_high': round(recent_12_high, 2),
+        'recent_12_low': round(recent_12_low, 2),
+        'recent_6_move_pct': recent_6_move_pct,
         'net_move_20_pct': net_move_pct,
         'trend_direction': trend_dir,
         'trend_persistence': trend_persistence,
@@ -569,15 +586,27 @@ def build_mtf_structure(tf_results: dict[str, dict], primary_direction: str, sig
         agreement = 'aligned'
         interp = 'Intraday bearish trigger aligns with the broader daily bearish structure.'
     elif win_side == 'bullish':
-        regime = 'intraday_bullish'
-        headline = 'Intraday bullish breakout' if primary_direction == 'breakout_up' else 'Intraday bullish drift'
-        agreement = 'intraday_aligned'
-        interp = 'Intraday bullish structure confirmed on closed candles; broader daily trend is neutral.'
+        if not intraday_votes and m5_st == 'bullish':
+            regime = 'short_term_5m_only'
+            headline = 'Short-term 5m uptick'
+            agreement = '5m_only_unconfirmed'
+            interp = 'Observed on 5-minute candle only; 15m, 1h, and daily structures have not confirmed.'
+        else:
+            regime = 'intraday_bullish'
+            headline = 'Intraday bullish breakout' if primary_direction == 'breakout_up' else 'Intraday bullish drift'
+            agreement = 'intraday_aligned'
+            interp = 'Intraday bullish structure confirmed on closed candles; broader daily trend is neutral.'
     elif win_side == 'bearish':
-        regime = 'intraday_bearish'
-        headline = 'Intraday bearish breakdown' if primary_direction == 'breakout_down' else 'Intraday bearish drift'
-        agreement = 'intraday_aligned'
-        interp = 'Intraday bearish structure confirmed on closed candles; broader daily trend is neutral.'
+        if not intraday_votes and m5_st == 'bearish':
+            regime = 'short_term_5m_only'
+            headline = 'Short-term 5m pullback'
+            agreement = '5m_only_unconfirmed'
+            interp = 'Observed on 5-minute candle only; 15m, 1h, and daily structures have not confirmed.'
+        else:
+            regime = 'intraday_bearish'
+            headline = 'Intraday bearish breakdown' if primary_direction == 'breakout_down' else 'Intraday bearish drift'
+            agreement = 'intraday_aligned'
+            interp = 'Intraday bearish structure confirmed on closed candles; broader daily trend is neutral.'
     else:
         regime = 'neutral_or_range'
         headline = 'Neutral / consolidation'
@@ -662,36 +691,62 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
                 all_signals.append(txt)
 
     # Fast closed-5m confirmation against closed 15m S/R: avoids waiting 10-15m for 15m close when
-    # a strong volume-confirmed 5m candle already closed cleanly through the closed 15m level!
+    # a strong volume-confirmed 5m candle already closed cleanly through an unbroken closed 15m level!
+    # Strictly rejects dead-cat bounces inside a recent steep crash (e.g. NG 372 -> 363 -> 365).
     if tf5.get('status') == 'ok' and tf15.get('status') == 'ok' and not contract.get('rollover_window'):
         c5 = float(tf5.get('last_close') or 0)
         rv5 = float(tf5.get('rvol_last') or 0)
         atr15 = float(tf15.get('atr_14') or 0)
+        r12_hi_5 = float(tf5.get('recent_12_high') or c5)
+        r12_lo_5 = float(tf5.get('recent_12_low') or c5)
+        r6_move_5 = float(tf5.get('recent_6_move_pct') or 0.0)
         sr15 = tf15.get('support_resistance') or {}
         res15 = sr15.get('nearest_resistance')
         sup15 = sr15.get('nearest_support')
         if res15 and c5 > float(res15['level']) + 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakout' in s for s in all_signals):
-            txt = f"5m closed breakout above closed 15m resistance {res15['level']} (5m rvol={rv5:.2f}x)"
-            bull_items.append(('5m_vs_15m', 0.56, txt))
-            all_signals.append(txt)
+            # Reject dead-cat bounce if price was JUST > 1.5*ATR above this resistance in the last hour or falling over 6 bars!
+            crashed_from_above = (r12_hi_5 > float(res15['level']) + 1.5 * max(atr15, c5 * 0.002)) and (c5 < r12_hi_5 - 1.5 * max(atr15, c5 * 0.002))
+            if not crashed_from_above and r6_move_5 >= -0.15:
+                txt = f"5m closed breakout above closed 15m resistance {res15['level']} (5m rvol={rv5:.2f}x)"
+                bull_items.append(('5m_vs_15m', 0.56, txt))
+                all_signals.append(txt)
         elif sup15 and c5 < float(sup15['level']) - 0.10 * atr15 and rv5 >= 1.5 and not any('15m breakdown' in s for s in all_signals):
-            txt = f"5m closed breakdown below closed 15m support {sup15['level']} (5m rvol={rv5:.2f}x)"
-            bear_items.append(('5m_vs_15m', 0.56, txt))
-            all_signals.append(txt)
+            rallied_from_below = (r12_lo_5 < float(sup15['level']) - 1.5 * max(atr15, c5 * 0.002)) and (c5 > r12_lo_5 + 1.5 * max(atr15, c5 * 0.002))
+            if not rallied_from_below and r6_move_5 <= 0.15:
+                txt = f"5m closed breakdown below closed 15m support {sup15['level']} (5m rvol={rv5:.2f}x)"
+                bear_items.append(('5m_vs_15m', 0.56, txt))
+                all_signals.append(txt)
 
     def _decorrelated_score(items: list[tuple[str, float, str]]) -> float:
-        """Combine evidence with diminishing weights so overlapping intraday TFs don't artificially hit 1.00."""
+        """Combine evidence with diminishing weights; NEVER double-count '5m' and '5m_vs_15m' on the same candle!"""
         if not items:
             return 0.0
-        # Keep strongest score per timeframe bucket first (avoid double counting multiple rules on same TF)
         best_by_tf: dict[str, float] = {}
         for tf_k, pts, _ in items:
-            best_by_tf[tf_k] = max(best_by_tf.get(tf_k, 0.0), pts)
-        # Sort descending and apply diminishing overlap multipliers [1.0, 0.55, 0.35, 0.25]
+            bucket = '5m' if tf_k == '5m_vs_15m' else tf_k
+            best_by_tf[bucket] = max(best_by_tf.get(bucket, 0.0), pts)
         vals = sorted(best_by_tf.values(), reverse=True)
         mults = (1.0, 0.55, 0.35, 0.25, 0.15)
         total = sum(v * mults[min(i, len(mults) - 1)] for i, v in enumerate(vals))
         return round(min(1.0, total), 3)
+
+    # Suppress stale 1h breakout if subsequent closed 5m bars already reclaimed/invalidated that 1h level!
+    if tf1h.get('status') == 'ok' and tf1h.get('breakout') and tf5.get('status') == 'ok':
+        h_br = tf1h['breakout']
+        h_lvl = float(h_br['level'])
+        r12_hi_5 = float(tf5.get('recent_12_high') or tf5.get('last_close') or 0)
+        r12_lo_5 = float(tf5.get('recent_12_low') or tf5.get('last_close') or 0)
+        if h_br['type'] == 'breakout_down' and r12_hi_5 > h_lvl:
+            # 5m price already rallied back above the 1h breakdown level -> stale chop, not fresh breakdown!
+            bear_items = [x for x in bear_items if x[0] != '1h']
+            all_signals = [s for s in all_signals if not s.startswith('1h breakdown')]
+            tf1h = {**tf1h, 'breakout': None}
+            tf_results = {**tf_results, '1h': tf1h}
+        elif h_br['type'] == 'breakout_up' and r12_lo_5 < h_lvl:
+            bull_items = [x for x in bull_items if x[0] != '1h']
+            all_signals = [s for s in all_signals if not s.startswith('1h breakout')]
+            tf1h = {**tf1h, 'breakout': None}
+            tf_results = {**tf_results, '1h': tf1h}
 
     # Intraday-led direction (don't let a stale 1d breakout alone override fresh 15m/1h intraday weakness)
     bull_intraday = sum(p for k, p, _ in bull_items if k != '1d')
@@ -731,16 +786,41 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
     else:
         strength = raw_strength
 
-    # A pure minor 5m countertrend bounce against an opposing 1h/15m intraday structure is NOT an alert-worthy reversal,
-    # EXCEPT when a volume-confirmed 5m candle actually closed through the closed 15m S/R boundary itself ('5m_vs_15m').
+    # A pure minor 5m signal (without breaking a closed 15m boundary) is NOT enough for a standalone confirmed alert;
+    # and a live-price contradiction (live LTP already back on the wrong side of the broken level!) immediately blocks it.
     win_items = bull_items if direction in ('breakout_up', 'bullish_drift') else bear_items
     broke_15m_level_on_5m = any(k == '5m_vs_15m' for k, _, _ in win_items)
     is_countertrend_5m_only = mtf['regime'] in ('countertrend_recovery', 'countertrend_pullback') and not broke_15m_level_on_5m
+    is_weak_5m_only = mtf['regime'] == 'short_term_5m_only' and not broke_15m_level_on_5m
+
+    live_ltp = (oi_info or {}).get('ltp')
+    live_price_contradicts = False
+    if live_ltp and math.isfinite(float(live_ltp)):
+        ltp_f = float(live_ltp)
+        if direction == 'breakout_up':
+            res15 = ((tf15.get('support_resistance') or {}).get('nearest_resistance') or {}).get('level')
+            br_lvls = [float(tf_results[k]['breakout']['level']) for k in ('1h', '15m', '5m')
+                       if (tf_results.get(k) or {}).get('breakout') and tf_results[k]['breakout']['type'] == 'breakout_up']
+            if broke_15m_level_on_5m and res15 is not None:
+                br_lvls.append(float(res15))
+            if br_lvls and ltp_f < min(br_lvls):
+                live_price_contradicts = True
+        elif direction == 'breakout_down':
+            sup15 = ((tf15.get('support_resistance') or {}).get('nearest_support') or {}).get('level')
+            br_lvls = [float(tf_results[k]['breakout']['level']) for k in ('1h', '15m', '5m')
+                       if (tf_results.get(k) or {}).get('breakout') and tf_results[k]['breakout']['type'] == 'breakout_down']
+            if broke_15m_level_on_5m and sup15 is not None:
+                br_lvls.append(float(sup15))
+            if br_lvls and ltp_f > max(br_lvls):
+                live_price_contradicts = True
+
     alert_worthy = bool(
         strength >= 0.55
         and direction in ('breakout_up', 'breakout_down', 'bullish_drift', 'bearish_drift')
         and not contract.get('rollover_window')
         and not is_countertrend_5m_only
+        and not is_weak_5m_only
+        and not live_price_contradicts
     )
     contextual_summary = {}
     for label, tf in (('5m', tf5), ('15m', tf15), ('1h', tf1h), ('1d', tf1d)):
@@ -753,7 +833,7 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
                 'recognizer': cp.get('recognizer'),
             }
 
-    obs_time = tf5.get('last_bar') or tf15.get('last_bar') or tf1h.get('last_bar') or datetime.now(timezone.utc).isoformat()
+    obs_time = tf5.get('last_bar_time') or tf15.get('last_bar_time') or tf1h.get('last_bar_time')
     atr_ref = float(tf15.get('atr_14') or tf5.get('atr_14') or tf1h.get('atr_14') or 0.0)
 
     return {
