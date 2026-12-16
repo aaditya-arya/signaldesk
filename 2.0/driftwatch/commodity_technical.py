@@ -186,7 +186,7 @@ def detect_support_resistance(bars: list[dict], atr: float | None, lookback: int
 
 
 def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window: bool = False,
-                      tf_label: str = '15m') -> dict:
+                      tf_label: str = '15m', higher_tf_bars: list[dict] | None = None) -> dict:
     """Compute complete numerical technical state for one contract timeframe (rollover-safe)."""
     n = len(bars)
     if n < 10:
@@ -298,6 +298,32 @@ def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window:
         except Exception:
             dw_v4_signal = None
 
+    # Contextual multi-bar chart pattern recognition (point-in-time, rollover-safe, never single-candle alone)
+    contextual = None
+    try:
+        from driftwatch import pattern_classifier as pc, pattern_features as pf
+        ext = pf.extract_features(bars, higher_tf_bars=higher_tf_bars, rollover_window=rollover_window)
+        if ext:
+            pred = pc.predict_contextual_pattern(ext)
+            contextual = {
+                **pred,
+                'bar_time': ext['bar_time'],
+                'close': ext['close'],
+                'atr': ext['atr'],
+                'nearest_support': ext['nearest_support'],
+                'nearest_resistance': ext['nearest_resistance'],
+                'key_features': {
+                    k: ext['features'][k] for k in (
+                        'upper_wick_ratio', 'lower_wick_ratio', 'close_pos_in_range',
+                        'two_bar_reversal_confirm', 'trend_slope_atr', 'hh_hl_score',
+                        'dist_to_resistance_atr', 'dist_to_support_atr',
+                        'failed_breakout_flag', 'failed_breakdown_flag', 'htf_alignment',
+                    )
+                },
+            }
+    except Exception:
+        contextual = None
+
     return {
         'timeframe': tf_label,
         'status': 'ok',
@@ -324,6 +350,7 @@ def analyze_timeframe(bars: list[dict], *, contract_token: str, rollover_window:
         'retest': retest,
         'discontinuity_guard_triggered': discontinuity_guard,
         'driftwatch_v4': dw_v4_signal,
+        'contextual_pattern': contextual,
     }
 
 
@@ -395,6 +422,17 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
         and direction in ('breakout_up', 'breakout_down', 'bullish_drift', 'bearish_drift')
         and not contract.get('rollover_window')
     )
+    contextual_summary = {}
+    for label, tf in (('5m', tf5), ('15m', tf15), ('1h', tf1h), ('1d', tf1d)):
+        cp = tf.get('contextual_pattern')
+        if cp and cp.get('pattern') and cp['pattern'] != 'non_pattern':
+            contextual_summary[label] = {
+                'pattern': cp['pattern'], 'direction': cp['direction'], 'stage': cp['stage'],
+                'pattern_confidence': cp['pattern_confidence'],
+                'market_direction_probability': None,
+                'recognizer': cp.get('recognizer'),
+            }
+
     return {
         'asset': asset,
         'contract': contract,
@@ -403,10 +441,11 @@ def synthesize_commodity_technical(asset: str, contract: dict, tf_results: dict[
         'technical_strength': strength,
         'alert_worthy': alert_worthy,
         'signals': signals,
+        'contextual_patterns': contextual_summary,
         'open_interest': oi_info or {'available': False},
         'timeframes': tf_results,
         'rollover_safe': True,
-        'disclaimer': 'Observed technical signal strength (0-1); not a profit probability or trade recommendation.',
+        'disclaimer': 'Observed technical signal strength & pattern-recognition confidence; not a market-direction probability or trade recommendation.',
     }
 
 
@@ -498,16 +537,22 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
     errors = {}
     for asset, contract in contracts.items():
         tf_results = {}
-        bars_5m = None
-        for tf_label in timeframes:
+        bars_by_tf = {}
+        # Fetch higher timeframes first so lower timeframes receive causal multi-timeframe context
+        ordered_tfs = [t for t in ('1d', '1h', '5m', '15m') if t in timeframes]
+        htf_parent = {'1h': '1d', '15m': '1h', '5m': '1h'}
+        for tf_label in ordered_tfs:
+            htf_bars = bars_by_tf.get(htf_parent.get(tf_label, ''))
             # Derive 15m deterministically from 5m when 5m succeeded (saves 25% of SmartAPI historical calls!)
-            if tf_label == '15m' and bars_5m and len(bars_5m) >= 60:
-                bars = resample_bars(bars_5m, minutes=15)
+            if tf_label == '15m' and bars_by_tf.get('5m') and len(bars_by_tf['5m']) >= 60:
+                bars = resample_bars(bars_by_tf['5m'], minutes=15)
+                bars_by_tf['15m'] = bars
                 tf_results[tf_label] = analyze_timeframe(
                     bars,
                     contract_token=contract['token'],
                     rollover_window=contract['rollover_window'],
                     tf_label=tf_label,
+                    higher_tf_bars=htf_bars,
                 )
                 continue
             interval, lookback_days = TIMEFRAMES[tf_label]
@@ -516,8 +561,7 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
             try:
                 raw = _fetch_with_backoff(contract['token'], interval, start, end)
                 bars = parse_bars(raw)
-                if tf_label == '5m':
-                    bars_5m = bars
+                bars_by_tf[tf_label] = bars
                 if save_bars and bars:
                     _atomic_write_json(
                         bars_dir / f"{asset}_{contract['symbol']}_{tf_label}.json",
@@ -530,11 +574,25 @@ def scan_mcx_commodities(*, timeframes: tuple[str, ...] = ('5m', '15m', '1h', '1
                     contract_token=contract['token'],
                     rollover_window=contract['rollover_window'],
                     tf_label=tf_label,
+                    higher_tf_bars=htf_bars,
                 )
             except Exception as exc:
                 tf_results[tf_label] = {'timeframe': tf_label, 'status': 'error', 'error': str(exc)[:160]}
                 errors[f'{asset}:{tf_label}'] = str(exc)[:160]
             time.sleep(spacing_seconds)
+        # Persist immutable contextual pattern observations (never retroactively editing prior bars)
+        try:
+            from driftwatch import pattern_outcomes as po
+            for tf_label, tf_res in tf_results.items():
+                cp = tf_res.get('contextual_pattern')
+                if cp and cp.get('pattern') and cp['pattern'] != 'non_pattern':
+                    po.record_observation(
+                        po.OUTCOMES_DB, asset=asset, symbol=contract['symbol'], timeframe=tf_label,
+                        extracted={'bar_time': cp['bar_time'], 'close': cp['close'], 'atr': cp['atr'], 'features': cp.get('key_features', {})},
+                        pred=cp,
+                    )
+        except Exception:
+            pass
         results[asset] = synthesize_commodity_technical(
             asset, contract, tf_results, oi_info=oi_by_token.get(contract['token'])
         )
