@@ -1,6 +1,6 @@
 {
   "schema": "fundamental-workbench-v2",
-  "built_at": "2026-12-12T03:55:27.824936+00:00",
+  "built_at": "2026-12-16T06:58:24.129535+00:00",
   "execution_mode": "offline_replay_of_explicit_retained_acquisitions_no_server_or_delivery",
   "paper_mode": true,
   "counts": {
@@ -266,7 +266,7 @@
       "BAJEL": 1
     },
     "top_two_share": 0.6629213483146067,
-    "company_herfindahl": 0.2675167276858983,
+    "company_herfindahl": 0.26751672768589824,
     "effective_number_of_companies": 3.738084001887683,
     "companies_with_complete_financial_context": 2,
     "warning": "Event-weighted descriptive coverage; not a representative universe. Training and held-out issuer coverage must be reported separately."
@@ -519,8 +519,8 @@
         "title": "KPIL AWARDED NEW ORDERS OF ₹ 2,333 CRORES",
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/June%2023/KPIL_Press_Release_25_June_24.docx.pdf",
         "source_sha256": "5df9d64e28eab7e3b7e0d45696226302ffb24680910074105b71102d87c2db87",
-        "distance": 0.3802062770941162,
-        "raw_distance": 0.32855680018529254,
+        "distance": 0.38020627709411614,
+        "raw_distance": 0.3285568001852925,
         "missing_penalty_contribution": 0.07692307692307693,
         "distance_is_probability": false,
         "dimensions_used": 9,
@@ -617,8 +617,8 @@
         "title": "KPIL AWARDED NEW ORDERS OF ₹ 2,995 CRORES",
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/July%2023/KPIL_Press_Release_11_July_2024.docx.pdf",
         "source_sha256": "e3e157ee7e20aded5c54b99abaa5b85aa92929b26051d7223b879bba335483c1",
-        "distance": 0.4335673829763971,
-        "raw_distance": 0.38636466489109683,
+        "distance": 0.433567382976397,
+        "raw_distance": 0.3863646648910968,
         "missing_penalty_contribution": 0.07692307692307693,
         "distance_is_probability": false,
         "dimensions_used": 9,
@@ -715,8 +715,8 @@
         "title": "Press Release titled 'Skipper Limited wins New order of Rs. 924 crores. 2023-2024",
         "source_url": "https://www.skipperlimited.com/investor/downloadfile/498pdctfile_skipperPressRelease-2nov23.pdf",
         "source_sha256": "ed247d703315fcfc03262e2f18628df5b9ff6410d925f7dd3b502f076fcddeca",
-        "distance": 0.6147909840705523,
-        "raw_distance": 0.44358697699079774,
+        "distance": 0.6147909840705522,
+        "raw_distance": 0.44358697699079763,
         "missing_penalty_contribution": 0.3076923076923077,
         "distance_is_probability": false,
         "dimensions_used": 6,
@@ -725,7 +725,7 @@
         "financial_coverage": 0.25,
         "financial_comparable_eligible": false,
         "evidence_quality": {
-          "score": 0.35,
+          "score": 0.35000000000000003,
           "components": {
             "financial_coverage": 0.25,
             "source_reference": 1.0,
@@ -735,7 +735,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.0881095111599802,
+        "evidence_weight": 0.08810951115998025,
         "time_decay_weight": 0.6535191286986741,
         "age_days": 448.00000000001154,
         "explanation": [
@@ -806,7 +806,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.0881095111599802
+        "diversified_rank_score": 0.08810951115998025
       },
       {
         "id": "epc-document-SKIPPER-b244349720af2f4fbb22",
@@ -825,7 +825,7 @@
         "financial_coverage": 0.25,
         "financial_comparable_eligible": false,
         "evidence_quality": {
-          "score": 0.35,
+          "score": 0.35000000000000003,
           "components": {
             "financial_coverage": 0.25,
             "source_reference": 1.0,
@@ -835,7 +835,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.07510197438583681,
+        "evidence_weight": 0.07510197438583682,
         "time_decay_weight": 0.641834823783773,
         "age_days": 467.00000000001154,
         "explanation": [
@@ -906,7 +906,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.037550987192918404
+        "diversified_rank_score": 0.03755098719291841
       },
       {
         "id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b",
@@ -916,7 +916,7 @@
         "source_url": "https://www.skipperlimited.com/investor/downloadfile/511pdctfile_Skipper-Q124-Concall-Transcript-16aug23.pdf",
         "source_sha256": "55c1875fa034b05adf24776b11fda088cf642228e690a705b4e498cb374330ef",
         "distance": 0.746478233780365,
-        "raw_distance": 0.6338018932383052,
+        "raw_distance": 0.633801893238305,
         "missing_penalty_contribution": 0.3076923076923077,
         "distance_is_probability": false,
         "dimensions_used": 6,
@@ -925,7 +925,7 @@
         "financial_coverage": 0.25,
         "financial_comparable_eligible": false,
         "evidence_quality": {
-          "score": 0.35,
+          "score": 0.35000000000000003,
           "components": {
             "financial_coverage": 0.25,
             "source_reference": 1.0,
@@ -935,7 +935,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.053593843292846936,
+        "evidence_weight": 0.05359384329284694,
         "time_decay_weight": 0.6039925834941264,
         "age_days": 531.0000000000116,
         "explanation": [
@@ -1006,7 +1006,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.01786461443094898
+        "diversified_rank_score": 0.017864614430948982
       },
       {
         "id": "epc-document-SKIPPER-0c5da82950dcc0bae6c6",
@@ -1016,7 +1016,7 @@
         "source_url": "https://www.skipperlimited.com/investor/downloadfile/526pdctfile_PRESSRELEASE-19jun23.pdf",
         "source_sha256": "7a3a223db118ae6e0ae597cbdcf26d5771fa966e1d078809a32e4a42a2087b79",
         "distance": 0.7592554008003887,
-        "raw_distance": 0.652257801156117,
+        "raw_distance": 0.6522578011561171,
         "missing_penalty_contribution": 0.3076923076923077,
         "distance_is_probability": false,
         "dimensions_used": 6,
@@ -1025,7 +1025,7 @@
         "financial_coverage": 0.25,
         "financial_comparable_eligible": false,
         "evidence_quality": {
-          "score": 0.35,
+          "score": 0.35000000000000003,
           "components": {
             "financial_coverage": 0.25,
             "source_reference": 1.0,
@@ -1035,7 +1035,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.04830319535446632,
+        "evidence_weight": 0.048303195354466325,
         "time_decay_weight": 0.5732595042340302,
         "age_days": 586.0000000000116,
         "explanation": [
@@ -1106,7 +1106,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.01207579883861658
+        "diversified_rank_score": 0.012075798838616581
       },
       {
         "id": "epc-document-KPIL-1f993c1afc3b682a3fb8",
@@ -1115,8 +1115,8 @@
         "title": "KPIL AWARDED NEW ORDERS OF ₹ 2,445 CRORES",
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/KPIL-NEWS&MEDIA-PDF/March-24/KPIL_Press_Release_14_March_24.pdf",
         "source_sha256": "08b5e4dbdfc1bf028fe5d9492023c2cbb4cac87292fcb2494dcdfef7c0e136b4",
-        "distance": 0.6736855959190422,
-        "raw_distance": 0.39398753527822106,
+        "distance": 0.6736855959190421,
+        "raw_distance": 0.393987535278221,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -1135,7 +1135,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.04839157255852657,
+        "evidence_weight": 0.04839157255852659,
         "time_decay_weight": 0.7414869211001905,
         "age_days": 315.00000000001154,
         "explanation": [
@@ -1206,7 +1206,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.009678314511705314
+        "diversified_rank_score": 0.009678314511705317
       },
       {
         "id": "epc-document-KPIL-327239d7f7eef3b22023",
@@ -1215,8 +1215,8 @@
         "title": "KPIL AWARDED NEW ORDERS OF ₹ 2,217 CRORES",
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/New%20Order%20PR_16%20Oct%202023.docx.pdf",
         "source_sha256": "28d40889ed511a6604b6e87482b28d42bd584b8c622d7bb569b4ada74aecb12a",
-        "distance": 0.6620652386043975,
-        "raw_distance": 0.37240687169388126,
+        "distance": 0.6620652386043976,
+        "raw_distance": 0.3724068716938814,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -1235,7 +1235,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.043462117297556585,
+        "evidence_weight": 0.043462117297556564,
         "time_decay_weight": 0.6430548475993826,
         "age_days": 465.00000000001154,
         "explanation": [
@@ -1306,7 +1306,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.0072436862162594306
+        "diversified_rank_score": 0.007243686216259427
       },
       {
         "id": "epc-document-SKIPPER-6b5ff951686c29638092",
@@ -1315,7 +1315,7 @@
         "title": "Skipper Limited wins new order of Rs. 2,570 crores for BSNL 4G Telecom Projects. 2022-2023",
         "source_url": "https://www.skipperlimited.com/investor/downloadfile/553pdctfile_Pressreleasensebse-30dec22.pdf",
         "source_sha256": "1db96dff9e5c44e31f491e0b6d8aa15fce3ad4718c6d7025e9ee95d8a2e465f1",
-        "distance": 0.6812549784376227,
+        "distance": 0.6812549784376226,
         "raw_distance": 0.40804495995558493,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
@@ -1335,7 +1335,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.031097236319153176,
+        "evidence_weight": 0.031097236319153183,
         "time_decay_weight": 0.4878074042807843,
         "age_days": 756.0000000000116,
         "explanation": [
@@ -1406,7 +1406,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.006219447263830636
+        "diversified_rank_score": 0.0062194472638306365
       },
       {
         "id": "epc-document-KPIL-ef78057eff9fbcbc5e54",
@@ -1416,7 +1416,7 @@
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL_Press%20Release_Orders-2%20Feb%2023_1.docx.pdf",
         "source_sha256": "71f40efb2c2ce0cee10e175f139cf23b7c5b74ec29fa6fa5aafccb1991ba4117",
         "distance": 0.5887374876589445,
-        "raw_distance": 0.2362267627951827,
+        "raw_distance": 0.23622676279518276,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -1615,7 +1615,7 @@
         "title": "KPIL RECEIVES NEW ORDERS OF ₹ 3,079 CRORES",
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL_Press%20Release_April%202023.docx.pdf",
         "source_sha256": "857c002b2989d30c69af5940e4ff7ef8c9997e18d8df3067f6857ffebf7d4c74",
-        "distance": 0.646778966820338,
+        "distance": 0.6467789668203378,
         "raw_distance": 0.3440180812377703,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
@@ -1635,7 +1635,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.03796528510870592,
+        "evidence_weight": 0.03796528510870594,
         "time_decay_weight": 0.5374154076690457,
         "age_days": 654.0000000000116,
         "explanation": [
@@ -1706,7 +1706,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.0042183650120784354
+        "diversified_rank_score": 0.004218365012078438
       },
       {
         "id": "epc-document-KPIL-770c37c51e40a5b07255",
@@ -1716,7 +1716,7 @@
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/New%20Order%20PR_29%20Sep%2023.docx.pdf",
         "source_sha256": "d4e8e30a367438646fb1dd2783a19eb58598f12f97dee595cd9ff0d1ed9e80d1",
         "distance": 0.7070051825070638,
-        "raw_distance": 0.4558667675131184,
+        "raw_distance": 0.45586676751311844,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -1816,7 +1816,7 @@
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPTL_Press%20Release_Orders-Standalone%20Dec%2022%20-%2029%20Dec%2022.docx.pdf",
         "source_sha256": "1d3bdfb6256149d43dace5778fda0c6068c04db272db09d19e6434f00269eb3f",
         "distance": 0.6250420124569641,
-        "raw_distance": 0.30364945170579066,
+        "raw_distance": 0.3036494517057906,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -2015,8 +2015,8 @@
         "title": "KPIL AWARDED NEW ORDERS OF ₹ 2,263 CRORES",
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press%20Release_4%20Dec%202023.docx.pdf",
         "source_sha256": "b7f4523dd70a02b9d8ebbd9197be73b66023564776071bf6df318ac6b18522cd",
-        "distance": 0.7297174865766618,
-        "raw_distance": 0.4980467607852292,
+        "distance": 0.7297174865766619,
+        "raw_distance": 0.49804676078522936,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -2035,7 +2035,7 @@
           "is_probability": false,
           "caveat": "Source reference means retained citation, not independent verification. Financial definitions may differ."
         },
-        "evidence_weight": 0.036416825406534695,
+        "evidence_weight": 0.03641682540653468,
         "time_decay_weight": 0.6736807525075759,
         "age_days": 416.00000000001154,
         "explanation": [
@@ -2106,7 +2106,7 @@
         "eligibility": "provisional",
         "probability": null,
         "method": "pretrained_sentence_cosine+coverage_memory_v2",
-        "diversified_rank_score": 0.003034735450544558
+        "diversified_rank_score": 0.0030347354505445567
       },
       {
         "id": "epc-document-KPIL-5537da85b71c22e11e62",
@@ -2116,7 +2116,7 @@
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/KPIL_Press%20Release_29%20Dec%202023.docx.pdf",
         "source_sha256": "23949f9b50fe17a0615e6b0657ae3267e78f11dd9a851fb35854b832d47cd16a",
         "distance": 0.7455492094667335,
-        "raw_distance": 0.5274485318667906,
+        "raw_distance": 0.5274485318667907,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -2216,7 +2216,7 @@
         "source_url": "https://kalpataru-projects.s3.ap-south-1.amazonaws.com/pdf-details/press-media-pdf/New%20Order%20PR_27%20Jul%2023.docx.pdf",
         "source_sha256": "39f3287fb6b0bf8f74998ad401fdc83fe546ba1130c0ad594c81186b4baa9962",
         "distance": 0.7344023902485864,
-        "raw_distance": 0.5067472961759464,
+        "raw_distance": 0.5067472961759463,
         "missing_penalty_contribution": 0.46153846153846156,
         "distance_is_probability": false,
         "dimensions_used": 5,
@@ -2330,7 +2330,7 @@
         "comparator_id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
         "removed_feature": "net_debt_to_annual_revenue",
         "original_penalized_distance": 0.3063857541584385,
-        "ablated_penalized_distance": 0.3792014843480651,
+        "ablated_penalized_distance": 0.379201484348065,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2338,7 +2338,7 @@
         "comparator_id": "epc-document-KPIL-2bb2cdb56ec0aeb0b561",
         "removed_feature": "annual_ebitda_margin_pct",
         "original_penalized_distance": 0.3063857541584385,
-        "ablated_penalized_distance": 0.37231982009250447,
+        "ablated_penalized_distance": 0.3723198200925044,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2346,7 +2346,7 @@
         "comparator_id": "epc-document-KPIL-684ebde5577b01e85425",
         "removed_feature": "materiality_pct",
         "original_penalized_distance": 0.40539889662360945,
-        "ablated_penalized_distance": 0.5288397023692445,
+        "ablated_penalized_distance": 0.5288397023692446,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2354,7 +2354,7 @@
         "comparator_id": "epc-document-KPIL-684ebde5577b01e85425",
         "removed_feature": "backlog_to_annual_revenue",
         "original_penalized_distance": 0.40539889662360945,
-        "ablated_penalized_distance": 0.46405535482727645,
+        "ablated_penalized_distance": 0.4640553548272765,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2362,7 +2362,7 @@
         "comparator_id": "epc-document-KPIL-684ebde5577b01e85425",
         "removed_feature": "net_debt_to_annual_revenue",
         "original_penalized_distance": 0.40539889662360945,
-        "ablated_penalized_distance": 0.478214626813236,
+        "ablated_penalized_distance": 0.47821462681323607,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2370,22 +2370,22 @@
         "comparator_id": "epc-document-KPIL-684ebde5577b01e85425",
         "removed_feature": "annual_ebitda_margin_pct",
         "original_penalized_distance": 0.40539889662360945,
-        "ablated_penalized_distance": 0.4713329625576754,
+        "ablated_penalized_distance": 0.47133296255767543,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
       {
         "comparator_id": "epc-document-KPIL-e41ad276d061964146de",
         "removed_feature": "materiality_pct",
-        "original_penalized_distance": 0.3802062770941162,
-        "ablated_penalized_distance": 0.4986824255626076,
+        "original_penalized_distance": 0.38020627709411614,
+        "ablated_penalized_distance": 0.49868242556260767,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
       {
         "comparator_id": "epc-document-KPIL-e41ad276d061964146de",
         "removed_feature": "backlog_to_annual_revenue",
-        "original_penalized_distance": 0.3802062770941162,
+        "original_penalized_distance": 0.38020627709411614,
         "ablated_penalized_distance": 0.4400270792038209,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
@@ -2393,7 +2393,7 @@
       {
         "comparator_id": "epc-document-KPIL-e41ad276d061964146de",
         "removed_feature": "net_debt_to_annual_revenue",
-        "original_penalized_distance": 0.3802062770941162,
+        "original_penalized_distance": 0.38020627709411614,
         "ablated_penalized_distance": 0.44983765995225905,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
@@ -2401,15 +2401,15 @@
       {
         "comparator_id": "epc-document-KPIL-e41ad276d061964146de",
         "removed_feature": "annual_ebitda_margin_pct",
-        "original_penalized_distance": 0.3802062770941162,
-        "ablated_penalized_distance": 0.446140343028182,
+        "original_penalized_distance": 0.38020627709411614,
+        "ablated_penalized_distance": 0.4461403430281821,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
       {
         "comparator_id": "epc-document-KPIL-8941a536f6a3894c2409",
         "removed_feature": "materiality_pct",
-        "original_penalized_distance": 0.4335673829763971,
+        "original_penalized_distance": 0.433567382976397,
         "ablated_penalized_distance": 0.5350500197938698,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
@@ -2417,15 +2417,15 @@
       {
         "comparator_id": "epc-document-KPIL-8941a536f6a3894c2409",
         "removed_feature": "backlog_to_annual_revenue",
-        "original_penalized_distance": 0.4335673829763971,
-        "ablated_penalized_distance": 0.49338818508610177,
+        "original_penalized_distance": 0.433567382976397,
+        "ablated_penalized_distance": 0.4933881850861017,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
       {
         "comparator_id": "epc-document-KPIL-8941a536f6a3894c2409",
         "removed_feature": "net_debt_to_annual_revenue",
-        "original_penalized_distance": 0.4335673829763971,
+        "original_penalized_distance": 0.433567382976397,
         "ablated_penalized_distance": 0.5031987658345399,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
@@ -2433,15 +2433,15 @@
       {
         "comparator_id": "epc-document-KPIL-8941a536f6a3894c2409",
         "removed_feature": "annual_ebitda_margin_pct",
-        "original_penalized_distance": 0.4335673829763971,
-        "ablated_penalized_distance": 0.499501448910463,
+        "original_penalized_distance": 0.433567382976397,
+        "ablated_penalized_distance": 0.49950144891046294,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
       {
         "comparator_id": "epc-document-SKIPPER-fe70397e7d6b93ae011d",
         "removed_feature": "materiality_pct",
-        "original_penalized_distance": 0.6147909840705523,
+        "original_penalized_distance": 0.6147909840705522,
         "ablated_penalized_distance": 0.6582488531443643,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
@@ -2450,7 +2450,7 @@
         "comparator_id": "epc-document-SKIPPER-b244349720af2f4fbb22",
         "removed_feature": "materiality_pct",
         "original_penalized_distance": 0.6656817895781422,
-        "ablated_penalized_distance": 0.7285699865127953,
+        "ablated_penalized_distance": 0.7285699865127951,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2458,7 +2458,7 @@
         "comparator_id": "epc-document-SKIPPER-90d6ac8a5dce89c0c79b",
         "removed_feature": "materiality_pct",
         "original_penalized_distance": 0.746478233780365,
-        "ablated_penalized_distance": 0.7807621730246141,
+        "ablated_penalized_distance": 0.7807621730246139,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       },
@@ -2466,7 +2466,7 @@
         "comparator_id": "epc-document-SKIPPER-0c5da82950dcc0bae6c6",
         "removed_feature": "materiality_pct",
         "original_penalized_distance": 0.7592554008003887,
-        "ablated_penalized_distance": 0.7956515620623125,
+        "ablated_penalized_distance": 0.7956515620623124,
         "distance_did_not_improve": true,
         "weight_did_not_increase": true
       }
@@ -2483,12 +2483,12 @@
         ],
         "events": 4,
         "companies": 1,
-        "effective_event_sample_size": 3.9768103281173013,
+        "effective_event_sample_size": 3.9768103281173035,
         "effective_company_sample_size": 1.0,
         "company_weight_shares": {
-          "KPIL": 1.0
+          "KPIL": 0.9999999999999998
         },
-        "largest_company_weight_share": 1.0,
+        "largest_company_weight_share": 0.9999999999999998,
         "warning": "Descriptive weighted sample size; correlated events are not independent evidence."
       },
       {
@@ -2519,12 +2519,12 @@
         ],
         "events": 4,
         "companies": 1,
-        "effective_event_sample_size": 3.940292941091673,
+        "effective_event_sample_size": 3.940292941091671,
         "effective_company_sample_size": 1.0,
         "company_weight_shares": {
-          "KPIL": 1.0
+          "KPIL": 1.0000000000000002
         },
-        "largest_company_weight_share": 1.0,
+        "largest_company_weight_share": 1.0000000000000002,
         "warning": "Descriptive weighted sample size; correlated events are not independent evidence."
       }
     ],
@@ -2554,7 +2554,7 @@
   "review_plan": {
     "automatic_checks_are_independent_verification": false,
     "deterministic_checks": {
-      "retained_artifacts_checked": 808,
+      "retained_artifacts_checked": 3673,
       "source_integrity_failures": 0,
       "future_financial_fact_violations": 0,
       "date_disagreements": 15,
@@ -5919,9 +5919,9 @@
     }
   },
   "packages": {
-    "catboost": "1.2.8",
+    "catboost": null,
     "lightgbm": "4.7.0",
-    "scikit-learn": "1.9.1",
+    "scikit-learn": "1.10.0",
     "sentence-transformers": null
   },
   "official_price_checks": {
@@ -9444,5 +9444,5 @@
       "D excludes learning while retaining source documents and any separately usable financial facts."
     ]
   },
-  "build_id": "1792344db932ad20c15c65797d8de4ad51c2535505287212e557f12d6f6e21bb"
+  "build_id": "396291f89affbbdbdf0bb6850edc1ba73215bf4a7280c7e15d16371be7fa8449"
 }

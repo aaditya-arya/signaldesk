@@ -721,12 +721,12 @@ class PublicResearch:
         self.path=path;self.max_requests=max_requests;self.requests=0;self.attempts=[]
         initialize(path)
 
-    def fetch(self,url):
+    def fetch(self,url,*,persist_artifact=True):
         if urlsplit(url).hostname not in HOSTS:raise ValueError('Source host is not explicitly permitted')
         if self.requests>=self.max_requests:raise ValueError('Public-source document request budget exhausted')
         self.requests+=1
         try:
-            content,ctype,reused=self.client.fetch(url,reuse=False)
+            content,ctype,reused=self.client.fetch(url,reuse=False,persist_artifact=persist_artifact)
             if urlsplit(url).hostname in ('www.pib.gov.in','pib.gov.in') and re.search(r'PRID=\d+',url,re.I):
                 from bs4 import BeautifulSoup
                 from .failures import EvidenceFailure
@@ -749,7 +749,8 @@ class PublicResearch:
             today=datetime.now(ZoneInfo('Asia/Kolkata')).date()
             url=url.format(prev=(today-timedelta(days=1)).strftime('%Y%m%d'),today=today.strftime('%Y%m%d'))
         try:
-            content,_=self.fetch(url)
+            # Ephemeral RSS/index polls are already fingerprinted in live_news; do not bloat epc.sqlite3 with 1MB raw XML every 45s.
+            content,_=self.fetch(url,persist_artifact=False)
             return {'provider':provider,'status':'acquired_index','items':feed_items(content,url,limit=limit),
                     'source_sha256':store.fingerprint(content),'acquired_at':store.stamp()}
         except Exception as exc:

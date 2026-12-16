@@ -129,6 +129,11 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
     # appended as annexures must not be treated as new developments today.
     cover = header+' '+first
     classification_text=header+' '+compact((analysis or {}).get('development',{}).get('title','')+' '+(analysis or {}).get('development',{}).get('economic_development','')) if analysis else cover
+    try:
+        from . import local_sentiment
+        result['sentiment_feature'] = local_sentiment.score_sentiment(classification_text)
+    except Exception:
+        pass
     # Director eligibility affirmations contain 'not debarred' in both prose
     # and XBRL tag names. They describe a person, not a business restriction.
     appointment = re.search(r'appointment of (?:a |an )?(?:director|independent director)|TypeOfChange[^\n]{0,90}: Appointment', cover, re.I)
@@ -205,6 +210,14 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             what_happened='The official filing discloses insolvency or debt-resolution proceedings.',
             why_it_matters='Insolvency proceedings affect solvency, creditor claims, and equity continuity.')
         if not analysis:
+            if (event['provider'] in ('nse','bse') and issuer.get('ticker')
+                    and re.search(r'\b(?:admitted|commencement of cirp|corporate insolvency resolution process|default(?:ed)? in (?:re)?payment|unable to pay)\b', cover, re.I)
+                    and not re.search(r'\b(?:no default|not in default|dismissed|withdrawn|stayed|settled)\b', cover, re.I)):
+                result.update(preliminary=True, local_factual_complete=True, financial_materiality='high',
+                    why_it_matters='Confirmed insolvency admission or payment default directly affects solvency and equity value. Factual disclosure verified locally; not a market prediction.',
+                    risks=['Resolution plan terms, stay orders and creditor recovery outcomes remain uncertain.'])
+                return decide('deliver', 'Locally verified insolvency/default disclosure on listed issuer; no generative LLM required.',
+                              'insolvency_or_debt_event', r'.{0,50}(?:admitted|cirp|insolvency|default).{0,150}')
             return decide('investigate', 'Insolvency proceeding identified; verify claim size, debtor/creditor role, and order text.',
                           'insolvency_or_debt_event', r'.{0,50}(?:ibc|nclat|nclt|insolvency|cirp).{0,150}')
     if re.search(r'acqui', header, re.I) and re.search(r'step.down subsidiar|wholly owned subsidiar|internal restructur', cover, re.I):
@@ -268,12 +281,65 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         # notice without waiting for a revenue denominator or generative research.
         milestone = re.search(r'\b(?:largest(?:[ -]ever)?\s+(?:single\s+)?(?:order|contract)|first\s+(?:ever\s+)?(?:order|contract)\s+in\b)', text, re.I)
         if not analysis and milestone and event['provider'] in ('nse','bse'):
-            result.update(preliminary=True, financial_materiality='issuer_reported_business_milestone_not_earnings_estimate')
+            result.update(preliminary=True, local_factual_complete=True, financial_materiality='issuer_reported_business_milestone_not_earnings_estimate')
             result['why_it_matters'] += ' The issuer describes this as a business milestone; that characterization is not independent verification of profitability.'
             return decide('deliver', 'Confirmed source-explicit business milestone; preliminary facts with financial impact still under research.', result['event_type'])
+        if not analysis and event['provider'] in ('nse','bse') and amount and revenue:
+            ratio = 100*amount/revenue
+            # Event- and scale-aware factual materiality (no single universal % across all company sizes/industries).
+            large_cap_material = (revenue >= 10000 and (ratio >= 5.0 or (amount >= 1000 and ratio >= 2.0)))
+            mid_small_material = (revenue < 10000 and (ratio >= 10.0 or (result['event_type'] == 'order_cancellation' and ratio >= 5.0)))
+            if large_cap_material or mid_small_material:
+                mat_level = 'high' if (ratio >= 20.0 or amount >= 1000) else 'moderate'
+                result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
+                result['why_it_matters'] += ' Factual corporate disclosure verified locally; not a market prediction or earnings forecast.'
+                return decide('deliver', f'Locally verified {result["event_type"]} ({ratio:.1f}% of consolidated annual revenue); no generative LLM required.', result['event_type'])
+            if ratio < 1.5 and amount < 50:
+                result.update(financial_materiality='low', local_factual_complete=True)
+                return decide('digest', f'Small confirmed contract ({ratio:.2f}% of revenue, INR {amount:,.2f} Cr); retained for observation without deep LLM spend.', result['event_type'])
         if not analysis:
             result['reason'] = 'Confirmed contract retained for event-specific economics; no mandatory order/revenue percentage applies.'
             return result
+    # Local factual delivery for confirmed definitive controlling acquisitions (excluding internal step-down transfers)
+    if (not analysis and (fact or {}).get('category') == 'Acquisition disclosure'
+            and event['provider'] in ('nse','bse') and issuer.get('ticker')
+            and not re.search(r'step.down subsidiar|wholly owned subsidiar.{0,40}internal|inter.?se transfer|proposed|intends to|exploring|non[- ]binding', cover, re.I)):
+        controlling = bool(re.search(r'\b(?:100\s*%|wholly[- ]owned|controlling\s+stake|majority\s+stake|(?:5[1-9]|[6-9]\d)\s*%)\b', cover, re.I))
+        deal_amts = [float(m[0].replace(',','')) for m in re.findall(r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr)\b', cover, re.I)]
+        fc = financial_context or {}
+        rev = fc.get('annual_revenue_cr')
+        deal_cr = deal_amts[0] if len(set(deal_amts)) == 1 else None
+        scale_sig = bool(deal_cr and rev and (100 * deal_cr / rev >= 5.0))
+        if controlling or scale_sig:
+            result.update(
+                preliminary=True, local_factual_complete=True, direction='mixed',
+                novelty='definitive_acquisition_disclosure',
+                financial_materiality='high' if (deal_cr and rev and 100*deal_cr/rev >= 15.0) else 'moderate',
+                what_happened=fact.get('summary') or 'The issuer disclosed a definitive acquisition or controlling stake transaction.',
+                why_it_matters=(f'Disclosed consideration INR {deal_cr:,.2f} Cr ({100*deal_cr/rev:.1f}% of consolidated annual revenue). ' if (deal_cr and rev) else '')
+                    + 'Controlling acquisitions change business mix and capital allocation. Factual corporate disclosure verified locally; not a market prediction.',
+                risks=['Integration execution, valuation multiple, funding structure and target profitability remain to be evaluated.'],
+                evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            )
+            return decide('deliver', 'Locally verified definitive controlling/material acquisition; no generative LLM required.', 'acquisition_disclosure')
+    # Local factual delivery for confirmed financial results with unambiguous large YoY revenue/profit move
+    if (not analysis and (fact or {}).get('category') == 'Financial results disclosure'
+            and event['provider'] in ('nse','bse') and issuer.get('ticker')
+            and not re.search(r'to consider|notice of.*board meeting|scheduled|resubmi|clarification', cover, re.I)):
+        yoy = re.search(r'\b(revenue|income from operations|net profit|pat|ebitda)\b.{0,45}\b(grew|rose|jumped|increased|surged|up|fell|declined|dropped|decreased|down)\b.{0,20}\b(\d{2,3}(?:\.\d+)?)\s*%\s*(?:y-?o-?y|year[- ]on[- ]year)', cover, re.I)
+        if yoy and float(yoy.group(3)) >= 25.0:
+            up = yoy.group(2).lower() in ('grew', 'rose', 'jumped', 'increased', 'surged', 'up')
+            result.update(
+                preliminary=True, local_factual_complete=True,
+                direction='potentially_positive' if up else 'potentially_negative',
+                novelty='reported_financial_results',
+                financial_materiality='high' if float(yoy.group(3)) >= 40.0 else 'moderate',
+                what_happened=f'Official financial results report {yoy.group(1)} {yoy.group(2)} {yoy.group(3)}% YoY.',
+                why_it_matters='Material year-on-year financial performance change reported in official results. Factual disclosure verified locally; not a market prediction.',
+                risks=['One-off items, margins, cash flows and forward guidance require full statement inspection.'],
+                evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            )
+            return decide('deliver', f'Locally verified financial results ({yoy.group(1)} {yoy.group(2)} {yoy.group(3)}% YoY); no generative LLM required.', 'financial_results')
     # High-impact national policy can clear a fast gate with a concrete original
     # change; generic policy words, individual-bank boilerplate and proposals cannot.
     if event['provider'] == 'rbi' and re.search(r'monetary policy|repo rate|policy rate', header, re.I):

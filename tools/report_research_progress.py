@@ -122,7 +122,7 @@ def build():
         '# Explicit retained-feed resume after provider availability/quota recovery',
         '.venv\\Scripts\\python.exe -m tools.run_research_session --resume research/results/prospective/current.json --max-requests 1 --max-documents 12 --max-calls 4 --feed-limit 30',
         '# Offline replay and audit',
-        '.venv-research\\Scripts\\python.exe -m tools.expand_historical_learning',
+        '.venv\\Scripts\\python.exe -m tools.expand_historical_learning',
         '.venv\\Scripts\\python.exe -m tools.evaluate_intelligence --execute --max-calls 0',
         '.venv\\Scripts\\python.exe -m tools.observe_prospective',
         '.venv\\Scripts\\python.exe -m tools.report_research_progress',

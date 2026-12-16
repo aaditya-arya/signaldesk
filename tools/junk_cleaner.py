@@ -88,7 +88,18 @@ JUNK_RUNTIME_FILE_GLOBS = (
 PROTECTED_INFERENCE_FILES = {"quota-state.json", "live-priority.json"}
 
 
-def _safe_move(src: Path, dst_dir: Path, manifest: list[dict]) -> int:
+def _sha256_path(p: Path) -> str | None:
+    import hashlib
+    if p.is_dir():
+        return None
+    h = hashlib.sha256()
+    with p.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(262144), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _safe_move(src: Path, dst_dir: Path, manifest: list[dict], *, reason: str = "redundant_processed_temp") -> int:
     dst_dir.mkdir(parents=True, exist_ok=True)
     target = dst_dir / src.name
     if target.exists():
@@ -99,12 +110,15 @@ def _safe_move(src: Path, dst_dir: Path, manifest: list[dict]) -> int:
         if src.is_dir()
         else src.stat().st_size
     )
+    digest = _sha256_path(src)
     shutil.move(str(src), str(target))
     manifest.append({
         "moved_at": datetime.now(timezone.utc).isoformat(),
         "source": str(src),
         "destination": str(target),
         "bytes": size,
+        "sha256": digest,
+        "reason": reason,
         "kind": "dir" if target.is_dir() else "file",
     })
     return size
@@ -129,6 +143,35 @@ def sweep_junk(
     manifest: list[dict] = []
     total_bytes = 0
 
+    # Pre-move safety verification sets: confirm authoritative DB retention & no pending/running jobs!
+    import sqlite3
+    active_job_events: set[str] = set()
+    known_live_events: set[str] = set()
+    live_db = runtime / "live-paper.sqlite3"
+    if live_db.exists():
+        c_lp = None
+        try:
+            c_lp = sqlite3.connect(f"file:{live_db}?mode=ro", uri=True)
+            active_job_events = {r[0] for r in c_lp.execute("SELECT event_id FROM live_jobs WHERE state IN ('pending','running')").fetchall()}
+            known_live_events = {r[0] for r in c_lp.execute("SELECT id FROM live_news").fetchall()}
+        except Exception:
+            pass
+        finally:
+            if c_lp is not None:
+                c_lp.close()
+    known_router_calls: set[str] = set()
+    router_db = runtime / "inference" / "gemini" / "router.sqlite3"
+    if router_db.exists():
+        c_rt = None
+        try:
+            c_rt = sqlite3.connect(f"file:{router_db}?mode=ro", uri=True)
+            known_router_calls = {r[0] for r in c_rt.execute("SELECT id FROM calls WHERE result IS NOT NULL").fetchall()}
+        except Exception:
+            pass
+        finally:
+            if c_rt is not None:
+                c_rt.close()
+
     # 1. Move one-off historical clutter dirs & probe/screenshot files in runtime/
     for entry in sorted(runtime.iterdir()):
         name = entry.name
@@ -143,27 +186,38 @@ def sweep_junk(
                 matched = True
         if matched:
             try:
-                total_bytes += _safe_move(entry, junk / "runtime-archive", manifest)
+                total_bytes += _safe_move(entry, junk / "runtime-archive", manifest, reason="one_off_probe_or_ui_review_clutter")
             except OSError:
                 pass
 
-    # 2. Move stale >stale_hours per-event scratch files in runtime/live-research/ and sessions/
+    # 2. Move stale >stale_hours per-event scratch files in runtime/live-research/ ONLY if complete & retained in DB
     moved_temp = 0
     for sub, dest_sub in ((runtime / "live-research", junk / "live-research"),
                           (runtime / "live-research" / "sessions", junk / "live-research" / "sessions")):
         if not sub.is_dir():
             continue
+        is_sessions = (sub.name == "sessions")
         for f in sorted(sub.glob("*.json")):
             if max_temp_files is not None and moved_temp >= max_temp_files:
                 break
             try:
-                if f.stat().st_mtime < cutoff:
-                    total_bytes += _safe_move(f, dest_sub, manifest)
-                    moved_temp += 1
+                if f.stat().st_mtime >= cutoff:
+                    continue
+                if not is_sessions:
+                    eid = f.stem
+                    if eid in active_job_events:
+                        continue
+                    if known_live_events and eid not in known_live_events:
+                        continue
+                total_bytes += _safe_move(
+                    f, dest_sub, manifest,
+                    reason="stale_session_scratch_retained_in_db" if is_sessions else "completed_event_scratch_retained_in_live_db",
+                )
+                moved_temp += 1
             except OSError:
                 pass
 
-    # 3. Move stale >stale_hours per-call JSON logs in runtime/inference/gemini/ (already persisted in router.sqlite3)
+    # 3. Move stale >stale_hours per-call JSON mirror logs ONLY when persisted with result in router.sqlite3
     gemini_dir = runtime / "inference" / "gemini"
     if gemini_dir.is_dir():
         for f in sorted(gemini_dir.glob("*.json")):
@@ -172,9 +226,12 @@ def sweep_junk(
             if max_temp_files is not None and moved_temp >= max_temp_files:
                 break
             try:
-                if f.stat().st_mtime < cutoff:
-                    total_bytes += _safe_move(f, junk / "inference-logs", manifest)
-                    moved_temp += 1
+                if f.stat().st_mtime >= cutoff:
+                    continue
+                if known_router_calls and f.stem not in known_router_calls:
+                    continue
+                total_bytes += _safe_move(f, junk / "inference-logs", manifest, reason="redundant_call_json_retained_in_router_db")
+                moved_temp += 1
             except OSError:
                 pass
 

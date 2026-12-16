@@ -113,14 +113,29 @@ def read_source(path, source_id):
     return value
 
 
-def source_pack(source, public_at, *, max_pages=10, max_chars=18000, focus=None):
+def source_pack(source, public_at, *, max_pages=10, max_chars=18000, focus=None, enable_ocr=False):
     """Generic page selection, with exact coverage; never claim full-report reading."""
+    ocr_pages = []
+    ocr_warnings = []
     if source['content_type'] == 'application/pdf' or source['content'].startswith(b'%PDF'):
         import pymupdf
+        from . import local_ocr
         with pymupdf.open(stream=source['content'], filetype='pdf') as pdf:
             if len(pdf) > 600:
                 raise ValueError('PDF exceeds explicit 600-page inspection bound')
-            pages = [page.get_text() for page in pdf]
+            pages = []
+            ocr_used_count = 0
+            for idx, page in enumerate(pdf):
+                txt = page.get_text()
+                # Invoke lightweight CPU OCR ONLY when explicitly enabled for fresh intake AND normal text extraction fails.
+                if enable_ocr and len(txt.strip()) < 40 and ocr_used_count < 4 and local_ocr.available():
+                    ocr_txt, ocr_meta = local_ocr.ocr_pdf_page(page)
+                    if ocr_txt.strip():
+                        txt = ocr_txt
+                        ocr_pages.append(idx + 1)
+                        ocr_warnings.extend(ocr_meta.get('numeric_warnings') or [])
+                    ocr_used_count += 1
+                pages.append(txt)
     elif source['content_type'] in ('application/xml','text/xml'):
         from xml.etree import ElementTree as ET
         if b'<!DOCTYPE' in source['content'].upper() or b'<!ENTITY' in source['content'].upper():raise ValueError('Unsafe XML declaration')
@@ -174,6 +189,7 @@ def source_pack(source, public_at, *, max_pages=10, max_chars=18000, focus=None)
         'public_at': public_at, 'publication_status': 'source_or_archive_bound_not_independent_review',
         'location_kind': 'pdf_page' if source['content'].startswith(b'%PDF') else 'xml_fact_projection_v1_block' if source['content_type'] in ('application/xml','text/xml') else 'html_text_block',
         'total_pages_or_blocks': len(pages), 'selected_pages_or_blocks': [x['page'] for x in selected],
+        'ocr_pages': ocr_pages, 'ocr_numeric_warnings': ocr_warnings,
         'selection': 'bounded_generic_business_keyword_ranking; pages may be truncated', 'pages': selected}
 
 
@@ -369,6 +385,7 @@ def retrieve_claims(path, development, public_at, *, limit=24, max_age_days=730,
     scored, excluded = [], {'unknown_date': 0, 'future': 0, 'stale': 0, 'ontology_conflict': 0}
     with store.connect(path, readonly=True) as db:
         rows = db.execute('SELECT payload,source_id FROM research_generated_claims ORDER BY id').fetchall()
+    eligible = []
     for item in rows:
         row = json.loads(item[0])
         row.setdefault('source_id',item['source_id'])
@@ -388,12 +405,25 @@ def retrieve_claims(path, development, public_at, *, limit=24, max_age_days=730,
         if (cutoff-known).days > max_age_days:
             excluded['stale'] += 1
             continue
+        eligible.append(row)
+    sem_scores = {}
+    used_minilm = False
+    try:
+        from . import semantic_index
+        if semantic_index.available() and eligible:
+            sem_scores = semantic_index.semantic_claim_scores(description, eligible)
+            used_minilm = bool(sem_scores)
+    except Exception:
+        sem_scores = {}
+    for row in eligible:
         tokens = terms(' '.join(str(row[k]) for k in ['subject','relationship','object','scope'])+' '+row['evidence']['quote'])
         overlap = query & tokens
-        score = len(overlap) / max(1, len(query|tokens))
+        lex_score = len(overlap) / max(1, len(query|tokens))
+        sem_sim = sem_scores.get(row.get('id'), 0.0)
         direct=row['source_id']==event_source_id or row['company_id'] in (direct_company_ids or [])
-        if direct or (len(overlap)>=2 and score>=0.08):
-            scored.append((score+int(direct)*2, row))
+        if direct or (len(overlap)>=2 and lex_score>=0.08) or sem_sim>=0.44:
+            combined = max(lex_score, 0.75 * sem_sim)
+            scored.append((combined+int(direct)*2, {**row, 'semantic_cosine': round(sem_sim, 4) if used_minilm else None}))
     selected, per_company, seen = [], {}, set()
     for score, row in sorted(scored, key=lambda x: (-x[0], x[1]['id'])):
         key = (row['company_id'], normalize(row['subject']), row['relationship'], normalize(row['object']))
@@ -402,12 +432,12 @@ def retrieve_claims(path, development, public_at, *, limit=24, max_age_days=730,
             continue
         seen.add(key)
         per_company[row['company_id']] = per_company.get(row['company_id'], 0)+1
-        selected.append({**row, 'retrieval_score': score})
+        selected.append({**row, 'retrieval_score': round(score, 6)})
         if len(selected) >= limit:
             break
-    return {'method': 'lexical_overlap_v1_not_embeddings_or_causal_similarity', 'claims': selected,
+    return {'method': 'minilm_onnx_plus_lexical_hybrid_v1' if used_minilm else 'lexical_overlap_v1_not_embeddings_or_causal_similarity', 'claims': selected,
         'excluded': excluded, 'public_at': public_at, 'maximum_age_days': max_age_days,
-        'limitation': 'Lexical recall is incomplete; no match is not proof of no economic exposure.'}
+        'limitation': 'Point-in-time retrieval is bounded; no match is not proof of no economic exposure.'}
 
 
 def analyze(client, path, pack, *, financial_review=True, classification_record=None, knowledge_cutoff=None, allow_pending_review=False, company_mentions=None, direct_company_ids=None, financial_context=None, progress=None):

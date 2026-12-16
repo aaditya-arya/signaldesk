@@ -1,6 +1,12 @@
 {
-  "checked_at": "2026-12-12T03:55:45.531154+00:00",
+  "checked_at": "2026-12-16T07:02:57.446898+00:00",
   "eligible_records": 40,
+  "general_catalyst_feedback": {
+    "observed_tasks_ingested": 91,
+    "verified_labels_promoted": 0,
+    "order_ratio_required": false,
+    "provenance_or_timing_gaps": 0
+  },
   "new_eligible_records": 0,
   "prospective_experimental_candidates": 0,
   "verified_labels_added": 0,

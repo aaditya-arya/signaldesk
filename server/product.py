@@ -185,22 +185,52 @@ def search(query='',*,limit=30,offset=0,path=DB):
     return {'items':items,'total':total,'offset':offset,'query':query}
 
 
+_IDENTITY_CACHE = {}
+
+
+def _load_identity_index(path):
+    p = Path(path)
+    st = p.stat()
+    key = str(p.resolve())
+    sig = (st.st_mtime_ns, st.st_size)
+    cached = _IDENTITY_CACHE.get(key)
+    if cached and cached['sig'] == sig:
+        return cached
+    with store.connect(p, readonly=True) as db:
+        rows = [json.loads(r[0]) for r in db.execute(
+            "SELECT payload FROM securities WHERE status='current' ORDER BY exchange='NSE' DESC,exchange,ticker"
+        )]
+        has_aliases = bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='security_aliases'").fetchone())
+        alias_rows = {r['alias_norm']: dict(r) for r in db.execute('SELECT * FROM security_aliases')} if has_aliases else {}
+    by_isin, by_ticker, by_bse_id, by_norm, by_relax, bse_long = {}, {}, {}, {}, {}, []
+    for r in rows:
+        by_isin.setdefault(r['isin'], []).append(r)
+        by_ticker.setdefault(r['ticker'].upper(), []).append(r)
+        by_bse_id.setdefault(r['id'], []).append(r)
+        nk = normalize(r['name'])
+        if nk:
+            by_norm.setdefault(nk, []).append(r)
+        rk = _relax(r['name'])
+        if len(rk) >= 4:
+            by_relax.setdefault(rk, []).append(r)
+        if r['exchange'] == 'BSE' and len(r['name']) >= 28 and len(nk) >= 8:
+            bse_long.append((nk, r))
+    idx = {
+        'sig': sig, 'by_isin': by_isin, 'by_ticker': by_ticker, 'by_bse_id': by_bse_id,
+        'by_norm': by_norm, 'by_relax': by_relax, 'bse_long': bse_long, 'alias_rows': alias_rows,
+    }
+    _IDENTITY_CACHE[key] = idx
+    return idx
+
+
 def resolve_identity(event,*,path=DB):
     if not Path(path).exists():return None
     title=(event.get('title') or '').strip();desc=(event.get('description') or '').strip()
     direct=re.sub(r'^Reserve Bank of India imposes monetary penalty on\s+','',title,flags=re.I).strip()
     direct_head=re.split(r'\s+(?:-|—|\||:)\s+',direct,maxsplit=1)[0].strip()
-    with store.connect(path,readonly=True) as db:
-        # Exchange feeds already supply a code: resolve indexed identity first,
-        # rather than decode the entire market directory for every RSS item.
-        explicit=str(event.get('ticker') or '').strip().upper()
-        hits=db.execute("SELECT DISTINCT isin FROM securities WHERE status='current' AND (ticker=? OR id=? OR isin=?)",(explicit,'BSE:'+explicit,event.get('isin') or '')).fetchall() if explicit or event.get('isin') else []
-        if len(hits)==1:
-            rows=[json.loads(r[0]) for r in db.execute("SELECT payload FROM securities WHERE status='current' AND isin=? ORDER BY exchange='NSE' DESC,exchange,ticker",(hits[0][0],))]
-        else:rows=[json.loads(r[0]) for r in db.execute("SELECT payload FROM securities WHERE status='current' ORDER BY exchange='NSE' DESC,exchange,ticker")]
-        has_aliases=bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='security_aliases'").fetchone())
-        alias_rows={r['alias_norm']:dict(r) for r in db.execute('SELECT * FROM security_aliases')} if has_aliases else {}
+    idx=_load_identity_index(path)
     def pick(cands,extra=None):
+        if not cands:return None
         isins={r['isin'] for r in cands}
         if len(isins)!=1:return None
         r=next((x for x in cands if x['exchange']=='NSE'),cands[0])
@@ -215,41 +245,42 @@ def resolve_identity(event,*,path=DB):
         m=re.search(r'\b(INE[A-Z0-9]{9})\b',title+' '+desc)
         if m:isin=m[1]
     if isin:
-        hit=pick([r for r in rows if r['isin']==isin])
+        hit=pick(idx['by_isin'].get(isin))
         if hit:return hit
     # 2. Explicit ticker or BSE scrip code
     code=(event.get('ticker') or '').strip().upper()
     if code:
-        hit=pick([r for r in rows if r['ticker'].upper()==code or r['id']==f'BSE:{code}'])
+        hit=pick((idx['by_ticker'].get(code) or [])+(idx['by_bse_id'].get(f'BSE:{code}') or []))
         if hit:return hit
     # 3. Standalone uppercase symbol in title or explicit (NSE/BSE/Symbol: X) tag
     if re.fullmatch(r'[A-Z][A-Z0-9&-]{1,19}',direct):
-        hit=pick([r for r in rows if r['ticker'].upper()==direct])
+        hit=pick(idx['by_ticker'].get(direct))
         if hit:return hit
     tag=re.search(r'\((?:NSE|BSE|Symbol)\s*[:\-]\s*([A-Z][A-Z0-9&-]{1,19})\)',title+' '+desc)
     if tag:
-        hit=pick([r for r in rows if r['ticker'].upper()==tag[1]])
+        hit=pick(idx['by_ticker'].get(tag[1]))
         if hit:return hit
     # 4. Exact normalized company name (NSE + BSE)
     for candidate in (direct,direct_head):
         key=normalize(candidate)
         if not key:continue
-        hit=pick([r for r in rows if normalize(r['name'])==key])
+        hit=pick(idx['by_norm'].get(key))
         if hit:return hit
     # 5. Relaxed legal suffix / BSE 30-char truncated prefix match (only when unambiguous single ISIN)
     for candidate in (direct,direct_head):
         rkey=_relax(candidate);nkey=normalize(candidate)
         if len(rkey)<4:continue
-        hit=pick([r for r in rows if _relax(r['name'])==rkey])
+        hit=pick(idx['by_relax'].get(rkey))
         if hit:return hit
         if len(nkey)>=8:
-            hit=pick([r for r in rows if r['exchange']=='BSE' and len(r['name'])>=28 and len(normalize(r['name']))>=8 and nkey.startswith(normalize(r['name']))])
+            hit=pick([r for nk,r in idx['bse_long'] if nkey.startswith(nk)])
             if hit:return hit
     # 6. Official sourced historical rename / symbol-change alias
+    alias_rows=idx['alias_rows']
     for k in (direct.casefold(),normalize(direct),normalize(direct_head)):
         if k in alias_rows:
             a=alias_rows[k]
-            hit=pick([r for r in rows if r['isin']==a['isin']],{
+            hit=pick(idx['by_isin'].get(a['isin']),{
                 'matched_via_alias':a['alias_raw'],'alias_basis':a['basis'],
                 'alias_effective_date':a['effective_date'],
                 'rename_or_demerger_note':'Matched sourced historical rename/symbol change; verify pre/post-effective-date entity continuity.'})

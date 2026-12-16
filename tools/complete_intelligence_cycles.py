@@ -312,6 +312,43 @@ def _mechanism_bucket(text):
 
 def comparable_memory(analysis,memory,series,*,path=None):
     cutoff=datetime.fromisoformat(analysis['event_source']['public_at'])
+    subj_companies={h['company_id'] for h in analysis.get('reasoning',{}).get('hypotheses',[])}
+    # Fast indexed MiniLM ONNX semantic + mechanism + stage + scale retrieval when persistent DB is supplied.
+    if path is not None:
+        try:
+            from server import semantic_index
+            indexed = semantic_index.search_historical(analysis, epc_path=Path(path), external_memory=memory, limit=5)
+            if indexed is not None:
+                shortlist = []
+                seen_sha = set()
+                for item in indexed:
+                    sha = item.get('source_sha256') or item['source_id']
+                    if sha in seen_sha:
+                        continue
+                    seen_sha.add(sha)
+                    item.setdefault('interpretation', 'MiniLM semantic + mechanism matched prior development; comparability remains provisional')
+                    item.setdefault('outcomes', [])
+                    item.setdefault('same_policy_chain_caveat', 'Related disclosures and duplicate events are not independent samples')
+                    shortlist.append(item)
+                    if len(shortlist) >= 3:
+                        break
+                if shortlist and any(row['companies'] for row in shortlist):
+                    vendor_symbols = company_symbols()
+                    for row in shortlist:
+                        for company_id in row['companies']:
+                            symbol = vendor_symbols.get(company_id)
+                            if not symbol or any(o.get('holding_sessions')==5 and o.get('company_id')==company_id for o in row['outcomes']):
+                                continue
+                            if callable(series):
+                                series = series()
+                            value = observe(series, symbol, row['public_at'])
+                            value.update(company_id=company_id, comparable_event_id=row['event_id'])
+                            if value.get('outcome_available_at') and datetime.fromisoformat(value['outcome_available_at']) >= cutoff:
+                                value = {'status':'excluded','reason':'Comparable outcome was not yet observable before the subject event'}
+                            row['outcomes'].append(value)
+                return shortlist
+        except Exception:
+            pass
     memory=list(memory)
     if path is not None:
         from server.historical_library import candidates

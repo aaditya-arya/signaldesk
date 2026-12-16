@@ -45,6 +45,7 @@ def load_model(path: Path | None = None) -> dict | None:
         if _CACHE["path"] == str(model_path) and _CACHE["mtime"] == mtime and _CACHE["model"] is not None:
             return _CACHE["model"]
         raw = json.loads(model_path.read_text(encoding="utf-8"))
+        bin_raw = raw.get("binary_routine") or {}
         model = {
             "version": raw["version"],
             "trained_at": raw.get("trained_at"),
@@ -55,6 +56,9 @@ def load_model(path: Path | None = None) -> dict | None:
             "intercept": np.asarray(raw["intercept"], dtype=np.float64),
             "qualified_classes": (raw.get("metrics") or {}).get("qualified_high_confidence_classes") or {},
             "n_val": int(raw.get("n_val") or 0),
+            "bin_coef": np.asarray(bin_raw["coef"], dtype=np.float64) if bin_raw.get("coef") else None,
+            "bin_intercept": float(bin_raw.get("intercept", 0.0)),
+            "bin_gate": bin_raw.get("gate"),
         }
         _CACHE.update(path=str(model_path), mtime=mtime, model=model)
         return model
@@ -102,13 +106,25 @@ def predict(text: str, *, model_path: Path | None = None) -> dict | None:
     cls = model["classes"][best_idx]
     prob = float(probs[best_idx])
     q = model["qualified_classes"].get(cls)
+    bin_routine_prob = None
+    bin_routine_hc = False
+    if model.get("bin_coef") is not None and model.get("bin_gate"):
+        z = float(np.dot(model["bin_coef"], vec) + model["bin_intercept"])
+        bin_routine_prob = round(1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z)))), 4)
+        bin_routine_hc = bool(model["n_val"] >= 50 and bin_routine_prob >= float(model["bin_gate"]["threshold"]))
+    hc = bool(q and model["n_val"] >= 50 and prob >= float(q["threshold"]))
+    if bin_routine_hc and not hc:
+        cls = "routine_administrative"
+        prob = bin_routine_prob
+        hc = True
     return {
         "model_version": model["version"],
         "predicted_class": cls,
         "probability": round(prob, 4),
         "probabilities": {c: round(float(probs[i]), 4) for i, c in enumerate(model["classes"])},
-        "qualified_gate": q,
-        "high_confidence": bool(q and model["n_val"] >= 50 and prob >= float(q["threshold"])),
+        "binary_routine_prob": bin_routine_prob,
+        "qualified_gate": q or (model.get("bin_gate") if bin_routine_hc else None),
+        "high_confidence": hc,
     }
 
 

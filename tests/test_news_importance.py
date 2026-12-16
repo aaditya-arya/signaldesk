@@ -27,7 +27,8 @@ class ImportanceTests(unittest.TestCase):
         small={**self.financial,'annual_revenue_cr':120000}
         self.assertEqual(self.assess(financial=small)['decision'],'investigate')
         large=self.assess(financial=self.financial)
-        self.assertEqual(large['decision'],'investigate');self.assertEqual(large['order_revenue_ratio_pct'],25)
+        self.assertEqual(large['decision'],'deliver');self.assertTrue(large.get('local_factual_complete'))
+        self.assertEqual(large['order_revenue_ratio_pct'],25)
         self.assertIsNone(large['market_reaction_probability'])
 
     def test_director_eligibility_negation_is_not_an_operational_restriction(self):
@@ -63,7 +64,7 @@ class ImportanceTests(unittest.TestCase):
 
     def test_new_significant_order_is_not_suppressed_by_generic_keywords(self):
         self.event['description']='Order secured'
-        self.assertEqual(self.assess(financial=self.financial)['decision'],'investigate')
+        self.assertEqual(self.assess(financial=self.financial)['decision'],'deliver')
 
     def test_consortium_gross_order_is_not_attributable_revenue(self):
         r=self.assess('NSE Symbol: KEC. Our consortium has secured orders worth INR 1,200 crores.',self.financial)
@@ -122,7 +123,7 @@ class ImportanceTests(unittest.TestCase):
         fact=live.factual_news(self.event,self.pack,self.settings)
         self.assertEqual(fact['order_value_cr'],50)
         r=gate.assess(self.event,self.pack,fact,self.settings,financial_context={**self.financial,'annual_revenue_cr':100})
-        self.assertEqual(r['decision'],'investigate');self.assertEqual(r['order_revenue_ratio_pct'],50)
+        self.assertEqual(r['decision'],'deliver');self.assertEqual(r['order_revenue_ratio_pct'],50)
 
     def test_reviewed_order_can_qualify_below_old_cutoff_or_without_revenue(self):
         analysis={'development':{'status':'reported_development','economic_development':'Confirmed new contract with sourced business significance.','evidence':[]},

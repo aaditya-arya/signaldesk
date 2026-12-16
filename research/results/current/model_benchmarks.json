@@ -4357,5 +4357,49 @@
     "passed": false,
     "quality_criteria": "v3: exact source quotes, company/scope linkage, offsetting channels and conservative abstention. Ceremonial other+abstain is accepted as a safe broader label; citations and financial checks unchanged.",
     "evaluation": "Coding-agent-defined deterministic smoke checks, not independent expert evaluation or a financial performance benchmark."
+  },
+  {
+    "model": "gemini-3.7-flash",
+    "created_at": "2026-12-16T06:25:05.383764+00:00",
+    "tests": [
+      {
+        "case_id": "repo_and_bank_scope",
+        "sources": [
+          {
+            "source_id": "economic-source-5e986c3a073381072bfc46bc",
+            "url": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=154573&id=154573&lang=2&reg=48",
+            "text": "Repo Rate Reduction Policy repo rate is being reduced by 50 basis points (bps) to 5.50 per cent with immediate effect. There will be consequent adjustment of the Standing Deposit Facility (SDF) rate under the Liquidity Adjustment Facility (LAF) to 5.25 per cent and of the Marginal Standing Facility (MSF) rate and the Bank Rate to 5.75 per cent."
+          },
+          {
+            "source_id": "active-company-1bb95d06376e592504b295f7",
+            "url": "https://www.sec.gov/Archives/edgar/data/1103838/000095010324011297/dp213313_20f.htm",
+            "text": "At March 31, 2024, of the total domestic loan book of ICICI Bank on a standalone basis, 32% had fixed interest rates, 49% had interest rates linked to the repo rate, 17% had interest rates linked to the marginal cost of funds based lending rate and other, older benchmarks and 2% had interest rates linked to other external benchmarks."
+          }
+        ],
+        "passed": false,
+        "error": "gemini-3.7-flash / generateContent: daily_quota",
+        "attempt_ids": [
+          "a0200c9c709f453e9e0cabda1071623c"
+        ]
+      },
+      {
+        "case_id": "ceremonial_abstention",
+        "sources": [
+          {
+            "source_id": "external-control-343e8baea913fc4c86c7df1d",
+            "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2055008&lang=2&reg=48",
+            "text": "This festival of joy and enthusiasm is celebrated to mark the harvesting of crops."
+          }
+        ],
+        "passed": false,
+        "error": "Routing deferred for economic_reasoning: no qualified model is currently available",
+        "attempt_ids": [
+          "a0200c9c709f453e9e0cabda1071623c"
+        ]
+      }
+    ],
+    "passed": false,
+    "quality_criteria": "v3: exact source quotes, company/scope linkage, offsetting channels and conservative abstention. Ceremonial other+abstain is accepted as a safe broader label; citations and financial checks unchanged.",
+    "evaluation": "Coding-agent-defined deterministic smoke checks, not independent expert evaluation or a financial performance benchmark."
   }
 ]

@@ -56,7 +56,7 @@ class Acquisition:
         self.fresh, self.reused = 0, 0
         truststore.inject_into_ssl()
 
-    def fetch(self, url, *, reuse=True):
+    def fetch(self, url, *, reuse=True, persist_artifact=True):
         url = safe_url(url)
         if reuse:
             with store.connect(self.db,readonly=True) as db:
@@ -91,7 +91,8 @@ class Acquisition:
             content=b''.join(chunks)
         if len(content)>20_000_000:
             raise ValueError('Document exceeds 20MB bound')
-        store.artifact(self.db,url,content,ctype)
+        if persist_artifact:
+            store.artifact(self.db,url,content,ctype)
         self.fresh+=1
         return content,ctype,False
 

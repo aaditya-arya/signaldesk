@@ -702,7 +702,7 @@ class LivePaper:
                 finish(self.path,job,'completed','Original publication timestamp not established; source retained, no breaking-news alert.',payload={'timestamp_status':event['timestamp_verification_status']})
                 return
             event['acquisition_delay_seconds']=max(0,(utc(event['acquired_at'])-utc(event['published_at'])).total_seconds())
-            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8)
+            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8,enable_ocr=True)
             settings=controls(self.path);fact=factual_news(event,pack,settings)
             document_relevance=screening.relevance({'title':event['title'],'description':' '.join(p['text'] for p in pack['pages'])})
             issuer=importance.identity(event,pack)
@@ -729,7 +729,28 @@ class LivePaper:
             if decision['decision']=='deliver':enqueue_alert(self.path,event['id'],1,level1_text(event,fact,decision),source=event['url'],assessment_id=assessment['id'],dedupe_key=store.fingerprint(content),importance_decision=decision)
             elif event.get('catalyst') and catalyst['notice_warranted']:
                 self.catalyst_notice(event,catalyst,settings)
-            if decision['decision'] not in ('suppress','digest'):
+            # Layer-3 local ML pre-gate: suppress high-confidence routine_administrative filings BEFORE deep queue
+            # (never suppresses earnings-call transcripts, active positions, tracked catalysts, or fast_fact disclosures).
+            local_ml_suppressed=False
+            if decision['decision']=='investigate' and not fact and not event.get('related_monitoring_keys') and not event.get('catalyst'):
+                from . import local_classifier
+                ml_interp,ml_pred=local_classifier.classify_locally(event,pack)
+                if ml_interp is not None and ml_interp.development.status=='irrelevant':
+                    local_ml_suppressed=True
+                    decision.update(decision='suppress',reason=f"Layer-3 local classifier high-confidence routine ({ml_pred['probability']:.2f}); 0 LLM calls.",
+                                    local_ml_prediction=ml_pred)
+                    event['importance']=decision
+                    with store.connect(self.path) as db:
+                        db.execute('UPDATE live_news SET status=?,payload=? WHERE id=?',('filtered_local_ml_routine',store.encode(event),event['id']))
+            # Straightforward locally-verified Level 1 factual alerts do NOT need redundant deep LLM spend
+            # unless tied to an active monitored position, tracked catalyst, or indirect macro/transcript source.
+            has_active_exposure=bool(event.get('related_monitoring_keys') or event.get('catalyst'))
+            if not has_active_exposure and (event.get('security_identity') or {}).get('company_key'):
+                with store.connect(self.path,readonly=True) as db:
+                    has_active_exposure=bool(db.execute("SELECT 1 FROM monitor_positions WHERE company_key=? AND status IN ('long','short') LIMIT 1",
+                        (event['security_identity']['company_key'],)).fetchone())
+            skip_deep_local_complete=(decision['decision']=='deliver' and bool(decision.get('local_factual_complete')) and not has_active_exposure)
+            if decision['decision'] not in ('suppress','digest') and not local_ml_suppressed and not skip_deep_local_complete:
                 # Suppress duplicate deep LLM investigations for the exact same economic event across
                 # PDF+XBRL or NSE+BSE within 6h while preserving distinct contracts and stage transitions.
                 duplicate_deep=False
@@ -1389,10 +1410,10 @@ class LivePaper:
         except Exception as exc:finish(self.path,job,'failed',type(exc).__name__)
 
     def refresh_learning(self):
-        import subprocess
+        import subprocess, sys
         state=get(self.path,'learning_refresh',{})
         if state.get('next_check_epoch',0)>time.time():return
-        python=ROOT/'.venv-research/Scripts/python.exe' if os.name=='nt' else ROOT/'.venv-research/bin/python'
+        python=Path(sys.executable)
         try:
             r=subprocess.run([str(python),'-m','tools.refresh_live_learning'],cwd=ROOT,capture_output=True,text=True,timeout=240)
             subprocess.run([str(python),'-m','tools.train_local_classifier'],cwd=ROOT,capture_output=True,text=True,timeout=180)
