@@ -4,6 +4,7 @@ import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Building2, Calendar
 import { getJson } from './format'
 import { CoreSummary, LearningView, MemoryView, OperatingStatus, useSnapshot } from './CoreViews'
 import { MonitoringLink, MonitoringView } from './Monitoring'
+import { LiveCommandCenter, TiltCard } from './LiveCommandCenter'
 
 const OperatingContext = createContext(null)
 
@@ -194,19 +195,119 @@ function Screener({ data, onOpen }) {
   return <><div className="mp-screen-grid">{options.map(([id, name, Icon]) => <button key={id} type="button" aria-pressed={screen === id} className="mp-screen-card" onClick={() => setScreen(id)}><Icon size={24} /><strong>{name}</strong><span>{id === 'volume' ? 'Requires a valid baseline' : 'Explore available evidence'}<ArrowRight size={15} /></span></button>)}</div><section className="mp-card"><Head eyebrow="Research discovery, not trade signals" title={options.find(o => o[0] === screen)[1]} />{screen === 'activity' ? <><div className="mp-movers">{[...data.gainers, ...data.losers].filter((q, i, rows) => rows.findIndex(r => r.id === q.id) === i).map(q => <a key={q.id} href={companyLink(q.company_key)}><span><strong>{q.ticker}</strong><small>{when(q.quoted_at)} · News relationship unverified</small></span><strong className={q.percent_change >= 0 ? 'mp-up' : 'mp-down'}>{signed(q.percent_change)}</strong></a>)}</div><p className="mp-footnote">Price activity is an investigation lead. Nearby news is not proof of causality. No candlestick-pattern prediction is used.</p></> : screen === 'volume' ? <Empty title="Volume baseline coverage pending">Current traded volume alone cannot establish an abnormal increase. Comparable prior-session volume and corporate-action checks are needed before ranking.</Empty> : <>{matches?.items.map(e => <NewsCard item={e} key={e.id} onOpen={onOpen} />)}{matches && !matches.items.length && <Empty title="No acquired match yet">Unknown significance does not become positive or negative sentiment automatically.</Empty>}</>}</section></>
 }
 
-export function MarketWorkspace({ route }) {
-  const { data, error, received } = useLive('/api/product/pipeline'), [selected, setSelected] = useState(null)
-  const { data: runtime, error: runtimeError, received: runtimeReceived } = useSnapshot('/api/live/status?compact=1', 10000)
+function CleanNewsFeed({ onOpen, initial = 'important' }) {
+  const mapInit = ({ priority: 'important', reviewed: 'hypotheses', investigating: 'investigating', all: 'all' })[initial] || initial
+  const [filter, setFilter] = useState(mapInit), [query, setQuery] = useState(''), [offset, setOffset] = useState(0)
+  const { data, error } = useLive(`/api/product/news?filter=${filter}&q=${encodeURIComponent(query)}&limit=24&offset=${offset}`, 15000)
+  const tabs = [
+    ['important', 'Priority'],
+    ['hypotheses', 'Reviewed'],
+    ['investigating', 'Investigating'],
+    ['all', 'All news'],
+  ]
+  return (
+    <section className="s3d-news-page" id="news-ledger">
+      <div className="s3d-toolbar">
+        <div className="s3d-pills" role="group" aria-label="News filter">
+          {tabs.map(([id, name]) => (
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => { setFilter(id); setOffset(0) }}>{name}</button>
+          ))}
+        </div>
+        <label className="s3d-search-box">
+          <Search size={16} />
+          <input aria-label="Search retained news" placeholder="Search company or ticker…" value={query} onChange={e => { setQuery(e.target.value); setOffset(0) }} />
+        </label>
+      </div>
+      {!data && !error && <div className="s3d-empty"><Activity size={22} /><p>Loading developments…</p></div>}
+      {error && <p role="alert" className="mp-error">{error}</p>}
+      <div className="s3d-clean-list">
+        {data?.items.map(item => (
+          <TiltCard key={item.id} className="s3d-clean-row" onClick={() => onOpen(item)}>
+            <span className="s3d-avatar">{(item.ticker || item.company_name || 'SD').slice(0, 2).toUpperCase()}</span>
+            <div className="s3d-clean-row-body">
+              <div className="s3d-clean-row-top">
+                <strong>{item.company_name}</strong>
+                {item.ticker && <span className="s3d-pill-muted">{item.ticker}</span>}
+                <time>{when(item.published_at)}</time>
+              </div>
+              <p>{item.headline}</p>
+            </div>
+            <span className={`s3d-status st-${/positive|material|hypothesis/.test(item.research_status) ? 'good' : /flagged|failed|negative/.test(item.research_status) ? 'warn' : 'info'}`}>
+              {human(item.research_status)}
+            </span>
+            <ArrowUpRight size={16} className="s3d-arrow" />
+          </TiltCard>
+        ))}
+      </div>
+      {data && !data.items.length && <div className="s3d-empty"><Layers3 size={24} /><p>No developments match this view.</p></div>}
+      <div className="mp-pagination">
+        <span>{fmt(data?.total || 0)} matching developments</span>
+        <button type="button" className="s3d-ghost-btn" disabled={!offset} onClick={() => setOffset(Math.max(0, offset - 24))}><ChevronLeft size={15} />Previous</button>
+        <button type="button" className="s3d-ghost-btn" disabled={!data || offset + 24 >= data.total} onClick={() => setOffset(offset + 24)}>Next<ChevronRight size={15} /></button>
+      </div>
+    </section>
+  )
+}
+
+function CombinedMemory({ runtime }) {
+  const [tab, setTab] = useState('memory')
+  return (
+    <div>
+      <div className="s3d-pills s3d-sub-switch" role="group" aria-label="Memory and learning">
+        <button type="button" aria-pressed={tab === 'memory'} onClick={() => setTab('memory')}>Historical memory</button>
+        <button type="button" aria-pressed={tab === 'learning'} onClick={() => setTab('learning')}>Learning loop</button>
+      </div>
+      {tab === 'memory' ? <MemoryView /> : <LearningView runtime={runtime} />}
+    </div>
+  )
+}
+
+export function MarketWorkspace({ route, runtime: passedRuntime, refreshTick = 0 }) {
+  const { data, error } = useLive(`/api/product/pipeline${refreshTick ? `?t=${refreshTick}` : ''}`, 20000)
+  const { data: topNews } = useLive(`/api/product/news?filter=important&limit=6${refreshTick ? `&t=${refreshTick}` : ''}`, 25000)
+  const { data: fallbackRuntime } = useSnapshot(passedRuntime ? '' : '/api/live/status?compact=1', 20000)
+  const runtime = passedRuntime || fallbackRuntime
+  const [selected, setSelected] = useState(null)
   const [newsFilter, setNewsFilter] = useState('important')
   useEffect(() => { setSelected(null) }, [route])
   const close = useCallback(() => setSelected(null), [])
-  if (!data) return <section className="mp-card mp-loading"><Activity size={30} /><h2>{error ? 'SignalDesk is not connected' : 'Opening your market workspace'}</h2><p>{error ? 'Start the system from the desktop controls to load retained data and resume updates.' : 'Reading actual market observations and the news ledger.'}</p></section>
-  return <OperatingContext.Provider value={runtime}><div className="mp-workspace">
-    <OperatingStatus runtime={runtime} error={runtimeError || error} received={runtimeReceived || received} />
-    {route === 'news' && <><CoreSummary counter={Count} pipeline={data.pipeline} onSelect={filter => { if (filter === 'eligible') { window.location.hash = 'intelligence'; return }; setNewsFilter(filter); document.getElementById('news-ledger')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }) }} /><News key={newsFilter} initial={newsFilter} onOpen={setSelected} /><details className="core-process-details"><summary>Explore processing counts <Layers3 size={18} /></summary><Pipeline value={data.pipeline} compact /></details></>}
-    {route === 'companies' && <Companies onOpen={setSelected} />}{route === 'intelligence' && <Intelligence data={data} onOpen={setSelected} />}{route === 'memory' && <MemoryView />}{route === 'learning' && <LearningView runtime={runtime} />}
-    {route === 'monitoring' && <MonitoringView query={new URLSearchParams(window.location.hash.split('?')[1] || '')} />}
-    <div className="mp-bottom-note"><ShieldCheck size={16} /><span>Evidence first. Highly selective alerts. Market predictions and real trading remain disabled.</span><a href="#engine">Advanced diagnostics <ArrowUpRight size={14} /></a></div>
-    {selected && <NewsDetail item={selected} onClose={close} />}
-  </div></OperatingContext.Provider>
+
+  const goNews = useCallback(filterKey => {
+    const mapped = ({ priority: 'important', reviewed: 'hypotheses', investigating: 'investigating', all: 'all' })[filterKey] || 'important'
+    setNewsFilter(mapped)
+    window.location.hash = 'news'
+  }, [])
+
+  if (!data && (route === 'live' || route === 'intelligence')) {
+    return (
+      <section className="s3d-card s3d-empty">
+        <Activity size={28} />
+        <h2>{error ? 'SignalDesk is not connected' : 'Connecting live telemetry…'}</h2>
+        <p>{error ? 'Ensure the SignalDesk backend is running on port 3000.' : 'Loading live pipeline metrics and news ledger.'}</p>
+      </section>
+    )
+  }
+
+  return (
+    <OperatingContext.Provider value={runtime}>
+      <div className="mp-workspace">
+        {route === 'live' && (
+          <LiveCommandCenter
+            pipeline={data?.pipeline}
+            runtime={runtime}
+            recentNews={topNews?.items || []}
+            onOpenNews={setSelected}
+            onGoNews={goNews}
+          />
+        )}
+        {route === 'news' && <CleanNewsFeed key={newsFilter} initial={newsFilter} onOpen={setSelected} />}
+        {route === 'companies' && <Companies onOpen={setSelected} />}
+        {route === 'intelligence' && data && <Intelligence data={data} onOpen={setSelected} />}
+        {route === 'memory' && <CombinedMemory runtime={runtime} />}
+        {route === 'learning' && <LearningView runtime={runtime} />}
+        {route === 'monitoring' && <MonitoringView query={new URLSearchParams(window.location.hash.split('?')[1] || '')} />}
+        {selected && <NewsDetail item={selected} onClose={close} />}
+      </div>
+    </OperatingContext.Provider>
+  )
 }

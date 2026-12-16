@@ -2,6 +2,7 @@ import json
 import os
 import secrets
 import sqlite3
+import threading
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
 from math import isfinite
@@ -187,6 +188,25 @@ async def lifespan(app: FastAPI):
             from .live_paper import LivePaper
             app.state.live_paper=LivePaper()
             app.state.live_paper.start()
+            # Pre-warm dashboard read caches asynchronously so initial UI loads instantly
+            def _warm_dashboard_caches():
+                import time as _t
+                _t.sleep(3)
+                try:
+                    product_pipeline()
+                except Exception:
+                    pass
+                try:
+                    service = app.state.live_paper
+                    if service:
+                        _ttl_cache('live_status_compact', 20.0, lambda: json.dumps(service.status(compact=True), ensure_ascii=False, allow_nan=False, separators=(',', ':')))
+                except Exception:
+                    pass
+                try:
+                    product_news(filter='important', q='', limit=6, offset=0, company=None)
+                except Exception:
+                    pass
+            threading.Thread(target=_warm_dashboard_caches, name='dashboard-cache-warm', daemon=True).start()
     try:
         yield
     finally:
@@ -514,17 +534,62 @@ def engine_document(sha256: str, request: Request):
     return Response(content=row["content"], media_type=row["content_type"], headers={"X-Content-Type-Options": "nosniff"})
 
 
+import threading, time as _time
+_API_CACHE: dict[str, tuple[float, object]] = {}
+_API_LOCKS: dict[str, threading.Lock] = {}
+_API_REFRESHING: set[str] = set()
+_API_LOCKS_GUARD = threading.Lock()
+
+
+def _ttl_cache(key: str, ttl: float, fn):
+    """Single-flight stale-while-revalidate cache so live dashboard reads return in <5ms."""
+    now = _time.monotonic()
+    hit = _API_CACHE.get(key)
+    if hit:
+        age = now - hit[0]
+        if age < ttl:
+            return hit[1]
+        # Stale hit: return immediately and refresh asynchronously in a single background thread
+        with _API_LOCKS_GUARD:
+            if key not in _API_REFRESHING:
+                _API_REFRESHING.add(key)
+                def _bg():
+                    try:
+                        val = fn()
+                        _API_CACHE[key] = (_time.monotonic(), val)
+                    except Exception:
+                        pass
+                    finally:
+                        with _API_LOCKS_GUARD:
+                            _API_REFRESHING.discard(key)
+                threading.Thread(target=_bg, name=f'swr-{key[:18]}', daemon=True).start()
+        return hit[1]
+    with _API_LOCKS_GUARD:
+        lock = _API_LOCKS.setdefault(key, threading.Lock())
+    with lock:
+        hit = _API_CACHE.get(key)
+        if hit and (_time.monotonic() - hit[0]) < ttl:
+            return hit[1]
+        val = fn()
+        _API_CACHE[key] = (_time.monotonic(), val)
+        if len(_API_CACHE) > 64:
+            oldest = sorted(_API_CACHE.items(), key=lambda kv: kv[1][0])[:16]
+            for k, _ in oldest:
+                _API_CACHE.pop(k, None)
+        return val
+
+
 @app.get('/api/product/overview')
 def product_overview():
     from .product import overview
-    return overview()
+    return _ttl_cache('overview', 25.0, overview)
 
 
 @app.get('/api/product/pipeline')
 def product_pipeline():
     from .product import pipeline
     from . import research_store as store
-    return {'as_of':store.stamp(),'pipeline':pipeline()}
+    return _ttl_cache('pipeline', 20.0, lambda: {'as_of':store.stamp(),'pipeline':pipeline()})
 
 
 @app.get('/api/system/status')
@@ -538,6 +603,9 @@ def system_status(request:Request):
 @app.get('/api/product/news')
 def product_news(filter:str='all',q:str='',limit:int=60,offset:int=0,company:str|None=None):
     from .product import news
+    if not q:
+        return _ttl_cache(f'news:{filter}:{limit}:{offset}:{company}', 20.0,
+                          lambda: news(filter=filter,query='',limit=limit,offset=offset,company_key=company))
     return news(filter=filter,query=q,limit=limit,offset=offset,company_key=company)
 
 
@@ -564,8 +632,12 @@ def product_calendar(company:str|None=None,start:str|None=None,end:str|None=None
 @app.get('/api/live/status')
 def live_paper_status(request:Request, compact:bool=False):
     service=request.app.state.live_paper
-    payload=service.status(compact=compact) if service else {'enabled':False,'real_trading':False,'predictive_alerts':False}
-    return Response(json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(',',':')),media_type='application/json')
+    if not service:
+        return Response(json.dumps({'enabled':False,'real_trading':False,'predictive_alerts':False},separators=(',',':')),media_type='application/json')
+    key = 'live_status_compact' if compact else 'live_status_full'
+    raw = _ttl_cache(key, 20.0 if compact else 25.0,
+                     lambda: json.dumps(service.status(compact=compact),ensure_ascii=False,allow_nan=False,separators=(',',':')))
+    return Response(raw,media_type='application/json')
 
 
 @app.get('/api/commodities/natural-gas')

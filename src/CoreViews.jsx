@@ -8,6 +8,7 @@ const date = s => s ? new Date(s).toLocaleString('en-IN', { timeZone: 'Asia/Kolk
 export function useSnapshot(url, interval = 30000) {
   const [state, setState] = useState({ data: null, error: '', received: null })
   useEffect(() => {
+    if (!url) return
     const controller = new AbortController(); let timer
     const load = async () => {
       try { const data = await getJson(url, { signal: controller.signal }); setState({ data, error: '', received: new Date() }) }
