@@ -32,6 +32,52 @@ DEFAULT_DB = DW_ROOT / 'runtime' / 'commodities-tech' / 'episodes.sqlite3'
 TF_RANK = {'5m': 1, '15m': 2, '1h': 3, '1d': 4}
 
 
+def classify_signal_timing(
+    price: float | None,
+    trigger_level: float | None,
+    direction: str,
+    atr: float | None,
+) -> dict:
+    """Classify technical signal timing relative to trigger level and instrument volatility (ATR).
+
+    Stages:
+      - invalidated_setup : price crossed back across the trigger level by > 0.15 * ATR
+      - developing_setup  : <= 0.65 * ATR AND <= 0.50% beyond trigger level
+      - move_underway     : <= 1.60 * ATR AND < 1.25% beyond trigger level
+      - extended_move     : > 1.60 * ATR OR >= 1.25% beyond trigger level (move already largely occurred!)
+    """
+    if price is None or trigger_level is None or trigger_level <= 0:
+        return {
+            'stage': 'developing_setup',
+            'label': 'Developing setup',
+            'distance_pct': 0.0,
+            'distance_atr': 0.0,
+            'summary': 'Trigger distance unavailable',
+        }
+    is_up = direction in ('up', 'bullish', 'breakout_up', 'bullish_drift')
+    signed_diff = (float(price) - float(trigger_level)) if is_up else (float(trigger_level) - float(price))
+    dist_pct = round(signed_diff / float(trigger_level) * 100.0, 2)
+    eff_atr = max(float(atr or 0.0), float(trigger_level) * 0.001, 1e-6)
+    dist_atr = round(signed_diff / eff_atr, 2)
+    side_word = 'above' if is_up else 'below'
+    if signed_diff < -0.15 * eff_atr:
+        stage, label = 'invalidated_setup', 'Invalidated setup'
+    elif dist_atr <= 0.65 and dist_pct <= 0.50:
+        stage, label = 'developing_setup', 'Developing setup'
+    elif dist_atr <= 1.60 and dist_pct < 1.25:
+        stage, label = 'move_underway', 'Move underway'
+    else:
+        stage, label = 'extended_move', 'Extended move (already occurred)'
+    summary = f"{dist_pct:+.2f}% ({dist_atr:+.1f}× ATR) {side_word} trigger ₹{float(trigger_level):,.2f}"
+    return {
+        'stage': stage,
+        'label': label,
+        'distance_pct': dist_pct,
+        'distance_atr': dist_atr,
+        'summary': summary,
+    }
+
+
 @contextlib.contextmanager
 def _connect(db_path: Path):
     db_path.parent.mkdir(parents=True, exist_ok=True)

@@ -28,7 +28,10 @@ ROOT=bi.ROOT
 DEFAULTS={'collectors':True,'research':True,'historical':True,'telegram':True,
     'level1':True,'level2':True,'level3':False,'min_order_cr':100,
     'max_alert_age_hours':24,'daily_alert_limit':20,'delivery_spacing_seconds':60,
-    'live_capacity_reserve_fraction':0.25, 'alert_preference':'highly_selective'}
+    'live_capacity_reserve_fraction':0.25, 'alert_preference':'highly_selective',
+    'equity_daily_alert_limit':15, 'commodity_daily_alert_limit':6,
+    'commodity_technical_daily_limit':2, 'equity_technical_daily_limit':4,
+    'commodity_high_selectivity':True}
 
 
 def initialize(path):
@@ -70,6 +73,8 @@ def controls(path,updates=None,*,intent=None,origin='local_python',reason='Expli
                 if type(v) is not bool:raise ValueError('Boolean control required')
             elif not isinstance(v,(int,float)) or isinstance(v,bool) or not math.isfinite(v):raise ValueError('Finite numeric threshold required')
         limits={'min_order_cr':(0,1e7),'max_alert_age_hours':(1,72),'daily_alert_limit':(1,100),
+            'equity_daily_alert_limit':(1,100),'commodity_daily_alert_limit':(1,50),
+            'commodity_technical_daily_limit':(0,20),'equity_technical_daily_limit':(0,20),
             'delivery_spacing_seconds':(30,3600),'live_capacity_reserve_fraction':(.1,.8)}
         for key,(lo,hi) in limits.items():
             if key in updates and not lo<=updates[key]<=hi:raise ValueError(f'{key} outside allowed range')
@@ -378,27 +383,45 @@ def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedu
     return key
 
 
-def telegram_send(text,parse_mode=None):
-    token,chat=os.getenv('TELEGRAM_BOT_TOKEN'),os.getenv('TELEGRAM_CHAT_ID')
-    if not token or not chat:return {'status':'configuration_missing'}
+def telegram_destination(channel='equities'):
+    """Resolve destination chat_id and optional topic message_thread_id using the same Telegram bot."""
+    default_chat = os.getenv('TELEGRAM_CHAT_ID')
+    if channel == 'commodities':
+        chat = os.getenv('TELEGRAM_COMMODITIES_CHAT_ID') or default_chat
+        thread = os.getenv('TELEGRAM_COMMODITIES_THREAD_ID')
+    elif channel == 'system':
+        chat = os.getenv('TELEGRAM_SYSTEM_CHAT_ID') or default_chat
+        thread = os.getenv('TELEGRAM_SYSTEM_THREAD_ID')
+    else:
+        chat = os.getenv('TELEGRAM_EQUITIES_CHAT_ID') or default_chat
+        thread = os.getenv('TELEGRAM_EQUITIES_THREAD_ID')
+    thread_id = int(thread) if (thread and str(thread).strip().isdigit()) else None
+    return chat, thread_id
+
+
+def telegram_send(text, parse_mode=None, *, channel='equities'):
+    token = os.getenv('TELEGRAM_BOT_TOKEN')
+    chat, thread_id = telegram_destination(channel)
+    if not token or not chat:return {'status':'configuration_missing','channel':channel}
     # Never return Telegram response bodies, request URLs, token or chat identity.
     try:
         fields={'chat_id':chat,'text':text,'disable_web_page_preview':'true'}
+        if thread_id is not None:fields['message_thread_id']=str(thread_id)
         if parse_mode:fields['parse_mode']=parse_mode
         req=Request('https://api.telegram.org/bot'+token+'/sendMessage',data=urlencode(fields).encode())
         with urlopen(req,timeout=20) as response:value=json.load(response)
-        if value.get('ok'):return {'status':'sent','message_id':value['result']['message_id']}
-        return {'status':'permanent_failure','http_status':value.get('error_code')}
+        if value.get('ok'):return {'status':'sent','message_id':value['result']['message_id'],'channel':channel}
+        return {'status':'permanent_failure','http_status':value.get('error_code'),'channel':channel}
     except HTTPError as exc:
         retry=60
         try:retry=int(json.load(exc).get('parameters',{}).get('retry_after',60))
         except Exception:pass
         return {'status':'retry' if exc.code==429 else 'permanent_failure' if exc.code in (400,401,403,404) else 'delivery_unknown',
-            'http_status':exc.code,'retry_after':max(30,retry)}
+            'http_status':exc.code,'retry_after':max(30,retry),'channel':channel}
     except Exception:
         # Telegram has no sendMessage idempotency key. A timeout may have sent it:
         # retain for inspection instead of automatically duplicating the message.
-        return {'status':'delivery_unknown','reason':'Transport failure; receipt unknown. No automatic resend.'}
+        return {'status':'delivery_unknown','reason':'Transport failure; receipt unknown. No automatic resend.','channel':channel}
 
 
 def dynamic_critical_reserve(path):
@@ -680,6 +703,7 @@ class LivePaper:
                         (day_start_utc,),
                     ).fetchone()[0]
 
+                eq_tech_cap = int(settings.get('equity_technical_daily_limit', 4))
                 fund_by_ticker = {str(v.get('ticker') or '').upper(): v for v in funds.values() if v.get('ticker')}
                 for item in (eq_rep.get('items') or []):
                     if not item.get('qualifies_for_alert'):
@@ -687,10 +711,14 @@ class LivePaper:
                     if not (settings['telegram'] and settings['level2']):
                         continue
                     is_prio_stock = item['ticker'] in prio
-                    if eq_sent_today + enqueued_eq >= 5 and not is_prio_stock:
+                    if eq_sent_today + enqueued_eq >= eq_tech_cap and not is_prio_stock:
                         continue
                     ep = item.get('episode') or {}
                     t_dir = item.get('technical_direction') or 'neutral'
+                    from driftwatch import signal_episodes as _se_eq
+                    eq_timing = _se_eq.classify_signal_timing(item.get('ltp'), ep.get('level'), t_dir, item.get('atr_14'))
+                    if eq_timing['stage'] == 'extended_move' and not is_prio_stock:
+                        continue
                     is_bull = t_dir in ('breakout_up', 'bullish_drift')
                     badge = '🟢' if is_bull else '🔴'
                     fv = fund_by_ticker.get(item['ticker'])
@@ -735,6 +763,7 @@ class LivePaper:
                         f"{badge} <b>{escape(item['name'])} | {escape(item['ticker'])}</b> — {escape(headline)}\n"
                         f"NSE: <b>₹{item['ltp']:,.2f}</b> ({item['day_pct']:+.2f}%) · Pace RVOL: <b>{rvol_s}</b> · Turnover: ₹{item.get('today_turnover_cr', 0):,.1f} Cr\n"
                         f"Market cap: {mcap_s} · Key level: {lvl_s}\n"
+                        f"Signal timing: <b>{escape(eq_timing['label'])}</b> ({escape(eq_timing['summary'])})\n"
                         f"Technical strength: {item['technical_strength']:.2f} / 1.00 ({agree_tag})\n\n"
                         f"<b>Timeframe structure</b>\n{tf_block}\n\n"
                         f"<b>Interpretation</b>\n{interp}\n\n"
@@ -934,20 +963,27 @@ class LivePaper:
                                     )
 
                     # 1. Expire stale episodes & detect confirmed-episode invalidations
+                    #    High-selectivity rule: routine invalidations stay Dashboard/Ledger-only unless user holds an active MCX position!
                     inv_actions = se.expire_and_check_invalidations(
                         ep_db, asset=asset, contract_symbol=sym,
                         closed_5m_close=c5, closed_15m_close=c15, atr=atr, now_dt=eval_now,
                     )
+                    active_comm_pos = commodity_market.active_positions(self.path, eval_now, asset=asset) if self.private_telegram() else []
+                    high_sel = bool(settings.get('commodity_high_selectivity', True))
                     if settings['telegram'] and settings['level2']:
                         for inv in inv_actions:
                             if not inv.get('should_deliver'):
                                 continue
+                            if high_sel and not active_comm_pos:
+                                lifecycle_suppressed += 1
+                                continue
                             inv_text = (
                                 f"<b>DriftWatch 2.0 · Signal Invalidated</b>\n"
-                                f"<i>Prior confirmed episode invalidated on closed candle</i>\n\n"
+                                f"<i>Prior confirmed episode invalidated on closed candle (Active position watch)</i>\n\n"
                                 f"⚪ <b>{asset.replace('_', ' ').title()} — Prior {inv['timeframe']} {'Breakdown' if inv['direction'] == 'down' else 'Breakout'} Invalidated</b>\n"
                                 f"Contract: <b>{sym}</b> · Closed ₹{inv['ref_close']:,.2f}\n"
                                 f"Prior level: ₹{inv['level']:,.2f} (originally detected {_fmt_ist_hm(inv.get('first_detected_at'))})\n"
+                                f"Signal timing: <b>Invalidated setup</b>\n"
                                 f"Observed bar: {_fmt_ist_hm(td.get('observation_time'))} · Queued: {queued_ist}\n\n"
                                 f"<b>What changed</b>\n{inv['reason']}.\n"
                                 f"<i>Technical lifecycle update · Market prediction unvalidated</i>"
@@ -958,12 +994,13 @@ class LivePaper:
                                 source='https://www.mcxindia.com/market-data/spot-market-price',
                                 importance_decision={'version': importance.VERSION, 'decision': 'deliver',
                                                      'direction': 'undetermined', 'preference': settings['alert_preference'],
-                                                     'reason': inv['reason'], 'alert_category': 'evolving_fundamental'},
+                                                     'reason': inv['reason'], 'alert_category': 'technical_setup'},
                                 commodity_notice={'as_of': eval_now.isoformat(), 'asset': asset,
-                                                  'stage': 'invalidation', 'episode_id': inv['episode_id'],
+                                                  'stage': 'invalidation', 'timing_stage': 'invalidated_setup',
+                                                  'is_technical': True, 'episode_id': inv['episode_id'],
                                                   'key': f"dw_inv:{inv['episode_id']}",
-                                                  'alert_category': 'evolving_fundamental', 'urgency': 'time_sensitive',
-                                                  'position_keys': []},
+                                                  'alert_category': 'technical_setup', 'urgency': 'time_sensitive',
+                                                  'position_keys': [p['company_key'] for p in active_comm_pos]},
                             )
                             lifecycle_enqueued += 1
 
@@ -992,8 +1029,30 @@ class LivePaper:
                     rel = (comm_corr.get('assets') or {}).get(asset) or {}
                     mtf = td.get('mtf_structure') or {}
                     t_dir_mapped = 'potentially_positive' if direction in ('breakout_up', 'bullish_drift') else 'potentially_negative'
-                    badge = '🟢' if t_dir_mapped == 'potentially_positive' else '🔴'
+                    pos_risk_keys = [
+                        p['company_key'] for p in active_comm_pos
+                        if (p['status'], t_dir_mapped) in (('long', 'potentially_negative'), ('short', 'potentially_positive'))
+                    ]
                     oi = td.get('open_interest') or {}
+                    ref_price = float(oi['ltp']) if oi.get('ltp') else (float(c5) if c5 else None)
+                    timing = se.classify_signal_timing(ref_price, dec.get('level'), direction, atr)
+
+                    # High-selectivity commodity technical gate (suppressed signals remain in episodes.sqlite3 & outcome ledgers!)
+                    if high_sel and not pos_risk_keys:
+                        if timing['stage'] in ('extended_move', 'invalidated_setup'):
+                            lifecycle_suppressed += 1
+                            continue
+                        if (mtf.get('agreement') or '') == '5m_only_unconfirmed':
+                            lifecycle_suppressed += 1
+                            continue
+                        if action == 'material_strengthening':
+                            lifecycle_suppressed += 1
+                            continue
+                        if float(td.get('technical_strength') or 0.0) < 0.65:
+                            lifecycle_suppressed += 1
+                            continue
+
+                    badge = '🟢' if t_dir_mapped == 'potentially_positive' else '🔴'
                     oi_str = f" · OI {oi['value']:,.0f}" + (f" ({oi['delta_pct']:+.2f}%)" if oi.get('delta_pct') is not None else '') if oi.get('available') else ''
                     ltp_str = f"₹{oi['ltp']:,.2f}" if oi.get('ltp') else (f"₹{c5:,.2f}" if c5 else 'N/A')
                     rel_kind = rel.get('relationship', 'technical_only')
@@ -1020,13 +1079,14 @@ class LivePaper:
                     interp = mtf.get('interpretation') or 'Closed-candle technical pattern observed.'
                     rel_note = (
                         f"Fundamental alignment: {rel_kind.replace('_', ' ')} "
-                        f"(Cached outlook: {(rel.get('fundamental_direction') or 'undetermined').replace('_', ' ')})"
+                        f"(Prior cached outlook — not a new release: {(rel.get('fundamental_direction') or 'undetermined').replace('_', ' ')})"
                     )
                     text = (
                         f"{header_tag}\n{sub_tag}\n\n"
                         f"{badge} <b>{asset.replace('_', ' ').title()} — {headline}</b>\n"
                         f"Contract: <b>{sym}</b> (exp {contract.get('expiry', '?')}) · {ltp_str}{oi_str}\n"
                         f"Key level: ₹{dec['level']:,.2f} ({dec['timeframe']}) · Observed bar: {_fmt_ist_hm(td.get('observation_time'))} · Queued: {queued_ist}{lineage}\n"
+                        f"Signal timing: <b>{timing['label']}</b> ({timing['summary']})\n"
                         f"Technical strength: {td.get('technical_strength', 0):.2f} / 1.00 ({agree_tag})\n\n"
                         f"<b>Timeframe structure</b>\n{tf_block}\n\n"
                         f"<b>Interpretation</b>\n{interp}\n\n"
@@ -1039,13 +1099,15 @@ class LivePaper:
                         source='https://www.mcxindia.com/market-data/spot-market-price',
                         importance_decision={'version': importance.VERSION, 'decision': 'deliver',
                                              'direction': t_dir_mapped, 'preference': settings['alert_preference'],
-                                             'reason': dec['reason'], 'alert_category': 'breaking_material'},
+                                             'reason': dec['reason'], 'alert_category': 'technical_setup'},
                         commodity_notice={'as_of': eval_now.isoformat(), 'asset': asset,
-                                          'stage': action, 'episode_id': dec['episode_id'],
+                                          'stage': action, 'timing_stage': timing['stage'],
+                                          'distance_pct': timing['distance_pct'], 'distance_atr': timing['distance_atr'],
+                                          'is_technical': True, 'episode_id': dec['episode_id'],
                                           'closed_bars_only': True,
                                           'key': f"dw_ep:{dec['episode_id']}:{action}",
-                                          'alert_category': 'breaking_material', 'urgency': 'breaking',
-                                          'position_keys': []},
+                                          'alert_category': 'technical_setup', 'urgency': 'developing',
+                                          'position_keys': pos_risk_keys},
                     )
                     lifecycle_enqueued += 1
             except Exception as exc:
@@ -1131,16 +1193,28 @@ class LivePaper:
                                                 'urgency':item['urgency'],'position_keys':[p['company_key'] for p in risk]},
                               monitoring_notice=notice)
                 queued_assets.add(item['asset'])
-            # Notify when a commodity's overall fundamental outlook shifts direction (deduplicated per shift)
+            # Notify on outlook shift ONLY when driven by a genuinely fresh consequential driver (never stale expiry or minor jitter)
+            high_sel_comm = bool(settings.get('commodity_high_selectivity', True))
             for asset,ol in (outlooks or {}).items():
                 if asset in queued_assets or not ol.get('direction_changed'):
                     continue
                 if ol.get('direction')=='undetermined':
                     continue
-                shift_key=f"outlook_shift:{ol.get('previous_direction')}->{ol.get('direction')}:{now.date().isoformat()}"
                 added_keys=set(ol.get('added_driver_keys') or [])
                 added_drivers=[d for d in (ol.get('drivers') or []) if d.get('event_key') in added_keys]
-                primary_driver=added_drivers[0] if added_drivers else None
+                risk=[p for p in positions if p['commodity_contract']['asset']==asset and
+                      (p['status'],ol['direction']) in (('long','potentially_negative'),('short','potentially_positive'))]
+                fresh_consequential=[
+                    d for d in added_drivers
+                    if d.get('fresh') and (
+                        d.get('alert_category') in ('breaking_material','evolving_fundamental')
+                        or d.get('family') in ('inventory','storage','lng_outage','lng_restart','energy_sanctions','fomc_decision')
+                    )
+                ]
+                if high_sel_comm and not fresh_consequential and not risk:
+                    continue
+                shift_key=f"outlook_shift:{ol.get('previous_direction')}->{ol.get('direction')}:{now.date().isoformat()}"
+                primary_driver=(fresh_consequential[0] if fresh_consequential else (added_drivers[0] if added_drivers else None))
                 facts_text=' '.join(ol.get('changes_since_previous') or ['Fundamental balance shifted based on retained official drivers.'])
                 if primary_driver and primary_driver.get('fact') and primary_driver['fact'] not in facts_text:
                     facts_text=f"{facts_text} {primary_driver['title']}: {primary_driver['fact']}"
@@ -1159,8 +1233,6 @@ class LivePaper:
                 }
                 event_id=store.fingerprint(['commodity',asset,shift_key])
                 text=commodity_alerts.render(shift_item,outlook=ol,mcx_quote=mcx_quotes.get(asset))
-                risk=[p for p in positions if p['commodity_contract']['asset']==asset and
-                      (p['status'],ol['direction']) in (('long','potentially_negative'),('short','potentially_positive'))]
                 if risk:
                     contracts=' · '.join(escape(p['ticker']) for p in risk[:4])
                     text=f'<b>Active position risk</b> · {contracts}\n'+text
@@ -1518,78 +1590,131 @@ class LivePaper:
                     WHEN 'upcoming_catalyst' THEN 2
                     ELSE 3 END,
                   a.level=0 DESC,a.created_at LIMIT 30""",(time.time(), 1 if comm_primary else 0)).fetchall()
-            row=next((r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])),None)
-            if not row:return
-            payload=json.loads(row['payload']);notice=payload.get('monitoring_notice') or {}
-            capacity_notice=payload.get('capacity_notice')
-            if capacity_notice:
-                router=RouterState(ROOT/'runtime/inference/gemini')
-                blocked=model_capacity.blocked_routes(router,router.availability())
-                current={role:blocked[role] for role in capacity_notice['roles'] if role in blocked}
-                if not current:
-                    db.execute("UPDATE live_alerts SET state='held_capacity_recovered' WHERE id=?",(row['id'],))
-                    return
-                payload['text']=model_capacity.incident_text(router,current,since=capacity_notice['since'],now=time.time())
-            if notice:
-                if not self.private_telegram() or (notice.get('expires_epoch') or 0)<=time.time():
-                    db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
-                if notice['kind']=='reminder' and not any(e['id']==notice['calendar_id'] for e in monitoring.upcoming(self.path)):
-                    db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
-                if notice['kind']=='catalyst':
-                    tracked=db.execute("SELECT 1 FROM monitor_catalysts WHERE id=? AND json_extract(payload,'$.tracked')=1",(notice['catalyst_id'],)).fetchone()
-                    active=db.execute("SELECT 1 FROM monitor_positions WHERE company_key=? AND status IN ('long','short')",(notice['company_key'],)).fetchone()
-                    if not tracked and not active:
-                        db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
-                if notice['kind'] in ('commodity_risk','commodity_reminder'):
-                    current=db.execute("""SELECT 1 FROM monitor_positions WHERE status IN ('long','short')
-                        AND company_key IN (SELECT value FROM json_each(?)) LIMIT 1""",(store.encode(notice['keys']),)).fetchone()
-                    if not current or (notice['kind']=='commodity_risk' and not row['position_risk']):
-                        db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(row['id'],));return
-            if row['level']:
-                gate=payload.get('importance') or {}
-                if gate.get('version')!=importance.VERSION or gate.get('decision')!='deliver' or gate.get('preference')!=settings['alert_preference']:
-                    db.execute("UPDATE live_alerts SET state='held_importance_review' WHERE id=?",(row['id'],));return
-                last=db.execute("""SELECT l.at, json_extract(a.payload,'$.commodity_notice.asset') AS last_asset
-                    FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                    WHERE l.status='sent' AND a.level>0 ORDER BY l.id DESC LIMIT 1""").fetchone()
-                from zoneinfo import ZoneInfo
-                day_start=datetime.now(ZoneInfo('Asia/Kolkata')).replace(hour=0,minute=0,second=0,microsecond=0).astimezone(timezone.utc).isoformat()
-                sent=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                    WHERE l.status='sent' AND a.level>0 AND l.at>=?""",(day_start,)).fetchone()[0]
-                event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(row['event_id'],)).fetchone()
-                commodity_notice=payload.get('commodity_notice') or {}
-                equity_dw=payload.get('equity_driftwatch') or {}
-                published=commodity_notice.get('as_of') or equity_dw.get('as_of') or (event[0] if event else None)
-                obs_date=commodity_notice.get('observation_date')
-                max_hours=min(settings['max_alert_age_hours'],18) if commodity_notice else settings['max_alert_age_hours']
-                date_only_fresh=False
-                if commodity_notice and not published and obs_date:
-                    try:
-                        from datetime import date as _date
-                        age_d=(datetime.now(commodity.EASTERN).date()-_date.fromisoformat(obs_date)).days
-                        date_only_fresh=(0<=age_d<=1)
-                    except ValueError:
-                        date_only_fresh=False
-                if notice.get('kind') not in ('reminder','commodity_reminder') and not date_only_fresh and (not published or (datetime.now(timezone.utc)-utc(published)).total_seconds()>max_hours*3600):
-                    db.execute("UPDATE live_alerts SET state='held_age_review' WHERE id=?",(row['id'],));return
-                tracked=db.execute("SELECT 1 FROM monitor_positions WHERE status IN ('long','short') LIMIT 1").fetchone()
-                reserved=min(4,settings['daily_alert_limit']//5) if tracked else 0
-                capacity=settings['daily_alert_limit']-(0 if row['position_risk'] else reserved)
-                if sent>=capacity:
-                    state={'as_of':store.stamp(),'alert_id':row['id'],'sent_today':sent,
-                           'daily_limit':settings['daily_alert_limit'],'position_slots_reserved':reserved,
-                           'reason':'daily_limit_reached' if sent>=settings['daily_alert_limit'] else 'capacity_reserved_for_active_position_risk'}
-                    db.execute("INSERT OR REPLACE INTO live_state VALUES('telegram_delivery_capacity',?)",(store.encode(state),))
-                    return
-                cur_asset=commodity_notice.get('asset')
-                last_asset=last['last_asset'] if last else None
-                eff_spacing=min(settings['delivery_spacing_seconds'],5) if (cur_asset and cur_asset!=last_asset) else settings['delivery_spacing_seconds']
-                if last and (datetime.now(timezone.utc)-utc(last[0])).total_seconds()<eff_spacing:return
-                if event:
-                    event_payload=json.loads(event['payload'])
-                    key=(event_payload.get('security_identity') or {}).get('company_key')
-                    pos=db.execute("SELECT status FROM monitor_positions WHERE company_key=? AND status IN ('long','short')",(key,)).fetchone()
-                    position_status=pos[0] if pos else None
+            candidates=[r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])]
+            if not candidates:return
+            from zoneinfo import ZoneInfo
+            now_utc=datetime.now(timezone.utc)
+            now_ist=now_utc.astimezone(ZoneInfo('Asia/Kolkata'))
+            day_start=now_ist.replace(hour=0,minute=0,second=0,microsecond=0).astimezone(timezone.utc).isoformat()
+            nse_equity_session = (
+                market_schedule.is_nse_trading_day(now_ist.date())
+                and (9, 15) <= (now_ist.hour, now_ist.minute) <= (15, 30)
+            )
+            eq_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice') IS NULL AND l.at>=?""",(day_start,)).fetchone()[0]
+            comm_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice') IS NOT NULL AND l.at>=?""",(day_start,)).fetchone()[0]
+            comm_tech_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice.is_technical')=1 AND l.at>=?""",(day_start,)).fetchone()[0]
+            last_by_channel={
+                'equities':db.execute("""SELECT l.at, NULL AS last_asset FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                    WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice') IS NULL ORDER BY l.id DESC LIMIT 1""").fetchone(),
+                'commodities':db.execute("""SELECT l.at, json_extract(a.payload,'$.commodity_notice.asset') AS last_asset FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                    WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice') IS NOT NULL ORDER BY l.id DESC LIMIT 1""").fetchone(),
+            }
+            tracked=db.execute("SELECT 1 FROM monitor_positions WHERE status IN ('long','short') LIMIT 1").fetchone()
+            selected=None
+            selected_payload=None
+            selected_notice=None
+            selected_channel='equities'
+            for cand in candidates:
+                cpay=json.loads(cand['payload']);cnot=cpay.get('monitoring_notice') or {}
+                cap_not=cpay.get('capacity_notice')
+                comm_not=cpay.get('commodity_notice') or {}
+                eq_dw=cpay.get('equity_driftwatch') or {}
+                ch='system' if cand['level']==0 else ('commodities' if comm_not else 'equities')
+                if cap_not:
+                    router=RouterState(ROOT/'runtime/inference/gemini')
+                    blocked=model_capacity.blocked_routes(router,router.availability())
+                    current={role:blocked[role] for role in cap_not['roles'] if role in blocked}
+                    if not current:
+                        db.execute("UPDATE live_alerts SET state='held_capacity_recovered' WHERE id=?",(cand['id'],))
+                        continue
+                    cpay['text']=model_capacity.incident_text(router,current,since=cap_not['since'],now=time.time())
+                if cnot:
+                    if not self.private_telegram() or (cnot.get('expires_epoch') or 0)<=time.time():
+                        db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(cand['id'],));continue
+                    if cnot['kind']=='reminder' and not any(e['id']==cnot['calendar_id'] for e in monitoring.upcoming(self.path)):
+                        db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(cand['id'],));continue
+                    if cnot['kind']=='catalyst':
+                        tr=db.execute("SELECT 1 FROM monitor_catalysts WHERE id=? AND json_extract(payload,'$.tracked')=1",(cnot['catalyst_id'],)).fetchone()
+                        act=db.execute("SELECT 1 FROM monitor_positions WHERE company_key=? AND status IN ('long','short')",(cnot['company_key'],)).fetchone()
+                        if not tr and not act:
+                            db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(cand['id'],));continue
+                    if cnot['kind'] in ('commodity_risk','commodity_reminder'):
+                        cur_p=db.execute("""SELECT 1 FROM monitor_positions WHERE status IN ('long','short')
+                            AND company_key IN (SELECT value FROM json_each(?)) LIMIT 1""",(store.encode(cnot['keys']),)).fetchone()
+                        if not cur_p or (cnot['kind']=='commodity_risk' and not cand['position_risk']):
+                            db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(cand['id'],));continue
+                if cand['level']:
+                    gate=cpay.get('importance') or {}
+                    if gate.get('version')!=importance.VERSION or gate.get('decision')!='deliver' or gate.get('preference')!=settings['alert_preference']:
+                        db.execute("UPDATE live_alerts SET state='held_importance_review' WHERE id=?",(cand['id'],));continue
+                    event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(cand['event_id'],)).fetchone()
+                    published=comm_not.get('as_of') or eq_dw.get('as_of') or (event[0] if event else None)
+                    obs_date=comm_not.get('observation_date')
+                    max_hours=min(settings['max_alert_age_hours'],18) if comm_not else settings['max_alert_age_hours']
+                    date_only_fresh=False
+                    if comm_not and not published and obs_date:
+                        try:
+                            from datetime import date as _date
+                            age_d=(datetime.now(commodity.EASTERN).date()-_date.fromisoformat(obs_date)).days
+                            date_only_fresh=(0<=age_d<=1)
+                        except ValueError:
+                            date_only_fresh=False
+                    if cnot.get('kind') not in ('reminder','commodity_reminder') and not date_only_fresh and (not published or (now_utc-utc(published)).total_seconds()>max_hours*3600):
+                        db.execute("UPDATE live_alerts SET state='held_age_review' WHERE id=?",(cand['id'],));continue
+
+                    # During NSE equity session (09:15–15:30 IST), defer non-urgent commodity commentary & reminders until 15:35 IST
+                    if ch=='commodities' and nse_equity_session and settings.get('commodity_high_selectivity',True) and not cand['position_risk']:
+                        comm_key=str(comm_not.get('key') or '')
+                        comm_cat=comm_not.get('alert_category') or ''
+                        is_urgent_comm=(
+                            comm_cat=='breaking_material'
+                            or comm_not.get('urgency')=='breaking'
+                            or comm_key.startswith('inventory:')
+                            or comm_key.startswith('storage:')
+                        )
+                        if not is_urgent_comm and comm_cat in ('upcoming_catalyst','evolving_fundamental'):
+                            defer_dt=now_ist.replace(hour=15,minute=35,second=0,microsecond=0).astimezone(timezone.utc)
+                            db.execute('UPDATE live_alerts SET due=? WHERE id=?',(defer_dt.timestamp(),cand['id']))
+                            continue
+
+                    # Independent per-channel daily limits (commodity alerts NEVER exhaust equity capacity!)
+                    if ch=='commodities':
+                        ch_limit=min(int(settings['daily_alert_limit']),int(settings.get('commodity_daily_alert_limit',6)))
+                        ch_sent=comm_sent_today
+                        tech_limit=int(settings.get('commodity_technical_daily_limit',2))
+                        if comm_not.get('is_technical') and not cand['position_risk'] and comm_tech_sent_today>=tech_limit:
+                            db.execute("UPDATE live_alerts SET state='held_technical_budget' WHERE id=?",(cand['id'],))
+                            continue
+                    else:
+                        ch_limit=min(int(settings['daily_alert_limit']),int(settings.get('equity_daily_alert_limit',15)))
+                        ch_sent=eq_sent_today
+                    reserved=min(4,ch_limit//5) if tracked else 0
+                    capacity=ch_limit-(0 if cand['position_risk'] else reserved)
+                    if ch_sent>=capacity:
+                        state={'as_of':store.stamp(),'alert_id':cand['id'],'channel':ch,'sent_today':ch_sent,
+                               'daily_limit':ch_limit,'position_slots_reserved':reserved,
+                               'reason':'daily_limit_reached' if ch_sent>=ch_limit else 'capacity_reserved_for_active_position_risk'}
+                        db.execute("INSERT OR REPLACE INTO live_state VALUES('telegram_delivery_capacity',?)",(store.encode(state),))
+                        db.execute(f"INSERT OR REPLACE INTO live_state VALUES('telegram_delivery_capacity:{ch}',?)",(store.encode(state),))
+                        continue
+                    last=last_by_channel.get(ch)
+                    cur_asset=comm_not.get('asset')
+                    last_asset=last['last_asset'] if last else None
+                    eff_spacing=min(settings['delivery_spacing_seconds'],5) if (cur_asset and cur_asset!=last_asset) else settings['delivery_spacing_seconds']
+                    if last and (now_utc-utc(last[0])).total_seconds()<eff_spacing:
+                        continue
+                    if event:
+                        event_payload=json.loads(event['payload'])
+                        key=(event_payload.get('security_identity') or {}).get('company_key')
+                        pos=db.execute("SELECT status FROM monitor_positions WHERE company_key=? AND status IN ('long','short')",(key,)).fetchone()
+                        position_status=pos[0] if pos else None
+                selected=cand;selected_payload=cpay;selected_notice=cnot;selected_channel=ch
+                break
+            if not selected:return
+            row=selected;payload=selected_payload;notice=selected_notice
             db.execute("UPDATE live_alerts SET state='sending',attempts=attempts+1 WHERE id=?",(row['id'],))
         text=payload['text']
         if position_status and not notice and self.private_telegram():
@@ -1598,7 +1723,11 @@ class LivePaper:
             tag='Critical position risk' if downside and gate.get('financial_materiality')=='high' else 'Active position · priority intelligence'
             decorated=f'<b>{tag}</b>\n'+text
             if len(decorated.encode('utf-16-le'))//2<=3900:text=decorated
-        result=telegram_send(text,parse_mode=payload.get('parse_mode'))
+        dest_chat, dest_thread = telegram_destination(selected_channel)
+        if dest_chat != os.getenv('TELEGRAM_CHAT_ID') or dest_thread is not None:
+            result=telegram_send(text,parse_mode=payload.get('parse_mode'),channel=selected_channel)
+        else:
+            result=telegram_send(text,parse_mode=payload.get('parse_mode'))
         if result['status']=='sent' and row['level'] and notice.get('kind')!='reminder':
             sent=datetime.now(timezone.utc)
             try:
@@ -1858,10 +1987,10 @@ class LivePaper:
         if junk_state.get('next_check_epoch',0)<=time.time():
             try:
                 from tools.junk_cleaner import sweep_junk
-                summary=sweep_junk(stale_hours=24,max_temp_files=400)
-                put(self.path,'junk_cleanup',{**summary,'next_check_epoch':time.time()+6*3600})
+                summary=sweep_junk(stale_hours=4,max_temp_files=2500)
+                put(self.path,'junk_cleanup',{**summary,'next_check_epoch':time.time()+3600})
             except Exception as exc:
-                put(self.path,'junk_cleanup',{'error':type(exc).__name__,'next_check_epoch':time.time()+3600})
+                put(self.path,'junk_cleanup',{'error':type(exc).__name__,'next_check_epoch':time.time()+1800})
 
     def market(self):
         """Independent directory, calendar and batched quotes, no generative dependency."""

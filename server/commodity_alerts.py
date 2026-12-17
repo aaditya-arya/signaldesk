@@ -208,26 +208,40 @@ def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=
                 continue
             positive = leading[5] > 0
             opposing = any(x[5] * leading[5] < 0 and abs(x[5]) >= 5 for x in changes)
+            any_opposite_sign = len(changes) > 1 and any(x[5] * leading[5] < 0 for x in changes)
+            same_direction = len(changes) > 1 and all(x[5] * leading[5] > 0 and abs(x[5]) >= 1.5 for x in changes)
             consensus_high = len(changes) > 1 and all(
                 x[5] * leading[5] > 0 and abs(x[5]) >= 8 and (x[6] is None or abs(x[6]) >= .08) for x in changes
             )
-            consensus_developing = len(changes) > 1 and all(x[5] * leading[5] > 0 and abs(x[5]) >= 2.5 for x in changes)
+            consensus_developing = len(changes) > 1 and all(x[5] * leading[5] > 0 and abs(x[5]) >= 3.5 for x in changes)
             solo_high = abs(leading[5]) >= 18 and (leading[6] is None or abs(leading[6]) >= .15)
-            # Significant single-model revision (e.g. GFS +15.7 HDD / +14.2% on Days 11-15) qualifies as evolving_fundamental!
-            solo_developing = abs(leading[5]) >= 10.0 and (leading[6] is None or abs(leading[6]) >= 0.10)
+            # Significant single-model revision (e.g. GFS +15.7 HDD / +14.2% on Days 11-15) qualifies as evolving_fundamental
+            solo_developing = abs(leading[5]) >= 12.0 and (leading[6] is None or abs(leading[6]) >= 0.10)
             constrained = tight_storage and positive and leading[5] >= 10
 
             is_breaking = (horizon != 'medium' and (consensus_high or solo_high or constrained)
                            and (not opposing or abs(leading[5]) >= 25))
-            is_evolving = (not is_breaking) and (not opposing) and (solo_developing or consensus_developing or constrained)
+            is_evolving = (not is_breaking) and (not opposing) and (not any_opposite_sign) and (solo_developing or consensus_developing or constrained)
 
-            direction = 'mixed' if opposing else 'potentially_positive' if positive else 'potentially_negative'
+            direction = 'mixed' if (opposing or any_opposite_sign) else ('potentially_positive' if positive else 'potentially_negative')
             model_names = {'gfs' if m.startswith('gfs') else 'ecmwf' for m, *_ in changes}
             missing_model = ('ECMWF' if 'ecmwf' not in model_names else ('GFS' if 'gfs' not in model_names else None))
 
             supp, opp = [], []
-            if len(changes) > 1 and not opposing:
-                supp.append(f"Both GFS and ECMWF revised {'colder (higher heating demand)' if (metric == 'hdd' and positive) else 'in the same direction'} for Days {offset+1}–{offset+5}.")
+            if same_direction:
+                agree_msg = (
+                    f"Both GFS and ECMWF revised {'colder (higher heating demand)' if (metric == 'hdd' and positive) else 'warmer (lower heating demand)' if metric == 'hdd' else 'hotter' if positive else 'cooler'} "
+                    f"for Days {offset+1}–{offset+5}."
+                )
+                (supp if positive else opp).append(agree_msg)
+            elif any_opposite_sign:
+                opp.append(
+                    f"Models did not agree on direction for Days {offset+1}–{offset+5} (opposite-sign GFS vs ECMWF revisions; unconfirmed single-model shift)."
+                )
+            elif len(changes) > 1:
+                opp.append(
+                    f"Only one model showed a meaningful revision for Days {offset+1}–{offset+5}; cross-model confirmation is weak."
+                )
             elif missing_model:
                 opp.append(f"Equivalent Days {offset+1}–{offset+5} {missing_model} confirmation is currently unavailable (single-model revision).")
             if horizon == 'medium':
@@ -244,9 +258,13 @@ def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=
                 for model, _, _, prev, latest, delta, pct in changes
             ) + '.'
             temp_phrase = ('colder' if positive else 'warmer') if metric == 'hdd' else ('hotter' if positive else 'cooler')
-            title = f"US forecast turning {temp_phrase} (Days {offset+1}–{offset+5})" if not opposing else f"US {label} models diverging (Days {offset+1}–{offset+5})"
+            title = (
+                f"US {label} models diverging (Days {offset+1}–{offset+5})"
+                if (opposing or any_opposite_sign)
+                else f"US forecast turning {temp_phrase} (Days {offset+1}–{offset+5})"
+            )
             why = (
-                'GFS and ECMWF disagree on the direction of the demand revision.' if opposing else
+                'GFS and ECMWF revised in opposite directions; cross-model confirmation is absent.' if (opposing or any_opposite_sign) else
                 f"{'Colder' if (metric == 'hdd' and positive) else 'Warmer' if metric == 'hdd' else 'Hotter' if positive else 'Cooler'} "
                 f"US forecasts could {'increase' if positive else 'reduce'} residential/power {label} demand and expected EIA storage withdrawals."
             )

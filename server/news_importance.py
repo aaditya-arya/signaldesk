@@ -376,11 +376,15 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             and not re.search(r'step.down subsidiar|wholly owned subsidiar.{0,40}internal|inter.?se transfer|proposed|intends to|exploring|non[- ]binding', cover, re.I)):
         controlling = bool(re.search(r'\b(?:100\s*%|wholly[- ]owned|controlling\s+stake|majority\s+stake|(?:5[1-9]|[6-9]\d)\s*%)\b', cover, re.I))
         deal_amts = [float(m[0].replace(',','')) for m in re.findall(r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr)\b', cover, re.I)]
+        usd_amts = re.findall(r'(?:USD|US\$|\$)\s*[\d,]+(?:\.\d+)?\s*(?:million|mn|billion|bn)?\b', cover, re.I)
         fc = financial_context or {}
         rev = fc.get('annual_revenue_cr')
         deal_cr = deal_amts[0] if len(set(deal_amts)) == 1 else None
         scale_sig = bool(deal_cr and rev and (100 * deal_cr / rev >= 5.0))
-        if controlling or scale_sig:
+        raw_summary = (fact.get('summary') or '').strip()
+        has_concrete_summary = bool(raw_summary and raw_summary.lower() != 'the company published an acquisition-related disclosure.')
+        has_disclosed_value = bool(deal_cr is not None or usd_amts)
+        if (controlling or scale_sig) and has_disclosed_value and has_concrete_summary:
             result.update(
                 preliminary=True, local_factual_complete=True, direction='mixed',
                 novelty='definitive_acquisition_disclosure',

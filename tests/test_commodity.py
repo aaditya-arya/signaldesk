@@ -347,3 +347,57 @@ class CommodityTests(unittest.TestCase):
             res = ms.update_persistent_structure({'15m': bars_dt}, asset='gold', contract_symbol='GOLD05FEB27FUT', db_path=db_p)
             self.assertIn('15m', res)
             self.assertTrue(db_p.exists())
+
+    def test_weather_opposite_sign_models_never_claim_same_direction(self):
+        from server import commodity_alerts as ca
+        now = datetime(2026, 12, 16, 17, 40, tzinfo=timezone.utc)
+        days = [(datetime(2026, 12, 22) + timedelta(days=i)).date().isoformat() for i in range(5)]
+        gfs_daily = {d: {'hdd': {'previous': 23.32, 'latest': 22.18}, 'cdd': {'previous': 0.0, 'latest': 0.0}} for d in days}
+        ecmwf_daily = {d: {'hdd': {'previous': 23.96, 'latest': 24.02}, 'cdd': {'previous': 0.0, 'latest': 0.0}} for d in days}
+        weather = {
+            'gfs_global': {'latest_issued_at': '2026-12-16T12:00:00+00:00', 'latest_acquired_at': '2026-12-16T17:30:00+00:00', 'latest_source': 'https://api.open-meteo.com/gfs', 'daily': gfs_daily},
+            'ecmwf_ifs025': {'latest_issued_at': '2026-12-16T12:00:00+00:00', 'latest_acquired_at': '2026-12-16T17:30:00+00:00', 'latest_source': 'https://api.open-meteo.com/ecmwf', 'daily': ecmwf_daily},
+        }
+        items = list(ca.weather_decisions(weather, now))
+        self.assertTrue(items)
+        it = items[0]
+        self.assertEqual(it['direction'], 'mixed')
+        blob = ' '.join(it.get('supporting_factors', []) + it.get('opposing_factors', []) + [it['title'], it['why']]).lower()
+        self.assertNotIn('same direction', blob)
+        self.assertIn('opposite', blob)
+
+    def test_signal_timing_stages_and_separate_telegram_channels(self):
+        import os, sys
+        from pathlib import Path
+        dw_root = Path(__file__).resolve().parents[1] / '2.0'
+        if str(dw_root) not in sys.path:
+            sys.path.append(str(dw_root))
+        from driftwatch import signal_episodes as se
+        from server import live_paper as lp
+
+        # Crude oil case: level 7205.14, price 7380 (+2.43%) MUST be extended_move
+        ext = se.classify_signal_timing(7380.0, 7205.14, 'breakout_up', atr=35.0)
+        self.assertEqual(ext['stage'], 'extended_move')
+        self.assertAlmostEqual(ext['distance_pct'], 2.43, places=1)
+        dev = se.classify_signal_timing(7220.0, 7205.14, 'breakout_up', atr=35.0)
+        self.assertEqual(dev['stage'], 'developing_setup')
+        mid = se.classify_signal_timing(7245.0, 7205.14, 'breakout_up', atr=35.0)
+        self.assertEqual(mid['stage'], 'move_underway')
+        inv = se.classify_signal_timing(7190.0, 7205.14, 'breakout_up', atr=35.0)
+        self.assertEqual(inv['stage'], 'invalidated_setup')
+
+        # Separate Telegram destination resolution with same bot token
+        old = {k: os.environ.get(k) for k in ('TELEGRAM_CHAT_ID', 'TELEGRAM_EQUITIES_CHAT_ID', 'TELEGRAM_COMMODITIES_CHAT_ID', 'TELEGRAM_COMMODITIES_THREAD_ID')}
+        try:
+            os.environ['TELEGRAM_CHAT_ID'] = '111'
+            os.environ['TELEGRAM_EQUITIES_CHAT_ID'] = '222'
+            os.environ['TELEGRAM_COMMODITIES_CHAT_ID'] = '-100333'
+            os.environ['TELEGRAM_COMMODITIES_THREAD_ID'] = '42'
+            self.assertEqual(lp.telegram_destination('equities'), ('222', None))
+            self.assertEqual(lp.telegram_destination('commodities'), ('-100333', 42))
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
