@@ -327,17 +327,21 @@ def analyze_equity_candidate(
     ticker = rec['ticker']
     tok = str(rec['token'])
     now_ist = now.astimezone(IST)
-    to_dt = now_ist.replace(tzinfo=None)
+    to_dt = now_ist
 
     raw_by_tf: dict[str, list[dict]] = {}
     for tf_label, interval, days in (('5m', 'FIVE_MINUTE', 5), ('1h', 'ONE_HOUR', 25)):
-        try:
-            from_dt = to_dt - timedelta(days=days)
-            rows = api.candles('NSE', tok, interval, from_dt, to_dt)
-            raw_by_tf[tf_label] = ct.parse_bars(rows or [])
-            time.sleep(pause_seconds)
-        except Exception:
-            raw_by_tf[tf_label] = []
+        rows = []
+        for attempt in range(2):
+            try:
+                from_dt = to_dt - timedelta(days=days)
+                rows = api.candles('NSE', tok, interval, from_dt, to_dt) or []
+                time.sleep(pause_seconds)
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(2.5)
+        raw_by_tf[tf_label] = ct.parse_bars(rows)
 
     closed_5m, _ = split_closed_equity_bars(raw_by_tf.get('5m') or [], '5m', now=now)
     closed_1h, _ = split_closed_equity_bars(raw_by_tf.get('1h') or [], '1h', now=now)
@@ -435,6 +439,7 @@ def analyze_equity_candidate(
         'bhav_5d_pattern': rec.get('bhav_5d_pattern'),
         'technical_direction': dir_raw,
         'technical_strength': strength,
+        'atr_14': (tf_results.get('15m') or {}).get('atr_14') or (tf_results.get('5m') or {}).get('atr_14'),
         'alert_worthy': bool(synth.get('alert_worthy')),
         'qualifies_for_alert': qualifies_for_alert,
         'observation_time': synth.get('observation_time'),
