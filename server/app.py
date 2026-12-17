@@ -673,6 +673,28 @@ _DW_SCAN_STATE = {'running': False, 'last_started': 0.0, 'last_error': None}
 _DW_SCAN_LOCK = threading.Lock()
 
 
+@app.get('/api/driftwatch/paper-journal')
+def driftwatch_paper_journal(limit: int = 80):
+    """Read-only ₹1,00,000 visual paper-trade journal (Entry vs 15:30 IST/Close screenshots & PnL)."""
+    import sys as _sys
+    dw_root = ROOT / '2.0'
+    if str(dw_root) not in _sys.path:
+        _sys.path.append(str(dw_root))
+    from driftwatch import paper_journal as pj
+    return pj.summary(limit=max(1, min(int(limit), 200)))
+
+
+@app.get('/api/driftwatch/paper-journal/charts/{filename}')
+def driftwatch_paper_journal_chart(filename: str):
+    """Serve strictly validated PNG screenshots from 2.0/runtime/paper-journal/charts/."""
+    if not filename or '/' in filename or '\\' in filename or '..' in filename or not filename.endswith('.png'):
+        raise HTTPException(status_code=400, detail='Invalid chart filename')
+    chart_path = ROOT / '2.0' / 'runtime' / 'paper-journal' / 'charts' / filename
+    if not chart_path.is_file():
+        raise HTTPException(status_code=404, detail='Chart screenshot not found')
+    return FileResponse(chart_path, media_type='image/png')
+
+
 @app.get('/api/driftwatch/equities/live')
 def driftwatch_equities_live():
     """Read-only bridge to DriftWatch 2.0's live intraday >600 Cr NSE equity scanner."""

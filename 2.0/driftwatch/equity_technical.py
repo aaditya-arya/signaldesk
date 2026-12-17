@@ -413,6 +413,31 @@ def analyze_equity_candidate(
     except Exception:
         pass
 
+    # Record ₹1,00,000 visual paper trade + point-in-time ENTRY screenshot whenever DriftWatch 2.0 flags alert_worthy
+    paper_entry = None
+    if synth.get('alert_worthy') and dir_raw in ('breakout_up', 'bullish_drift', 'breakout_down', 'bearish_drift'):
+        try:
+            from . import paper_journal as pj
+            pj_headline = (synth.get('mtf_structure') or {}).get('headline') or dir_raw.replace('_', ' ').title()
+            paper_entry = pj.record_entry(
+                asset_class='equity',
+                exchange='NSE',
+                asset_key=ticker,
+                symbol=rec['symbol'],
+                token=tok,
+                raw_direction=dir_raw,
+                entry_price=float(rec['ltp']),
+                closed_5m_bars=closed_5m,
+                conclusion=f"{pj_headline} (Pace RVOL {rec.get('intraday_rvol') or 0:.2f}× · Day {day_pct:+.2f}%)",
+                timeframe=ep_res.get('timeframe') or '5m',
+                technical_strength=strength,
+                trigger_level=ep_res.get('level'),
+                signals=synth.get('signals') or [],
+                entry_dt=now,
+            )
+        except Exception:
+            pass
+
     qualifies_for_alert = bool(
         synth.get('alert_worthy')
         and ep_res.get('should_deliver')
@@ -454,6 +479,7 @@ def analyze_equity_candidate(
             'timeframe': ep_res.get('timeframe'),
         },
         'market_structure_shadow': ms_summary,
+        'paper_trade': paper_entry,
         'market_direction_probability': None,
         'score_disclaimer': 'Technical observation only; market prediction unvalidated.',
     }

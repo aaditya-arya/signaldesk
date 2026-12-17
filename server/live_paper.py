@@ -1007,6 +1007,34 @@ class LivePaper:
                     # 2. Evaluate confirmed Stage 2 signal against persistent episodes
                     if not td.get('alert_worthy'):
                         continue
+                    # Record ₹1,00,000 visual paper trade + point-in-time ENTRY screenshot for every DriftWatch 2.0 commodity conclusion
+                    try:
+                        from driftwatch import paper_journal as pj
+                        bars_file = ct.OUT_DIR / 'bars' / f'{asset}_{sym}_5m.json'
+                        c_bars_5m = ct.parse_bars(json.loads(bars_file.read_text(encoding='utf-8')).get('bars') or []) if bars_file.exists() else []
+                        c_closed_5m, _ = ct.split_closed_and_forming(c_bars_5m, '5m', now=eval_now)
+                        c_oi = td.get('open_interest') or {}
+                        c_entry_px = float(c_oi['ltp']) if c_oi.get('ltp') else (float(c5) if c5 else 0.0)
+                        c_mtf = td.get('mtf_structure') or {}
+                        c_lvl_tf, c_lvl, _ = se._extract_primary_level_and_tf(td)
+                        pj.record_entry(
+                            asset_class='commodity',
+                            exchange='MCX',
+                            asset_key=asset,
+                            symbol=sym,
+                            token=str(contract.get('token') or ''),
+                            raw_direction=td.get('technical_direction') or 'neutral',
+                            entry_price=c_entry_px,
+                            closed_5m_bars=c_closed_5m,
+                            conclusion=c_mtf.get('headline') or str(td.get('technical_direction') or '').replace('_', ' ').title(),
+                            timeframe=c_lvl_tf or '5m',
+                            technical_strength=float(td.get('technical_strength') or 0.0),
+                            trigger_level=c_lvl,
+                            signals=td.get('signals') or [],
+                            entry_dt=eval_now,
+                        )
+                    except Exception:
+                        pass
                     # Strict closed-bar freshness guard: NEVER alert on a stale 5m bar (>8 min past its close!)
                     obs_iso = td.get('observation_time')
                     if obs_iso:
@@ -1991,6 +2019,18 @@ class LivePaper:
                 put(self.path,'junk_cleanup',{**summary,'next_check_epoch':time.time()+3600})
             except Exception as exc:
                 put(self.path,'junk_cleanup',{'error':type(exc).__name__,'next_check_epoch':time.time()+1800})
+        pj_state=get(self.path,'paper_journal_settle',{})
+        if pj_state.get('next_check_epoch',0)<=time.time():
+            try:
+                import sys as _sys
+                dw_root = ROOT / '2.0'
+                if str(dw_root) not in _sys.path:
+                    _sys.path.append(str(dw_root))
+                from driftwatch import paper_journal as pj
+                pj_res = pj.settle_due_trades(max_per_run=10)
+                put(self.path,'paper_journal_settle',{**pj_res,'next_check_epoch':time.time()+300})
+            except Exception as exc:
+                put(self.path,'paper_journal_settle',{'error':type(exc).__name__,'next_check_epoch':time.time()+300})
 
     def market(self):
         """Independent directory, calendar and batched quotes, no generative dependency."""

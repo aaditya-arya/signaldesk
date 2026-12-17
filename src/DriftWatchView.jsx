@@ -83,6 +83,7 @@ export function DriftWatchView({ refreshTick = 0 }) {
   const { data, error } = useSnapshot(`/api/driftwatch/volume-surge?t=${refreshTick}-${scanTick}`, 15000)
   const { data: corr } = useSnapshot(`/api/intelligence/correlated?window=${windowKey}&t=${refreshTick}-${scanTick}`, 20000)
   const { data: eqLive } = useSnapshot(`/api/driftwatch/equities/live?t=${refreshTick}-${scanTick}`, 20000)
+  const { data: journal } = useSnapshot(`/api/driftwatch/paper-journal?limit=60&t=${refreshTick}-${scanTick}`, 25000)
 
   const scan = data?.scan
   const win = scan?.windows?.[windowKey]
@@ -194,6 +195,7 @@ export function DriftWatchView({ refreshTick = 0 }) {
           <div className="s3d-pills" role="group" aria-label="View mode">
             <button type="button" aria-pressed={mode === 'technical'} onClick={() => setMode('technical')}>DriftWatch (8 Metrics)</button>
             <button type="button" aria-pressed={mode === 'intraday'} onClick={() => setMode('intraday')}>Live Intraday</button>
+            <button type="button" aria-pressed={mode === 'journal'} onClick={() => setMode('journal')}>Paper Journal (₹1L)</button>
             <button type="button" aria-pressed={mode === 'correlated'} onClick={() => setMode('correlated')}>Combined Correlation</button>
           </div>
 
@@ -456,6 +458,82 @@ export function DriftWatchView({ refreshTick = 0 }) {
                     </div>
                     <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
                       <ScoreMeter label="Tech Strength" value={item.technical_strength} tone={bull ? '#10b981' : bear ? '#f43f5e' : '#38bdf8'} />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* MODE 3: Visual ₹1,00,000 Paper-Trade Journal (Entry vs 15:30 IST / Close Screenshots) */}
+      {mode === 'journal' && (
+        <section key="eq-comm-paper-journal" className="s3d-panel s3d-card s3d-route-stage" data-dir="pop" style={{ padding: '20px 22px' }}>
+          <div className="s3d-panel-head">
+            <div>
+              <p className="s3d-eyebrow">₹1,00,000 Simulated Entry Per Signal · Point-in-Time Entry vs. 15:30 IST / Close Charts</p>
+              <h2>DriftWatch 2.0 Visual Paper-Trade Journal</h2>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <span className="s3d-pill-live">
+                Total: {fmt(journal?.total_trades || 0)} · Open: {fmt(journal?.open_trades || 0)} · Settled: {fmt(journal?.settled_trades || 0)}
+              </span>
+              <span className="s3d-pill-muted">
+                Win rate: {journal?.win_rate_pct != null ? `${journal.win_rate_pct}%` : '—'} · Net PnL: ₹{fmt(journal?.total_net_pnl_inr || 0)}
+              </span>
+            </div>
+          </div>
+
+          {!journal?.trades?.length ? (
+            <div className="s3d-empty">
+              <BarChart3 size={24} />
+              <p>Every DriftWatch 2.0 stock and commodity conclusion automatically records a ₹1,00,000 paper trade with an Entry screenshot and settles at 15:30 IST (or MCX close) with a Close screenshot.</p>
+            </div>
+          ) : (
+            <div className="s3d-clean-list">
+              {journal.trades.map(t => {
+                const isLong = t.direction === 'long'
+                const settled = t.status === 'settled'
+                const posPnl = (t.net_pnl_inr || 0) >= 0
+                const eFile = t.entry_chart_path ? t.entry_chart_path.split('/').pop() : null
+                const cFile = t.close_chart_path ? t.close_chart_path.split('/').pop() : null
+                return (
+                  <div
+                    key={t.trade_id}
+                    className="s3d-clean-row"
+                    style={{ borderRadius: 16, background: 'var(--s3d-surface-soft)', border: '1px solid var(--s3d-border)', flexDirection: 'column', alignItems: 'stretch', gap: 12 }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                      <div className="s3d-clean-row-top">
+                        <span className="s3d-pill-muted">{t.asset_class.toUpperCase()}</span>
+                        <strong>{t.symbol}</strong>
+                        <span className={`s3d-status ${isLong ? 'st-good' : 'st-warn'}`}>{t.direction.toUpperCase()}</span>
+                        <span className="s3d-pill-muted">Entry ₹{fmt(t.entry_price, 2)} · {when(t.entry_at)}</span>
+                      </div>
+                      <span className={`s3d-status ${!settled ? 'st-info' : posPnl ? 'st-good' : 'st-warn'}`}>
+                        {settled
+                          ? `Net ₹${t.net_pnl_inr >= 0 ? '+' : ''}${fmt(t.net_pnl_inr, 0)} (${signed(t.net_return_pct)}) · ₹1,00,000 → ₹${fmt(t.final_value_inr, 0)}`
+                          : `OPEN · Settles ${when(t.settle_after)}`}
+                      </span>
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--s3d-text-soft)' }}>
+                      {t.conclusion} · Strength {Number(t.technical_strength || 0).toFixed(2)}
+                      {settled && t.mfe_pct != null ? ` · MFE +${Number(t.mfe_pct).toFixed(2)}% (₹${fmt(t.mfe_inr, 0)}) · MAE ${Number(t.mae_pct).toFixed(2)}% (₹${fmt(t.mae_inr, 0)})` : ''}
+                    </p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12 }}>
+                      <div style={{ background: '#0b1120', borderRadius: 10, padding: 8, border: '1px solid var(--s3d-border)' }}>
+                        <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginBottom: 6 }}>Entry Point-in-Time Chart (No Future Candles)</div>
+                        {eFile ? (
+                          <img src={`/api/driftwatch/paper-journal/charts/${eFile}`} alt={`${t.symbol} entry`} style={{ width: '100%', borderRadius: 6, display: 'block' }} />
+                        ) : <div style={{ padding: 24, textAlign: 'center', color: '#64748b' }}>Entry chart unavailable</div>}
+                      </div>
+                      <div style={{ background: '#0b1120', borderRadius: 10, padding: 8, border: '1px solid var(--s3d-border)' }}>
+                        <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginBottom: 6 }}>15:30 IST / Close Outcome Chart</div>
+                        {cFile ? (
+                          <img src={`/api/driftwatch/paper-journal/charts/${cFile}`} alt={`${t.symbol} close`} style={{ width: '100%', borderRadius: 6, display: 'block' }} />
+                        ) : <div style={{ padding: 24, textAlign: 'center', color: '#64748b' }}>Awaiting automatic 15:30 IST / session closeout screenshot…</div>}
+                      </div>
                     </div>
                   </div>
                 )
