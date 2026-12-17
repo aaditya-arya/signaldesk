@@ -274,6 +274,48 @@ def load_active_technicals(*, dw_latest: Path = DW_LATEST, window: str = "5") ->
             "chart_symbol": item.get("chart_symbol") or f"NSE:{ticker}",
             "detected_at": gen_at,
         }
+    # Merge fresh live intraday equity DriftWatch detections (if from today) without overwriting Bhavcopy history
+    eq_live = dw_latest.parents[1] / "equities-tech" / "latest.json"
+    if eq_live.exists():
+        try:
+            live_doc = json.loads(eq_live.read_text(encoding="utf-8"))
+            scanned_at = live_doc.get("scanned_at") or ""
+            if scanned_at[:10] == datetime.now(timezone.utc).date().isoformat():
+                for item in live_doc.get("items") or []:
+                    ticker = (item.get("ticker") or "").strip().upper()
+                    if not ticker or not item.get("alert_worthy"):
+                        continue
+                    isin = (item.get("isin") or "").strip()
+                    ck = isin or f"NSE:{ticker}"
+                    td = item.get("technical_direction") or "neutral"
+                    mapped_dir = "bullish" if td in ("breakout_up", "bullish_drift") else (
+                        "bearish" if td in ("breakout_down", "bearish_drift") else "coiling"
+                    )
+                    existing = by_key.get(ck) or {}
+                    by_key[ck] = {
+                        **existing,
+                        "company_key": ck,
+                        "isin": isin or existing.get("isin", ""),
+                        "ticker": ticker,
+                        "company_name": item.get("name") or existing.get("company_name") or ticker,
+                        "market_cap_crore": item.get("market_cap_crore") or existing.get("market_cap_crore"),
+                        "cap_category": item.get("cap_category") or existing.get("cap_category"),
+                        "technical_signal_strength": max(
+                            float(item.get("technical_strength") or 0.0),
+                            float(existing.get("technical_signal_strength") or 0.0),
+                        ),
+                        "technical_direction": mapped_dir,
+                        "pattern": existing.get("pattern") or f"intraday_{td}",
+                        "intraday_rvol": item.get("intraday_rvol"),
+                        "latest_close": item.get("ltp") or existing.get("latest_close"),
+                        "latest_date": scanned_at[:10],
+                        "recent_avg_turnover_cr": item.get("today_turnover_cr") or existing.get("recent_avg_turnover_cr"),
+                        "chart_symbol": f"NSE:{ticker}",
+                        "detected_at": scanned_at,
+                        "intraday_live": True,
+                    }
+        except Exception:
+            pass
     return by_key
 
 

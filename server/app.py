@@ -673,6 +673,22 @@ _DW_SCAN_STATE = {'running': False, 'last_started': 0.0, 'last_error': None}
 _DW_SCAN_LOCK = threading.Lock()
 
 
+@app.get('/api/driftwatch/equities/live')
+def driftwatch_equities_live():
+    """Read-only bridge to DriftWatch 2.0's live intraday >600 Cr NSE equity scanner."""
+    eq_dir = ROOT / '2.0' / 'runtime' / 'equities-tech'
+    latest = eq_dir / 'latest.json'
+    sweep = eq_dir / 'latest_sweep.json'
+    data = json.loads(latest.read_text(encoding='utf-8')) if latest.exists() else None
+    sweep_data = json.loads(sweep.read_text(encoding='utf-8')) if sweep.exists() else None
+    return {
+        'available': eq_dir.exists() or (ROOT / '2.0' / 'driftwatch' / 'equity_technical.py').exists(),
+        'paper_research_only': True,
+        'latest': data,
+        'sweep': sweep_data,
+    }
+
+
 @app.get('/api/driftwatch/volume-surge')
 def driftwatch_volume_surge():
     """Read-only bridge to DriftWatch 2.0's hard-wired >600 Cr 5d/14d abnormal volume-surge scanner."""

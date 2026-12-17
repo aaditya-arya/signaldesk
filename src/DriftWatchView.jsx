@@ -82,6 +82,7 @@ export function DriftWatchView({ refreshTick = 0 }) {
 
   const { data, error } = useSnapshot(`/api/driftwatch/volume-surge?t=${refreshTick}-${scanTick}`, 15000)
   const { data: corr } = useSnapshot(`/api/intelligence/correlated?window=${windowKey}&t=${refreshTick}-${scanTick}`, 20000)
+  const { data: eqLive } = useSnapshot(`/api/driftwatch/equities/live?t=${refreshTick}-${scanTick}`, 20000)
 
   const scan = data?.scan
   const win = scan?.windows?.[windowKey]
@@ -192,6 +193,7 @@ export function DriftWatchView({ refreshTick = 0 }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <div className="s3d-pills" role="group" aria-label="View mode">
             <button type="button" aria-pressed={mode === 'technical'} onClick={() => setMode('technical')}>DriftWatch (8 Metrics)</button>
+            <button type="button" aria-pressed={mode === 'intraday'} onClick={() => setMode('intraday')}>Live Intraday</button>
             <button type="button" aria-pressed={mode === 'correlated'} onClick={() => setMode('correlated')}>Combined Correlation</button>
           </div>
 
@@ -390,6 +392,70 @@ export function DriftWatchView({ refreshTick = 0 }) {
                       <ScoreMeter label="Fundamental" value={s.fundamental_significance} tone="#818cf8" />
                       <ScoreMeter label="Evidence Qual" value={s.fundamental_evidence_quality} tone="#38bdf8" />
                       <ScoreMeter label="Technical Str" value={s.technical_signal_strength} tone={item.cohort === 'both_disagree' ? '#f59e0b' : '#10b981'} />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* MODE 2: Live Intraday NSE Equity DriftWatch (>600 Cr) */}
+      {mode === 'intraday' && (
+        <section key="eq-intraday-live" className="s3d-panel s3d-card s3d-route-stage" data-dir="pop" style={{ padding: '20px 22px' }}>
+          <div className="s3d-panel-head">
+            <div>
+              <p className="s3d-eyebrow">NSE Live Intraday · 09:20–15:25 IST · Closed-Candle Lifecycle</p>
+              <h2>Live Abnormal-Volume &amp; Breakout Stocks</h2>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <span className="s3d-pill-live">
+                <Activity size={12} /> {eqLive?.latest?.scanned_at ? `Scanned ${when(eqLive.latest.scanned_at)}` : 'Awaiting first NSE intraday sweep (09:20 IST)'}
+              </span>
+              {eqLive?.latest?.sweep && (
+                <span className="s3d-pill-muted">
+                  {fmt(eqLive.latest.sweep.quotes_acquired)} quotes · {fmt(eqLive.latest.sweep.abnormal_movers_count)} abnormal movers
+                </span>
+              )}
+            </div>
+          </div>
+
+          {!(eqLive?.latest?.items?.length || eqLive?.latest?.top_movers?.length) ? (
+            <div className="s3d-empty">
+              <Zap size={24} />
+              <p>Live intraday equity DriftWatch runs automatically every 5 minutes during NSE market hours (09:20–15:25 IST) across all &gt;₹600 Cr NSE stocks.</p>
+            </div>
+          ) : (
+            <div className="s3d-clean-list">
+              {(eqLive.latest.items || []).map(item => {
+                const bull = ['breakout_up', 'bullish_drift'].includes(item.technical_direction)
+                const bear = ['breakout_down', 'bearish_drift'].includes(item.technical_direction)
+                const mtf = item.mtf_structure || {}
+                return (
+                  <div
+                    key={item.ticker}
+                    className="s3d-clean-row"
+                    style={{ borderRadius: 16, background: 'var(--s3d-surface-soft)', border: '1px solid var(--s3d-border)', flexWrap: 'wrap', gap: 16 }}
+                  >
+                    <div className="s3d-clean-row-body" style={{ minWidth: 250 }}>
+                      <div className="s3d-clean-row-top">
+                        <strong>{item.ticker}</strong>
+                        <span className={`s3d-status ${bull ? 'st-good' : bear ? 'st-warn' : 'st-info'}`}>
+                          {bull ? <ArrowUpRight size={12} style={{ marginRight: 3 }} /> : bear ? <ArrowDownRight size={12} style={{ marginRight: 3 }} /> : null}
+                          {mtf.headline || human(item.technical_direction)}
+                        </span>
+                        {item.qualifies_for_alert && <span className="s3d-pill-live">Alert Qualified</span>}
+                        <span className="s3d-pill-muted">₹{fmt(item.market_cap_crore)} Cr · {item.cap_category}</span>
+                      </div>
+                      <p>
+                        ₹{fmt(item.ltp, 2)} ({signed(item.day_pct)}) · Pace RVOL <strong>{item.intraday_rvol != null ? `${item.intraday_rvol.toFixed(2)}×` : '—'}</strong> · Turnover ₹{fmt(item.today_turnover_cr, 1)} Cr
+                        {item.episode?.level ? ` · Key level ₹${fmt(item.episode.level, 2)} (${item.episode.timeframe || '5m'})` : ''}
+                      </p>
+                      {mtf.interpretation && <p style={{ fontSize: '0.8rem', opacity: 0.85 }}>{mtf.interpretation}</p>}
+                    </div>
+                    <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <ScoreMeter label="Tech Strength" value={item.technical_strength} tone={bull ? '#10b981' : bear ? '#f43f5e' : '#38bdf8'} />
                     </div>
                   </div>
                 )

@@ -613,19 +613,173 @@ class LivePaper:
             self.queue_commodity_alerts()
 
     def run_driftwatch_engine(self):
-        """Independent DriftWatch 2.0 EQUITY worker: separate queue/state/recovery; never blocks SignalDesk or Commodities."""
+        """Independent DriftWatch 2.0 EQUITY worker: separate queue/state/recovery; never blocks SignalDesk or Commodities.
+
+        - During NSE market hours (09:20–15:25 IST on NSE trading days): runs live 2-stage intraday
+          quote sweep + closed-candle 5m/15m/1h/1d analysis across the >600 Cr NSE universe, with
+          persistent Signal Episode Lifecycle (zero spam), shadow Market Structure logging, and
+          selective Telegram alerts (capped at max 5 equity technical alerts/day).
+        - Every 30 min (including post-close): refreshes official NSE Bhavcopy 5d/14d abnormal-volume scan.
+        """
         import subprocess, sys
+        from html import escape
+        from zoneinfo import ZoneInfo
+        from . import market_schedule
         if operation.snapshot(self.path)['intent']['mode'] != 'RUNNING':
             return
         state = get(self.path, 'driftwatch_engine', {})
+        now_dt = datetime.now(timezone.utc)
         now_t = time.time()
         dw_root = ROOT / '2.0'
         if not (dw_root / 'driftwatch' / 'volume_surge.py').exists():
             put(self.path, 'driftwatch_engine', {**state, 'status': 'not_installed', 'checked_at': store.stamp()})
             return
-        # Refresh official NSE Bhavcopy volume-surge scan every 30 min (cached offline re-run <3s; 0 SmartAPI quota)
-        last_scan = float(state.get('last_scan_epoch') or 0.0)
+        settings = controls(self.path)
         scan_error = None
+
+        # 1. Live Intraday NSE Equity DriftWatch Scan during market hours (09:20–15:25 IST)
+        local_ist = now_dt.astimezone(ZoneInfo('Asia/Kolkata'))
+        nse_intraday_open = (
+            settings['collectors']
+            and market_schedule.is_nse_trading_day(local_ist.date())
+            and (9, 20) <= (local_ist.hour, local_ist.minute) <= (15, 25)
+        )
+        last_intraday = float(state.get('last_intraday_epoch') or 0.0)
+        intraday_summary = state.get('intraday') or {}
+        if nse_intraday_open and (now_t - last_intraday >= 270.0) and (dw_root / 'driftwatch' / 'equity_technical.py').exists():
+            try:
+                if str(dw_root) not in sys.path:
+                    sys.path.append(str(dw_root))
+                from driftwatch import equity_technical as eq_tech
+                from . import signal_correlation as sc
+                # Gather priority tickers: active equity positions + fresh SignalDesk fundamental catalysts
+                prio: set[str] = set()
+                try:
+                    with store.connect(self.path, readonly=True) as db:
+                        for row in db.execute("SELECT payload FROM monitor_positions WHERE status IN ('long','short')").fetchall():
+                            p = json.loads(row[0])
+                            if not p.get('commodity_contract') and p.get('ticker'):
+                                prio.add(str(p['ticker']).upper())
+                except Exception:
+                    pass
+                funds = sc.load_active_fundamentals(live_db=self.path)
+                for fv in funds.values():
+                    if fv.get('ticker'):
+                        prio.add(str(fv['ticker']).upper())
+
+                eq_rep = eq_tech.scan_nse_equities(max_deep=10, priority_tickers=prio, now=now_dt)
+                last_intraday = now_t
+                enqueued_eq = 0
+
+                # Daily cap for standalone equity technical alerts (max 5/day so fundamentals/commodities never starve)
+                day_start_utc = local_ist.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).isoformat()
+                with store.connect(self.path, readonly=True) as db:
+                    eq_sent_today = db.execute(
+                        """SELECT COUNT(*) FROM live_alerts
+                           WHERE created_at >= ? AND json_extract(payload, '$.equity_driftwatch.engine') = 'driftwatch_equity_intraday'""",
+                        (day_start_utc,),
+                    ).fetchone()[0]
+
+                fund_by_ticker = {str(v.get('ticker') or '').upper(): v for v in funds.values() if v.get('ticker')}
+                for item in (eq_rep.get('items') or []):
+                    if not item.get('qualifies_for_alert'):
+                        continue
+                    if not (settings['telegram'] and settings['level2']):
+                        continue
+                    is_prio_stock = item['ticker'] in prio
+                    if eq_sent_today + enqueued_eq >= 5 and not is_prio_stock:
+                        continue
+                    ep = item.get('episode') or {}
+                    t_dir = item.get('technical_direction') or 'neutral'
+                    is_bull = t_dir in ('breakout_up', 'bullish_drift')
+                    badge = '🟢' if is_bull else '🔴'
+                    fv = fund_by_ticker.get(item['ticker'])
+                    if fv:
+                        f_dir = fv.get('fundamental_direction') or 'undetermined'
+                        if (is_bull and f_dir == 'potentially_positive') or ((not is_bull) and f_dir == 'potentially_negative'):
+                            rel_kind = 'agreement'
+                            hdr = '<b>SignalDesk + DriftWatch · Confirmed Combined Stock Assessment</b>'
+                            sub = '<i>Closed-candle confirmation · Signals AGREE</i>'
+                        elif (is_bull and f_dir == 'potentially_negative') or ((not is_bull) and f_dir == 'potentially_positive'):
+                            rel_kind = 'conflict'
+                            hdr = '<b>SignalDesk + DriftWatch · Confirmed Combined Stock Assessment</b>'
+                            sub = '<i>Closed-candle confirmation · Signals CONFLICT — do not inflate confidence</i>'
+                        else:
+                            rel_kind = 'technical_only'
+                            hdr = '<b>DriftWatch 2.0 · Confirmed Stock Signal</b>'
+                            sub = '<i>Closed-candle lifecycle alert · Independent of fundamentals</i>'
+                    else:
+                        rel_kind = 'technical_only'
+                        hdr = '<b>DriftWatch 2.0 · Confirmed Stock Signal</b>'
+                        sub = '<i>Closed-candle lifecycle alert · Independent of fundamentals</i>'
+
+                    mtf = item.get('mtf_structure') or {}
+                    headline = mtf.get('headline') or t_dir.replace('_', ' ').title()
+                    agree_tag = (mtf.get('agreement') or 'neutral').replace('_', ' ')
+                    tf_lines = []
+                    for tf_k, tf_lbl in (('1d', 'Daily'), ('1h', '1 hour'), ('15m', '15 minutes'), ('5m', '5 minutes')):
+                        tf_st = (mtf.get('by_timeframe') or {}).get(tf_k)
+                        if tf_st:
+                            tf_lines.append(f"• {tf_lbl}: {escape(str(tf_st))}")
+                    tf_block = '\n'.join(tf_lines) or '• Closed intraday breakout/drift structure detected.'
+                    interp = escape(mtf.get('interpretation') or 'Closed-candle abnormal volume and price drift observed.')
+                    rvol_s = f"{item['intraday_rvol']:.2f}×" if item.get('intraday_rvol') else 'N/A'
+                    mcap_s = f"₹{item['market_cap_crore']:,.0f} Cr ({item.get('cap_category') or 'NSE'})"
+                    lvl_s = f"₹{ep['level']:,.2f} ({ep.get('timeframe') or '5m'})" if ep.get('level') else 'Intraday drift'
+                    rel_note = (
+                        f"Fundamental alignment: {rel_kind.replace('_', ' ')} ({escape(str(fv.get('headline') or '')[:90])})"
+                        if fv else 'No established recent fundamental catalyst in SignalDesk (unexplained market activity).'
+                    )
+                    text = (
+                        f"{hdr}\n{sub}\n\n"
+                        f"{badge} <b>{escape(item['name'])} | {escape(item['ticker'])}</b> — {escape(headline)}\n"
+                        f"NSE: <b>₹{item['ltp']:,.2f}</b> ({item['day_pct']:+.2f}%) · Pace RVOL: <b>{rvol_s}</b> · Turnover: ₹{item.get('today_turnover_cr', 0):,.1f} Cr\n"
+                        f"Market cap: {mcap_s} · Key level: {lvl_s}\n"
+                        f"Technical strength: {item['technical_strength']:.2f} / 1.00 ({agree_tag})\n\n"
+                        f"<b>Timeframe structure</b>\n{tf_block}\n\n"
+                        f"<b>Interpretation</b>\n{interp}\n\n"
+                        f"<b>Cross-engine context</b>\n{rel_note}\n"
+                        f"<i>Technical observation · Market prediction unvalidated</i>"
+                    )
+                    alert_key = store.fingerprint(['dw_eq', item['ticker'], ep.get('episode_id') or item.get('observation_time'), ep.get('action')])
+                    enqueue_alert(
+                        self.path, alert_key, 2, text,
+                        source=f"https://www.nseindia.com/get-quotes/equity?symbol={item['ticker']}",
+                        importance_decision={
+                            'version': importance.VERSION, 'decision': 'deliver',
+                            'direction': 'potentially_positive' if is_bull else 'potentially_negative',
+                            'preference': settings['alert_preference'],
+                            'reason': f"DriftWatch 2.0 closed-candle stock signal ({ep.get('action')})",
+                        },
+                        monitoring_notice={'kind': 'equity_driftwatch', 'ticker': item['ticker'], 'expires_epoch': now_t + 6 * 3600},
+                    )
+                    with store.connect(self.path) as db:
+                        row_a = db.execute('SELECT payload FROM live_alerts WHERE id=?', (alert_key,)).fetchone()
+                        if row_a:
+                            ap = json.loads(row_a[0])
+                            ap['equity_driftwatch'] = {
+                                'engine': 'driftwatch_equity_intraday',
+                                'ticker': item['ticker'],
+                                'episode_id': ep.get('episode_id'),
+                                'as_of': item.get('observation_time') or now_dt.isoformat(),
+                            }
+                            db.execute('UPDATE live_alerts SET payload=? WHERE id=?', (store.encode(ap), alert_key))
+                    enqueued_eq += 1
+
+                intraday_summary = {
+                    'scanned_at': eq_rep.get('scanned_at'),
+                    'elapsed_seconds': eq_rep.get('elapsed_seconds'),
+                    'quotes_acquired': (eq_rep.get('sweep') or {}).get('quotes_acquired', 0),
+                    'abnormal_movers': (eq_rep.get('sweep') or {}).get('abnormal_movers_count', 0),
+                    'deep_analyzed': eq_rep.get('deep_analyzed_count', 0),
+                    'qualifying_alerts': eq_rep.get('qualifying_alerts_count', 0),
+                    'enqueued_last_tick': enqueued_eq,
+                }
+            except Exception as exc:
+                scan_error = f'intraday:{type(exc).__name__}: {str(exc)[:140]}'
+
+        # 2. Refresh official NSE Bhavcopy volume-surge scan every 30 min (cached offline re-run <3s; 0 SmartAPI quota)
+        last_scan = float(state.get('last_scan_epoch') or 0.0)
         if now_t - last_scan >= 1800.0:
             t0 = time.perf_counter()
             try:
@@ -639,11 +793,12 @@ class LivePaper:
                 if res.returncode == 0:
                     last_scan = now_t
                 else:
-                    scan_error = (res.stderr or res.stdout or 'volume-scan failed')[-200:]
+                    scan_error = scan_error or (res.stderr or res.stdout or 'volume-scan failed')[-200:]
             except Exception as exc:
-                scan_error = f'{type(exc).__name__}: {exc}'
+                scan_error = scan_error or f'{type(exc).__name__}: {exc}'
             state['last_scan_seconds'] = round(time.perf_counter() - t0, 2)
-        # Sync non-blocking SignalDesk <-> DriftWatch 2.0 EQUITY correlations (commodities run in commodity_technical_fast!)
+
+        # 3. Sync non-blocking SignalDesk <-> DriftWatch 2.0 EQUITY correlations (commodities run in commodity_technical_fast!)
         corr_summary = None
         try:
             from . import signal_correlation as sc
@@ -659,6 +814,9 @@ class LivePaper:
         put(self.path, 'driftwatch_engine', {
             'status': 'degraded' if scan_error else 'running',
             'checked_at': store.stamp(),
+            'nse_intraday_open': nse_intraday_open,
+            'last_intraday_epoch': last_intraday,
+            'intraday': intraday_summary,
             'last_scan_epoch': last_scan,
             'last_scan_seconds': state.get('last_scan_seconds'),
             'last_error': scan_error,
@@ -1400,7 +1558,8 @@ class LivePaper:
                     WHERE l.status='sent' AND a.level>0 AND l.at>=?""",(day_start,)).fetchone()[0]
                 event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(row['event_id'],)).fetchone()
                 commodity_notice=payload.get('commodity_notice') or {}
-                published=commodity_notice.get('as_of') or (event[0] if event else None)
+                equity_dw=payload.get('equity_driftwatch') or {}
+                published=commodity_notice.get('as_of') or equity_dw.get('as_of') or (event[0] if event else None)
                 obs_date=commodity_notice.get('observation_date')
                 max_hours=min(settings['max_alert_age_hours'],18) if commodity_notice else settings['max_alert_age_hours']
                 date_only_fresh=False
