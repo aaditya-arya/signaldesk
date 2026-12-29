@@ -550,7 +550,7 @@ def _equity_headline(ev_type: str, assessment: dict, fact: dict | None, loans: l
             return f"{cap['added']:g} {cap.get('unit','')} Capacity Commissioned"
         return 'Capacity Expansion Commissioned'
 
-    if ev_type == 'tribunal_litigation_update':
+    if ev_type in ('tribunal_litigation_update', 'tribunal_litigation'):
         return 'NCLT Proceeding Disclosed'
 
     if ev_type == 'proposed_promoter_sale_mps':
@@ -671,12 +671,18 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
         via_s = ' in the open market' if mode == 'open_market' else ''
         summary = f'{who_s} {verb} {qty_s} of {company_name}{via_s}.'
     elif ev_type == 'proposed_promoter_sale_mps':
-        person = insider.get('person_name') or (fact or {}).get('person_name') or 'Promoter'
-        shares = insider.get('shares') or (fact or {}).get('shares')
-        pct_eq = insider.get('pct_change') if insider.get('pct_change') is not None else (fact or {}).get('pct_change')
+        mps = ((fact or {}).get('event_frame') or {}).get('mps_sale_semantics') or {}
+        person = insider.get('person_name') or (fact or {}).get('person_name') or mps.get('seller') or 'Promoter'
+        shares = insider.get('shares') or (fact or {}).get('shares') or mps.get('proposed_shares_up_to')
+        pct_eq = insider.get('pct_change') if insider.get('pct_change') is not None else (
+            (fact or {}).get('pct_change') if (fact or {}).get('pct_change') is not None else mps.get('proposed_pct_of_equity')
+        )
         qty_s = f'up to {shares:,} shares' if shares else 'equity shares'
         pct_s = f' (~{pct_eq:.2f}% equity)' if pct_eq is not None else ''
         summary = f'{person} proposed selling {qty_s}{pct_s} in the open market to meet the 25% minimum public shareholding requirement.'
+    elif ev_type in ('tribunal_litigation_update', 'tribunal_litigation'):
+        raw_wh = _clean_prose(assessment.get('what_happened') or (fact or {}).get('summary') or '')
+        summary = complete_sentences(raw_wh, 220) if raw_wh else 'Disclosed an ongoing non-insolvency tribunal proceeding.'
     elif ev_type == 'concession_acquisition':
         summary = complete_sentences(_clean_prose(assessment.get('what_happened') or (fact or {}).get('summary') or ''), 210)
     elif ev_type in ('order_win', 'order_cancellation'):
@@ -765,6 +771,39 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
             tot_sh = hist.get('same_person_90d_shares')
             tot_s = f' ({tot_sh:,} shares total)' if tot_sh else ''
             fact_lines.append(f'🔁 Prior 90d activity: <b>{cnt} filings</b>{html.escape(tot_s)}')
+
+    elif ev_type == 'proposed_promoter_sale_mps':
+        mps = ((fact or {}).get('event_frame') or {}).get('mps_sale_semantics') or {}
+        seller = insider.get('person_name') or (fact or {}).get('person_name') or mps.get('seller')
+        shares = insider.get('shares') or (fact or {}).get('shares') or mps.get('proposed_shares_up_to')
+        pct_eq = insider.get('pct_change') if insider.get('pct_change') is not None else (
+            (fact or {}).get('pct_change') if (fact or {}).get('pct_change') is not None else mps.get('proposed_pct_of_equity')
+        )
+        if seller:
+            fact_lines.append(f'👤 Seller: <b>{html.escape(seller)}</b> (Promoter)')
+        if shares:
+            pct_s = f' (~<b>{pct_eq:.2f}%</b> of equity)' if pct_eq is not None else ''
+            fact_lines.append(f'📊 Proposed sale: <b>Up to {shares:,} shares</b>{pct_s}')
+        elif pct_eq is not None:
+            fact_lines.append(f'📊 Proposed sale: <b>~{pct_eq:.2f}%</b> of equity')
+        fact_lines.append('🧭 Stage: <b>Proposed</b> (open market)')
+        fact_lines.append('📌 Purpose: 25% minimum public shareholding (MPS) compliance')
+
+    elif ev_type in ('tribunal_litigation_update', 'tribunal_litigation'):
+        trib = ((fact or {}).get('event_frame') or {}).get('tribunal_context') or {}
+        venue = (trib.get('venue') or 'NCLT').upper()
+        basis = (fact or {}).get('legal_basis') or trib.get('legal_basis')
+        claim_inr = (fact or {}).get('claim_amount_inr') or trib.get('claim_amount_inr')
+        notice_rec = (fact or {}).get('notice_received')
+        if notice_rec is None:
+            notice_rec = trib.get('notice_received')
+        fact_lines.append(f'⚖️ Venue: <b>{html.escape(venue)}</b> (non-IBC)')
+        if basis:
+            fact_lines.append(f'📄 Basis: {html.escape(str(basis))}')
+        if claim_inr:
+            fact_lines.append(f'💰 Claim/book value: <b>{html.escape(fmt_inr_amount(float(claim_inr)))}</b>')
+        if notice_rec is False:
+            fact_lines.append('ℹ️ Status: Formal notice/order copy not received')
 
     elif ev_type == 'concession_acquisition':
         cd = assessment.get('concession_details') or {}

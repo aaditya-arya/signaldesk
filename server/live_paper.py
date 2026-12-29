@@ -166,6 +166,29 @@ def claim(path,stage,*,fresh_only=False):
         return dict(row)
 
 
+def _finalize_router_calls(attempts, status, *, event_id=None, useful=None):
+    try:
+        RouterState(ROOT/'runtime/inference/gemini').finalize_attempts(
+            attempts, status, event_id=event_id, useful=useful
+        )
+    except Exception:
+        pass
+
+
+def _is_engine2_shadow_candidate(event, analysis, decision):
+    if analysis and (analysis.get('is_external_indirect') or event.get('provider') in (
+        'pib', 'rbi', 'et_markets', 'bs_companies', 'bs_markets', 'livemint_markets', 'moneycontrol_reports'
+    )):
+        return True
+    ev_t = (decision or {}).get('event_type')
+    if ev_t in ('indirect_economic_catalyst', 'investigated_intelligence', 'material_corporate_development'):
+        return True
+    if analysis and (analysis.get('development') or {}).get('economic_development'):
+        if ev_t not in ('order_win', 'order_cancellation', 'insider_transaction', 'sast_shareholding', 'promoter_pledge', 'proposed_promoter_sale_mps'):
+            return True
+    return False
+
+
 def expire_stale_deep_jobs(path, *, max_age_hours=None):
     """Expire pending non-monitored deep jobs older than max_alert_age_hours so fresh filings are not starved."""
     hours = controls(path)['max_alert_age_hours'] if max_age_hours is None else max_age_hours
@@ -1785,10 +1808,12 @@ class LivePaper:
             'started_at':result['started_at'],'completed_at':result['completed_at'],
             'useful_reviewed_completion':bool(analysis and assessment['decision']=='research_candidate')}
         if not analysis and assessment['decision'] in ('abstain','filtered'):
+            _finalize_router_calls(result.get('actual_model_attempts'), 'validated_abstained', event_id=event['id'], useful=False)
             finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,
                 'investigation_metrics':measurement,'automatic_retry':False})
             return
         if not analysis:
+            _finalize_router_calls(result.get('actual_model_attempts'), 'validated_suppressed', event_id=event['id'], useful=False)
             failure=assessment.get('failure') or {'kind':'model_capacity','retryable':True}
             retryable=failure.get('retryable',False)
             finish(self.path,job,'pending' if retryable else 'failed',assessment.get('error') or assessment['decision_reason'],
@@ -1797,6 +1822,10 @@ class LivePaper:
                     'investigation_metrics':measurement,'automatic_retry':retryable})
             return
         review=analysis.get('financial_review') or {}
+        _call_outcome = 'validated_abstained' if assessment['decision']=='abstain' else 'validated_suppressed'
+        _call_useful = False
+        _toks={'input':measurement.get('input_tokens',0),'output':measurement.get('output_tokens',0)}
+        _is_external_ind=bool(analysis.get('is_external_indirect') or event.get('provider') in ('pib','rbi','et_markets','bs_companies','bs_markets','livemint_markets','moneycontrol_reports'))
         if assessment['decision']=='research_candidate' and analysis.get('financial_review_status')=='completed' and not review.get('unsupported_or_overstated_claims'):
             if not analysis.get('historical_memory_candidates'):
                 self.request_history_gap(event,analysis)
@@ -1807,26 +1836,19 @@ class LivePaper:
             event['importance']=decision
             monitoring.record_thesis_evidence(self.path,event,analysis)
             with store.connect(self.path) as db:db.execute('UPDATE live_news SET payload=? WHERE id=?',(store.encode(event),event['id']))
-            if decision['decision']=='deliver':
-                is_external_ind=bool(analysis.get('is_external_indirect') or event.get('provider') in ('pib','et_markets','bs_companies','bs_markets','livemint_markets','moneycontrol_reports'))
-                is_shadow_type=bool(is_external_ind or decision.get('event_type') in ('indirect_economic_catalyst','investigated_intelligence','material_corporate_development'))
-                if controls(self.path).get('engine2_shadow_mode', True) and is_shadow_type:
-                    toks={'input':measurement.get('input_tokens',0),'output':measurement.get('output_tokens',0)}
-                    engine2_shadow.record_shadow(self.path,event,analysis,decision,is_external_indirect=is_external_ind,tokens=toks)
-                else:
-                    text=importance.render(event,decision,event.get('fast_fact'),analysis,
-                        evaluators=importance.evaluator_names(self.research_path,analysis))
-                    enqueue_alert(self.path,event['id'],2,text,source=event['url'],assessment_id=assessment['id'],importance_decision=decision,canonical_id=event.get('canonical_id'))
-            try:
-                _router_state = RouterState(ROOT/'runtime/inference/gemini')
-                _status = 'validated_useful' if decision['decision']=='deliver' else 'validated_suppressed'
-                for _att in (result.get('actual_model_attempts') or []):
-                    if _att.get('id'):
-                        _router_state.finalize_call_outcome(
-                            _att['id'], _status, event_id=event['id'], useful=(decision['decision']=='deliver')
-                        )
-            except Exception:
-                pass
+            is_shadow_type=_is_engine2_shadow_candidate(event,analysis,decision)
+            if controls(self.path).get('engine2_shadow_mode', True) and is_shadow_type:
+                engine2_shadow.record_shadow(self.path,event,analysis,decision,is_external_indirect=_is_external_ind,tokens=_toks)
+                if decision['decision']=='deliver':
+                    _call_outcome='validated_useful'; _call_useful=True
+            elif decision['decision']=='deliver':
+                text=importance.render(event,decision,event.get('fast_fact'),analysis,
+                    evaluators=importance.evaluator_names(self.research_path,analysis))
+                enqueue_alert(self.path,event['id'],2,text,source=event['url'],assessment_id=assessment['id'],importance_decision=decision,canonical_id=event.get('canonical_id'))
+                _call_outcome='validated_useful'; _call_useful=True
+        elif controls(self.path).get('engine2_shadow_mode', True) and analysis and _is_engine2_shadow_candidate(event,analysis,event.get('importance') or {'event_type':assessment['decision']}):
+            engine2_shadow.record_shadow(self.path,event,analysis,event.get('importance') or {'decision':assessment['decision'],'event_type':(analysis.get('development') or {}).get('event_type') or 'unclassified'},is_external_indirect=_is_external_ind,tokens=_toks)
+        _finalize_router_calls(result.get('actual_model_attempts'), _call_outcome, event_id=event['id'], useful=_call_useful)
         finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,'investigation_metrics':measurement})
         if analysis.get('financial_review_status')=='pending_provider_or_validation' or review.get('unsupported_or_overstated_claims'):
             queue(self.path,event['id'],'resolution',payload={'parent_assessment':assessment})
@@ -1836,6 +1858,7 @@ class LivePaper:
         job=claim(self.path,'resolution',fresh_only=fresh_only)
         if not job:return False
         event=self.event(job['event_id']);parent=json.loads(job['payload'])['parent_assessment']
+        client=None
         try:
             from .gemini import Gemini, LIVE_REQUEST_OPTIONS
             res_priority='live_critical' if job.get('lane',2)<2 or bool(event.get('fast_fact')) else 'live'
@@ -1845,13 +1868,27 @@ class LivePaper:
             analysis=assessment['analysis'];pack=bi.source_pack(bi.read_source(self.research_path,event['document_source_id']),event['published_at'],max_chars=22000,max_pages=12)
             gate=importance.assess(event,pack,event.get('fast_fact'),controls(self.path),
                 financial_context=(event.get('importance') or {}).get('financial_context'),analysis=analysis)
-            if gate['decision']=='deliver':
+            _is_ext=bool((analysis or {}).get('is_external_indirect') or event.get('provider') in ('pib','rbi','et_markets','bs_companies','bs_markets','livemint_markets','moneycontrol_reports'))
+            _is_shadow=_is_engine2_shadow_candidate(event,analysis,gate)
+            _outcome='validated_abstained' if assessment['decision']=='abstain' else 'validated_suppressed'
+            _useful=False
+            if controls(self.path).get('engine2_shadow_mode', True) and _is_shadow:
+                _toks={'input':sum(r.get('usage',{}).get('promptTokenCount',0) for r in client.attempts),
+                       'output':sum(r.get('usage',{}).get('candidatesTokenCount',0) for r in client.attempts)}
+                engine2_shadow.record_shadow(self.path,event,analysis,gate,is_external_indirect=_is_ext,tokens=_toks)
+                if gate['decision']=='deliver':
+                    _outcome='validated_useful'; _useful=True
+            elif gate['decision']=='deliver':
                 text=importance.render(event,gate,event.get('fast_fact'),analysis,
                     evaluators=importance.evaluator_names(self.research_path,analysis))
                 enqueue_alert(self.path,event['id'],2,text,
                     source=event['url'],assessment_id=assessment['id'],importance_decision=gate)
+                _outcome='validated_useful'; _useful=True
+            _finalize_router_calls(client.attempts, _outcome, event_id=event['id'], useful=_useful)
             finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,'importance':gate,'model_attempts':client.attempts})
         except Exception as exc:
+            if client is not None:
+                _finalize_router_calls(getattr(client,'attempts',[]), 'validated_suppressed', event_id=event['id'], useful=False)
             from .failures import classify
             finish(self.path,job,'failed','Correction pass blocked: '+type(exc).__name__+' '+str(exc)[:300],
                 payload={'automatic_retry':False,'original_assessment_retained':True,'failure':classify(exc)})

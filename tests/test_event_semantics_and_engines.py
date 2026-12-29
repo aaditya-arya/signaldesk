@@ -89,6 +89,12 @@ class Phase2CriticalMisinterpretationsTests(unittest.TestCase):
         dec = importance.assess(ev, pk, fact, SETTINGS)
         self.assertEqual(dec['event_type'], 'proposed_promoter_sale_mps')
         self.assertEqual(dec['decision'], 'digest')  # NOT a bullish 25% acquisition alert!
+        html_k = tf.render_equity_alert(ev, dec, fact)
+        self.assertIn('Proposed Promoter MPS Sale', html_k)
+        self.assertIn('370,000', html_k)
+        self.assertIn('0.53%', html_k)
+        self.assertIn('Trinity Infraventures Limited', html_k)
+        self.assertNotIn('acquired', html_k.lower())
 
     def test_b_vertis_tot_concession_is_capital_outflow_not_order_win(self):
         p1 = (
@@ -128,7 +134,7 @@ class Phase2CriticalMisinterpretationsTests(unittest.TestCase):
         p2 = (
             "Annexure I: Ex-director Raj Kumar Gupta has filed CA No. 47/2026 in disposed Company Petition No. 14/1999 "
             "to get further property from company. Present value in books Rs. 2210381. "
-            "Still Company has not receipt order/copy of CA 47/2026."
+            "The Hon'ble NCLT has passed its order on 06.08.2026. Still Company has not receipt order/copy of CA 47/2026."
         )
         p3 = "NATIONAL COMPANY LAW TRIBUNAL ALLAHABAD BENCH UNDER SECTION 397/398 OF COMPANIES ACT, 1956"
         ev = _event('banar-1', 'Banaras Beads Limited', 'BANARBEADS',
@@ -137,10 +143,15 @@ class Phase2CriticalMisinterpretationsTests(unittest.TestCase):
         fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
         self.assertIsNotNone(fact)
         self.assertEqual(fact['category'], 'Tribunal litigation disclosure')
+        self.assertNotIn('confirmed order', fact['summary'].lower())
         dec = importance.assess(ev, pk, fact, SETTINGS)
         self.assertEqual(dec['event_type'], 'tribunal_litigation_update')
         self.assertNotEqual(dec['event_type'], 'insolvency_or_debt_event')
         self.assertEqual(dec['decision'], 'digest')  # Minor claim (22.1L) & unserved notice -> NOT red alert!
+        html_b = tf.render_equity_alert(ev, dec, fact)
+        self.assertIn('NCLT Proceeding Disclosed', html_b)
+        self.assertIn('non-IBC', html_b)
+        self.assertNotIn('confirmed order', html_b.lower())
 
     def test_d_ashoka_jv_and_prior_l1_and_no_duplicate_customer(self):
         p1 = (
@@ -213,11 +224,14 @@ class Phase2CriticalMisinterpretationsTests(unittest.TestCase):
         self.assertEqual(cap['added'], 2.0)
         self.assertEqual(cap['planned_total'], 3.5)
         self.assertEqual(cap['unit'], 'GWh')
+        self.assertEqual(cap['product'], 'Lithium-ion battery')
         dec_pr = importance.assess(ev_pr, pk_pr, fact_pr, SETTINGS)
         self.assertEqual(dec_pr['event_type'], 'capacity_expansion')
         html_out = tf.render_equity_alert(ev_pr, dec_pr, fact_pr)
         self.assertIn('0.5 GWh → 2.5 GWh', html_out)
         self.assertIn('3.5 GWh', html_out)
+        self.assertIn('Lithium-ion battery', html_out)
+        self.assertNotIn('Product: <b>Power</b>', html_out)
         self.assertNotIn('contextRef', html_out)
 
     def test_f_pledge_ramco_creation_and_gayatri_release(self):
@@ -269,12 +283,15 @@ class Phase2CriticalMisinterpretationsTests(unittest.TestCase):
         self.assertAlmostEqual(fact_g['post_encumbered_pct'], 0.0, places=2)
         self.assertEqual(fact_g['pledge_reason'], 'Debt cleared')
         self.assertEqual(fact_g['transaction_date'], '2026-12-21')
+        self.assertEqual(fact_g['lender_name'], 'Kotak Mahindra Bank Limited')
         dec_g = importance.assess(ev_g, pk_g, fact_g, SETTINGS)
         self.assertEqual(dec_g['decision'], 'deliver')
         self.assertEqual(dec_g['direction'], 'potentially_positive')
         html_g = tf.render_equity_alert(ev_g, dec_g, fact_g)
         self.assertIn('Promoter Pledge Released', html_g)
         self.assertIn('10.63% → 0.00%', html_g)
+        self.assertIn('Kotak Mahindra Bank Limited', html_g)
+        self.assertNotIn('Promoter Holding', html_g)
         self.assertIn('Debt cleared', html_g)
         self.assertNotIn('Invoked', html_g)
 
@@ -403,30 +420,138 @@ class OpenEndedEnginesAndStorageTests(unittest.TestCase):
     def test_tiered_storage_pruning_preserves_structured_evidence(self):
         epc = self.root / 'runtime/historical/epc.sqlite3'
         live = self.root / 'runtime/live-paper.sqlite3'
+        mem = self.root / 'runtime/intelligence-memory.sqlite3'
         epc.parent.mkdir(parents=True, exist_ok=True)
         bi.initialize(epc)
+        memory.initialize(mem)
         import os
-        old_at = (datetime.now(timezone.utc) - timedelta(days=15)).isoformat()
-        big_pdf = b'%PDF-1.4 ' + os.urandom(50000)
-        sha = store.fingerprint(big_pdf)
+        old_at = (datetime.now(timezone.utc) - timedelta(days=45)).isoformat()
+        big_filtered = b'%PDF-1.4 ' + os.urandom(50000)
+        big_meaningful = b'%PDF-1.4 ' + os.urandom(50000)
         store.source(epc, 'src-old-filtered', 'prospective_official_document', 'https://example.test/old.pdf',
-                     big_pdf, {'collected_at': old_at}, 'application/pdf')
+                     big_filtered, {'collected_at': old_at}, 'application/pdf')
+        store.source(epc, 'src-old-meaningful', 'prospective_official_document', 'https://example.test/imp.pdf',
+                     big_meaningful, {'collected_at': old_at}, 'application/pdf')
+        with store.connect(epc) as db:
+            db.execute('CREATE TABLE IF NOT EXISTS research_prospective_assessments(id TEXT PRIMARY KEY, event_id TEXT, completed_at TEXT, payload TEXT)')
+            db.execute('INSERT INTO research_prospective_assessments VALUES(?,?,?,?)', (
+                'as-meaningful', 'ev-imp', old_at,
+                json.dumps({'decision': 'research_candidate', 'original_news': {'document_source_id': 'src-old-meaningful'}}),
+            ))
         with store.connect(live) as db:
             db.execute('CREATE TABLE live_news(id TEXT PRIMARY KEY, status TEXT, acquired_at TEXT, payload TEXT)')
             db.execute('CREATE TABLE live_alerts(id TEXT PRIMARY KEY, event_id TEXT)')
             db.execute('INSERT INTO live_news VALUES(?,?,?,?)',
                        ('ev-old', 'filtered_administrative', old_at, json.dumps({'document_source_id': 'src-old-filtered'})))
-        dry = house.prune_epc_raw_artifacts(self.root, routine_days=7, delete=False)
+            # Even if mis-tagged filtered in live_news, protection from assessment MUST win!
+            db.execute('INSERT INTO live_news VALUES(?,?,?,?)',
+                       ('ev-imp', 'filtered_administrative', old_at, json.dumps({'document_source_id': 'src-old-meaningful'})))
+        dry = house.prune_epc_raw_artifacts(self.root, routine_days=7, extracted_days=30, delete=False)
         self.assertEqual(dry['candidates'], 1)
         self.assertGreater(dry['reclaimable_bytes'], 40000)
+        self.assertGreaterEqual(dry['protected_sources_count'], 1)
 
-        applied = house.prune_epc_raw_artifacts(self.root, routine_days=7, delete=True)
+        applied = house.prune_epc_raw_artifacts(self.root, routine_days=7, extracted_days=30, delete=True)
         self.assertEqual(applied['pruned'], 1)
         with self.assertRaisesRegex(ValueError, 'archived/pruned'):
             bi.read_source(epc, 'src-old-filtered')
-        # Metadata row in research_sources MUST still exist!
+        # Meaningful investigation raw PDF MUST still be intact!
+        kept = bi.read_source(epc, 'src-old-meaningful')
+        self.assertEqual(kept['content'], big_meaningful)
+        # Metadata rows in research_sources MUST still exist!
         with store.connect(epc, readonly=True) as db:
-            self.assertEqual(db.execute('SELECT COUNT(*) FROM research_sources').fetchone()[0], 1)
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM research_sources').fetchone()[0], 2)
+
+    def test_memory_sync_observation_schema_and_immutable_source_reuse(self):
+        epc = self.root / 'epc_sync.sqlite3'
+        mem = self.root / 'mem_sync.sqlite3'
+        bi.initialize(epc)
+        memory.initialize(mem)
+        t_pub = (NOW - timedelta(days=5)).isoformat()
+        t_acq1 = (NOW - timedelta(days=5) + timedelta(minutes=1)).isoformat()
+        t_acq2 = (NOW - timedelta(days=5) + timedelta(minutes=3)).isoformat()
+        t_frz = (NOW - timedelta(days=5) + timedelta(minutes=5)).isoformat()
+        url = 'https://nsearchives.nseindia.in/corporate/sample_sync.pdf'
+        sha = 'ab' * 32
+        # Pre-seed an existing immutable memory_sources row with t_acq1 to verify zero conflict crash on t_acq2!
+        memory.add_source(mem, {'url': url, 'sha256': sha, 'published_at': t_pub, 'acquired_at': t_acq1, 'provider': 'nse'})
+        with store.connect(epc) as db:
+            db.execute('CREATE TABLE IF NOT EXISTS research_prospective_assessments(id TEXT PRIMARY KEY, event_id TEXT, completed_at TEXT, payload TEXT)')
+            db.execute('CREATE TABLE IF NOT EXISTS research_prospective_outcomes(assessment_id TEXT, state TEXT, payload TEXT)')
+            ass_ai = {
+                'id': 'ass-ai-1', 'decision': 'research_candidate', 'frozen_at': t_frz,
+                'original_news': {'id': 'ev-1', 'provider': 'nse', 'title': 'Solar tariff hike impacts modules',
+                                  'url': url, 'source_sha256': sha, 'published_at': t_pub, 'acquired_at': t_acq2},
+                'analysis': {
+                    'event_source': {'source_url': url, 'source_sha256': sha},
+                    'development': {'title': 'Solar module tariff increase', 'event_type': 'tariff_change',
+                                    'economic_development': 'Higher import tariff raises domestic solar pricing.'},
+                    'reasoning': {'hypotheses': [{'company_id': 'UTLSOLAR', 'direction': 'potentially_positive',
+                                                  'mechanism': 'Import tariff supports domestic solar module margins.', 'materiality': 'moderate'}]},
+                    'financial_review_status': 'completed',
+                },
+            }
+            ass_filt = {
+                'id': 'ass-filt-1', 'decision': 'filtered', 'frozen_at': t_frz,
+                'original_news': {'id': 'ev-2', 'provider': 'nse', 'title': 'Trading window closure',
+                                  'url': 'https://nsearchives.nseindia.in/corporate/tw.pdf',
+                                  'feed_source_sha256': 'cd' * 32, 'published_at': t_pub, 'acquired_at': t_acq1,
+                                  'security_identity': {'ticker': 'EIHOTEL'}},
+            }
+            db.execute('INSERT INTO research_prospective_assessments VALUES(?,?,?,?)', ('ass-ai-1', 'ev-1', t_frz, json.dumps(ass_ai)))
+            db.execute('INSERT INTO research_prospective_assessments VALUES(?,?,?,?)', ('ass-filt-1', 'ev-2', t_frz, json.dumps(ass_filt)))
+            obs_payload = {
+                'horizon': '30_minutes',
+                'last_observation_check_at': (NOW - timedelta(days=2)).isoformat(),
+                'observation': {
+                    'stock_return_pct': 1.25, 'benchmark_return_pct': -0.25, 'excess_return_pct': 1.50,
+                    'entry_time': (NOW - timedelta(days=4)).isoformat(),
+                    'exit_time': (NOW - timedelta(days=4) + timedelta(minutes=30)).isoformat(),
+                    'corporate_actions_verified': False, 'status': 'observed_provisional_unadjusted',
+                },
+            }
+            db.execute('INSERT INTO research_prospective_outcomes VALUES(?,?,?)', ('ass-ai-1', 'observed_provisional_unadjusted', json.dumps(obs_payload)))
+            db.execute('INSERT INTO research_prospective_outcomes VALUES(?,?,?)', ('ass-filt-1', 'observed_provisional_unadjusted', json.dumps(obs_payload)))
+
+        res = memory_sync.sync_equity(mem, epc, limit=50)
+        self.assertEqual(res['assessments_synced'], 2)
+        self.assertEqual(res['outcomes_synced'], 2)
+        self.assertEqual(res['skipped'], 0)
+        self.assertEqual(res['verified_training_labels_added'], 0)
+
+        # Retrieval must return ass-ai-1 and STRICTLY exclude filtered ass-filt-1!
+        comps = memory_retrieval.retrieve_comparable_events(
+            mem, {'title': 'Solar tariff hike', 'economic_development': 'Domestic solar module margins'},
+            decision_at=NOW.isoformat(),
+        )
+        self.assertEqual([c['assessment_id'] for c in comps], ['equity:ass-ai-1'])
+        self.assertEqual(comps[0]['outcomes'][0]['return_pct'], 1.25)
+        self.assertEqual(comps[0]['outcomes'][0]['evidence_status'], 'observed_provisional_unadjusted')
+
+    def test_router_family_cooldown_and_finalization_accounting(self):
+        from server.model_router import RouterState
+        rs = RouterState(self.root / 'router')
+        # Add premium sibling model dynamically in registry for test
+        rs.registry['models']['gemini-premium:gemma-4-26b-a4b-it'] = {
+            **rs.registry['models']['gemma-4-26b-a4b-it'],
+            'credential_slot': 'premium',
+            'remote_model': 'gemma-4-26b-a4b-it',
+        }
+        rs.defer_service('gemma-4-26b-a4b-it')
+        with rs.connect() as db:
+            blocked = {r['model']: r['reason'] for r in db.execute('SELECT model, reason FROM health')}
+        self.assertIn('gemma-4-26b-a4b-it', blocked)
+        self.assertIn('gemini-premium:gemma-4-26b-a4b-it', blocked)
+
+        # Seed a pending call and verify finalize_attempts + snapshot accounting
+        rec = {'id': 'c1', 'model': 'gemini-3.1-flash-lite', 'provider': 'gemini', 'status': 'generated_pending_application_validation',
+               'reserved_input_token_upper_bound': 100, 'usage': {'promptTokenCount': 50}}
+        with rs.connect() as db:
+            db.execute('INSERT INTO calls VALUES(?,?,?,?,?)', ('c1', 'gemini-3.1-flash-lite', time.time(), 50, json.dumps(rec)))
+        updated = rs.finalize_attempts([rec], 'validated_suppressed', event_id='ev-9', useful=False)
+        self.assertEqual(updated, 1)
+        snap = rs.snapshot()
+        self.assertEqual(snap['observed_model_statistics']['gemini-3.1-flash-lite']['transport_and_schema_successes'], 1)
 
 
 if __name__ == '__main__':

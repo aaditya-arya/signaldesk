@@ -27,6 +27,12 @@ GOOGLE_SLOTS = {'primary':'GEMINI_API_KEY','secondary':'2nd_GEMINI_API','premium
 SLOT_ORDER = {'primary':0,'secondary':1,'premium':2,'groq':3}
 PROJECT_HEALTH_KEYS = {'primary':'__project__','secondary':'__gemini_secondary_project__',
                        'premium':'__gemini_premium_project__','groq':'__groq_project__'}
+VALID_CALL_STATUSES = frozenset({
+    'generated_pending_application_validation',
+    'validated_useful',
+    'validated_abstained',
+    'validated_suppressed',
+})
 
 
 def reset_epoch(now=None):
@@ -242,17 +248,31 @@ class RouterState:
                        (model,until,reason))
 
     def defer_service(self, model, retry_delay=0):
-        """Give an overloaded (503/timeout) model a progressively longer break shared by all live workers."""
+        """Give an overloaded (503/timeout) model family a progressively longer break shared by all live workers.
+
+        HTTP 503/timeout indicates backend model-family overload, not a per-API-key quota,
+        so cooling down sibling keys for the same remote_model eliminates duplicate 503 waste.
+        """
         now = time.time()
+        cfg = self.registry['models'].get(model, {})
+        remote = cfg.get('remote_model') or (model.split(':', 1)[1] if model.startswith((SECONDARY_PREFIX, PREMIUM_PREFIX)) else model)
+        siblings = [
+            name for name, mcfg in self.registry['models'].items()
+            if name == model or (
+                mcfg.get('provider', 'gemini') == cfg.get('provider', 'gemini')
+                and (mcfg.get('remote_model') or (name.split(':', 1)[1] if name.startswith((SECONDARY_PREFIX, PREMIUM_PREFIX)) else name)) == remote
+            )
+        ]
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             previous = db.execute('SELECT streak,last_failure FROM service_failures WHERE model=?',(model,)).fetchone()
             streak = min(6, previous['streak']+1) if previous and previous['last_failure']>=now-1800 else 1
             deadline = now + max(retry_delay, min(900, 45*2**(streak-1)))
-            db.execute('INSERT OR REPLACE INTO service_failures VALUES(?,?,?)',(model,streak,now))
-            db.execute("""INSERT INTO health VALUES(?,?,?) ON CONFLICT(model) DO UPDATE SET
-                        until=excluded.until, reason=excluded.reason WHERE excluded.until>health.until""",
-                       (model,deadline,'provider_service_cooldown'))
+            for target in siblings:
+                db.execute('INSERT OR REPLACE INTO service_failures VALUES(?,?,?)',(target,streak,now))
+                db.execute("""INSERT INTO health VALUES(?,?,?) ON CONFLICT(model) DO UPDATE SET
+                            until=excluded.until, reason=excluded.reason WHERE excluded.until>health.until""",
+                           (target,deadline,'provider_service_cooldown'))
             return db.execute('SELECT until FROM health WHERE model=?',(model,)).fetchone()['until']
 
     def service_recovered(self, model, started_at):
@@ -310,7 +330,7 @@ class RouterState:
                 'credential_slot':credential_slot(c),
                 'qualified_tasks':c.get('qualified_tasks',[]) if available_key else [],'candidate_tasks':c.get('candidate_tasks',[]),
                 'local_reserved_requests_today':len(calls),'local_unresolved_reservations':sum(r['result'] is None for r in calls),
-                'local_failed_requests_today':sum(r.get('status')!='generated_pending_application_validation' for r in responses),
+                'local_failed_requests_today':sum(r.get('status') not in VALID_CALL_STATUSES for r in responses),
                 'local_daily_limit':limit,'configured_provider_rpd':c.get('rpd'),'safety_fractions':None if provider_managed else margins,
                 'estimated_local_remaining_requests':remaining,'not_before_epoch':until,'reasons':reasons,
                 'provider_quota_exhausted':any(r in ('daily_quota','minute_quota','provider_quota_cooldown') for r in reasons),
@@ -320,6 +340,11 @@ class RouterState:
 
     def order(self,role,chain,complexity='complex'):
         available=self.availability();now=time.time()
+        with self.connect() as db:
+            active_streaks={
+                r['model']: int(r['streak'] or 0)
+                for r in db.execute('SELECT model, streak FROM service_failures WHERE last_failure>=?',(now-1800,))
+            }
         def base_index(model):
             raw=model.split(':',1)[1] if model.startswith((SECONDARY_PREFIX,PREMIUM_PREFIX)) else model
             try:return chain.index(raw)
@@ -330,10 +355,11 @@ class RouterState:
             unsupported=role not in c.get('qualified_tasks',[])
             too_complex=complexity=='complex' and c.get('reasoning_complexity')=='focused' and role in ('economic_reasoning','financial_analysis')
             not_ready=a['not_before_epoch']>now+1
+            degraded_streak=active_streaks.get(model,0)>=2
             remaining_fraction=a['estimated_local_remaining_requests']/a['local_daily_limit'] if a['local_daily_limit'] else 1
             slot=credential_slot(c)
             is_groq=1 if slot=='groq' else 0
-            return (unsupported or too_complex,not_ready,is_groq,-quality,-round(remaining_fraction,6),SLOT_ORDER[slot],base_index(model),chain.index(model))
+            return (unsupported or too_complex,not_ready,is_groq,degraded_streak,-quality,-round(remaining_fraction,6),SLOT_ORDER[slot],base_index(model),chain.index(model))
         return sorted(chain,key=rank)
 
     def reserve(self, model, call_id, input_upper_bound, priority='research'):
@@ -406,6 +432,22 @@ class RouterState:
             db.execute('UPDATE calls SET result=? WHERE id=?', (store.encode(data), call_id))
             return True
 
+    def finalize_attempts(self, attempts, outcome_status, *, event_id=None, useful=None):
+        """Finalize every completed/pending attempt returned by a client session."""
+        updated = 0
+        seen = set()
+        for att in (attempts or ()):
+            cid = att.get('id') if isinstance(att, dict) else None
+            if not cid or cid in seen:
+                continue
+            seen.add(cid)
+            st = att.get('status')
+            if st in ('http_error', 'timeout', 'evidence_rejected', 'invalid_schema', 'deferred_no_qualified_available_model'):
+                continue
+            if self.finalize_call_outcome(cid, outcome_status, event_id=event_id, useful=useful):
+                updated += 1
+        return updated
+
     def snapshot(self):
         with self.connect() as db:
             tasks = [dict(r) for r in db.execute('SELECT id,state,due,lease,reason,updated FROM tasks ORDER BY updated DESC')]
@@ -416,7 +458,7 @@ class RouterState:
         for model in self.registry['models']:
             records=[r for r in calls if r['model']==model]
             latencies=[r['latency_seconds'] for r in records if r.get('latency_seconds') is not None]
-            successes=sum(r.get('status')=='generated_pending_application_validation' for r in records)
+            successes=sum(r.get('status') in VALID_CALL_STATUSES for r in records)
             per_model[model]={'retained_attempts':len(records),'transport_and_schema_successes':successes,
                               'reliability_rate':round(successes/len(records),4) if records else None,
                               'mean_observed_latency_seconds':sum(latencies)/len(latencies) if latencies else None,

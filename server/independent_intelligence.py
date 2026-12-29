@@ -115,8 +115,16 @@ def extract_target(service,job):
     q=json.loads(row[0]);reference={'company_key':q['company_key'],'currency':'INR','price':q['ltp'],
      'at':q['quoted_at'],'source':q['source']}
   eid=institutional.retain(service.research_path,target.model_dump(),identity=identity,pack=pack,reference=reference)
+  try:
+   from .model_router import RouterState
+   RouterState(bi.ROOT/'runtime/inference/gemini').finalize_attempts(getattr(client,'attempts',[]),'validated_useful',event_id=event['id'],useful=True)
+  except Exception:pass
   finish(service.path,job,'completed','institutional_target_retained',payload={'target_id':eid,'extraction_call_id':cid})
  except Exception as exc:
+  try:
+   from .model_router import RouterState
+   RouterState(bi.ROOT/'runtime/inference/gemini').finalize_attempts(getattr(client,'attempts',[]),'validated_suppressed',event_id=event['id'],useful=False)
+  except Exception:pass
   finish(service.path,job,'failed','institutional_extraction_'+type(exc).__name__,
    payload={'failure_category':type(exc).__name__,'attempts':getattr(client,'attempts',[])})
  return True
@@ -233,8 +241,18 @@ def investigate_one(service):
       'issuer':{'company_key':event['company_key'],'ticker':ticker,'name':event.get('company_name') or ticker}})
 
   else:moves.complete(service.path,event['id'],state='investigated',reason='financial_review_'+str(analysis.get('financial_review_status')),result=result)
+  try:
+   from .model_router import RouterState
+   _ok=analysis.get('financial_review_status')=='completed' and not (analysis.get('financial_review') or {}).get('unsupported_or_overstated_claims')
+   RouterState(bi.ROOT/'runtime/inference/gemini').finalize_attempts(getattr(client,'attempts',[]),'validated_useful' if _ok else 'validated_suppressed',event_id=event['id'],useful=_ok)
+  except Exception:pass
   put(service.path,'independent_research_latest',result)
  except Exception as exc:
+  try:
+   from .model_router import RouterState
+   if 'client' in locals():
+    RouterState(bi.ROOT/'runtime/inference/gemini').finalize_attempts(getattr(client,'attempts',[]),'validated_suppressed',event_id=event['id'],useful=False)
+  except Exception:pass
   from .smartapi import sanitized
   result={'at':store.stamp(),'event_id':event['id'],'failure_category':type(exc).__name__,
    'reason':sanitized(str(exc))[:500]}

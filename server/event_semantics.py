@@ -334,7 +334,14 @@ def _extract_tribunal_context(header: str, first_page: str, full_text: str) -> d
     }
 
 
-def _extract_capacity_change(header: str, first_page: str, full_text: str, xbrl: dict[str, str]) -> dict | None:
+def _extract_capacity_change(
+    header: str,
+    first_page: str,
+    full_text: str,
+    xbrl: dict[str, str],
+    *,
+    company_name: str | None = None,
+) -> dict | None:
     """Extract clean before -> after capacity expansion details from PDF/PR or XBRL."""
     scope = f'{header}\n{first_page}\n{full_text[:7000]}'
     if xbrl.get('DetailsOfCommencement'):
@@ -370,7 +377,52 @@ def _extract_capacity_change(header: str, first_page: str, full_text: str, xbrl:
     planned = float(planned_m.group(1).replace(',', '')) if planned_m else None
 
     loc_m = re.search(r'\bat\s+(?:its\s+)?(?:manufacturing\s+facility\s+at\s+)?([A-Z][A-Za-z\s,]{2,45}?(?:Plant|facility|Madhya\s+Pradesh|Gujarat|Maharashtra|Tamil\s+Nadu|Karnataka|Telangana|Uttar\s+Pradesh|Andhra\s+Pradesh|Haryana|Rajasthan|Odisha|Bihar))', scope)
-    prod_m = re.search(r'\b(lithium[- ]ion\s+battery|solar\s+cell|solar\s+module|solar\s+panel|steel|cement|electrolyzer|semiconductor|api|formulation|textile|polymer|chemical|power)\b', scope, re.I)
+
+    # Strip the listed company name & legal corporate titles BEFORE matching product terms
+    # so e.g. "Fujiyama Power Systems Limited" never yields Product: "Power"!
+    prod_scope = scope
+    if company_name:
+        clean_co = re.sub(r'\s*\(\d{5,7}\)\s*$', '', str(company_name)).strip()
+        if len(clean_co) >= 4:
+            prod_scope = re.sub(re.escape(clean_co), ' ', prod_scope, flags=re.I)
+        co_stem = re.sub(r'\b(?:private\s+limited|limited|ltd\.?|india)\b', '', clean_co, flags=re.I).strip()
+        if len(co_stem) >= 5:
+            prod_scope = re.sub(re.escape(co_stem), ' ', prod_scope, flags=re.I)
+    prod_scope = re.sub(
+        r'\b[A-Z][A-Za-z0-9&.\-]{2,}(?:\s+[A-Z][A-Za-z0-9&.\-]{2,}){0,3}\s+(?:Systems?|Limited|Ltd\.?|Corp(?:oration)?|Infra(?:structure)?|Projects?|Solutions?|Enterprises?|Industries)\b',
+        ' ',
+        prod_scope,
+    )
+    specific_prod_re = re.compile(
+        r'\b(lithium[- ]ion\s+batter(?:y|ies)|battery\s+packs?|battery\s+cells?|solar\s+cells?|'
+        r'solar\s+modules?|solar\s+panels?|green\s+hydrogen|electrolyzers?|semiconductors?|'
+        r'inverters?|transformers?|formulations?|active\s+pharmaceutical\s+ingredients?)\b',
+        re.I,
+    )
+    generic_prod_re = re.compile(
+        r'\b(steel|cement|textiles?|polymers?|chemicals?|fertilizers?|aluminium|copper|'
+        r'power(?!\s+(?:systems?|limited|ltd\.?|corp(?:oration)?|infra(?:structure)?|grid|india|projects?|solutions?|energy\s+limited)))\b',
+        re.I,
+    )
+    prod_m = specific_prod_re.search(prod_scope) or generic_prod_re.search(prod_scope)
+    product = None
+    if prod_m:
+        raw_p = plain(prod_m.group(1)).strip()
+        low_p = raw_p.lower()
+        if 'lithium' in low_p and 'batter' in low_p:
+            product = 'Lithium-ion battery'
+        elif low_p.startswith('solar cell'):
+            product = 'Solar cell'
+        elif low_p.startswith('solar module'):
+            product = 'Solar module'
+        elif low_p.startswith('solar panel'):
+            product = 'Solar panel'
+        elif low_p.startswith('battery pack'):
+            product = 'Battery pack'
+        elif low_p.startswith('battery cell'):
+            product = 'Battery cell'
+        else:
+            product = raw_p[0].upper() + raw_p[1:] if len(raw_p) > 1 else raw_p.upper()
     return {
         'unit': unit,
         'added': added,
@@ -378,7 +430,7 @@ def _extract_capacity_change(header: str, first_page: str, full_text: str, xbrl:
         'after': after,
         'planned_total': planned,
         'location': plain(loc_m.group(1)).strip(' ,.') if loc_m else xbrl.get('NameOfUnitOrDivisionOfTheCompany'),
-        'product': prod_m.group(1).strip() if prod_m else None,
+        'product': product,
     }
 
 
@@ -455,14 +507,28 @@ def _extract_pledge_semantics(header: str, first_page: str, full_text: str) -> d
         if pm2:
             promoter_name = plain(pm2.group(1)).strip(' ,.')
 
-    # Lender from cover ("in favour of M/s. TATA Capital Limited") or table
+    # Lender from cover ("in favour of M/s. TATA Capital Limited") or table (exclude Reg 31 headers like "Promoter Holding")
+    _BAD_LENDER = re.compile(r'\b(?:promoter|holding|shareholding|target\s+company|encumbrance|company\s+secretary|regulation|disclosure|event|details|pledge|date|post\s+event|pre\s+event|name\s+of\s+the)\b', re.I)
     lm = re.search(r'in\s+favour\s+of\s+(?:M/s\.?\s*)?([A-Z][A-Za-z0-9&.\s]{2,55}?)(?=\s+on\s+\d|\s*,|\s*\.|\s*\n|$)', cover_clean, re.I)
     if lm:
-        lender = plain(lm.group(1)).strip(' ,.')
+        cand_l = plain(lm.group(1)).strip(' ,.')
+        if cand_l and not _BAD_LENDER.search(cand_l):
+            lender = cand_l
     if not lender:
-        lm2 = re.search(r'([A-Z][A-Za-z&\s]{2,40}(?:Bank|Capital|Finance|Finserve|Trust|Holdings?)(?:\s+(?:Limited|Ltd\.?))?)', page2_clean)
-        if lm2:
-            lender = plain(lm2.group(1)).strip(' ,.')
+        lender_scope = re.sub(
+            r'\b(?:promoter\s+holding(?:\s*\(\d+\))?|post\s+event\s+holding(?:\s+of)?|pre[- ]?event\s+holding|name\s+of\s+the\s+lender|target\s+company|encumbered\s+shares|shareholding\s+pattern)\b',
+            ' ',
+            page2_clean,
+            flags=re.I,
+        )
+        lm2_re = re.compile(
+            r'([A-Z][A-Za-z&.,]{1,}(?:[ \t]+[A-Z][A-Za-z&.,]{1,}){0,5}[ \t]+(?:Bank|Capital|Finance|Finserve|Financial[ \t]+Services|Trusteeship|Trust|NBFC|Credit|Housing[ \t]+Finance)(?:[ \t]+(?:Limited|Ltd\.?))?)'
+        )
+        for lm2 in lm2_re.finditer(lender_scope):
+            cand_l = plain(lm2.group(1)).strip(' ,.')
+            if len(cand_l) >= 5 and not _BAD_LENDER.search(cand_l):
+                lender = cand_l
+                break
 
     # Date from table row or cover
     dm = re.search(r'(?:Creation|Release|Invocation)\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})', page2_clean, re.I)
@@ -572,7 +638,7 @@ def extract_event_frame(event: dict, pack: dict | None) -> dict:
     attribution = _extract_entity_attribution(header, first_page, full_text)
     novelty = _extract_novelty_stage(header, first_page)
     tribunal = _extract_tribunal_context(header, first_page, full_text)
-    capacity = _extract_capacity_change(header, first_page, raw_doc, xbrl)
+    capacity = _extract_capacity_change(header, first_page, raw_doc, xbrl, company_name=event.get('title'))
     pledge = _extract_pledge_semantics(header, first_page, raw_doc)
     mps_sale = _extract_mps_sale_semantics(header, first_page, full_text)
 

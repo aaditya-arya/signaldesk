@@ -145,7 +145,7 @@ class Gemini:
             else:
                 return {**cached,'cache_hit':True,'task_id':task_id}
         last=None; skipped=[]; due=[]; requested=configured_primary; quality_failures=0; blocked_accounts=set()
-        attempted_accounts=set()
+        attempted_accounts=set(); service_failed_families=set()
         if not self.probe and not self.overrides and chain[0]!=configured_primary:
             availability=self.router.availability()
             for model in configured_chain[:configured_chain.index(chain[0])]:
@@ -169,7 +169,7 @@ class Gemini:
                     if candidate['free_tier'] and role in candidate['qualified_tasks'] and self.credential(candidate)
                 }-{account}-blocked_accounts
                 for attempt in range(self.max_retries+1):
-                    if self.calls>=self.max_calls:break
+                    if self.calls>=self.max_calls or len(service_failed_families)>=3:break
                     if account in attempted_accounts and self.max_calls-self.calls<=len(later_accounts):break
                     request=self._request(model,instructions,evidence,schema)
                     if store.fingerprint(self.request_evidence(request))!=evidence_sha256:
@@ -213,13 +213,16 @@ class Gemini:
                         if kind in ('permanent_request','safety_block'):
                             raise
                         if self.priority in ('live','live_critical') and kind in ('transient_service','timeout'):
-                            # Give the next qualified model a chance now. A
-                            # same-model retry would occupy a live worker and is
-                            # likely to hit the same service overload.
+                            # Give the next qualified model family a chance now, bounded to 3 families
+                            # per generate() call so one request never cascades across every failing model.
+                            remote_family=config.get('remote_model') or (model.split(':',1)[1] if ':' in model else model)
+                            service_failed_families.add(remote_family)
                             deadline=self.router.defer_service(model,r.get('retry_delay_seconds',0))
                             r['retry_not_before_epoch']=deadline
                             due.append(deadline)
                             skipped.append({'model':model,'reason':kind,'attempt_id':r['id'],'not_before_epoch':deadline})
+                            if len(service_failed_families)>=3:
+                                raise
                             break
                         retry=kind in ('transient_service','timeout') and attempt<self.max_retries and self.calls<self.max_calls
                         if retry:
@@ -233,7 +236,7 @@ class Gemini:
                         due.append(deadline)
                         skipped.append({'model':model,'reason':kind,'attempt_id':r['id'],'not_before_epoch':deadline})
                         break
-                if self.calls>=self.max_calls:break
+                if self.calls>=self.max_calls or len(service_failed_families)>=3:break
             if last:
                 if due and last.record.get('failure_kind') in ('transient_service','timeout','daily_quota','minute_quota','transport_failure'):
                     last.record['retry_not_before_epoch']=min(due)

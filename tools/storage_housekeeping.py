@@ -356,30 +356,39 @@ def prune_epc_raw_artifacts(
     root: Path = ROOT,
     *,
     routine_days: int = 7,
-    extracted_days: int = 30,
+    extracted_days: int | None = None,
     delete: bool = False,
 ) -> dict:
-    """Replace old replaceable raw PDF/HTML blobs in epc.sqlite3 with compact JSON stubs.
+    """Replace ONLY exclusively routine filtered/suppressed raw blobs with compact JSON stubs.
 
-    NEVER deletes research_sources, research_facts, research_generated_claims,
-    research_economic_analyses, research_prospective_assessments, or outcomes.
-    Only prunes ``research_artifacts.content`` for ``prospective_official_document`` rows
-    that are either (a) filtered/suppressed and older than ``routine_days`` or
-    (b) already have completed structured assessments/facts/claims and are older than
-    ``extracted_days``.
+    CRITICAL SAFETY INVARIANT:
+    NEVER deletes or stubs raw source documents referenced by ANY meaningful investigation,
+    fact, claim, economic analysis, prospective assessment (non-filtered), prospective
+    outcome, delivered/queued alert, Engine 2 shadow result, or Engine 3 memory source!
+    A URL + hash alone cannot reconstruct a deleted document if the original source disappears.
+    (``extracted_days`` is accepted solely for backward CLI compatibility and ignored.)
     """
     from datetime import timedelta
+    del extracted_days  # Intentionally ignored: never prune meaningful investigation evidence!
     root = Path(root).resolve()
     epc = root / 'runtime/historical/epc.sqlite3'
     live = root / 'runtime/live-paper.sqlite3'
+    mem = root / 'runtime/intelligence-memory.sqlite3'
     if not epc.is_file():
         return {'status': 'missing_epc_db', 'candidates': 0, 'reclaimable_bytes': 0, 'pruned': 0, 'pruned_bytes': 0}
 
     now_dt = datetime.now(timezone.utc)
     routine_cutoff = (now_dt - timedelta(days=routine_days)).isoformat()
-    extracted_cutoff = (now_dt - timedelta(days=extracted_days)).isoformat()
 
     filtered_sids: set[str] = set()
+    protected_sids: set[str] = set()
+    protected_shas: set[str] = set()
+
+    _FILTERED_DECISIONS = (
+        'filtered', 'filtered_administrative', 'filtered_local_ml_routine',
+        'filtered_technical_commentary', 'trading_window_closure',
+    )
+
     if live.is_file():
         try:
             with closing(sqlite3.connect(live.resolve().as_uri() + '?mode=ro', uri=True, timeout=5)) as ldb:
@@ -392,6 +401,32 @@ def prune_epc_raw_artifacts(
                     (routine_cutoff,),
                 ):
                     filtered_sids.add(str(sid))
+                # Protect EVERY document linked to delivered/queued alerts or Engine 2 shadow records
+                if ldb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='live_alerts'").fetchone():
+                    for (sid,) in ldb.execute(
+                        """SELECT DISTINCT json_extract(n.payload, '$.document_source_id')
+                           FROM live_alerts a
+                           JOIN live_news n ON n.id = a.event_id
+                           WHERE json_extract(n.payload, '$.document_source_id') IS NOT NULL"""
+                    ):
+                        protected_sids.add(str(sid))
+                if ldb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='engine2_shadow_results'").fetchone():
+                    for (sid,) in ldb.execute(
+                        """SELECT DISTINCT json_extract(n.payload, '$.document_source_id')
+                           FROM engine2_shadow_results s
+                           JOIN live_news n ON n.id = s.event_id
+                           WHERE json_extract(n.payload, '$.document_source_id') IS NOT NULL"""
+                    ):
+                        protected_sids.add(str(sid))
+        except sqlite3.Error:
+            pass
+
+    if mem.is_file():
+        try:
+            with closing(sqlite3.connect(mem.resolve().as_uri() + '?mode=ro', uri=True, timeout=5)) as mdb:
+                if mdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_sources'").fetchone():
+                    for (sha,) in mdb.execute("SELECT DISTINCT sha256 FROM memory_sources WHERE sha256 IS NOT NULL"):
+                        protected_shas.add(str(sha))
         except sqlite3.Error:
             pass
 
@@ -401,20 +436,46 @@ def prune_epc_raw_artifacts(
         if not has_art:
             return {'status': 'missing_tables', 'candidates': 0, 'reclaimable_bytes': 0, 'pruned': 0, 'pruned_bytes': 0}
 
-        # Sources that already have extracted structured knowledge
-        extracted_sids: set[str] = set()
-        for tbl in ('research_generated_claims', 'research_facts'):
+        # Protect ALL sources referenced by facts, claims, economic analyses, outcomes, or non-filtered assessments!
+        for tbl in ('research_generated_claims', 'research_facts', 'research_economic_analyses'):
             if rdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tbl,)).fetchone():
-                col = 'source_id' if tbl == 'research_generated_claims' else "json_extract(payload,'$.source_id')"
+                col = 'source_id' if tbl == 'research_generated_claims' else (
+                    "json_extract(payload,'$.source_id')" if tbl == 'research_facts'
+                    else "json_extract(payload,'$.event_source.source_id')"
+                )
                 for (sid,) in rdb.execute(f'SELECT DISTINCT {col} FROM {tbl} WHERE {col} IS NOT NULL'):
-                    extracted_sids.add(str(sid))
+                    protected_sids.add(str(sid))
+                if tbl == 'research_economic_analyses':
+                    for (sha,) in rdb.execute(
+                        "SELECT DISTINCT json_extract(payload,'$.event_source.source_sha256') FROM research_economic_analyses WHERE json_extract(payload,'$.event_source.source_sha256') IS NOT NULL"
+                    ):
+                        protected_shas.add(str(sha))
+
         if rdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_prospective_assessments'").fetchone():
-            for (sid,) in rdb.execute(
-                """SELECT DISTINCT json_extract(payload, '$.original_news.document_source_id')
-                   FROM research_prospective_assessments
-                   WHERE json_extract(payload, '$.original_news.document_source_id') IS NOT NULL"""
+            ph = ','.join('?' for _ in _FILTERED_DECISIONS)
+            for (sid, sha) in rdb.execute(
+                f"""SELECT DISTINCT json_extract(payload, '$.original_news.document_source_id'),
+                                   json_extract(payload, '$.analysis.event_source.source_sha256')
+                    FROM research_prospective_assessments
+                    WHERE COALESCE(json_extract(payload, '$.decision'), '') NOT IN ({ph})
+                       OR json_extract(payload, '$.analysis') IS NOT NULL""",
+                _FILTERED_DECISIONS,
             ):
-                extracted_sids.add(str(sid))
+                if sid:
+                    protected_sids.add(str(sid))
+                if sha:
+                    protected_shas.add(str(sha))
+            if rdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_prospective_outcomes'").fetchone():
+                for (sid, sha) in rdb.execute(
+                    """SELECT DISTINCT json_extract(a.payload, '$.original_news.document_source_id'),
+                                       json_extract(a.payload, '$.analysis.event_source.source_sha256')
+                       FROM research_prospective_outcomes o
+                       JOIN research_prospective_assessments a ON a.id = o.assessment_id"""
+                ):
+                    if sid:
+                        protected_sids.add(str(sid))
+                    if sha:
+                        protected_shas.add(str(sha))
 
         # Only touch artifacts referenced EXCLUSIVELY by prospective_official_document sources
         non_doc_shas = {
@@ -422,6 +483,16 @@ def prune_epc_raw_artifacts(
                 "SELECT DISTINCT sha256 FROM research_sources WHERE kind != 'prospective_official_document'"
             )
         }
+        protected_shas.update(non_doc_shas)
+        if protected_sids:
+            sid_list = sorted(protected_sids)
+            for i in range(0, len(sid_list), 200):
+                chunk = sid_list[i:i + 200]
+                ph = ','.join('?' for _ in chunk)
+                for (sha,) in rdb.execute(f'SELECT DISTINCT sha256 FROM research_sources WHERE id IN ({ph})', tuple(chunk)):
+                    if sha:
+                        protected_shas.add(str(sha))
+
         rows = rdb.execute(
             """SELECT s.id, s.sha256, s.url, json_extract(s.metadata, '$.collected_at') AS collected_at,
                       length(a.content) AS sz, a.content_type
@@ -433,17 +504,12 @@ def prune_epc_raw_artifacts(
         ).fetchall()
 
         seen_shas: set[str] = set()
-        for sid, sha, url, collected_at, sz, _ctype in rows:
-            if sha in non_doc_shas or sha in seen_shas:
+        for sid, sha, url, _collected_at, sz, _ctype in rows:
+            if sha in protected_shas or sid in protected_sids or sha in seen_shas:
                 continue
-            reason = None
             if sid in filtered_sids:
-                reason = 'filtered_routine_binary_older_than_retention'
-            elif collected_at and str(collected_at) < extracted_cutoff and sid in extracted_sids:
-                reason = 'extracted_binary_older_than_retention'
-            if reason:
                 seen_shas.add(sha)
-                candidates.append((sha, url or '', int(sz or 0), reason))
+                candidates.append((sha, url or '', int(sz or 0), 'filtered_routine_binary_older_than_retention'))
 
     reclaimable = sum(c[2] for c in candidates)
     out = {
@@ -453,7 +519,8 @@ def prune_epc_raw_artifacts(
         'pruned': 0,
         'pruned_bytes': 0,
         'routine_days': routine_days,
-        'extracted_days': extracted_days,
+        'protected_sources_count': len(protected_sids),
+        'protected_shas_count': len(protected_shas),
     }
     if not delete or not candidates:
         return out

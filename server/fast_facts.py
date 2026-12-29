@@ -287,11 +287,14 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         r'.{0,90}\b(?:awarded|received|secured|bagged|won)\b',
         re.I,
     )
-    # Exclude legal/tax/regulatory "orders passed"
+    # Exclude legal/tax/regulatory/tribunal "orders passed"
     legal_order = re.compile(
-        r'\b(?:court\s+order|tribunal\s+order|nclt\s+order|assessment\s+order|adjudication\s+order|'
-        r'gst\s+order|tax\s+order|order\s+passed\s+by|in\s+order\s+to|stay\s+order|penalty\s+order|'
+        r'\b(?:court\s+order|tribunal\s+order|nclt\s+order|nclat\s+order|assessment\s+order|adjudication\s+order|'
+        r'gst\s+order|tax\s+order|order\s+passed\s+by|has\s+passed\s+(?:its\s+|an\s+)?order|passed\s+(?:an\s+)?order|'
+        r'in\s+order\s+to|stay\s+order|penalty\s+order|interim\s+order|final\s+order|order\s+dated|'
         r'demand\s+order|cgst|igst|sgst|bgst|drc\s*-?\s*0?7|state\s+tax|commissioner\s+of\s+(?:state|central)\s+tax|'
+        r'hon[\'’]?ble\s+(?:nclt|nclat|high\s+court|supreme\s+court|tribunal|sat|sebi)|adjudicating\s+authority|'
+        r'comp(?:any)?\.?\s*pet(?:ition)?|company\s+appeal|\bpetitioner\b|\brespondent\b|'
         r'direction\s+or\s+order|action\s*\(?s\)?\s+taken)\b',
         re.I,
     )
@@ -1129,6 +1132,14 @@ def extract_fast_fact(event: dict, pack: dict, settings: dict) -> dict | None:
     sast = _extract_sast_fact(event, pack, header, first_page, full_text, frame=frame)
     if sast:
         return sast
+
+    # 2b. Tribunal / NCLT / NCLAT proceedings MUST be handled BEFORE commercial order matching
+    # so "has passed its order" on a tribunal dispute never misclassifies as a commercial order win!
+    tribunal_ctx = frame.get('tribunal_context') or {}
+    if tribunal_ctx.get('venue') in ('nclt', 'nclat'):
+        tribunal_fact = _extract_other_material_fact(event, pack, header, first_page, full_text, frame=frame)
+        if tribunal_fact:
+            return tribunal_fact
 
     # 3. Confirmed orders / contracts / LOAs / cancellations / TOT concession outflows (from FULL document body!)
     order = _extract_order_fact(event, pack, header, first_page, full_text, frame=frame)

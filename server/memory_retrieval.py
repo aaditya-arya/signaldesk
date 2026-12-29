@@ -103,6 +103,10 @@ def retrieve_comparable_events(
             ap = json.loads(r['assessment_payload'] or '{}')
         except ValueError:
             continue
+        # Exclude routine filtered / screening-noise records from economic mechanism analogues
+        dec = str(ap.get('decision') or '')
+        if dec.startswith('filtered') or ap.get('assessment_kind') == 'screening_filtered_without_document':
+            continue
         # Double-check timezone-aware strict prior timestamp
         try:
             if memory.instant(r['frozen_at']) >= cutoff or memory.instant(r['published_at']) >= cutoff:

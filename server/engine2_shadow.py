@@ -74,10 +74,54 @@ def record_shadow(
     except ValueError:
         preview_html = None
 
+    questions_investigated: list[str] = []
+    for q in ((analysis or {}).get('research_questions') or dev.get('open_questions') or []):
+        if q and str(q).strip():
+            questions_investigated.append(str(q).strip())
+    for h in hypotheses[:3]:
+        for u in (h.get('unknowns') or [])[:2]:
+            if u and str(u).strip() and str(u).strip() not in questions_investigated:
+                questions_investigated.append(str(u).strip())
+    company_evidence = []
+    claims_by_id = {
+        c.get('id'): c
+        for c in (((analysis or {}).get('retrieval') or {}).get('claims') or [])
+        if c.get('id')
+    }
+    for h in hypotheses[:4]:
+        cited_quotes = []
+        for cid in (h.get('connection_claim_ids') or [])[:3]:
+            cl = claims_by_id.get(cid)
+            if cl:
+                cited_quotes.append({
+                    'claim_id': cid,
+                    'relationship': cl.get('relationship'),
+                    'object': cl.get('object'),
+                    'quote': ((cl.get('evidence') or {}).get('quote') or '')[:240],
+                    'source_url': cl.get('source_url'),
+                })
+        company_evidence.append({
+            'company_id': h.get('company_id'),
+            'direction': h.get('direction'),
+            'materiality': h.get('materiality'),
+            'cited_claims': cited_quotes,
+        })
+    contradictory_evidence = []
+    for h in hypotheses[:3]:
+        for c in (h.get('counterarguments') or [])[:3]:
+            if c and str(c).strip() and str(c).strip() not in contradictory_evidence:
+                contradictory_evidence.append(str(c).strip())
+    critique_issues = list(review.get('unsupported_or_overstated_claims') or [])
+
     payload = {
+        'original_headline': event.get('title'),
         'title': dev.get('title') or event.get('title'),
         'development': dev,
         'hypotheses': hypotheses,
+        'questions_investigated': questions_investigated[:6],
+        'company_evidence': company_evidence,
+        'contradictory_evidence': contradictory_evidence[:6],
+        'critique_issues': critique_issues,
         'financial_review': review,
         'financial_review_status': analysis.get('financial_review_status'),
         'historical_memory_candidates': (analysis.get('historical_memory_candidates') or [])[:3],
