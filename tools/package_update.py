@@ -6,7 +6,10 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=('requirements-aws-arm64.txt','requirements-cloud.txt','requirements.txt',
-       'deploy/linux/signaldesk.service','research/universe.json','research/model-registry.json',
+       'deploy/linux/signaldesk.service',
+       'deploy/linux/signaldesk-storage-housekeeping.service',
+       'deploy/linux/signaldesk-storage-housekeeping.timer',
+       'research/universe.json','research/model-registry.json',
        'research/experimental-protocol.json','research/business-intelligence-study.json',
        'research/runtime-control-reference.json')
 FOLDERS=(('server','*.py'),('tools','*.py'),('deploy/linux','*.py'),

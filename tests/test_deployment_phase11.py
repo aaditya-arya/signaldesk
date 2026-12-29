@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 from collections import namedtuple
 
-from deploy.linux.deployment import Deployment, SystemdController, verify_archive
+from deploy.linux.deployment import Deployment, SystemdController, verify_archive, verify_backup
 from deploy.linux import restore
 
 
@@ -166,7 +166,7 @@ class DeploymentStagingTests(unittest.TestCase):
             if migrate:
                 migrate()
         return Deployment(self.root,self.backups,self.service,fake_install,fake_migrate,
-                          health_attempts=1)
+                          health_attempts=1,min_post_deploy_free_bytes=0)
 
     def test_success_backup_obsolete_cleanup_and_explicit_rollback(self):
         result = self.manager().apply(self.archive,self.sha)
@@ -179,9 +179,8 @@ class DeploymentStagingTests(unittest.TestCase):
         backup = Path(result['backup'])
         manifest = json.loads((backup/'databases/manifest.json').read_text())
         self.assertEqual(len(manifest['files']),3)
-        for item in manifest['files']:
-            with closing(sqlite3.connect(backup/'databases'/item['database'])) as db:
-                self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
+        self.assertTrue(all(item.get('compressed') for item in manifest['files']))
+        self.assertTrue(verify_backup(backup, deep_restore_check=True)['valid'])
         with closing(sqlite3.connect(self.root/'runtime/commodity.sqlite3')) as db:
             self.assertTrue(db.execute("SELECT 1 FROM sqlite_master WHERE name='additive_outcomes'").fetchone())
         rolled = self.manager().rollback()
@@ -254,15 +253,21 @@ class DeploymentStagingTests(unittest.TestCase):
         self.assertEqual(self.service.stops,0)
 
     def test_sqlite_backup_includes_uncheckpointed_wal_content(self):
+        import gzip
         connection=sqlite3.connect(self.root/'runtime/commodity.sqlite3')
         try:
             connection.execute('PRAGMA journal_mode=WAL')
             connection.execute('INSERT INTO evidence VALUES(?)',('uncheckpointed',))
             connection.commit()
             result=self.manager().apply(self.archive,self.sha)
-            copied=Path(result['backup'])/'databases/runtime/commodity.sqlite3'
-            with closing(sqlite3.connect(copied)) as db:
-                self.assertEqual(db.execute("SELECT COUNT(*) FROM evidence WHERE value='uncheckpointed'").fetchone()[0],1)
+            copied_gz=Path(result['backup'])/'databases/runtime/commodity.sqlite3.gz'
+            self.assertTrue(copied_gz.is_file())
+            with tempfile.TemporaryDirectory() as td:
+                unpacked=Path(td)/'commodity.sqlite3'
+                with gzip.open(copied_gz,'rb') as r, unpacked.open('wb') as w:
+                    w.write(r.read())
+                with closing(sqlite3.connect(unpacked)) as db:
+                    self.assertEqual(db.execute("SELECT COUNT(*) FROM evidence WHERE value='uncheckpointed'").fetchone()[0],1)
         finally:
             connection.close()
 
@@ -302,6 +307,75 @@ class DeploymentStagingTests(unittest.TestCase):
         for item in files:
             with closing(sqlite3.connect(self.root/item['database'])) as db:
                 self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
+
+    def test_automatic_retention_keeps_latest_two_preserves_pre_unified_and_compresses_inactive(self):
+        # Create preserved pre-unified backup + 2 older uncompressed healthy backups
+        pre = self.backups / 'pre-unified-20261226'
+        pre.mkdir(parents=True)
+        (pre / 'env').write_text('preserved-env')
+
+        mgr = self.manager()
+        for stamp in ('20261227T010000Z-aaaaaaaa', '20261228T010000Z-bbbbbbbb'):
+            b = self.backups / f'update-{stamp}'
+            (b / 'previous/server').mkdir(parents=True)
+            (b / 'previous/server/old.py').write_text('OLD')
+            mgr._backup_databases(b, compress=False)
+            (b / 'deployment.json').write_text(json.dumps({'phase': 'healthy', 'was_active': True, 'dependencies_changed': False}))
+
+        # Applying a 3rd deployment compresses older retained backup and prunes the oldest beyond keep=2
+        result = mgr.apply(self.archive, self.sha)
+        self.assertEqual(result['status'], 'healthy')
+        self.assertTrue((pre / 'env').is_file())
+        remaining = sorted(p.name for p in self.backups.glob('update-*'))
+        self.assertEqual(len(remaining), 2)
+        self.assertNotIn('update-20261227T010000Z-aaaaaaaa', remaining)
+        self.assertIn('update-20261228T010000Z-bbbbbbbb', remaining)
+        # Retained older backup was losslessly compressed & verified
+        old_b = self.backups / 'update-20261228T010000Z-bbbbbbbb'
+        self.assertTrue((old_b / 'databases/runtime/commodity.sqlite3.gz').is_file())
+        self.assertFalse((old_b / 'databases/runtime/commodity.sqlite3').exists())
+        self.assertTrue(verify_backup(old_b, deep_restore_check=True)['valid'])
+
+        # Rollback with database restoration succeeds from compressed backup
+        with closing(sqlite3.connect(self.root / 'runtime/commodity.sqlite3')) as db:
+            db.execute("INSERT INTO evidence VALUES('post-deploy-only')")
+            db.commit()
+        rb = mgr.rollback(Path(result['backup']), restore_databases=True)
+        self.assertEqual(rb['status'], 'rolled_back')
+        self.assertTrue(rb['database_restored'])
+        with closing(sqlite3.connect(self.root / 'runtime/commodity.sqlite3')) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM evidence WHERE value='post-deploy-only'").fetchone()[0], 0)
+
+    def test_post_deploy_3gb_free_floor_stops_safely_with_exact_shortfall(self):
+        mgr = Deployment(self.root, self.backups, self.service,
+                         health_attempts=1, min_post_deploy_free_bytes=3 * 1024**3)
+        # 2.5 GiB free < 3.0 GiB required floor -> must refuse BEFORE stopping service
+        usage = namedtuple('usage', 'total used free')(19 * 1024**3, 16 * 1024**3 + 512 * 1024**2, 2 * 1024**3 + 512 * 1024**2)
+        with patch('deploy.linux.deployment.shutil.disk_usage', return_value=usage):
+            with self.assertRaisesRegex(RuntimeError, r'shortfall'):
+                mgr.apply(self.archive, self.sha)
+        self.assertEqual(self.service.stops, 0)
+
+    def test_storage_housekeeping_tracks_databases_separately_from_backups_and_cleans_old_research_cache(self):
+        import os, time
+        from tools import storage_housekeeping as sh
+        lr = self.root / 'runtime/live-research/sessions'
+        lr.mkdir(parents=True)
+        old_cache = lr / 'old-session.json'
+        old_cache.write_text('{"done":true}')
+        old_mtime = time.time() - 9 * 86400
+        os.utime(old_cache, (old_mtime, old_mtime))
+        fresh_cache = lr / 'fresh-session.json'
+        fresh_cache.write_text('{"fresh":true}')
+
+        rep = sh.run(self.root, delete=True, backups_dir=self.backups)
+        self.assertFalse(old_cache.exists())
+        self.assertTrue(fresh_cache.exists())
+        bd = rep['storage_breakdown']
+        self.assertGreater(bd['databases_bytes'], 0)
+        self.assertIn('runtime/commodity.sqlite3', bd['databases_by_file'])
+        self.assertIn('database_growth', rep['growth_forecast'])
+        self.assertIn('backup_growth', rep['growth_forecast'])
 
 
 if __name__=='__main__':

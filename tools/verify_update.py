@@ -6,7 +6,10 @@ import zipfile
 from pathlib import PurePosixPath
 
 SAFE_FILES={'requirements.txt','requirements-cloud.txt','requirements-aws-arm64.txt',
-            'deploy/linux/signaldesk.service','research/universe.json','research/model-registry.json',
+            'deploy/linux/signaldesk.service',
+            'deploy/linux/signaldesk-storage-housekeeping.service',
+            'deploy/linux/signaldesk-storage-housekeeping.timer',
+            'research/universe.json','research/model-registry.json',
             'research/experimental-protocol.json','research/business-intelligence-study.json',
             'research/runtime-control-reference.json'}
 def allowed(name):

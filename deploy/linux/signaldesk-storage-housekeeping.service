@@ -1,0 +1,12 @@
+[Unit]
+Description=SignalDesk daily backup retention verification and storage housekeeping
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/signaldesk
+ExecStart=/opt/signaldesk/.venv/bin/python /opt/signaldesk/deploy/linux/deployment.py maintain --keep 2
+ExecStartPost=/usr/bin/sudo -n -u signaldesk /opt/signaldesk/.venv/bin/python /opt/signaldesk/tools/storage_housekeeping.py --apply
+StandardOutput=journal
+StandardError=journal

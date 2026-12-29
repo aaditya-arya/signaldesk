@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily SignalDesk backup retention and storage housekeeping timer
+
+[Timer]
+OnCalendar=*-*-* 03:15:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=signaldesk-storage-housekeeping.service
+
+[Install]
+WantedBy=timers.target
