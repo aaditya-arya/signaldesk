@@ -24,7 +24,7 @@ from . import volume_shockers, alert_followup, operating_focus
 from . import news_importance as importance
 from . import commodity, commodity_alerts, commodity_market, commodity_sources, model_capacity, monitoring, operation
 from . import commodity_news, commodity_outlook, commodity_outcomes
-from . import fast_facts, canonical_events, stocks_in_focus
+from . import fast_facts, canonical_events, stocks_in_focus, engine2_shadow
 
 ROOT=bi.ROOT
 DEFAULTS={'collectors':True,'research':True,'historical':True,'telegram':True,
@@ -34,6 +34,7 @@ DEFAULTS={'collectors':True,'research':True,'historical':True,'telegram':True,
     'equity_daily_alert_limit':15, 'commodity_daily_alert_limit':6,
     'commodity_technical_daily_limit':2, 'equity_technical_daily_limit':4,
     'focus_watch_daily_limit':25,
+    'engine2_shadow_mode':True,
     'commodity_high_selectivity':True}
 
 
@@ -61,6 +62,7 @@ def initialize(path):
         monitoring.initialize(db)
         canonical_events.initialize(db)
         stocks_in_focus.initialize(db)
+        engine2_shadow.initialize(db)
 
 
 def get(path,key,default=None):
@@ -1806,9 +1808,15 @@ class LivePaper:
             monitoring.record_thesis_evidence(self.path,event,analysis)
             with store.connect(self.path) as db:db.execute('UPDATE live_news SET payload=? WHERE id=?',(store.encode(event),event['id']))
             if decision['decision']=='deliver':
-                text=importance.render(event,decision,event.get('fast_fact'),analysis,
-                    evaluators=importance.evaluator_names(self.research_path,analysis))
-                enqueue_alert(self.path,event['id'],2,text,source=event['url'],assessment_id=assessment['id'],importance_decision=decision,canonical_id=event.get('canonical_id'))
+                is_external_ind=bool(analysis.get('is_external_indirect') or event.get('provider') in ('pib','et_markets','bs_companies','bs_markets','livemint_markets','moneycontrol_reports'))
+                is_shadow_type=bool(is_external_ind or decision.get('event_type') in ('indirect_economic_catalyst','investigated_intelligence','material_corporate_development'))
+                if controls(self.path).get('engine2_shadow_mode', True) and is_shadow_type:
+                    toks={'input':measurement.get('input_tokens',0),'output':measurement.get('output_tokens',0)}
+                    engine2_shadow.record_shadow(self.path,event,analysis,decision,is_external_indirect=is_external_ind,tokens=toks)
+                else:
+                    text=importance.render(event,decision,event.get('fast_fact'),analysis,
+                        evaluators=importance.evaluator_names(self.research_path,analysis))
+                    enqueue_alert(self.path,event['id'],2,text,source=event['url'],assessment_id=assessment['id'],importance_decision=decision,canonical_id=event.get('canonical_id'))
             try:
                 _router_state = RouterState(ROOT/'runtime/inference/gemini')
                 _status = 'validated_useful' if decision['decision']=='deliver' else 'validated_suppressed'
@@ -2298,6 +2306,18 @@ class LivePaper:
             (ROOT/'research/results/live-learning').mkdir(parents=True,exist_ok=True)
             feedback=sync_observed_prospective(self.research_path,ROOT/'research/results/live-learning/general-catalysts.sqlite3')
             put(self.path,'general_learning_feedback',{'at':store.stamp(),**feedback})
+            try:
+                from .memory_sync import sync_equity
+                eq_mem=sync_equity(self.memory_path,self.research_path,limit=300)
+                put(self.path,'equity_memory_sync',{'at':store.stamp(),**eq_mem})
+            except Exception as exc:
+                put(self.path,'equity_memory_sync',{'at':store.stamp(),'status':'failed','error':type(exc).__name__})
+            try:
+                from .company_knowledge import rebuild_index
+                kg_res=rebuild_index(self.research_path)
+                put(self.path,'company_knowledge_index',{'at':store.stamp(),**kg_res})
+            except Exception as exc:
+                put(self.path,'company_knowledge_index',{'at':store.stamp(),'status':'failed','error':type(exc).__name__})
             with store.connect(self.research_path,readonly=True) as db:
                 observed_total=db.execute("SELECT COUNT(*) FROM research_prospective_outcomes WHERE state LIKE 'observed%'").fetchone()[0]
             put(self.path,'observations',{'checked_at':value['checked_at'],'tasks_checked':len(value['results']),

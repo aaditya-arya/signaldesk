@@ -713,6 +713,14 @@ def product_stocks_in_focus(request: Request):
     return _ttl_cache('stocks_in_focus', 15.0, lambda: stocks_in_focus.list_focus_stocks(live_path))
 
 
+@app.get('/api/product/engine2-shadow')
+def product_engine2_shadow(request: Request, limit: int = 40):
+    from . import engine2_shadow
+    service = request.app.state.live_paper
+    live_path = service.path if service else (ROOT / 'runtime/live-paper.sqlite3')
+    return {'items': engine2_shadow.list_recent(live_path, limit=limit)}
+
+
 @app.get('/api/live/status')
 def live_paper_status(request:Request, compact:bool=False):
     service=request.app.state.live_paper

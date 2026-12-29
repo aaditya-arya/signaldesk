@@ -269,29 +269,26 @@ def relevance(item):
         override_text,re.I):
         return 'filtered_administrative'
     if item.get('provider')=='pib':
-        specific_policy=bool(re.search(
-            r'\b(?:tax|gst|import duty|export duty|tariff|anti.?dumping|quota|'
-            r'production.linked|pli|procurement|price control|electricity|power|'
-            r'oil|gas|petroleum|coal|steel|cement|fertili[sz]er|pharma|drug|'
-            r'medical device|automobile|solar|renewable|telecom|bank|insurance|'
-            r'railway|aviation|shipping|port|export|import|real estate|housing|'
-            r'agriculture|food processing|textile|electronics|semiconductor|'
-            r'infrastructure|government funding|capital outlay)\b',text,re.I))
-        actionable_policy=bool(re.search(
-            r'\b(?:notified|notification|implemented|comes into force|effective from|'
-            r'approves?|approved|amends?|amended|raises?|increases?|cuts?|reduces?|'
-            r'restricts?|bans?|imposes?|withdraws?|allocates?|funding|scheme|policy)\b',text,re.I))
-        if not (specific_policy and actionable_policy):
+        # Filter ONLY clear ceremonial/routine notices — allow ANY substantive policy, trade,
+        # tariff, taxation, regulation, sector, infrastructure or supply-chain release into investigation.
+        ceremonial=bool(re.search(
+            r'\b(?:condoles?|tribute|greets?\s+(?:the\s+)?(?:nation|people)|wishes?\s+on|'
+            r'birthday|anniversary|jayanti|inaugurates?\s+(?:exhibition|festival|mela|pavilion)|'
+            r'cultural\s+(?:event|festival|programme)|sports?\s+(?:award|medal)|'
+            r'padma\s+award|gallantry\s+award|man\s+of\s+the\s+match|mann\s+ki\s+baat)\b',
+            text, re.I))
+        if ceremonial and not economic:
             return 'filtered_low_policy_relevance'
+        return 'investigate'
     if item.get('provider') in ('bs_earnings','bs_companies','bs_markets','et_markets','livemint_markets','moneycontrol_reports'):
-        primary_catalyst=bool(re.search(
-            r'\b(?:order|contract|acquisition|merger|fraud|auditor|resign|'
-            r'earnings|results|default|insolvency|warning|ban|tariff|duty|'
-            r'sanction|shutdown|disruption|outage|production cut|policy rate|'
-            r'inflation|central bank|crude oil|natural gas|\boil\b|gold|silver|'
-            r'commodity supply|shipping route|middle east|tanker|geopolitical|attack)\b',text,re.I))
-        if not item.get('issuer_resolved') and not primary_catalyst:
+        # Drop ONLY technical-chart / stock-tip commentary; allow ALL macro, sector, commodity,
+        # competitor, regulatory, and international supply-chain news even without issuer_resolved!
+        tip_spam=bool(re.search(
+            r'\bstocks?\s+to\s+(?:buy|watch|sell)\s+today\b|\bbuy\s+or\s+sell\s*:\s*|\bmultibagger\b|\bpenny\s+stocks?\b|\btop\s+\d+\s+stocks?\s+to\s+buy\b',
+            text, re.I))
+        if tip_spam and not item.get('issuer_resolved'):
             return 'filtered_secondary_context'
+        return 'investigate' if (economic or item.get('issuer_resolved')) else 'investigate_uncertain'
     return 'investigate' if economic else 'investigate_uncertain'
 
 
@@ -669,15 +666,34 @@ def run_session(*,path=None,results=None,max_requests=20,max_documents=10,max_ca
                                     db.execute('INSERT OR IGNORE INTO research_generated_claims VALUES(?,?,?,?,?)',(m_row['id'],company,pack['source_id'],m_row['known_from'],store.encode(m_row)))
                     if not direct_ids and event.get('security_identity') and event['security_identity'].get('ticker'):
                         direct_ids.append(event['security_identity']['ticker'])
+                    candidate_exposed=[]
                     if not direct_ids:
                         try:
-                            from .product import discover_by_product_terms
-                            from .public_research import acquire_company_knowledge
-                            prod_hits=discover_by_product_terms([item.development.title,*item.development.products],limit=2)
-                            for ph in prod_hits:
-                                acquire_company_knowledge(path,ph['ticker'],cutoff=event.get('published_at') or store.stamp(),llm_client=None,max_requests=3)
+                            from . import company_knowledge
+                            candidate_exposed=company_knowledge.find_exposed_companies(
+                                path,
+                                mechanism_terms=[item.development.title, item.development.economic_development],
+                                products=list(item.development.products or []),
+                                industries=list(item.development.industries or []),
+                                geographies=list(item.development.geographies or []),
+                                cutoff=event.get('published_at') or store.stamp(),
+                                limit=6,
+                            )
+                            # Seed discovered candidate company IDs so indirect economic reasoning runs!
+                            direct_ids=[c['company_id'] for c in candidate_exposed[:4] if c.get('company_id')]
                         except Exception:
-                            pass
+                            candidate_exposed=[]
+                        if not direct_ids:
+                            try:
+                                from .product import discover_by_product_terms
+                                from .public_research import acquire_company_knowledge
+                                prod_hits=discover_by_product_terms([item.development.title,*item.development.products],limit=2)
+                                for ph in prod_hits:
+                                    acquire_company_knowledge(path,ph['ticker'],cutoff=event.get('published_at') or store.stamp(),llm_client=None,max_requests=3)
+                            except Exception:
+                                pass
+                    from . import event_semantics as sem
+                    event_frame=sem.extract_event_frame(event, pack)
                     from . import news_importance as importance
                     fc=(event.get('importance') or {}).get('financial_context') or (
                         importance.context(path,direct_ids[0],event.get('published_at'),
@@ -694,20 +710,26 @@ def run_session(*,path=None,results=None,max_requests=20,max_documents=10,max_ca
                         except (OSError,ValueError):
                             pass
                     cutoff=store.stamp()
-                    from tools.complete_intelligence_cycles import comparable_memory,price_series
-                    memory_path=bi.ROOT/'runtime/active-research/external-memory.json'
-                    memory=json.loads(memory_path.read_text(encoding='utf-8')) if memory_path.exists() else []
-                    history_seed={
-                        'event_source':{'source_id':pack['source_id'],'source_sha256':pack['source_sha256'],
-                                        'public_at':pack['public_at']},
-                        'development':item.development.model_dump(),
-                        'reasoning':{'hypotheses':[{'company_id':cid} for cid in direct_ids]},
-                        'financial_context':fc or {},
-                        'knowledge_cutoff':cutoff,
-                    }
-                    if progress:progress('history','Retrieving prior source-backed developments before reasoning')
-                    historical_memory=comparable_memory(
-                        history_seed,memory,lambda:price_series(path),path=path)
+                    from . import memory_retrieval
+                    mem_path=bi.ROOT/'runtime/intelligence-memory.sqlite3'
+                    if progress:progress('history','Retrieving prior mechanism-comparable events before reasoning')
+                    historical_memory=memory_retrieval.retrieve_comparable_events(
+                        mem_path, item.development.model_dump(),
+                        decision_at=cutoff, exclude_event_ids={event['id']}, limit=5)
+                    if not historical_memory:
+                        from tools.complete_intelligence_cycles import comparable_memory,price_series
+                        memory_path=bi.ROOT/'runtime/active-research/external-memory.json'
+                        memory=json.loads(memory_path.read_text(encoding='utf-8')) if memory_path.exists() else []
+                        history_seed={
+                            'event_source':{'source_id':pack['source_id'],'source_sha256':pack['source_sha256'],
+                                            'public_at':pack['public_at']},
+                            'development':item.development.model_dump(),
+                            'reasoning':{'hypotheses':[{'company_id':cid} for cid in direct_ids]},
+                            'financial_context':fc or {},
+                            'knowledge_cutoff':cutoff,
+                        }
+                        historical_memory=comparable_memory(
+                            history_seed,memory,lambda:price_series(path),path=path)
                     from . import research_theses
                     thesis_company_ids = list(dict.fromkeys(direct_ids))
                     for mention in item.company_mentions[:4]:
@@ -722,7 +744,10 @@ def run_session(*,path=None,results=None,max_requests=20,max_documents=10,max_ca
                     analysis=bi.analyze(client,path,pack,classification_record=record,knowledge_cutoff=cutoff,allow_pending_review=True,
                         company_mentions=item.model_dump()['company_mentions'],direct_company_ids=direct_ids,
                         financial_context=fc or None,historical_memory_candidates=historical_memory,
-                        active_theses=active_theses,persist_theses=True,progress=progress)
+                        active_theses=active_theses,persist_theses=True,progress=progress,
+                        event_frame=event_frame,candidate_exposed_companies=candidate_exposed)
+                    analysis['candidate_exposed_companies']=candidate_exposed
+                    analysis['is_external_indirect']=bool(candidate_exposed)
                     analysis['financial_context']=fc
                     analysis['news_company_mentions']=item.model_dump()['company_mentions']
                     analysis['classification_method']=LOCAL_CLASSIFICATION if local else local_classifier.LOCAL_ML_METHOD if local_ml else 'provider'

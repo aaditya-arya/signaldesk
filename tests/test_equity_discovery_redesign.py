@@ -290,7 +290,15 @@ class EquityDiscoveryRedesignTests(unittest.TestCase):
         }
         fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
         # Must NEVER falsely classify as a 25% SAST open-market acquisition!
-        self.assertIsNone(fact)
+        # Semantic frame explicitly records it as a proposed MPS promoter SALE (~0.53% equity).
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['category'], 'Proposed promoter sale (MPS compliance)')
+        self.assertEqual(fact['transaction_action'], 'disposal')
+        self.assertEqual(fact['action_stage'], 'proposed')
+        self.assertEqual(fact['shares'], 370000)
+        self.assertAlmostEqual(fact['pct_change'], 0.53, places=2)
+        dec = importance.assess(ev, pack, fact, self.settings)
+        self.assertEqual(dec['decision'], 'digest')
 
     def test_institutional_and_weather_presentation_omit_removed_clutter(self):
         target = {

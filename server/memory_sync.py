@@ -133,3 +133,98 @@ def sync_commodity(path: Path, commodity_path: Path, *, limit=50) -> dict:
         observed+=1
     return {'frozen_assessments_seen':frozen,'skipped_missing_dated_source':skipped,
             'observed_horizons_seen':observed,'verified_training_labels_added':0}
+
+
+def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
+    """Idempotently sync frozen equity assessments AND observed outcomes into intelligence-memory.sqlite3."""
+    rpath = Path(research_path)
+    if not rpath.is_file():
+        return {'assessments_synced': 0, 'outcomes_synced': 0, 'status': 'missing_research_db'}
+    memory.initialize(path)
+    with store.connect(rpath, readonly=True) as db:
+        has_ass = bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_prospective_assessments'").fetchone())
+        if not has_ass:
+            return {'assessments_synced': 0, 'outcomes_synced': 0, 'status': 'missing_tables'}
+        ass_rows = db.execute(
+            """SELECT id, event_id, completed_at, payload
+               FROM research_prospective_assessments
+               WHERE json_extract(payload, '$.analysis') IS NOT NULL
+               ORDER BY completed_at DESC
+               LIMIT ?""",
+            (limit,),
+        ).fetchall()
+        has_out = bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_prospective_outcomes'").fetchone())
+        out_rows = db.execute(
+            """SELECT assessment_id, payload
+               FROM research_prospective_outcomes
+               WHERE state != 'pending_future_market_data'
+                 AND json_extract(payload, '$.observed_outcome') IS NOT NULL
+               LIMIT 1000"""
+        ).fetchall() if has_out else []
+
+    with memory.connect(path) as db:
+        known_ass = {r['id'] for r in db.execute("SELECT id FROM memory_assessments WHERE id LIKE 'equity:%'")}
+        known_out = {(r['assessment_id'], r['horizon']) for r in db.execute("SELECT assessment_id, horizon FROM memory_outcomes WHERE assessment_id LIKE 'equity:%'")}
+
+    synced_ass = 0
+    synced_out = 0
+    skipped = 0
+    for row in ass_rows:
+        aid = 'equity:' + str(row['id'])
+        if aid in known_ass:
+            continue
+        try:
+            ass = json.loads(row['payload'] or '{}')
+            event = ass.get('original_news') or {}
+            analysis = ass.get('analysis') or {}
+            hyps = (analysis.get('reasoning') or {}).get('hypotheses') or []
+            company_id = (
+                (hyps[0].get('company_id') if hyps else None)
+                or (event.get('security_identity') or {}).get('ticker')
+                or (event.get('security_identity') or {}).get('company_key')
+                or 'unknown'
+            )
+            res = equity_assessment(path, event, ass, company_id)
+            if res.get('status') == 'frozen':
+                known_ass.add(aid)
+                synced_ass += 1
+            else:
+                skipped += 1
+        except Exception:
+            skipped += 1
+
+    for row in out_rows:
+        aid = 'equity:' + str(row['assessment_id'])
+        if aid not in known_ass:
+            continue
+        try:
+            op = json.loads(row['payload'] or '{}')
+            horizon = op.get('horizon') or 'unknown'
+            obs = op.get('observed_outcome') or {}
+            if not isinstance(obs, dict) or (aid, horizon) in known_out:
+                continue
+            ret = obs.get('stock_return_pct')
+            if ret is None:
+                ret = obs.get('return_pct')
+            observed_at = obs.get('target_at') or obs.get('exit_time') or op.get('last_observation_check_at')
+            measured_at = op.get('last_observation_check_at') or observed_at
+            if ret is None or not observed_at or not measured_at:
+                continue
+            memory.add_outcome(path, aid, horizon, {
+                'observed_at': observed_at,
+                'measured_at': measured_at,
+                'return_pct': ret,
+                'excess_return_pct': obs.get('excess_return_pct') or obs.get('excess_return_pp'),
+                'evidence_status': 'observed_provisional_unadjusted',
+            })
+            known_out.add((aid, horizon))
+            synced_out += 1
+        except Exception:
+            continue
+
+    return {
+        'assessments_synced': synced_ass,
+        'outcomes_synced': synced_out,
+        'skipped': skipped,
+        'verified_training_labels_added': 0,
+    }

@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 
 from .extraction import plain
 from .public_research import utc
+from . import event_semantics as sem
 
 _NOISE_COVER_PATTERNS = (
     # Trading window closure (including ones referencing SEBI PIT or upcoming financial results)
@@ -184,8 +185,45 @@ def _snippet(text: str, start: int, end: int, pad_before: int = 80, pad_after: i
     return text[lo:hi].strip()
 
 
-def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str) -> dict | None:
-    """Detect confirmed order/contract wins or cancellations from FULL document text (category-independent)."""
+def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str, *, frame: dict | None = None) -> dict | None:
+    """Detect confirmed order/contract wins, cancellations, or capital-outflow concessions (category-independent)."""
+    frame = frame or sem.extract_event_frame(event, pack)
+    # 0. Check cashflow direction FIRST: a TOT concession requiring an upfront fee payable to NHAI
+    # is a CAPITAL OUTFLOW asset award — NEVER a revenue "order win" (fixes Vertis Infrastructure Trust)!
+    concession = frame.get('concession_semantics')
+    if frame.get('cashflow_direction') == 'outflow' and concession:
+        out_cr = concession.get('outflow_value_cr')
+        payable_to = concession.get('payable_to') or 'authority'
+        period = concession.get('concession_period')
+        bundle = concession.get('bundle')
+        length = concession.get('project_length')
+        summary = (
+            f"Awarded a {period + ' ' if period else ''}"
+            f"{'TOT toll concession' if concession.get('kind') == 'tot_toll_concession' else 'concession'}"
+            f" by {payable_to}"
+            + (f"; requires INR {out_cr:,.2f} crore upfront concession fee payment." if out_cr else ".")
+        )
+        return {
+            'category': 'Concession or asset award (capital outflow)',
+            'company_name': event['title'],
+            'cashflow_direction': 'outflow',
+            'outflow_value_cr': out_cr,
+            'order_value_cr': None,
+            'counterparty': payable_to,
+            'concession_period': period,
+            'project_length': length,
+            'bundle': bundle,
+            'entity_attribution': frame.get('entity_attribution'),
+            'novelty_stage': frame.get('novelty_stage'),
+            'event_frame': frame,
+            'summary': summary,
+            'source_id': pack['source_id'],
+            'source_url': event['url'],
+            'source_quote': concession.get('source_quote') or plain(first_page[:280]),
+            'verification': 'official source acquired; semantic cashflow extraction (capital outflow); not independent financial review',
+            'market_reaction_probability': None,
+        }
+
     # Exclude aggregate-order-book-only updates without a fresh single award
     if (re.search(r'\bas\s+on\s+date.{0,60}confirmed\s+orders?\s+aggregating\s+to\b', first_page[:1500], re.I)
             and not re.search(r'\b(?:has\s+(?:secured|received|bagged|been\s+awarded)\s+(?:a\s+|an\s+)?(?:new\s+)?(?:order|contract|loa|letter\s+of\s+award|work\s+order|purchase\s+order))\b', first_page[:1500], re.I)):
@@ -332,9 +370,11 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
             raw_doc[:7000], re.I | re.S,
         )
         if annex_cp:
-            cand = plain(annex_cp.group(1)).strip(' :;.-')
+            cand = sem.dedupe_repeated_phrase(plain(annex_cp.group(1)).strip(' :;.-')) or ''
             if cand and len(cand) >= 4 and not re.search(r'confidential|cannot\s+(?:be\s+)?disclos|withheld|domestic\s+(?:customer|entity)|international\s+(?:customer|entity)|due\s+to\s+commercial|not\s+disclosed', cand, re.I):
                 counterparty = cand[:100].rsplit(' ', 1)[0] if len(cand) > 100 else cand
+    if counterparty:
+        counterparty = sem.dedupe_repeated_phrase(counterparty)
 
     # Extract concise project scope & execution duration from SEBI Reg 30 Annexure A when verified
     project = None
@@ -362,8 +402,12 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         if dm2:
             execution_duration = plain(dm2.group(1)).strip(' .')
 
+    attribution = frame.get('entity_attribution') or {}
+    novelty = frame.get('novelty_stage') or {}
+    is_jv = bool(attribution.get('jv_or_consortium'))
     if best_amt:
-        summary = f'The company disclosed a confirmed order worth INR {best_amt:,.2f} crore' + (f' from {counterparty}.' if counterparty else '.')
+        scope_prefix = 'gross JV/consortium contract' if (is_jv and not attribution.get('attributable_share_pct')) else 'confirmed order'
+        summary = f'The company disclosed a {scope_prefix} worth INR {best_amt:,.2f} crore' + (f' from {counterparty}.' if counterparty else '.')
     elif best_foreign:
         summary = f"The company disclosed a confirmed order worth {best_foreign['raw']}" + (f' from {counterparty}.' if counterparty else '.')
     else:
@@ -377,6 +421,11 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         'counterparty': counterparty,
         'project': project,
         'execution_duration': execution_duration,
+        'cashflow_direction': 'inflow',
+        'entity_attribution': attribution,
+        'novelty_stage': novelty,
+        'event_frame': frame,
+        'summary': summary,
         'summary': summary,
         'annual_revenue_cr': None,
         'order_revenue_ratio_pct': None,
@@ -623,8 +672,9 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
     }
 
 
-def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str) -> dict | None:
+def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str, *, frame: dict | None = None) -> dict | None:
     """Extract SEBI SAST Regulation 29(1)/(2) shareholding and Regulation 31(1)/(2) pledge disclosures."""
+    frame = frame or sem.extract_event_frame(event, pack)
     # Handle structured nse_sast event metadata directly BEFORE prose regexes (NSE uses "Reg29(2)")
     meta = event.get('sast_meta') or {}
     if meta:
@@ -688,15 +738,91 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
         }
 
     combined = f'{header} {full_text[:4500]}'
-    # Never trigger SAST Reg 29 on proposed Minimum Public Shareholding (MPS) divestment notices
-    # that merely cite SEBI (SAST) in a compliance undertaking footer (e.g. KETOMOTORS 25% MPS bug!).
-    if re.search(r'proposed\s+sale\s+of\s+(?:equity\s+)?shares.{0,80}(?:minimum\s+public\s+shareholding|\bmps\b)|achieving\s+(?:compliance\s+with\s+(?:the\s+)?)?minimum\s+public\s+shareholding', header + ' ' + first_page[:1400], re.I):
-        if not re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|format\s+for\s+disclosures\s+under\s+regulation\s*29', header + ' ' + first_page[:1400], re.I):
-            return None
-    # Require an actual Regulation 29/31 disclosure (not mere compliance-boilerplate mention of SAST Regulations)
-    is_reg29 = bool(re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|format\s+for\s+disclosures?\s+under\s+regulation\s*29|disclosure\s+under.{0,60}sebi\s*\(\s*(?:substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers|sast)\s*\)', combined, re.I))
-    is_reg31 = bool(re.search(r'reg(?:ulation)?\.?\s*31\s*\(\s*[12]\s*\)|creation\s+of\s+pledge|invocation\s+of\s+pledge|release\s+of\s+pledge', combined, re.I))
-    if not (is_reg29 or is_reg31):
+    # Proposed Minimum Public Shareholding (MPS) promoter sale (e.g. KETOMOTORS):
+    # NEVER trigger SAST Reg 29 acquisition or confuse 25% MPS target with transacted equity!
+    mps = frame.get('mps_sale_semantics')
+    if mps and not re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|format\s+for\s+disclosures\s+under\s+regulation\s*29', header + ' ' + first_page[:1400], re.I):
+        sh = mps.get('proposed_shares_up_to')
+        pct_eq = mps.get('proposed_pct_of_equity')
+        seller = mps.get('seller') or 'Promoter'
+        qty_s = f'up to {sh:,} shares' if sh else 'shares'
+        pct_s = f' (~{pct_eq:.2f}% equity)' if pct_eq is not None else ''
+        return {
+            'category': 'Proposed promoter sale (MPS compliance)',
+            'company_name': event['title'],
+            'person_name': seller,
+            'person_role': 'Promoter',
+            'is_promoter': True,
+            'transaction_action': 'disposal',
+            'transaction_mode': 'open_market',
+            'action_stage': 'proposed',
+            'shares': sh,
+            'pct_change': pct_eq,
+            'mps_target_pct': 25.0,
+            'statutory_disclosure': True,
+            'allegation_of_unlawful_insider_trading': False,
+            'event_frame': frame,
+            'summary': f'{seller} proposed selling {qty_s}{pct_s} via open market to meet the 25% Minimum Public Shareholding requirement.',
+            'source_id': pack['source_id'],
+            'source_url': event['url'],
+            'source_quote': plain(first_page[:280]),
+            'verification': 'official source acquired; semantic MPS proposed-sale extraction; statutory disclosure',
+            'market_reaction_probability': None,
+        }
+
+    # Check Regulation 31 pledge disclosures strictly via semantic frame parser (NEVER matching printed form header!)
+    pledge = frame.get('pledge_semantics')
+    if pledge:
+        act = pledge['action']
+        tx_sh = pledge.get('tx_shares')
+        tx_pct = pledge.get('tx_pct')
+        pre_pct = pledge.get('pre_encumbered_pct')
+        post_pct = pledge.get('post_encumbered_pct')
+        lender = pledge.get('lender_name')
+        reason = pledge.get('reason')
+        promoter_name = pledge.get('promoter_name')
+        tx_date = pledge.get('tx_date')
+        label = {'pledge_creation': 'created pledge on', 'pledge_release': 'released pledge on', 'pledge_invocation': 'had pledge invoked on'}.get(act, 'reported pledge change on')
+        qty_s = f'{tx_sh:,} shares' if tx_sh else 'equity shares'
+        pct_s = f' ({tx_pct:.2f}%)' if tx_pct is not None else ''
+        summary = f"Statutory SEBI Reg 31 disclosure: {promoter_name or 'Promoter'} {label} {qty_s}{pct_s}"
+        if lender:
+            summary += f' ({lender})'
+        if pre_pct is not None and post_pct is not None:
+            summary += f'; encumbered holding {pre_pct:.2f}% → {post_pct:.2f}%'
+        summary += '.'
+        qm = re.search(r'(?:with\s+regard\s+to|we\s+wish\s+to\s+inform\s+you\s+that)[^.]{10,240}\.', full_text[:3500], re.I)
+        quote = plain(qm.group(0))[:280] if qm else plain(combined[:280])
+        return {
+            'category': 'Promoter pledge disclosure',
+            'company_name': event['title'],
+            'person_name': promoter_name,
+            'person_role': 'Promoter / Promoter Group',
+            'is_promoter': True,
+            'transaction_action': act,
+            'transaction_mode': 'pledge',
+            'shares': tx_sh,
+            'pct_change': tx_pct,
+            'existing_pledge_shares': pledge.get('existing_pledge_shares'),
+            'pre_encumbered_pct': pre_pct,
+            'post_encumbered_pct': post_pct,
+            'lender_name': lender,
+            'pledge_reason': reason,
+            'transaction_date': tx_date,
+            'statutory_disclosure': True,
+            'allegation_of_unlawful_insider_trading': False,
+            'event_frame': frame,
+            'summary': summary,
+            'source_id': pack['source_id'],
+            'source_url': event['url'],
+            'source_quote': quote,
+            'verification': 'official source acquired; semantic SEBI Reg 31 pledge extraction (form boilerplate stripped)',
+            'market_reaction_probability': None,
+        }
+
+    # Require an actual Regulation 29 disclosure (not mere compliance-boilerplate mention of SAST Regulations)
+    is_reg29 = bool(re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|format\s+for\s+disclosures?\s+under\s+regulation\s*29', combined, re.I))
+    if not is_reg29:
         return None
     if re.search(r'closure\s+of\s+trading\s+window', combined[:1200], re.I):
         return None
@@ -704,26 +830,17 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
     # Strip SEBI act title and negative undertakings ("shall not purchase") BEFORE determining direction!
     dir_text = re.sub(r'sebi\s*\(\s*substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers\s*\)[^.]{0,40}', ' ', combined, flags=re.I)
     dir_text = re.sub(r'(?:shall|will|undertakes?)\s+not\s+(?:purchase|acquire|buy)\b[^.\n]{0,80}', ' ', dir_text, flags=re.I)
-    if is_reg31:
-        if re.search(r'\binvocat(?:ion|ed)\b', dir_text, re.I):
-            action = 'pledge_invocation'
-        elif re.search(r'\breleas(?:e|ed)\b', dir_text, re.I) and not re.search(r'\bcreat(?:ion|ed)\b', dir_text, re.I):
-            action = 'pledge_release'
-        else:
-            action = 'pledge_creation'
+    has_sale = bool(re.search(r'\b(?:disposal\s+of|disposed|proposed\s+sale|sale\s+of|sold)\b', dir_text, re.I))
+    has_acq = bool(re.search(r'\b(?:acquisition\s+of|acquired|purchased|bought)\b', dir_text, re.I))
+    if has_sale and not has_acq:
+        action = 'disposal'
+    elif has_acq and not has_sale:
+        action = 'acquisition'
+    elif has_sale and has_acq:
+        hdr_clean = re.sub(r'substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers', ' ', header, flags=re.I)
+        action = 'disposal' if re.search(r'\b(?:disposal|sale|sold|sell)\b', hdr_clean, re.I) else 'acquisition'
     else:
-        has_sale = bool(re.search(r'\b(?:disposal\s+of|disposed|proposed\s+sale|sale\s+of|sold)\b', dir_text, re.I))
-        has_acq = bool(re.search(r'\b(?:acquisition\s+of|acquired|purchased|bought)\b', dir_text, re.I))
-        if has_sale and not has_acq:
-            action = 'disposal'
-        elif has_acq and not has_sale:
-            action = 'acquisition'
-        elif has_sale and has_acq:
-            # Prefer whichever appears in the header/subject line
-            hdr_clean = re.sub(r'substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers', ' ', header, flags=re.I)
-            action = 'disposal' if re.search(r'\b(?:disposal|sale|sold|sell)\b', hdr_clean, re.I) else 'acquisition'
-        else:
-            action = 'unknown'
+        action = 'unknown'
 
     mode = 'open_market' if re.search(r'\b(?:open\s+market|on[- ]?market)\b', dir_text, re.I) else (
         'inter_se' if re.search(r'\b(?:inter[- ]?se|gift|transmission)\b', dir_text, re.I) else (
@@ -746,9 +863,9 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
             continue
         pct = float(pm.group(1))
         break
-    qm = re.search(r'.{0,60}(?:reg(?:ulation)?\.?\s*(?:29|31)\s*\(\s*[12]\s*\)|substantial\s+acquisition).{0,220}', full_text[:4500], re.I)
+    qm = re.search(r'.{0,60}(?:reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|substantial\s+acquisition).{0,220}', full_text[:4500], re.I)
     quote = plain(qm.group(0))[:280] if qm else plain(combined[:280])
-    cat = 'Promoter pledge disclosure' if is_reg31 else 'SAST shareholding disclosure'
+    cat = 'SAST shareholding disclosure'
     summary = f'Statutory SEBI {cat}: {action.replace("_", " ")}' + (f' of {shares:,} shares' if shares else '') + (f' ({pct:.2f}%)' if pct else '') + (f' via {mode.replace("_", " ")}' if mode != 'unspecified' else '') + '.'
     return {
         'category': cat,
@@ -760,6 +877,7 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
         'pct_change': pct,
         'statutory_disclosure': True,
         'allegation_of_unlawful_insider_trading': False,
+        'event_frame': frame,
         'summary': summary,
         'source_id': pack['source_id'],
         'source_url': event['url'],
@@ -769,24 +887,47 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
     }
 
 
-def _extract_other_material_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str) -> dict | None:
-    """Category-independent extraction for acquisitions, commercial production, results, insolvency, restrictions, governance exits, buybacks."""
+def _extract_other_material_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str, *, frame: dict | None = None) -> dict | None:
+    """Category-independent extraction for acquisitions, commercial production, capacity expansion, insolvency, restrictions, governance exits, buybacks."""
+    frame = frame or sem.extract_event_frame(event, pack)
     body = full_text[:6500]
     cover = f'{header} {first_page[:2400]}'
+    tribunal = frame.get('tribunal_context') or {}
 
-    # 1. Insolvency admission / payment default
-    if re.search(r'\b(?:admitted.{0,45}(?:cirp|corporate\s+insolvency)|commencement\s+of\s+cirp|default(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:principal|interest|loan|debt)|unable\s+to\s+pay\s+(?:its\s+)?debts?)\b', cover, re.I):
+    # 1. Insolvency admission / payment default (STRICTLY requires real IBC/CIRP/default — never bare NCLT!)
+    if tribunal.get('is_insolvency_ibc') and re.search(r'\b(?:admitted.{0,45}(?:cirp|corporate\s+insolvency)|commencement\s+of\s+cirp|default(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:principal|interest|loan|debt)|unable\s+to\s+pay\s+(?:its\s+)?debts?)\b', cover, re.I):
         if not re.search(r'\b(?:no\s+default|not\s+in\s+default|dismissed|withdrawn|stayed|settled|list\s+of\s+creditors|committee\s+of\s+creditors)\b', cover, re.I):
             m = re.search(r'.{0,60}(?:admitted|cirp|insolvency|default).{0,200}', body, re.I)
             return {
                 'category': 'Insolvency or default disclosure',
                 'company_name': event['title'],
+                'event_frame': frame,
                 'summary': 'The company disclosed insolvency admission or debt payment default.',
                 'source_id': pack['source_id'], 'source_url': event['url'],
                 'source_quote': plain(m.group(0))[:280] if m else plain(cover[:280]),
                 'verification': 'official source acquired; deterministic document extraction',
                 'market_reaction_probability': None,
             }
+
+    # 1b. Non-insolvency NCLT / Tribunal litigation (e.g., Sec 397/398 property dispute — BANARBEADS fix!)
+    if tribunal.get('venue') in ('nclt', 'nclat') and not tribunal.get('is_insolvency_ibc'):
+        claim_inr = tribunal.get('claim_amount_inr')
+        basis = tribunal.get('legal_basis') or 'Non-insolvency tribunal proceeding'
+        notice_s = '' if tribunal.get('notice_received', True) else ' Company has not received formal notice.'
+        amt_s = f' (disputed/book value INR {claim_inr:,.0f})' if claim_inr else ''
+        return {
+            'category': 'Tribunal litigation disclosure',
+            'company_name': event['title'],
+            'claim_amount_inr': claim_inr,
+            'legal_basis': basis,
+            'notice_received': tribunal.get('notice_received', True),
+            'event_frame': frame,
+            'summary': f'{tribunal["venue"].upper()} proceeding: {basis}{amt_s}.{notice_s}',
+            'source_id': pack['source_id'], 'source_url': event['url'],
+            'source_quote': plain(cover[:280]),
+            'verification': 'official source acquired; semantic tribunal classification (non-IBC)',
+            'market_reaction_probability': None,
+        }
 
     # 2. Active regulatory restriction / USFDA / import alert / warning letter / licence revocation
     restr_m = re.search(
@@ -810,32 +951,56 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
                 'market_reaction_probability': None,
             }
 
-    # 3. Commercial production / plant commissioning (works even under generic Press Release!)
+    # 3. Commercial production / plant, unit, division, or capacity commissioning (PDF/PR + XBRL, ZERO raw XML!)
+    xbrl = frame.get('xbrl_fields') or {}
+    cap = frame.get('capacity_change')
+    xbrl_comm = xbrl.get('DetailsOfCommencement')
     comm_m = re.search(
         r'\b(?:commenc(?:ed|ement\s+of)\s+(?:the\s+)?commercial\s+production|commercial\s+production\s+(?:has\s+)?commenced|'
-        r'commission(?:ed|ing\s+of)\s+(?:a\s+|an\s+|its\s+|the\s+)?(?:new\s+)?(?:[\w.\s-]{0,35})?(?:plant|facility|unit|factory|manufacturing\s+line)|'
-        r'facility\s+has\s+(?:now\s+)?been\s+commissioned)\b',
-        body[:4500], re.I,
+        r'commences?\s+commissioning\s+of|commissioning\s+of\s+[\d.,]+\s*(?:gwh|gw|mwh|mw|mtpa|tpa|klpd)|'
+        r'commission(?:ed|ing\s+of)\s+(?:a\s+|an\s+|its\s+|the\s+)?(?:new\s+)?(?:.{0,80}?)(?:plant|facility|unit|factory|division|manufacturing\s+line|capacity)|'
+        r'(?:facility|division|unit|plant|lines?)\s+(?:has|have)\s+(?:now\s+)?been\s+commissioned)\b',
+        body[:5500], re.I,
     )
-    if comm_m and not re.search(r'\b(?:proposed|planned|expected\s+to\s+commence|will\s+commence|likely\s+to\s+commence)\b', body[max(0, comm_m.start() - 60):comm_m.end() + 80], re.I):
-        # Start quote cleanly and strip raw XBRL field tags like "InitialDateOfIntimation [contextRef=MainI]: ..."
-        raw_q = _snippet(body, comm_m.start(), comm_m.end(), pad_before=90, pad_after=220)
-        clean_q = re.sub(r'\b[A-Z][A-Za-z0-9]{10,}\s*\[contextRef=[^\]]+\]\s*:?\s*[^\s]*', '', raw_q)
-        clean_q = re.sub(r'\[contextRef=[^\]]+\]', '', clean_q)
-        clean_q = ' '.join(clean_q.split()).strip(' .,:;-')
-        # Prefer the sentence actually stating commissioning / commencement
-        sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', clean_q) if len(s.strip()) >= 15]
-        hit_s = next((s for s in sents if re.search(r'has\s+(?:now\s+)?been\s+commissioned|commenced\s+(?:the\s+)?commercial\s+production|commercial\s+production\s+has\s+commenced', s, re.I)), None)
-        quote = hit_s or (sents[0] if sents else clean_q[:220])
-        if quote and not quote.endswith('.'):
-            quote += '.'
+    if (comm_m or xbrl_comm or (cap and cap.get('added'))) and not re.search(
+        r'\b(?:proposed\s+commissioning|planned\s+commissioning|expected\s+to\s+commence|will\s+commence|likely\s+to\s+commence)\b',
+        body[max(0, (comm_m.start() if comm_m else 0) - 40):(comm_m.end() if comm_m else 200) + 60], re.I
+    ):
+        if cap and (cap.get('before') is not None or cap.get('after') is not None or cap.get('added') is not None):
+            u = cap.get('unit') or ''
+            prod_s = f"{cap['product']} " if cap.get('product') else ''
+            loc_s = f" at {cap['location']}" if cap.get('location') else ''
+            if cap.get('before') is not None and cap.get('after') is not None:
+                summary = f"Commissioned {cap['added']:g} {u} {prod_s}capacity{loc_s}, expanding total capacity from {cap['before']:g} {u} to {cap['after']:g} {u}"
+            elif cap.get('added') is not None:
+                summary = f"Commissioned {cap['added']:g} {u} {prod_s}capacity{loc_s}"
+            else:
+                summary = f"Expanded total {prod_s}capacity to {cap['after']:g} {u}{loc_s}"
+            if cap.get('planned_total'):
+                summary += f" (planned total {cap['planned_total']:g} {u})"
+            summary += '.'
+            quote = sem.strip_xbrl_tags(xbrl_comm) if xbrl_comm else summary
+        elif xbrl_comm:
+            quote = sem.strip_xbrl_tags(xbrl_comm)
+            summary = quote if quote.endswith('.') else quote + '.'
+        else:
+            raw_q = _snippet(body, comm_m.start(), comm_m.end(), pad_before=90, pad_after=220)
+            clean_q = sem.strip_xbrl_tags(raw_q)
+            sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', clean_q) if len(s.strip()) >= 15]
+            hit_s = next((s for s in sents if re.search(r'has\s+(?:now\s+)?been\s+commissioned|commenced\s+(?:the\s+)?commercial\s+production|commissioning\s+of', s, re.I)), None)
+            quote = hit_s or (sents[0] if sents else clean_q[:220])
+            if quote and not quote.endswith('.'):
+                quote += '.'
+            summary = quote
         return {
             'category': 'Commercial production disclosure',
             'company_name': event['title'],
-            'summary': quote,
+            'capacity_change': cap,
+            'event_frame': frame,
+            'summary': summary,
             'source_id': pack['source_id'], 'source_url': event['url'],
-            'source_quote': quote,
-            'verification': 'official source acquired; deterministic document extraction',
+            'source_quote': quote[:400],
+            'verification': 'official source acquired; deterministic semantic extraction',
             'market_reaction_probability': None,
         }
 
@@ -951,23 +1116,27 @@ def extract_fast_fact(event: dict, pack: dict, settings: dict) -> dict | None:
     if re.search(r'contents?\s+(?:of\s+the\s+financial\s+results\s+)?remain\s+unchanged|machine[- ]?readable|searchable\s+format', header + ' ' + first_page[:1200], re.I):
         return None
 
+    # Build structured event semantic frame BEFORE classification
+    frame = sem.extract_event_frame(event, pack)
+
     # 1. SEBI PIT Regulation 7(2) / Form C insider transaction disclosures
     pit = _extract_insider_pit_fact(event, pack, header, first_page, full_text)
     if pit:
+        pit['event_frame'] = frame
         return pit
 
-    # 2. SEBI SAST Regulation 29(1)/(2) & Promoter Pledge Regulation 31(1)/(2)
-    sast = _extract_sast_fact(event, pack, header, first_page, full_text)
+    # 2. SEBI SAST Regulation 29(1)/(2), Proposed MPS sales & Promoter Pledge Regulation 31(1)/(2)
+    sast = _extract_sast_fact(event, pack, header, first_page, full_text, frame=frame)
     if sast:
         return sast
 
-    # 3. Confirmed orders / contracts / LOAs / cancellations (from FULL document body!)
-    order = _extract_order_fact(event, pack, header, first_page, full_text)
+    # 3. Confirmed orders / contracts / LOAs / cancellations / TOT concession outflows (from FULL document body!)
+    order = _extract_order_fact(event, pack, header, first_page, full_text, frame=frame)
     if order:
         return order
 
-    # 4. Acquisitions, commercial production, insolvency, regulatory restrictions, governance exits, results, buybacks
-    other = _extract_other_material_fact(event, pack, header, first_page, full_text)
+    # 4. Acquisitions, commercial production, capacity expansion, insolvency, tribunal litigation, restrictions, governance exits, results, buybacks
+    other = _extract_other_material_fact(event, pack, header, first_page, full_text, frame=frame)
     if other:
         return other
 

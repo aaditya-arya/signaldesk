@@ -57,6 +57,10 @@ EVENT_TYPE_SHORT_LABELS = {
     'capital_return_consideration': 'Capital Return',
     'capital_allocation': 'Buyback / Delisting',
     'commercial_production': 'Commercial Production Commenced',
+    'capacity_expansion': 'Capacity Expansion',
+    'concession_acquisition': 'Concession Award (Capital Outflow)',
+    'tribunal_litigation_update': 'NCLT Proceeding Disclosed',
+    'proposed_promoter_sale_mps': 'Proposed Promoter MPS Sale',
     'governance_exit': 'Leadership / Auditor Exit',
     'insider_transaction': 'Insider Share Transaction',
     'sast_shareholding': 'Substantial Shareholding Change',
@@ -184,10 +188,10 @@ def short_company_name(name: str, ticker: str | None = None) -> str:
     if cleaned.isupper() and len(cleaned) > 6:
         acronyms = {'SPML', 'UTL', 'KCP', 'IDBI', 'NCLT', 'BHEL', 'NTPC', 'ONGC', 'GAIL', 'BPCL', 'HPCL', 'IOCL', 'RVNL', 'IRCON', 'NBCC', 'KEC', 'KPIL', 'NCC', 'PNC', 'PNCINFRA', 'REIT', 'IT', 'EPC', 'SEBI'}
         words = []
-        for w in cleaned.split():
+        for i, w in enumerate(cleaned.split()):
             if w in acronyms or (len(w) <= 3 and w.isalpha() and w not in ('OF', 'AND', 'THE', 'FOR', 'AIR', 'OIL', 'GAS')):
                 words.append(w)
-            elif w in ('OF', 'AND', 'THE', 'FOR'):
+            elif w in ('OF', 'AND', 'THE', 'FOR') and i > 0:
                 words.append(w.lower())
             else:
                 words.append(w.capitalize())
@@ -531,8 +535,31 @@ def _equity_headline(ev_type: str, assessment: dict, fact: dict | None, loans: l
             return f'{fmt_cr_amount(total_cr)} {sec_s}Loan'
         return 'Inter-Corporate Loan'
 
+    if ev_type == 'concession_acquisition':
+        cd = assessment.get('concession_details') or {}
+        out_cr = cd.get('outflow_value_cr') or (fact or {}).get('outflow_value_cr')
+        payable_to = cd.get('payable_to') or (fact or {}).get('counterparty') or 'NHAI'
+        lbl = f'{fmt_cr_amount(out_cr)} ' if out_cr else ''
+        return f'{lbl}{payable_to} TOT Concession' if 'nhai' in str(payable_to).lower() or 'tot' in str((fact or {}).get('summary') or '').lower() else f'{lbl}Concession Award'
+
+    if ev_type == 'capacity_expansion':
+        cap = assessment.get('capacity_change') or (fact or {}).get('capacity_change') or {}
+        if cap.get('before') is not None and cap.get('after') is not None:
+            return f"Capacity Expanded ({cap['before']:g} → {cap['after']:g} {cap.get('unit','')})"
+        if cap.get('added') is not None:
+            return f"{cap['added']:g} {cap.get('unit','')} Capacity Commissioned"
+        return 'Capacity Expansion Commissioned'
+
+    if ev_type == 'tribunal_litigation_update':
+        return 'NCLT Proceeding Disclosed'
+
+    if ev_type == 'proposed_promoter_sale_mps':
+        return 'Proposed Promoter MPS Sale'
+
     if ev_type in ('order_win', 'order_cancellation'):
         suffix = 'Order Win' if ev_type == 'order_win' else 'Order Cancelled'
+        if assessment.get('jv_share_undisclosed') and ev_type == 'order_win':
+            suffix = 'JV Order LoA'
         if order:
             return f'{fmt_cr_amount(order)} {suffix}'
         if foreign_amt and foreign_amt.get('raw'):
@@ -643,6 +670,15 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
         qty_s = f'{shares:,} shares' if shares else 'equity shares'
         via_s = ' in the open market' if mode == 'open_market' else ''
         summary = f'{who_s} {verb} {qty_s} of {company_name}{via_s}.'
+    elif ev_type == 'proposed_promoter_sale_mps':
+        person = insider.get('person_name') or (fact or {}).get('person_name') or 'Promoter'
+        shares = insider.get('shares') or (fact or {}).get('shares')
+        pct_eq = insider.get('pct_change') if insider.get('pct_change') is not None else (fact or {}).get('pct_change')
+        qty_s = f'up to {shares:,} shares' if shares else 'equity shares'
+        pct_s = f' (~{pct_eq:.2f}% equity)' if pct_eq is not None else ''
+        summary = f'{person} proposed selling {qty_s}{pct_s} in the open market to meet the 25% minimum public shareholding requirement.'
+    elif ev_type == 'concession_acquisition':
+        summary = complete_sentences(_clean_prose(assessment.get('what_happened') or (fact or {}).get('summary') or ''), 210)
     elif ev_type in ('order_win', 'order_cancellation'):
         cp = (fact or {}).get('counterparty')
         proj = (fact or {}).get('project')
@@ -702,10 +738,20 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
             fact_lines.append(f'💰 Value: <b>{html.escape(fmt_inr_amount(val_inr))}</b>')
         if mode and mode != 'unspecified':
             fact_lines.append(f'🧭 Method: {html.escape(mode.replace("_", " ").capitalize())}')
-        if pre_pct is not None and post_pct is not None:
+        lender = insider.get('lender_name') or (fact or {}).get('lender_name')
+        pledge_reason = insider.get('pledge_reason') or (fact or {}).get('pledge_reason')
+        pre_enc = insider.get('pre_encumbered_pct') if insider.get('pre_encumbered_pct') is not None else (fact or {}).get('pre_encumbered_pct')
+        post_enc = insider.get('post_encumbered_pct') if insider.get('post_encumbered_pct') is not None else (fact or {}).get('post_encumbered_pct')
+        if pre_enc is not None and post_enc is not None:
+            fact_lines.append(f'🔒 Encumbered: <b>{pre_enc:.2f}% → {post_enc:.2f}%</b>')
+        elif pre_pct is not None and post_pct is not None:
             fact_lines.append(f'📈 Holding: <b>{pre_pct:.2f}% → {post_pct:.2f}%</b>')
         elif post_pct is not None:
             fact_lines.append(f'📈 Current holding: <b>{post_pct:.2f}%</b>')
+        if lender:
+            fact_lines.append(f'🏦 Lender: {html.escape(lender)}')
+        if pledge_reason:
+            fact_lines.append(f'ℹ️ Reason: {html.escape(pledge_reason)}')
         if tx_date:
             pub_d = _iso_date_ist(pub_ts)
             tx_d = _iso_date_ist(tx_date)
@@ -720,21 +766,63 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
             tot_s = f' ({tot_sh:,} shares total)' if tot_sh else ''
             fact_lines.append(f'🔁 Prior 90d activity: <b>{cnt} filings</b>{html.escape(tot_s)}')
 
+    elif ev_type == 'concession_acquisition':
+        cd = assessment.get('concession_details') or {}
+        out_cr = cd.get('outflow_value_cr') or (fact or {}).get('outflow_value_cr')
+        payable_to = cd.get('payable_to') or (fact or {}).get('counterparty')
+        period = cd.get('concession_period') or (fact or {}).get('concession_period')
+        length = cd.get('project_length') or (fact or {}).get('project_length')
+        if payable_to:
+            fact_lines.append(f'🏛️ Authority: <b>{html.escape(payable_to)}</b>')
+        if out_cr:
+            fact_lines.append(f'💸 Upfront fee payable: <b>{html.escape(fmt_cr_amount(out_cr))}</b> (capital outflow)')
+        if period:
+            fact_lines.append(f'⏱️ Concession period: <b>{html.escape(period)}</b>')
+        if length:
+            fact_lines.append(f'🛣️ Length: <b>{html.escape(length)}</b>')
+
+    elif ev_type in ('capacity_expansion', 'commercial_production'):
+        cap = assessment.get('capacity_change') or (fact or {}).get('capacity_change') or {}
+        if cap.get('product'):
+            fact_lines.append(f"🏭 Product: <b>{html.escape(cap['product'])}</b>")
+        if cap.get('location'):
+            fact_lines.append(f"📍 Location: {html.escape(cap['location'])}")
+        u = cap.get('unit') or ''
+        if cap.get('added') is not None:
+            fact_lines.append(f"➕ Added: <b>{cap['added']:g} {html.escape(u)}</b>")
+        if cap.get('before') is not None and cap.get('after') is not None:
+            fact_lines.append(f"📈 Total capacity: <b>{cap['before']:g} {html.escape(u)} → {cap['after']:g} {html.escape(u)}</b>")
+        elif cap.get('after') is not None:
+            fact_lines.append(f"📈 Total capacity: <b>{cap['after']:g} {html.escape(u)}</b>")
+        if cap.get('planned_total') is not None:
+            fact_lines.append(f"🎯 Planned total: <b>{cap['planned_total']:g} {html.escape(u)}</b>")
+
     elif ev_type in ('order_win', 'order_cancellation'):
         cp = (fact or {}).get('counterparty')
         proj = (fact or {}).get('project')
         dur = (fact or {}).get('execution_duration')
+        attr = assessment.get('entity_attribution') or (fact or {}).get('entity_attribution') or {}
+        is_jv_undisc = bool(assessment.get('jv_share_undisclosed'))
         if cp:
             fact_lines.append(f'🏢 Customer: <b>{html.escape(cp)}</b>')
+        if attr.get('jv_or_consortium'):
+            jv_label = attr.get('jv_name') or 'Joint venture / consortium'
+            share_s = f" ({attr['attributable_share_pct']:g}% share)" if attr.get('attributable_share_pct') is not None else ' (company share undisclosed)'
+            fact_lines.append(f'🤝 Entity: <b>{html.escape(jv_label)}</b>{html.escape(share_s)}')
         if proj and (not summary or proj.lower() not in summary.lower()):
             fact_lines.append(f'🏗️ Project: {html.escape(complete_sentences(proj, 120).rstrip("."))}')
         if order:
-            fact_lines.append(f'💰 Order value: <b>{html.escape(fmt_cr_amount(order))}</b>')
+            val_lbl = 'Gross JV contract' if is_jv_undisc else 'Order value'
+            fact_lines.append(f'💰 {val_lbl}: <b>{html.escape(fmt_cr_amount(order))}</b>')
         elif foreign_amt and foreign_amt.get('raw'):
             fact_lines.append(f"💰 Order value: <b>{html.escape(foreign_amt['raw'])}</b>")
         ratio = assessment.get('order_revenue_ratio_pct')
-        if ratio is not None and fc.get('annual_revenue_cr'):
+        if ratio is not None and fc.get('annual_revenue_cr') and not is_jv_undisc:
             fact_lines.append(f"📊 Annual revenue comparison: <b>{ratio:.1f}%</b> of ₹{fc['annual_revenue_cr']:,.0f} Cr")
+        if assessment.get('prior_disclosure_date') and assessment.get('prior_stage'):
+            p_dt = fmt_date_short(assessment['prior_disclosure_date']) or assessment['prior_disclosure_date']
+            p_st = assessment['prior_stage'].replace('_', ' ')
+            fact_lines.append(f'📌 Stage: <b>LoA confirmed</b> (prior {html.escape(p_st)} disclosed {html.escape(p_dt)})')
         if dur:
             fact_lines.append(f'⏱️ Execution duration: <b>{html.escape(dur)}</b>')
 
@@ -953,6 +1041,50 @@ def render_special_notification(notification_type: str, *, title: str, subject: 
     if source_url:
         pairs.append(('Official source', source_url))
     pairs.append(('Dashboard', dashboard_link(dashboard_fragment)))
+    lines.append('')
+    lines.append(_safe_links(pairs))
+    return _enforce_telegram_limit('\n'.join(lines))
+
+
+def render_intelligence_alert(
+    title: str,
+    *,
+    published_at: str | None = None,
+    what_changed: str,
+    affected_companies: list[dict],
+    significance: str | None = None,
+    evidence_quote: str | None = None,
+    invalidation: str | None = None,
+    source_url: str | None = None,
+    dashboard_fragment: str = 'intelligence',
+) -> str:
+    """Render Type B: Meaningful Open-Ended Financial Intelligence Telegram HTML alert."""
+    lines = [f'🔎 <b>{html.escape(complete_sentences(title, 95).rstrip("."))}</b>']
+    pub_s = fmt_ist_compact(published_at)
+    if pub_s:
+        lines.append(f'📅 {html.escape(pub_s)}')
+    lines.append('')
+    lines.append(html.escape(complete_sentences(_clean_prose(what_changed), 230)))
+    if affected_companies:
+        lines.append('')
+        lines.append('<b>Potential exposures:</b>')
+        for comp in affected_companies[:4]:
+            cid = comp.get('company_id') or comp.get('ticker') or 'Company'
+            d = str(comp.get('direction') or 'uncertain').lower()
+            icon = '🟢' if 'positive' in d else '🔴' if 'negative' in d else '🟡' if d == 'mixed' else '⚪'
+            mech = complete_sentences(_clean_prose(comp.get('mechanism') or ''), 160)
+            lines.append(f'{icon} <b>{html.escape(cid)}</b>: {html.escape(mech)}')
+    if significance:
+        lines.append('')
+        lines.append(f'📊 <b>Significance:</b> {html.escape(complete_sentences(_clean_prose(significance), 160))}')
+    if evidence_quote:
+        lines.append(f'🧾 <b>Evidence:</b> "{html.escape(complete_sentences(_clean_prose(evidence_quote), 160).rstrip("."))}"')
+    if invalidation:
+        lines.append(f'⚠️ <b>What invalidates this:</b> {html.escape(complete_sentences(_clean_prose(invalidation), 160))}')
+    pairs = []
+    if source_url:
+        pairs.append(('Source', source_url))
+    pairs.append(('Investigation', dashboard_link(dashboard_fragment)))
     lines.append('')
     lines.append(_safe_links(pairs))
     return _enforce_telegram_limit('\n'.join(lines))

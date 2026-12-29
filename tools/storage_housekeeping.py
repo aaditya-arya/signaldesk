@@ -352,11 +352,219 @@ def database_maintenance(root: Path = ROOT) -> dict:
     return result
 
 
+def prune_epc_raw_artifacts(
+    root: Path = ROOT,
+    *,
+    routine_days: int = 7,
+    extracted_days: int = 30,
+    delete: bool = False,
+) -> dict:
+    """Replace old replaceable raw PDF/HTML blobs in epc.sqlite3 with compact JSON stubs.
+
+    NEVER deletes research_sources, research_facts, research_generated_claims,
+    research_economic_analyses, research_prospective_assessments, or outcomes.
+    Only prunes ``research_artifacts.content`` for ``prospective_official_document`` rows
+    that are either (a) filtered/suppressed and older than ``routine_days`` or
+    (b) already have completed structured assessments/facts/claims and are older than
+    ``extracted_days``.
+    """
+    from datetime import timedelta
+    root = Path(root).resolve()
+    epc = root / 'runtime/historical/epc.sqlite3'
+    live = root / 'runtime/live-paper.sqlite3'
+    if not epc.is_file():
+        return {'status': 'missing_epc_db', 'candidates': 0, 'reclaimable_bytes': 0, 'pruned': 0, 'pruned_bytes': 0}
+
+    now_dt = datetime.now(timezone.utc)
+    routine_cutoff = (now_dt - timedelta(days=routine_days)).isoformat()
+    extracted_cutoff = (now_dt - timedelta(days=extracted_days)).isoformat()
+
+    filtered_sids: set[str] = set()
+    if live.is_file():
+        try:
+            with closing(sqlite3.connect(live.resolve().as_uri() + '?mode=ro', uri=True, timeout=5)) as ldb:
+                for (sid,) in ldb.execute(
+                    """SELECT json_extract(payload, '$.document_source_id')
+                       FROM live_news
+                       WHERE (status LIKE 'filtered_%' OR json_extract(payload, '$.importance.decision') = 'suppress')
+                         AND acquired_at < ?
+                         AND json_extract(payload, '$.document_source_id') IS NOT NULL""",
+                    (routine_cutoff,),
+                ):
+                    filtered_sids.add(str(sid))
+        except sqlite3.Error:
+            pass
+
+    candidates: list[tuple[str, str, int, str]] = []
+    with closing(sqlite3.connect(epc.resolve().as_uri() + '?mode=ro', uri=True, timeout=10)) as rdb:
+        has_art = rdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_artifacts'").fetchone()
+        if not has_art:
+            return {'status': 'missing_tables', 'candidates': 0, 'reclaimable_bytes': 0, 'pruned': 0, 'pruned_bytes': 0}
+
+        # Sources that already have extracted structured knowledge
+        extracted_sids: set[str] = set()
+        for tbl in ('research_generated_claims', 'research_facts'):
+            if rdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tbl,)).fetchone():
+                col = 'source_id' if tbl == 'research_generated_claims' else "json_extract(payload,'$.source_id')"
+                for (sid,) in rdb.execute(f'SELECT DISTINCT {col} FROM {tbl} WHERE {col} IS NOT NULL'):
+                    extracted_sids.add(str(sid))
+        if rdb.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_prospective_assessments'").fetchone():
+            for (sid,) in rdb.execute(
+                """SELECT DISTINCT json_extract(payload, '$.original_news.document_source_id')
+                   FROM research_prospective_assessments
+                   WHERE json_extract(payload, '$.original_news.document_source_id') IS NOT NULL"""
+            ):
+                extracted_sids.add(str(sid))
+
+        # Only touch artifacts referenced EXCLUSIVELY by prospective_official_document sources
+        non_doc_shas = {
+            r[0] for r in rdb.execute(
+                "SELECT DISTINCT sha256 FROM research_sources WHERE kind != 'prospective_official_document'"
+            )
+        }
+        rows = rdb.execute(
+            """SELECT s.id, s.sha256, s.url, json_extract(s.metadata, '$.collected_at') AS collected_at,
+                      length(a.content) AS sz, a.content_type
+               FROM research_sources s
+               JOIN research_artifacts a ON a.sha256 = s.sha256
+               WHERE s.kind = 'prospective_official_document'
+                 AND a.content_type != 'application/vnd.signaldesk.pruned-stub+json'
+                 AND length(a.content) > 512"""
+        ).fetchall()
+
+        seen_shas: set[str] = set()
+        for sid, sha, url, collected_at, sz, _ctype in rows:
+            if sha in non_doc_shas or sha in seen_shas:
+                continue
+            reason = None
+            if sid in filtered_sids:
+                reason = 'filtered_routine_binary_older_than_retention'
+            elif collected_at and str(collected_at) < extracted_cutoff and sid in extracted_sids:
+                reason = 'extracted_binary_older_than_retention'
+            if reason:
+                seen_shas.add(sha)
+                candidates.append((sha, url or '', int(sz or 0), reason))
+
+    reclaimable = sum(c[2] for c in candidates)
+    out = {
+        'status': 'dry_run' if not delete else 'pruned',
+        'candidates': len(candidates),
+        'reclaimable_bytes': reclaimable,
+        'pruned': 0,
+        'pruned_bytes': 0,
+        'routine_days': routine_days,
+        'extracted_days': extracted_days,
+    }
+    if not delete or not candidates:
+        return out
+
+    pruned_at = _stamp()
+    with closing(sqlite3.connect(epc, timeout=20)) as rdb:
+        for sha, url, sz, reason in candidates:
+            stub = json.dumps({
+                'pruned_raw_binary': True,
+                'original_sha256': sha,
+                'url': url,
+                'original_bytes': sz,
+                'reason': reason,
+                'pruned_at': pruned_at,
+            }, sort_keys=True).encode('utf-8')
+            cur = rdb.execute(
+                "UPDATE research_artifacts SET content=?, content_type='application/vnd.signaldesk.pruned-stub+json' WHERE sha256=? AND content_type!='application/vnd.signaldesk.pruned-stub+json'",
+                (stub, sha),
+            )
+            if cur.rowcount:
+                out['pruned'] += 1
+                out['pruned_bytes'] += max(0, sz - len(stub))
+        rdb.commit()
+    _audit(root / 'runtime/housekeeping-audit.jsonl', {'action': 'prune_epc_raw_artifacts', **out})
+    return out
+
+
+def prune_router_history(root: Path = ROOT, *, keep_days: int = 14, delete: bool = False) -> dict:
+    """Compact raw JSON prompt/response blobs in router.sqlite3 older than ``keep_days``."""
+    router_db = Path(root).resolve() / 'runtime/inference/gemini/router.sqlite3'
+    if not router_db.is_file():
+        return {'status': 'missing_router_db', 'candidates': 0, 'pruned': 0, 'reclaimed_bytes': 0}
+    cutoff = time.time() - keep_days * 86400
+    with closing(sqlite3.connect(router_db, timeout=15)) as db:
+        has_calls = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='calls'").fetchone()
+        if not has_calls:
+            return {'status': 'missing_tables', 'candidates': 0, 'pruned': 0, 'reclaimed_bytes': 0}
+        c_row = db.execute(
+            "SELECT COUNT(*), COALESCE(SUM(length(result)),0) FROM calls WHERE at < ? AND result IS NOT NULL AND length(result) > 256",
+            (cutoff,),
+        ).fetchone()
+        t_row = db.execute(
+            "SELECT COUNT(*), COALESCE(SUM(length(result)),0) FROM tasks WHERE updated < ? AND state IN ('completed','failed') AND result IS NOT NULL AND length(result) > 256",
+            (cutoff,),
+        ).fetchone()
+        reclaim = int(c_row[1] or 0) + int(t_row[1] or 0)
+        count = int(c_row[0] or 0) + int(t_row[0] or 0)
+        out = {'status': 'dry_run' if not delete else 'pruned', 'candidates': count, 'reclaimable_bytes': reclaim, 'pruned': 0, 'keep_days': keep_days}
+        if not delete or count == 0:
+            return out
+        cur1 = db.execute(
+            """UPDATE calls
+               SET result = json_object(
+                   'pruned_at', ?,
+                   'status', json_extract(result, '$.status'),
+                   'created_at', json_extract(result, '$.created_at')
+               )
+               WHERE at < ? AND result IS NOT NULL AND length(result) > 256""",
+            (_stamp(), cutoff),
+        )
+        cur2 = db.execute(
+            "UPDATE tasks SET result = NULL WHERE updated < ? AND state IN ('completed','failed') AND result IS NOT NULL AND length(result) > 256",
+            (cutoff,),
+        )
+        db.commit()
+        out['pruned'] = cur1.rowcount + cur2.rowcount
+    return out
+
+
+def prune_routine_live_news(root: Path = ROOT, *, keep_days: int = 30, delete: bool = False) -> dict:
+    """Remove old filtered_administrative / filtered_local_ml_routine rows from live_news."""
+    from datetime import timedelta
+    live_db = Path(root).resolve() / 'runtime/live-paper.sqlite3'
+    if not live_db.is_file():
+        return {'status': 'missing_live_db', 'candidates': 0, 'pruned': 0}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=keep_days)).isoformat()
+    with closing(sqlite3.connect(live_db, timeout=15)) as db:
+        cnt = db.execute(
+            """SELECT COUNT(*) FROM live_news
+               WHERE status IN ('filtered_administrative','filtered_local_ml_routine','filtered_technical_commentary')
+                 AND acquired_at < ?
+                 AND id NOT IN (SELECT event_id FROM live_alerts)""",
+            (cutoff,),
+        ).fetchone()[0]
+        out = {'status': 'dry_run' if not delete else 'pruned', 'candidates': int(cnt), 'pruned': 0, 'keep_days': keep_days}
+        if not delete or not cnt:
+            return out
+        cur = db.execute(
+            """DELETE FROM live_news
+               WHERE status IN ('filtered_administrative','filtered_local_ml_routine','filtered_technical_commentary')
+                 AND acquired_at < ?
+                 AND id NOT IN (SELECT event_id FROM live_alerts)""",
+            (cutoff,),
+        )
+        db.commit()
+        out['pruned'] = cur.rowcount
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--apply', action='store_true', help='Delete only fully processed disposable files and expired caches')
+    parser.add_argument('--tiered-prune', action='store_true', help='Also prune old raw PDF/HTML blobs, router JSON, and routine live_news')
     args = parser.parse_args()
     result = run(delete=args.apply)
+    if args.tiered_prune:
+        result['tiered_prune'] = {
+            'epc_raw_artifacts': prune_epc_raw_artifacts(delete=args.apply),
+            'router_history': prune_router_history(delete=args.apply),
+            'routine_live_news': prune_routine_live_news(delete=args.apply),
+        }
     print(json.dumps(result, sort_keys=True))
 
 

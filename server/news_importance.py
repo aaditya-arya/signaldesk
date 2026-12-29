@@ -11,7 +11,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import business_intelligence as bi, research_store as store
+from . import business_intelligence as bi, event_semantics as sem, research_store as store
 from .notification_time import filing_publication_line
 from .public_research import utc
 
@@ -367,20 +367,41 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         decide('investigate', 'Penalty amount alone does not establish material business impact; distinguish compliance findings from restrictions.',
                'monetary_penalty', r'.{0,45}(?:monetary penalty|penalty|fine).{0,180}')
         if not analysis:return result
-    if re.search(r'\b(?:ibc|nclat|nclt|insolvency|cirp|resolution professional|winding up)\b', classification_text, re.I) and not re.search(r'wholly[\s-]+owned subsidiar', classification_text, re.I):
+    # Check structured semantic tribunal context BEFORE classifying NCLT mentions as insolvency!
+    # Bare NCLT/NCLAT involvement (e.g., Sec 397/398 property dispute) does NOT establish insolvency.
+    _frame = (fact or {}).get('event_frame') or sem.extract_event_frame(event, pack)
+    _trib = _frame.get('tribunal_context') or {}
+    if _trib.get('venue') in ('nclt', 'nclat') and not _trib.get('is_insolvency_ibc') and not re.search(r'wholly[\s-]+owned subsidiar', classification_text, re.I):
+        claim_inr = _trib.get('claim_amount_inr')
+        basis = _trib.get('legal_basis') or 'Non-insolvency tribunal proceeding'
+        notice_rec = _trib.get('notice_received', True)
+        amt_s = f' (disputed/book value ₹{claim_inr/1e5:,.2f} lakh)' if (claim_inr and claim_inr < 1e7) else (f' (₹{claim_inr/1e7:,.2f} Cr)' if claim_inr else '')
+        result.update(direction='uncertain', event_type='tribunal_litigation_update', novelty='ongoing_tribunal_proceeding',
+            tribunal_context=_trib,
+            what_happened=f"{_trib['venue'].upper()} proceeding ({basis}){amt_s}." + ('' if notice_rec else ' Company has not yet received formal notice.'),
+            why_it_matters='Non-insolvency tribunal litigation; not an IBC/CIRP insolvency proceeding.')
+        # Minor claims (<= Rs 1 Cr) or unserved procedural notices go to digest, NOT breaking red alert.
+        if (claim_inr is not None and claim_inr <= 1e7) or not notice_rec:
+            result.update(financial_materiality='low', local_factual_complete=True)
+            return decide('digest', f'Non-insolvency {_trib["venue"].upper()} dispute below materiality threshold or formal notice not received.',
+                          'tribunal_litigation_update', significance='low', urgency='digest')
+        return decide('investigate', f'Non-insolvency {_trib["venue"].upper()} dispute; verify financial exposure and procedural stage.',
+                      'tribunal_litigation_update')
+    if _trib.get('is_insolvency_ibc') and not re.search(r'wholly[\s-]+owned subsidiar', classification_text, re.I):
         result.update(direction='potentially_negative', event_type='insolvency_or_debt_event', novelty='solvency_proceeding_update',
-            what_happened='The official filing discloses insolvency or debt-resolution proceedings.',
+            tribunal_context=_trib,
+            what_happened='The official filing discloses insolvency (IBC/CIRP) or debt-payment default proceedings.',
             why_it_matters='Insolvency proceedings affect solvency, creditor claims, and equity continuity.')
         if not analysis:
             if (event['provider'] in ('nse','bse') and issuer.get('ticker')
                     and re.search(r'\b(?:admitted|commencement of cirp|corporate insolvency resolution process|default(?:ed)? in (?:re)?payment|unable to pay)\b', cover, re.I)
                     and not re.search(r'\b(?:no default|not in default|dismissed|withdrawn|stayed|settled)\b', cover, re.I)):
                 result.update(preliminary=True, local_factual_complete=True, financial_materiality='high',
-                    why_it_matters='Confirmed insolvency admission or payment default directly affects solvency and equity value. Factual disclosure verified locally; not a market prediction.',
+                    why_it_matters='Confirmed insolvency admission or payment default directly affects solvency and equity value.',
                     risks=['Resolution plan terms, stay orders and creditor recovery outcomes remain uncertain.'])
-                return decide('deliver', 'Locally verified insolvency/default disclosure on listed issuer; no generative LLM required.',
+                return decide('deliver', 'Locally verified IBC/insolvency or default disclosure on listed issuer.',
                               'insolvency_or_debt_event', r'.{0,50}(?:admitted|cirp|insolvency|default).{0,150}')
-            return decide('investigate', 'Insolvency proceeding identified; verify claim size, debtor/creditor role, and order text.',
+            return decide('investigate', 'IBC/insolvency proceeding identified; verify claim size, debtor/creditor role, and order text.',
                           'insolvency_or_debt_event', r'.{0,50}(?:ibc|nclat|nclt|insolvency|cirp).{0,150}')
     if re.search(r'acqui', header, re.I) and re.search(r'step.down subsidiar|wholly owned subsidiar|internal restructur', cover, re.I):
         result['novelty'] = 'completion_or_group_ownership_change' if re.search(r'update|complet', header, re.I) else 'group_ownership_change'
@@ -466,33 +487,88 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
     if not fact and not analysis:
         return result
     result['what_happened'] = (fact or {}).get('summary', '')
-    # Financial importance is event-specific: order/revenue is used only for orders.
+    # Financial importance is event-specific: distinguish capital-outflow concessions from revenue order wins!
+    if (fact or {}).get('category') == 'Concession or asset award (capital outflow)':
+        out_cr = fact.get('outflow_value_cr')
+        payable_to = fact.get('counterparty') or 'authority'
+        period = fact.get('concession_period')
+        result.update(
+            event_type='concession_acquisition',
+            novelty='asset_concession_outflow',
+            direction='mixed',  # Upfront capital outflow vs long-term toll/asset rights — never automatically bullish!
+            cashflow_direction='outflow',
+            concession_details={
+                'outflow_value_cr': out_cr,
+                'payable_to': payable_to,
+                'concession_period': period,
+                'project_length': fact.get('project_length'),
+                'bundle': fact.get('bundle'),
+            },
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            what_happened=fact.get('summary') or 'Awarded toll/infrastructure concession requiring upfront payment.',
+            why_it_matters=(
+                f"Requires upfront payment of ₹{out_cr:,.2f} Cr to {payable_to}"
+                + (f" for a {period} concession." if period else ".")
+                + " Net economic value depends on financing cost and realized traffic/toll cash flows."
+                if out_cr else
+                "Concession award requires capital outlay; financing and return profile require separate evaluation."
+            ),
+            risks=['Returns depend on traffic growth, tariff escalation, O&M costs, and debt funding terms for the upfront fee.'],
+        )
+        if not analysis and issuer.get('ticker') and event['provider'] in ('nse', 'bse') and out_cr and out_cr >= 50.0:
+            mat_level = 'high' if out_cr >= 500.0 else 'moderate'
+            result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
+            return decide('deliver', f'Locally verified concession acquisition requiring INR {out_cr:,.2f} Cr upfront outflow.', 'concession_acquisition')
+        return result
     if (fact or {}).get('category') in ('Confirmed order disclosure', 'Contract cancellation disclosure'):
-        result.update(event_type='order_win' if 'Confirmed' in fact['category'] else 'order_cancellation', novelty='apparently_new')
-        if re.search(r'further to (?:our|the) (?:earlier|previous)|previously (?:announced|disclosed)|already (?:announced|disclosed)', cover, re.I):
-            result.update(novelty='incremental_change_unresolved',reason='Prior disclosure referenced; establish incremental order value before notification.')
-            return result
+        attribution = fact.get('entity_attribution') or _frame.get('entity_attribution') or {}
+        novelty_st = fact.get('novelty_stage') or _frame.get('novelty_stage') or {}
+        is_jv = bool(attribution.get('jv_or_consortium'))
+        jv_share_pct = attribution.get('attributable_share_pct')
+        jv_share_undisclosed = bool(is_jv and jv_share_pct is None)
+        prior_stage = novelty_st.get('prior_stage')
+        prior_date = novelty_st.get('prior_disclosure_date')
+
+        result.update(
+            event_type='order_win' if 'Confirmed' in fact['category'] else 'order_cancellation',
+            novelty='stage_progression_L1_to_LoA' if (prior_stage == 'lowest_bidder_L1') else ('stage_progression' if novelty_st.get('status') == 'stage_progression' else 'apparently_new'),
+            entity_attribution=attribution,
+            jv_share_undisclosed=jv_share_undisclosed,
+            prior_disclosure_date=prior_date,
+            prior_stage=prior_stage,
+        )
         fc = financial_context or {}
-        amount = fact.get('order_value_cr'); revenue = fc.get('annual_revenue_cr')
+        gross_amount = fact.get('order_value_cr')
+        # Compute attributable amount ONLY when standalone or when JV/consortium share % is explicitly disclosed!
+        amount = (
+            round(gross_amount * (jv_share_pct / 100.0), 2)
+            if (gross_amount and is_jv and jv_share_pct is not None)
+            else (None if (is_jv and jv_share_pct is None) else gross_amount)
+        )
+        revenue = fc.get('annual_revenue_cr')
         foreign_amt = fact.get('foreign_order_amount')
         if not issuer['ticker']:
             result['unknowns'] = ['Listed issuer identity must be resolved.']
             return result
-        # Only hold consortium/JV orders when the issuer's share is explicitly unquantified;
-        # consolidated subsidiary orders (e.g. "Company and its subsidiary") deliver immediately.
         order_quote = (fact.get('source_quote') or '')
-        if re.search(r'\b(?:consortium|joint\s+venture)\b', order_quote, re.I) and not re.search(r'\b(?:company.?s\s+share|our\s+share|attributable\s+share)\b', order_quote, re.I):
-            result['unknowns'] = ['Attributable consortium/JV share remains unresolved.']
-            return result
         if re.search(r'\baggregate.{0,40}(?:previous|earlier)\b', order_quote, re.I):
             result['unknowns'] = ['Incremental order value versus earlier disclosures remains unresolved.']
             return result
         result['evidence'] = [{'source_id': pack['source_id'], 'quote': fact['source_quote']}]
         if amount and revenue:
-            ratio = 100*amount/revenue
+            ratio = 100 * amount / revenue
             result['order_revenue_ratio_pct'] = ratio
             result['evidence'].append({'source_id': fc['revenue_evidence']['source_id'], 'quote': fc['revenue_evidence']['evidence']})
             result['why_it_matters'] = f'Order equals {ratio:.1f}% of consolidated annual revenue (INR {revenue:,.0f} Cr).'
+        elif jv_share_undisclosed and gross_amount:
+            # NEVER divide 100% gross JV value by standalone revenue!
+            result['order_revenue_ratio_pct'] = None
+            jv_lbl = attribution.get('jv_name') or 'JV/consortium'
+            result['unknowns'].append(f"Attributable share in {jv_lbl} is undisclosed; gross contract value is INR {gross_amount:,.2f} Cr.")
+            result['why_it_matters'] = (
+                f"LoA confirmed for {jv_lbl} (gross contract INR {gross_amount:,.2f} Cr; company's attributable share undisclosed)."
+                + (f" Previously disclosed as {prior_stage.replace('_', ' ')} on {prior_date}." if prior_date and prior_stage else "")
+            )
         elif amount:
             result['why_it_matters'] = f'Confirmed order worth INR {amount:,.2f} Cr' + (f" from {fact['counterparty']}." if fact.get('counterparty') else '.')
         elif foreign_amt:
@@ -501,6 +577,8 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             result['unknowns'].append('Unambiguous order value remains unavailable in the filing cover.')
             result['why_it_matters'] = 'Confirmed contract disclosure; value requires further verification.'
         result['risks'] = ['Execution timeline, margins and working-capital terms are not yet established.']
+        if prior_date and prior_stage:
+            result['risks'].insert(0, f"Stage progression: prior {prior_stage.replace('_', ' ')} was disclosed on {prior_date}; LoA confirmation removes award uncertainty rather than adding brand-new backlog.")
         result['direction'] = 'potentially_positive' if result['event_type'] == 'order_win' else 'potentially_negative'
         # Immediate factual delivery WITHOUT waiting for Gemini or remote financial-context fetch!
         milestone = re.search(r'\b(?:largest(?:[ -]ever)?\s+(?:single\s+)?(?:order|contract)|first\s+(?:ever\s+)?(?:order|contract)\s+in\b)', text, re.I)
@@ -508,8 +586,9 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             result.update(preliminary=True, local_factual_complete=True, financial_materiality='high')
             return decide('deliver', 'Confirmed source-explicit business milestone delivered immediately.', result['event_type'])
         if not analysis and event['provider'] in ('nse','bse'):
+            check_amt = amount if amount is not None else (gross_amount if jv_share_undisclosed else None)
             if amount and revenue:
-                ratio = 100*amount/revenue
+                ratio = 100 * amount / revenue
                 large_cap_material = (revenue >= 10000 and (ratio >= 3.0 or amount >= 500))
                 mid_small_material = (revenue < 10000 and (ratio >= 5.0 or amount >= 50))
                 if large_cap_material or mid_small_material:
@@ -519,11 +598,15 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                 if ratio < 1.5 and amount < 25:
                     result.update(financial_materiality='low', local_factual_complete=True)
                     return decide('digest', f'Small confirmed contract ({ratio:.2f}% of revenue, INR {amount:,.2f} Cr).', result['event_type'])
-            elif amount and amount >= 25.0:
-                # Never block material confirmed orders waiting for uncached annual_revenue_cr or Gemini!
-                mat_level = 'high' if amount >= 250.0 else 'moderate'
+            elif check_amt and check_amt >= 25.0:
+                mat_level = 'undetermined' if jv_share_undisclosed else ('high' if check_amt >= 250.0 else 'moderate')
                 result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
-                return decide('deliver', f'Locally verified {result["event_type"]} (INR {amount:,.2f} Cr); delivered immediately without waiting for financial-context retrieval or LLM.', result['event_type'])
+                reason_s = (
+                    f'Locally verified JV/consortium {result["event_type"]} (gross INR {check_amt:,.2f} Cr; attributable share undisclosed).'
+                    if jv_share_undisclosed else
+                    f'Locally verified {result["event_type"]} (INR {check_amt:,.2f} Cr); delivered immediately without waiting for financial-context retrieval or LLM.'
+                )
+                return decide('deliver', reason_s, result['event_type'])
             elif foreign_amt and foreign_amt.get('value_million', 0) >= 3.0:
                 mat_level = 'high' if foreign_amt['value_million'] >= 30.0 else 'moderate'
                 result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
@@ -531,6 +614,34 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         if not analysis:
             result['reason'] = 'Confirmed contract retained for event-specific economics; below immediate factual threshold.'
             return result
+    # Proposed promoter sale for Minimum Public Shareholding (MPS) compliance — NEVER an executed acquisition!
+    if not analysis and (fact or {}).get('category') == 'Proposed promoter sale (MPS compliance)' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
+        sh = fact.get('shares')
+        pct_eq = fact.get('pct_change')
+        result.update(
+            event_type='proposed_promoter_sale_mps',
+            novelty='proposed_regulatory_divestment',
+            direction='mixed',
+            what_happened=fact.get('summary') or '',
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            insider_details={
+                'person_name': fact.get('person_name'),
+                'person_role': 'Promoter',
+                'action': 'disposal',
+                'mode': 'open_market',
+                'stage': 'proposed',
+                'shares': sh,
+                'pct_change': pct_eq,
+                'mps_target_pct': 25.0,
+                'statutory_disclosure': True,
+                'allegation_of_unlawful_insider_trading': False,
+            },
+            financial_materiality='low' if (pct_eq is not None and pct_eq < 1.0) else 'undetermined',
+            local_factual_complete=True,
+        )
+        if pct_eq is not None and pct_eq < 1.0:
+            return decide('digest', f'Proposed promoter MPS sale (~{pct_eq:.2f}% equity) below material alert threshold.', 'proposed_promoter_sale_mps')
+        return decide('investigate', 'Proposed promoter MPS sale; execution and actual share quantity remain pending.', 'proposed_promoter_sale_mps')
     # Immediate factual delivery for SEBI PIT Regulation 7(2) / Form C disclosed insider transactions
     if not analysis and (fact or {}).get('category') == 'SEBI PIT insider transaction disclosure' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
         action = fact.get('transaction_action') or 'unknown'
@@ -600,6 +711,11 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                 'person_role': fact.get('person_role') or ('Promoter' if promoter else 'Substantial Shareholder'),
                 'action': action, 'mode': mode, 'shares': fact.get('shares'),
                 'pct_change': pct,
+                'existing_pledge_shares': fact.get('existing_pledge_shares'),
+                'pre_encumbered_pct': fact.get('pre_encumbered_pct'),
+                'post_encumbered_pct': fact.get('post_encumbered_pct'),
+                'lender_name': fact.get('lender_name'),
+                'pledge_reason': fact.get('pledge_reason'),
                 'pre_holding_pct': fact.get('pre_holding_pct'),
                 'post_holding_pct': fact.get('post_holding_pct'),
                 'tx_date': fact.get('transaction_date'),
@@ -611,10 +727,17 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         if mode in ('inter_se', 'preferential_or_allotment'):
             result.update(financial_materiality='low', local_factual_complete=True)
             return decide('digest', f'Non-open-market SAST disclosure ({mode}); retained internally.', ev_t)
-        if ev_t == 'promoter_pledge' and (action == 'pledge_invocation' or (pct and pct >= 1.0)):
-            result.update(preliminary=True, local_factual_complete=True, financial_materiality='high' if action == 'pledge_invocation' else 'moderate',
-                          why_it_matters=f'Promoter pledge {action.replace("pledge_", "")} disclosed under SEBI SAST Regulation 31.')
-            return decide('deliver', 'Locally verified material promoter pledge disclosure.', ev_t)
+        if ev_t == 'promoter_pledge':
+            # Strict materiality: verified invocation OR >= 1.0% total equity change (0.01% additions go to digest!)
+            if action == 'pledge_invocation' or (pct is not None and pct >= 1.0):
+                result.update(
+                    preliminary=True, local_factual_complete=True,
+                    financial_materiality='high' if (action == 'pledge_invocation' or (pct and pct >= 5.0)) else 'moderate',
+                    why_it_matters=f'Promoter pledge {action.replace("pledge_", "")} disclosed under SEBI SAST Regulation 31.',
+                )
+                return decide('deliver', f'Locally verified material promoter pledge {action.replace("pledge_", "")}.', ev_t)
+            result.update(financial_materiality='low', local_factual_complete=True)
+            return decide('digest', f'Minor promoter pledge {action.replace("pledge_", "")} ({pct if pct is not None else "unknown"}% equity); retained internally.', ev_t)
         if ev_t == 'sast_shareholding' and mode == 'open_market' and action in ('acquisition', 'disposal') and pct and pct >= 0.5:
             mat_level = 'high' if (pct >= 2.0 or (promoter and pct >= 1.0)) else 'moderate'
             result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level,
@@ -622,17 +745,20 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             return decide('deliver', f'Locally verified open-market SAST {action} ({pct:.2f}%).', ev_t)
         result.update(financial_materiality='low', local_factual_complete=True)
         return decide('digest', 'SAST shareholding disclosure below immediate alert threshold; retained internally.', ev_t)
-    # Immediate factual delivery for Commercial Production / Plant Commissioning
+    # Immediate factual delivery for Commercial Production / Plant Commissioning / Capacity Expansion
     if not analysis and (fact or {}).get('category') == 'Commercial production disclosure' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
+        cap = fact.get('capacity_change')
+        ev_t = 'capacity_expansion' if (cap and cap.get('before') is not None and cap.get('after') is not None) else 'commercial_production'
         result.update(
             preliminary=True, local_factual_complete=True, direction='potentially_positive',
             novelty='commercial_production_commenced', financial_materiality='moderate',
-            what_happened=fact.get('source_quote') or fact.get('summary') or '',
+            capacity_change=cap,
+            what_happened=fact.get('summary') or fact.get('source_quote') or '',
             why_it_matters='Commencement of commercial production or new facility commissioning expands operating capacity.',
             risks=['Capacity utilization ramp-up, margins and demand realization remain to be seen.'],
             evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
         )
-        return decide('deliver', 'Locally verified commencement of commercial production / plant commissioning.', 'commercial_production')
+        return decide('deliver', 'Locally verified commencement of commercial production / capacity commissioning.', ev_t)
     # Immediate factual delivery for Confirmed Active Regulatory Restriction (USFDA, import alert, licence cancellation, debarment)
     if not analysis and (fact or {}).get('category') == 'Regulatory restriction disclosure' and event['provider'] in ('nse', 'bse', 'rbi') and issuer.get('ticker'):
         result.update(
@@ -752,11 +878,15 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         if product.DB.exists():
             with store.connect(product.DB,readonly=True) as db:
                 known_listed.update(r[0] for r in db.execute("SELECT ticker FROM securities WHERE status='current'"))
+        # Filter to verified listed securities rather than blocking the ENTIRE analysis when one mention is unlisted!
         unresolved=[h['company_id'] for h in hypotheses if h['company_id'] not in known_listed]
         if unresolved:
-            result['reason']='Resolve listed security identities before sending company-specific indirect hypotheses.'
-            result['unknowns']=['Unresolved security mapping: '+', '.join(unresolved)]
-            return result
+            hypotheses=[h for h in hypotheses if h['company_id'] in known_listed]
+            result['excluded_unlisted_hypotheses']=unresolved
+            if not hypotheses:
+                result['reason']='Resolve listed security identities before sending company-specific indirect hypotheses.'
+                result['unknowns']=['Unresolved security mapping: '+', '.join(unresolved)]
+                return result
         review = analysis.get('financial_review') or {}
         retrieval = analysis.get('retrieval', {})
         if hypotheses and analysis.get('financial_review_status') == 'completed' and not review.get('unsupported_or_overstated_claims'):
@@ -830,11 +960,17 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                         return decide('digest', 'Order/purchase-order disclosure lacks a verified numeric order value or established materiality.',
                                       'contract_development', significance='undetermined', urgency='digest',
                                       evidence_quality='official_source_unquantified')
-                corporate_material = (
+                # Open-ended qualification: ANY completed, critique-passed economic investigation
+                # (even for unseen event types outside hardcoded categories!) qualifies for delivery/shadow review.
+                open_ended_material = (
                     mat in ('high', 'moderate')
-                    or result['event_type'] in ('operational_restriction', 'insolvency_or_debt_event')
+                    or bool((h0.get('mechanism') or '').strip() and len(h0.get('mechanism', '').strip()) >= 35
+                            and not re.search(r'\b(?:no\s+material|immaterial|negligible|minimal\s+impact)\b', watch_blob, re.I))
+                )
+                corporate_material = (
+                    open_ended_material
+                    or result['event_type'] in ('operational_restriction', 'insolvency_or_debt_event', 'concession_acquisition')
                     or is_real_closure
-                    or bool(re.search(r'financial results|earnings|net profit|revenue.{0,30}(?:rose|jumped|grew|fell|dropped)|acquisit|merger|demerger|\bppa\b|power purchase|import alert|warning letter|cease.{0,10}desist|insolvency|\bibc\b|refinanc|debt repay|cash burn|competitor|raw material|commodity|commercial production|buy[ -]?back|inter[- ]corporate\s+loan', classification_text, re.I))
                 )
                 if corporate_material and not re.search(r'extension', header, re.I):
                     from .alert_quality import detect_filing_contradictions, extract_loan_agreements
