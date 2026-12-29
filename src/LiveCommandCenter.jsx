@@ -3,6 +3,7 @@ import {
   Activity, ArrowRight, ArrowUpRight, Bell, CheckCircle2, Clock3,
   Cpu, Database, Filter, Layers3, Radio, ShieldCheck, Sparkles, Zap,
 } from 'lucide-react'
+import { StocksInFocus } from './StocksInFocus'
 
 const fmt = (v, digits = 0) => v == null ? '—' : Number(v).toLocaleString('en-IN', { maximumFractionDigits: digits })
 const human = v => (v || 'Unknown').replaceAll('_', ' ')
@@ -346,7 +347,7 @@ function DecisionMiniBar({ decisions, dupSightings }) {
   )
 }
 
-export function LiveCommandCenter({ pipeline, runtime, recentNews, onOpenNews, onGoNews }) {
+export function LiveCommandCenter({ pipeline, runtime, recentNews, stocksInFocus, onOpenNews, onGoNews }) {
   const counts = runtime?.counts || {}
   const states = counts.news_states || {}
   const totalNews = counts.news || pipeline?.collected || 0
@@ -381,6 +382,9 @@ export function LiveCommandCenter({ pipeline, runtime, recentNews, onOpenNews, o
 
   return (
     <div className="s3d-command">
+      {/* Stocks in Focus (Daily + Weekly) */}
+      <StocksInFocus data={stocksInFocus} />
+
       {/* Ambient 3D hero glow strip */}
       <section className="s3d-kpi-grid" aria-label="Live intelligence telemetry">
         <TiltCard className="s3d-kpi kpi-cyan" onClick={() => onGoNews('all')}>

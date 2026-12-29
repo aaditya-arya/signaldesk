@@ -24,7 +24,7 @@ from . import volume_shockers, alert_followup, operating_focus
 from . import news_importance as importance
 from . import commodity, commodity_alerts, commodity_market, commodity_sources, model_capacity, monitoring, operation
 from . import commodity_news, commodity_outlook, commodity_outcomes
-from . import fast_facts, canonical_events
+from . import fast_facts, canonical_events, stocks_in_focus
 
 ROOT=bi.ROOT
 DEFAULTS={'collectors':True,'research':True,'historical':True,'telegram':True,
@@ -33,6 +33,7 @@ DEFAULTS={'collectors':True,'research':True,'historical':True,'telegram':True,
     'live_capacity_reserve_fraction':0.25, 'alert_preference':'highly_selective',
     'equity_daily_alert_limit':15, 'commodity_daily_alert_limit':6,
     'commodity_technical_daily_limit':2, 'equity_technical_daily_limit':4,
+    'focus_watch_daily_limit':25,
     'commodity_high_selectivity':True}
 
 
@@ -59,6 +60,7 @@ def initialize(path):
         alert_followup.initialize(db)
         monitoring.initialize(db)
         canonical_events.initialize(db)
+        stocks_in_focus.initialize(db)
 
 
 def get(path,key,default=None):
@@ -84,6 +86,7 @@ def controls(path,updates=None,*,intent=None,origin='local_python',reason='Expli
         limits={'min_order_cr':(0,1e7),'max_alert_age_hours':(1,72),'daily_alert_limit':(1,100),
             'equity_daily_alert_limit':(1,100),'commodity_daily_alert_limit':(1,50),
             'commodity_technical_daily_limit':(0,20),'equity_technical_daily_limit':(0,20),
+            'focus_watch_daily_limit':(0,100),
             'delivery_spacing_seconds':(30,3600),'live_capacity_reserve_fraction':(.1,.8)}
         for key,(lo,hi) in limits.items():
             if key in updates and not lo<=updates[key]<=hi:raise ValueError(f'{key} outside allowed range')
@@ -311,7 +314,7 @@ def _is_same_economic_event(sig_new, sig_prev):
     return len(shared) >= 2 and overlap >= 0.30
 
 
-def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedupe_key=None,importance_decision=None,monitoring_notice=None,commodity_notice=None,capacity_notice=None,canonical_id=None):
+def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedupe_key=None,importance_decision=None,monitoring_notice=None,commodity_notice=None,capacity_notice=None,canonical_id=None,focus_notice=None):
     if level not in (0,1,2):raise ValueError('Predictive alerts cannot be enqueued')
     if level==0:
         text=re.sub(r'\bSignalDesk \? ','SignalDesk — ',text)
@@ -325,6 +328,8 @@ def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedu
         payload['commodity_notice']=commodity_notice
     if capacity_notice:
         payload['capacity_notice']=capacity_notice
+    if focus_notice:
+        payload['focus_notice']=focus_notice
     from .notification_policy import suppression_reason
     notification_hold=suppression_reason(payload,level)
     if notification_hold:payload['notification_suppression_reason']=notification_hold
@@ -345,10 +350,11 @@ def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedu
                 has_new_mat=bool(new.get('financial_materiality') in ('high','moderate') and old.get('financial_materiality') not in ('high','moderate'))
                 if not (new_sources-old_sources) and not (new_revenue and new_revenue!=old_revenue) and not has_new_contradiction and not has_new_mat:
                     return prior['id']
-        if dedupe_key:
+        if dedupe_key and not focus_notice:
             previous=db.execute("SELECT a.id FROM live_alerts a JOIN live_news n ON n.id=a.event_id WHERE a.level=? AND a.state IN ('sent','pending','retry','sending','delivery_unknown') AND json_extract(n.payload,'$.source_sha256')=? LIMIT 1",(level,dedupe_key)).fetchone()
             if previous:return previous['id']
-        if level in (1,2) and not commodity_notice and not capacity_notice and (monitoring_notice or {}).get('kind') not in ('reminder','commodity_reminder'):
+        cur_news=None
+        if level in (1,2) and not commodity_notice and not capacity_notice and not focus_notice and (monitoring_notice or {}).get('kind') not in ('reminder','commodity_reminder'):
             news_row=db.execute('SELECT payload FROM live_news WHERE id=?',(event_id,)).fetchone()
             cur_news=json.loads(news_row[0]) if news_row else {}
             issuer_key=((importance_decision or {}).get('issuer') or {}).get('company_key') or (cur_news.get('security_identity') or {}).get('company_key')
@@ -362,7 +368,7 @@ def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedu
                       AND a.created_at>=?""",(cutoff,)).fetchall()
                 for prev in recent:
                     prev_payload=json.loads(prev['payload'])
-                    if prev_payload.get('commodity_notice') or prev_payload.get('capacity_notice'):
+                    if prev_payload.get('commodity_notice') or prev_payload.get('capacity_notice') or prev_payload.get('focus_notice'):
                         continue
                     prev_news=json.loads(prev['news_payload']) if prev['news_payload'] else {}
                     prev_imp=prev_payload.get('importance') or {}
@@ -371,8 +377,20 @@ def enqueue_alert(path,event_id,level,text,*,source=None,assessment_id=None,dedu
                         prev_sig=_event_dedup_signature(prev_news,prev_imp,prev_payload.get('monitoring_notice'),prev_payload.get('text',''))
                         if _is_same_economic_event(cur_sig,prev_sig):
                             return prev['id']
-        db.execute('INSERT OR IGNORE INTO live_alerts VALUES(?,?,?,?,?,?,?,?)',
-            (key,event_id,level,'held_internal_market_trigger' if notification_hold else 'pending',time.time(),0,store.stamp(),store.encode(payload)))
+        inserted=db.execute('INSERT OR IGNORE INTO live_alerts VALUES(?,?,?,?,?,?,?,?)',
+            (key,event_id,level,'held_internal_market_trigger' if notification_hold else 'pending',time.time(),0,store.stamp(),store.encode(payload))).rowcount
+        if inserted and level in (1,2) and not notification_hold and not focus_notice and not commodity_notice and not capacity_notice:
+            try:
+                if cur_news is None:
+                    news_row=db.execute('SELECT payload FROM live_news WHERE id=?',(event_id,)).fetchone()
+                    cur_news=json.loads(news_row[0]) if news_row else {'id':event_id}
+                stocks_in_focus.register_from_alert(
+                    db, cur_news, importance_decision=importance_decision, fact=cur_news.get('fast_fact'),
+                    source_url=source, text=text, commodity_notice=commodity_notice,
+                    capacity_notice=capacity_notice, monitoring_notice=monitoring_notice,
+                )
+            except Exception:
+                pass
     return key
 
 
@@ -510,6 +528,10 @@ class LivePaper:
         if operating_focus.equities_enabled():
             from . import product
             product.initialize()
+            try:
+                stocks_in_focus.sync_from_recent_alerts(self.path)
+            except Exception:
+                pass
         self.worker_specs={
             'collectors':(self.collect,5), 'commodity':(self.collect_commodity,5),
             'commodity_crude':(self.collect_commodity_crude,5), 'commodity_context':(self.collect_commodity_context,60),
@@ -524,6 +546,7 @@ class LivePaper:
             'commodity_outcomes':(self.observe_commodity_outcomes,60),
             'driftwatch_engine':(self.run_driftwatch_engine,300),
             'commodity_technical_fast':(self.run_commodity_technical_fast,15),
+            'focus_watch':(self.watch_focus_stocks,45),
             'storage_housekeeping':(self.storage_housekeeping,3600),
         }
         # Two bounded news lanes replace one thread per feed. Official breaking
@@ -541,7 +564,7 @@ class LivePaper:
             # Equity shortlisting is independent of fundamental commodity research.
             self.volume_scanner = volume_shockers.Scanner()
             keep = {'collectors','fast','research','delivery','model_capacity','alert_followups',
-                    'market','maintenance','outcome_prices','storage_housekeeping'}
+                    'market','maintenance','outcome_prices','focus_watch','storage_housekeeping'}
             self.worker_specs = {k:v for k,v in self.worker_specs.items() if k in keep}
             self.worker_specs['volume_shockers'] = (self.scan_volume_shortlist, 5)
             from . import volume_research
@@ -552,7 +575,7 @@ class LivePaper:
         elif focus=='unified':
             # One fast/deep lane on a 2 GB host (fast runs every 0.5s); live source loops remain independent.
             keep={'collectors','fast','research','market','delivery','maintenance',
-                  'model_capacity','outcome_prices','alert_followups','storage_housekeeping','commodity',
+                  'model_capacity','outcome_prices','alert_followups','focus_watch','storage_housekeeping','commodity',
                   'commodity_crude','commodity_context','commodity_outcomes'}
             self.worker_specs={k:v for k,v in self.worker_specs.items()
                                if k in keep or k.startswith('commodity_news_')}
@@ -707,6 +730,11 @@ class LivePaper:
         if not controls(self.path)['collectors']:return
         self.volume_scanner.tick()
         monitoring.refresh_position_quotes(self.path,self.volume_scanner.request_client)
+
+    def watch_focus_stocks(self):
+        if not controls(self.path)['collectors']:
+            return
+        stocks_in_focus.watch_tick(self.path)
 
     def run_driftwatch_engine(self):
         """Independent DriftWatch 2.0 EQUITY worker: separate queue/state/recovery; never blocks SignalDesk or Commodities.
@@ -1847,6 +1875,7 @@ class LivePaper:
                 LEFT JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
                 WHERE a.state IN ('pending','retry') AND a.due<=? AND
                   (a.level=0 OR json_extract(a.payload,'$.commodity_notice.asset') IS NOT NULL OR
+                   json_extract(a.payload,'$.focus_notice') IS NOT NULL OR
                    json_extract(a.payload,'$.importance') IS NULL OR
                    (?=0 AND volume_selected(n.payload)=1))
                 ORDER BY position_risk DESC,
@@ -1869,13 +1898,15 @@ class LivePaper:
             now_ist=now_utc.astimezone(ZoneInfo('Asia/Kolkata'))
             day_start=now_ist.replace(hour=0,minute=0,second=0,microsecond=0).astimezone(timezone.utc).isoformat()
             eq_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'')<>'market_reaction' AND json_extract(a.payload,'$.commodity_notice') IS NULL AND l.at>=?""",(day_start,)).fetchone()[0]
+                WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'') NOT IN ('market_reaction','focus_stock_move') AND json_extract(a.payload,'$.commodity_notice') IS NULL AND l.at>=?""",(day_start,)).fetchone()[0]
+            focus_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.focus_notice') IS NOT NULL AND l.at>=?""",(day_start,)).fetchone()[0]
             comm_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
                 WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'')<>'market_reaction' AND json_extract(a.payload,'$.commodity_notice') IS NOT NULL AND l.at>=?""",(day_start,)).fetchone()[0]
             comm_tech_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
                 WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice.is_technical')=1 AND l.at>=?""",(day_start,)).fetchone()[0]
             last_by_channel={
-                'equities':db.execute("""SELECT l.at, NULL AS last_asset FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
+                'equities':db.execute("""SELECT l.at, json_extract(a.payload,'$.focus_notice.company_key') AS last_asset FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
                     WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'')<>'market_reaction' AND json_extract(a.payload,'$.commodity_notice') IS NULL ORDER BY l.id DESC LIMIT 1""").fetchone(),
                 'commodities':db.execute("""SELECT l.at, json_extract(a.payload,'$.commodity_notice.asset') AS last_asset FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
                     WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'')<>'market_reaction' AND json_extract(a.payload,'$.commodity_notice') IS NOT NULL ORDER BY l.id DESC LIMIT 1""").fetchone(),
@@ -1896,6 +1927,7 @@ class LivePaper:
                 cap_not=cpay.get('capacity_notice')
                 comm_not=cpay.get('commodity_notice') or {}
                 eq_dw=cpay.get('equity_driftwatch') or {}
+                focus_not=cpay.get('focus_notice') or {}
                 ch='system' if cand['level']==0 else ('commodities' if comm_not else 'equities')
                 if cap_not:
                     router=RouterState(ROOT/'runtime/inference/gemini')
@@ -1925,7 +1957,7 @@ class LivePaper:
                     if gate.get('version')!=importance.VERSION or gate.get('decision')!='deliver' or gate.get('preference')!=settings['alert_preference']:
                         db.execute("UPDATE live_alerts SET state='held_importance_review' WHERE id=?",(cand['id'],));continue
                     event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(cand['event_id'],)).fetchone()
-                    published=comm_not.get('as_of') or eq_dw.get('as_of') or (event[0] if event else None)
+                    published=comm_not.get('as_of') or eq_dw.get('as_of') or focus_not.get('as_of') or (event[0] if event else None)
                     obs_date=comm_not.get('observation_date')
                     max_hours=min(settings['max_alert_age_hours'],18) if comm_not else settings['max_alert_age_hours']
                     date_only_fresh=False
@@ -1955,10 +1987,13 @@ class LivePaper:
                         if comm_not.get('is_technical') and not cand['position_risk'] and comm_tech_sent_today>=tech_limit:
                             db.execute("UPDATE live_alerts SET state='held_technical_budget' WHERE id=?",(cand['id'],))
                             continue
+                    elif focus_not:
+                        ch_limit=int(settings.get('focus_watch_daily_limit',25))
+                        ch_sent=focus_sent_today
                     else:
                         ch_limit=min(int(settings['daily_alert_limit']),int(settings.get('equity_daily_alert_limit',15)))
                         ch_sent=eq_sent_today
-                    reserved=min(4,ch_limit//5) if tracked else 0
+                    reserved=min(4,ch_limit//5) if (tracked and not focus_not) else 0
                     capacity=ch_limit-(0 if cand['position_risk'] else reserved)
                     if ch_sent>=capacity:
                         state={'as_of':store.stamp(),'alert_id':cand['id'],'channel':ch,'sent_today':ch_sent,
@@ -1968,9 +2003,11 @@ class LivePaper:
                         db.execute(f"INSERT OR REPLACE INTO live_state VALUES('telegram_delivery_capacity:{ch}',?)",(store.encode(state),))
                         continue
                     last=last_by_channel.get(ch)
-                    cur_asset=comm_not.get('asset')
+                    cur_asset=comm_not.get('asset') or focus_not.get('company_key')
                     last_asset=last['last_asset'] if last else None
-                    eff_spacing=min(settings['delivery_spacing_seconds'],5) if (cur_asset and cur_asset!=last_asset) else settings['delivery_spacing_seconds']
+                    eff_spacing=(min(settings['delivery_spacing_seconds'],5) if (comm_not and cur_asset and cur_asset!=last_asset)
+                                 else min(settings['delivery_spacing_seconds'],10) if (focus_not and cur_asset and cur_asset!=last_asset)
+                                 else settings['delivery_spacing_seconds'])
                     if last and (now_utc-utc(last[0])).total_seconds()<eff_spacing:
                         continue
                     if event:
@@ -2039,7 +2076,7 @@ class LivePaper:
             if status=='sent':
                 canonical_events.mark_delivered(db,payload.get('canonical_id') or event_payload.get('canonical_id'),row['id'],sent_at)
             receipt=db.execute('INSERT INTO live_delivery_log(alert_id,at,status,payload) VALUES(?,?,?,?)',(row['id'],sent_at,status,store.encode(result)))
-            if status=='sent' and row['level'] in (1,2):
+            if status=='sent' and row['level'] in (1,2) and not payload.get('focus_notice'):
                 alert_followup.register(db,receipt.lastrowid,sent_at,payload,event_payload)
 
     @staticmethod

@@ -270,6 +270,7 @@ export function MarketWorkspace({ route, runtime = null, refreshTick = 0 }) {
   const needsPipeline = route === 'live' || route === 'intelligence'
   const { data, error } = useLive(needsPipeline ? `/api/product/pipeline${refreshTick ? `?t=${refreshTick}` : ''}` : '', 20000)
   const { data: topNews } = useLive(route === 'live' ? `/api/product/news?filter=important&limit=6${refreshTick ? `&t=${refreshTick}` : ''}` : '', 25000)
+  const { data: stocksInFocus } = useLive(route === 'live' ? `/api/product/stocks-in-focus${refreshTick ? `?t=${refreshTick}` : ''}` : '', 20000)
   const [selected, setSelected] = useState(null)
   const [newsFilter, setNewsFilter] = useState('important')
   useEffect(() => { setSelected(null) }, [route])
@@ -299,6 +300,7 @@ export function MarketWorkspace({ route, runtime = null, refreshTick = 0 }) {
             pipeline={data?.pipeline}
             runtime={runtime}
             recentNews={topNews?.items || []}
+            stocksInFocus={stocksInFocus}
             onOpenNews={setSelected}
             onGoNews={goNews}
           />

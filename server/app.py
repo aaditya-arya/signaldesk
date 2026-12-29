@@ -705,6 +705,14 @@ def product_calendar(company:str|None=None,start:str|None=None,end:str|None=None
     return {'items':calendar(company_key=company,start=start,end=end)}
 
 
+@app.get('/api/product/stocks-in-focus')
+def product_stocks_in_focus(request: Request):
+    from . import stocks_in_focus
+    service = request.app.state.live_paper
+    live_path = service.path if service else (ROOT / 'runtime/live-paper.sqlite3')
+    return _ttl_cache('stocks_in_focus', 15.0, lambda: stocks_in_focus.list_focus_stocks(live_path))
+
+
 @app.get('/api/live/status')
 def live_paper_status(request:Request, compact:bool=False):
     service=request.app.state.live_paper
