@@ -288,17 +288,31 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
     if not best_match:
         return None
     if best_amt is None and best_foreign is None and len(_extract_order_amounts_cr(best_quote or '')) <= 1:
-        # Check header + first 2500 chars for unambiguous single order amount
-        amts = _extract_order_amounts_cr(header + ' ' + first_page[:2500])
-        if len(amts) == 1:
-            best_amt = amts[0]
-        elif amts:
-            hdr_amts = _extract_order_amounts_cr(header)
-            best_amt = hdr_amts[0] if len(hdr_amts) == 1 else None
-        if best_amt is None:
-            f_amts = _extract_foreign_amounts(header + ' ' + first_page[:2500])
-            if len(f_amts) == 1:
-                best_foreign = f_amts[0]
+        # 1. Explicit SEBI Reg 30 Annexure A "broad (commercial) consideration or size of the order(s)/contract(s)" across full document (often Page 2)
+        annex_m = re.search(
+            r'broad\s+(?:commercial\s+)?consideration\s+or\s+size\s+of\s+(?:the\s+)?(?:project\s*/\s*)?order(?:\(s\)|s)?\s*/\s*contract(?:\(s\)|s)?[^\n]{0,40}\n?([^\n]{0,220})',
+            full_text[:8000], re.I,
+        )
+        if annex_m:
+            a_amts = _extract_order_amounts_cr(annex_m.group(0))
+            if len(a_amts) == 1:
+                best_amt = a_amts[0]
+            else:
+                a_famts = _extract_foreign_amounts(annex_m.group(0))
+                if len(a_famts) == 1:
+                    best_foreign = a_famts[0]
+        # 2. Fallback: header + first 2500 chars (or full_text[:6000] if page 1 had no amount) for unambiguous single order amount
+        if best_amt is None and best_foreign is None:
+            amts = _extract_order_amounts_cr(header + ' ' + first_page[:2500]) or _extract_order_amounts_cr(full_text[:6000])
+            if len(amts) == 1:
+                best_amt = amts[0]
+            elif amts:
+                hdr_amts = _extract_order_amounts_cr(header)
+                best_amt = hdr_amts[0] if len(hdr_amts) == 1 else None
+            if best_amt is None:
+                f_amts = _extract_foreign_amounts(header + ' ' + first_page[:2500]) or _extract_foreign_amounts(full_text[:6000])
+                if len(f_amts) == 1:
+                    best_foreign = f_amts[0]
 
     counterparty = None
     cp_m = re.search(

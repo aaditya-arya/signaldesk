@@ -244,6 +244,29 @@ class EquityDiscoveryRedesignTests(unittest.TestCase):
         fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
         self.assertIsNone(fact)
 
+    def test_reg30_annexure_page2_order_value_delivers_immediately(self):
+        ident = {'ticker': 'INTERARCH', 'name': 'Interarch Building Solutions Limited', 'company_key': 'INE00M901018', 'company_id': 'INTERARCH', 'status': 'official_security_directory'}
+        ev = {
+            'id': 'interarch-bse', 'provider': 'bse', 'title': 'Interarch Building Solutions Ltd (544232)',
+            'description': 'Intimation under Regulation 30 of SEBI(LODR) Regulations, 2015-regarding bagging of an order',
+            'url': 'https://www.bseindia.com/xml-data/corpfiling/AttachLive/interarch.pdf',
+            'published_at': '2026-12-29T10:15:29+00:00', 'acquired_at': '2026-12-29T10:16:00+00:00',
+            'security_identity': ident,
+        }
+        pack = {
+            'source_id': 'src-interarch',
+            'pages': [
+                {'page': 1, 'text': 'Sub: Disclosure under Regulation 30. We wish to inform you that the Company has secured an order from a customer. Details enclosed as Annexure A.'},
+                {'page': 2, 'text': 'Annexure A\nBagging/Receiving of Orders/Contracts\n7 broad commercial consideration or size of the order(s)/contract(s);\nApproximately Rs.116 Cr.\n8 Whether the promoter/ promoter group have any interest? NO'},
+            ],
+        }
+        fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['order_value_cr'], 116.0)
+        dec = importance.assess(ev, pack, fact, self.settings, financial_context={})
+        self.assertEqual(dec['decision'], 'deliver')
+        self.assertEqual(dec['event_type'], 'order_win')
+
 
 if __name__ == '__main__':
     unittest.main()
