@@ -1,3 +1,4 @@
+import { VolumeShockers } from './VolumeShockers'
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Building2, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, ExternalLink, FileText, Globe2, Layers3, Search, ShieldCheck, Sparkles, TrendingUp, X } from 'lucide-react'
@@ -303,6 +304,7 @@ export function MarketWorkspace({ route, runtime = null, refreshTick = 0 }) {
           />
         )}
         {route === 'news' && <CleanNewsFeed key={newsFilter} initial={newsFilter} onOpen={setSelected} />}
+        {route === 'volume-shockers' && <VolumeShockers />}
         {route === 'driftwatch' && <DriftWatchView refreshTick={refreshTick} />}
         {route === 'commodities' && <CommoditiesView refreshTick={refreshTick} />}
         {route === 'companies' && <Companies onOpen={setSelected} />}

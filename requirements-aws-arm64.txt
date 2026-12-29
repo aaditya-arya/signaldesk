@@ -1,0 +1,21 @@
+# Python 3.12 / Ubuntu 24.04 ARM64 base runtime. Optional local model weights excluded.
+fastapi==0.128.0
+uvicorn==0.40.0
+pypdf==6.10.2
+jsonschema==4.25.1
+beautifulsoup4==4.14.3
+truststore==0.10.4
+pydantic==2.12.5
+pydantic_core==2.41.5
+starlette==0.50.0
+click==8.3.1
+h11==0.16.0
+typing_extensions==4.15.0
+typing-inspection==0.4.2
+annotated-types==0.7.0
+annotated-doc==0.0.4
+referencing==0.37.0
+rpds-py==0.30.0
+attrs==25.4.0
+soupsieve==2.8.1
+jsonschema-specifications==2025.9.1

@@ -237,12 +237,12 @@ class RouterTests(unittest.TestCase):
     def test_repeated_service_failures_back_off_until_model_recovers(self):
         r=self.client(max_calls=1).router
         with patch('server.model_router.time.time',return_value=1000):
-            self.assertEqual(r.defer_service(self.a),1020)
-        with patch('server.model_router.time.time',return_value=1021):
-            self.assertEqual(r.defer_service(self.a),1061)
-        r.service_recovered(self.a,'1970-01-01T00:17:42+00:00')
-        with patch('server.model_router.time.time',return_value=1070):
-            self.assertEqual(r.defer_service(self.a),1090)
+            self.assertEqual(r.defer_service(self.a),1045)
+        with patch('server.model_router.time.time',return_value=1046):
+            self.assertEqual(r.defer_service(self.a),1136)
+        r.service_recovered(self.a,'1970-01-01T00:18:57+00:00')
+        with patch('server.model_router.time.time',return_value=1150):
+            self.assertEqual(r.defer_service(self.a),1195)
 
     def test_project_auth_and_ambiguous_quota_never_rotate(self):
         for code in (401,403,429):

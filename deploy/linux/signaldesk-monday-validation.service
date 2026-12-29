@@ -1,0 +1,14 @@
+[Unit]
+Description=SignalDesk read-only one-day market validation
+After=network-online.target signaldesk.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=signaldesk
+Group=signaldesk
+WorkingDirectory=/opt/signaldesk
+ExecStart=/opt/signaldesk/.venv/bin/python -m tools.monday_market_validation
+TimeoutStartSec=180
+NoNewPrivileges=true
+

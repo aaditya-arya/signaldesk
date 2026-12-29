@@ -64,11 +64,11 @@ class CommodityTests(unittest.TestCase):
         report['surprise']={'surprise_bcf':17,'expectation':{'expected_net_change_bcf':-40,
                             'source_url':'https://example.test/consensus'}}
         item=next(commodity_alerts.inventory_decisions({'latest_release':report},None))
-        self.assertEqual(item['importance'],'high')
+        self.assertEqual(item['importance'],'developing')
         body=commodity_alerts.render(item)
-        self.assertIn('Commodity · Natural Gas',body)
-        self.assertIn('Published (EIA)</b> · 10 Dec 2026 · 09:00:00 PM IST',body)
-        self.assertNotIn('09:01:45 PM IST',body)
+        self.assertIn('NATURAL GAS · EIA Storage',body)
+        self.assertIn('10 Dec 2026 · 9:00 PM IST',body)
+        self.assertNotIn('9:01',body)
 
     def test_oil_schedule_is_labelled_as_scheduled(self):
         oil={'week_ending':'2026-12-04','scheduled_at':'2026-12-09T10:30:00-05:00',
@@ -76,10 +76,10 @@ class CommodityTests(unittest.TestCase):
              'stock_million_bbl':420.0,'seasonal_typical_change_million_bbl':0,'source_url':commodity_sources.OIL_TABLE}
         item=next(commodity_alerts.inventory_decisions({},oil))
         text=commodity_alerts.render(item)
-        self.assertIn('Scheduled release (EIA)</b> · 09 Dec 2026 · 09:00:00 PM IST',text)
+        self.assertIn('Scheduled release (EIA) 9 Dec 2026 · 9:00 PM IST',text)
         self.assertNotIn('Published',text)
         self.assertIn('🔴',text)
-        self.assertIn('Official data checks · No AI',text)
+        self.assertIn('CRUDE OIL · EIA Crude Oil',text)
 
     def test_next_inventory_poll_stays_close_to_a_future_release(self):
         now=datetime(2026,12,9,15,29,45,tzinfo=timezone.utc)

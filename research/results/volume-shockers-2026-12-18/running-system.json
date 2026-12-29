@@ -1,0 +1,25 @@
+﻿{
+    "system":  {
+                   "running":  true,
+                   "pid":  8560,
+                   "workspace_id":  "fb261327fdde88bc817c",
+                   "live_paper":  true,
+                   "version":  {
+                                   "backend_loaded_id":  "335eea51f5e01ab494ab",
+                                   "backend_disk_id":  "335eea51f5e01ab494ab",
+                                   "model_registry_disk_id":  "2e0fa8dca522764d1a2c",
+                                   "backend_loaded_at":  "2026-12-18T18:12:19.467646+00:00",
+                                   "backend_matches_disk":  true,
+                                   "restart_required":  false,
+                                   "frontend_served":  {
+                                                           "id":  "5eac05c3a03fa6ad96ad",
+                                                           "built_at":  "2026-12-18T18:11:05.940Z"
+                                                       },
+                                   "external_delivery_hold":  false
+                               }
+               },
+    "mode":  null,
+    "session":  null,
+    "coverage":  null,
+    "workers":  null
+}

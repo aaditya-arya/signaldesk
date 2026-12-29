@@ -158,7 +158,9 @@ def storage_surprise(report, expectations):
     if not expected:
         return {'status':'pre_release_consensus_missing','surprise_bcf':None,'inventory_signal':None}
     surprise = round(report['net_change_bcf']-expected['expected_net_change_bcf'],3)
-    return {'status':'sourced_consensus_comparison','surprise_bcf':surprise,'expectation':expected,
+    verified=expected.get('verification')=='independently_verified_market_consensus'
+    return {'status':'verified_consensus_comparison' if verified else 'provisional_consensus_comparison',
+            'surprise_bcf':surprise,'expectation':expected,'consensus_independently_verified':verified,
             'inventory_signal':'looser_than_expected' if surprise>0 else 'tighter_than_expected' if surprise<0 else 'in_line'}
 
 
@@ -194,6 +196,15 @@ def status(path=DB):
                 'SELECT payload FROM commodity_storage_expectations WHERE week_ending=?',(report['week_ending'],))]
             report['surprise'] = storage_surprise(report,expectations)
             report['surplus_to_five_year_average_bcf'] = report['working_gas_bcf']-report['five_year_average_bcf']
+            previous_week = (date.fromisoformat(report['week_ending'])-timedelta(days=7)).isoformat()
+            prior = db.execute("""SELECT payload FROM commodity_storage_reports WHERE week_ending=?
+                AND acquired_at<=? ORDER BY acquired_at DESC LIMIT 1""",
+                (previous_week,report['acquired_at'])).fetchone()
+            if prior:
+                baseline = json.loads(prior[0]).get('five_year_average_bcf')
+                if baseline and report['five_year_average_bcf']:
+                    report['seasonal_net_change_bcf'] = report['five_year_average_bcf']-baseline
+                    report['prior_surplus_pct'] = 100*(report['previous_working_gas_bcf']/baseline-1)
     return {'latest_release':report,'next_release':None,'source_status':'awaiting_first_poll',
             **(json.loads(poll[0]) if poll else {})}
 

@@ -1,0 +1,94 @@
+{
+  "fixtures": {
+    "ng_chars": 906,
+    "company_chars": 393
+  },
+  "historical_retests": [
+    {
+      "receipt_id": 99,
+      "decision": "digest",
+      "characters": 543,
+      "telegram_utf16_units": 543,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 98,
+      "decision": "investigate",
+      "characters": 671,
+      "telegram_utf16_units": 671,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 97,
+      "decision": "investigate",
+      "characters": 643,
+      "telegram_utf16_units": 643,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 96,
+      "decision": "investigate",
+      "characters": 600,
+      "telegram_utf16_units": 600,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 94,
+      "decision": "investigate",
+      "characters": 670,
+      "telegram_utf16_units": 670,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 93,
+      "decision": "investigate",
+      "characters": 662,
+      "telegram_utf16_units": 662,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 92,
+      "decision": "suppress",
+      "characters": 584,
+      "telegram_utf16_units": 584,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 91,
+      "decision": "investigate",
+      "characters": 498,
+      "telegram_utf16_units": 498,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 90,
+      "decision": "investigate",
+      "characters": 508,
+      "telegram_utf16_units": 508,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 89,
+      "decision": "investigate",
+      "characters": 666,
+      "telegram_utf16_units": 666,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 87,
+      "decision": "investigate",
+      "characters": 579,
+      "telegram_utf16_units": 579,
+      "source_retained": true
+    },
+    {
+      "receipt_id": 86,
+      "decision": "investigate",
+      "characters": 488,
+      "telegram_utf16_units": 488,
+      "source_retained": true
+    }
+  ],
+  "tests_passed": 37,
+  "external_sends": 0
+}

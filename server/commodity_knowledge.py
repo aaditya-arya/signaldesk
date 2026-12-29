@@ -19,7 +19,7 @@ HORIZON_TIERS = (
 
 COMMODITY_KNOWLEDGE = {
     'natural_gas': {
-        'primary_drivers': ['US population-weighted weather (HDD/CDD)', 'EIA Lower 48 storage vs 5Y & expectations', 'US dry-gas daily production (Bcf/d)', 'US LNG feedgas & export flows'],
+        'primary_drivers': ['US population-weighted weather forecast revisions (HDD/CDD)', 'Lower 48 storage level and weekly change vs seasonal reference and separate pre-release consensus', 'US dry gas production and domestic consumption (Bcf/day)', 'US LNG feedgas demand and realized exports are distinct flows'],
         'additional_drivers': ['Wellhead freeze-offs', 'Interstate pipeline disruptions', 'Export terminal outages/restarts', 'Power-burn coal-to-gas switching'],
         'primary_benchmark': 'NYMEX Henry Hub (MCX Natural Gas tracks Henry Hub, NOT European TTF)',
         'structural_theses': [

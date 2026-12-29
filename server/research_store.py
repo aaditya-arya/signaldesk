@@ -2,9 +2,49 @@
 import hashlib
 import json
 import sqlite3
+import zlib
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+
+_ZLIB_MAGIC = b'SDZ1'
+
+
+def pack_blob(content: bytes) -> bytes:
+    """Transparently zlib-compress large (>16 KB) artifacts while preserving exact original SHA-256."""
+    if isinstance(content, (bytes, bytearray)) and len(content) > 16_384 and not content.startswith(_ZLIB_MAGIC):
+        compressed = zlib.compress(content, level=6)
+        if len(compressed) + len(_ZLIB_MAGIC) < len(content):
+            return _ZLIB_MAGIC + compressed
+    return bytes(content)
+
+
+def unpack_blob(raw: bytes) -> bytes:
+    if isinstance(raw, (bytes, bytearray)) and raw.startswith(_ZLIB_MAGIC):
+        return zlib.decompress(raw[len(_ZLIB_MAGIC):])
+    return bytes(raw)
+
+
+def verify_artifact_integrity(path, sha256: str) -> dict:
+    """Losslessly retrieve an artifact (compressed or uncompressed) and verify exact SHA-256 match."""
+    with connect(path, readonly=True) as db:
+        row = db.execute('SELECT content, content_type FROM research_artifacts WHERE sha256=?', (sha256,)).fetchone()
+    if not row:
+        return {'exists': False, 'verified': False, 'sha256': sha256}
+    raw = bytes(row['content'])
+    compressed = raw.startswith(_ZLIB_MAGIC)
+    restored = unpack_blob(raw)
+    computed = hashlib.sha256(restored).hexdigest()
+    return {
+        'exists': True,
+        'verified': computed == sha256,
+        'compressed': compressed,
+        'stored_bytes': len(raw),
+        'original_bytes': len(restored),
+        'compression_ratio': round(len(raw) / max(1, len(restored)), 4),
+        'sha256': sha256,
+        'content_type': row['content_type'],
+    }
 
 
 def stamp():
@@ -70,9 +110,11 @@ def initialize(path):
 
 
 def artifact(path, url, content, content_type):
-    digest = fingerprint(content)
+    raw_bytes = bytes(content)
+    digest = fingerprint(raw_bytes)
+    stored = pack_blob(raw_bytes)
     with connect(path) as db:
-        db.execute("INSERT OR IGNORE INTO research_artifacts VALUES(?,?,?)", (digest, content, content_type))
+        db.execute("INSERT OR IGNORE INTO research_artifacts VALUES(?,?,?)", (digest, stored, content_type))
         db.execute("INSERT OR IGNORE INTO research_receipts VALUES(?,?,?)", (url, digest, stamp()))
     return digest
 
@@ -90,7 +132,7 @@ def source(path, source_id, kind, url, content, metadata, content_type="applicat
 
 def sources(path):
     with connect(path, readonly=True) as db:
-        return [{**dict(row), "metadata": json.loads(row["metadata"]), "content": bytes(row["content"])} for row in db.execute("SELECT s.*,a.content,a.content_type FROM research_sources s JOIN research_artifacts a ON a.sha256=s.sha256 ORDER BY s.id")]
+        return [{**dict(row), "metadata": json.loads(row["metadata"]), "content": unpack_blob(row["content"])} for row in db.execute("SELECT s.*,a.content,a.content_type FROM research_sources s JOIN research_artifacts a ON a.sha256=s.sha256 ORDER BY s.id")]
 
 
 def save_rows(path, table, rows):
@@ -116,3 +158,39 @@ def statistics(path):
         counts["distinct_price_bars"] = db.execute("SELECT COUNT(*) FROM (SELECT DISTINCT symbol,day FROM research_prices)").fetchone()[0]
         counts["source_bytes"] = db.execute("SELECT COALESCE(SUM(length(content)),0) FROM research_artifacts").fetchone()[0]
     return counts
+
+
+def acquired_source(path, source_id, kind, url, content, metadata, content_type="application/pdf"):
+    """Reuse identical evidence on reacquisition; version any substantive metadata change.
+
+    The original source and its first acquisition time remain immutable. This is
+    deliberately separate from source(), whose strict overwrite rejection stays intact.
+    """
+    import json
+    volatile = {'collected_at', 'acquired_at', 'document_acquired_at'}
+    semantic = {k: v for k, v in metadata.items() if k not in volatile}
+    digest = fingerprint(bytes(content))
+    identity = (kind, url, digest, encode(semantic))
+    def matches(row):
+        old = json.loads(row['metadata'])
+        return (row['kind'], row['url'], row['sha256'],
+                encode({k: v for k, v in old.items() if k not in volatile})) == identity
+    with connect(path, readonly=True) as db:
+        previous = db.execute('SELECT * FROM research_sources WHERE id=?', (source_id,)).fetchone()
+    if previous and matches(previous):
+        return source_id
+    if previous:
+        source_id += '-v-' + fingerprint(identity)[:16]
+        with connect(path, readonly=True) as db:
+            version = db.execute('SELECT * FROM research_sources WHERE id=?', (source_id,)).fetchone()
+        if version and matches(version):
+            return source_id
+    try:
+        source(path, source_id, kind, url, content, metadata, content_type)
+    except ValueError:
+        # Another acquisition may have saved the same immutable observation.
+        with connect(path, readonly=True) as db:
+            concurrent = db.execute('SELECT * FROM research_sources WHERE id=?', (source_id,)).fetchone()
+        if not concurrent or not matches(concurrent):
+            raise
+    return source_id

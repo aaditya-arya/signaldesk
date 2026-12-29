@@ -5,6 +5,7 @@ Strictly supplementary: sentiment NEVER overrides fundamental context, verified 
 or source-grounded materiality rules.
 """
 import math
+import json
 import re
 import threading
 from pathlib import Path
@@ -33,7 +34,7 @@ _NEGATION = re.compile(r"\b(?:no|not|never|without|neither|nor|nil|lifted|withdr
 
 
 def finbert_available() -> bool:
-    return (FINBERT_DIR / "model_quantized.onnx").exists() and (FINBERT_DIR / "tokenizer.json").exists()
+    return all((FINBERT_DIR / name).exists() for name in ('model_quantized.onnx','tokenizer.json','config.json','PROVENANCE.json'))
 
 
 def _load_finbert():
@@ -41,7 +42,6 @@ def _load_finbert():
         if _FINBERT["loaded"]:
             return _FINBERT["tok"], _FINBERT["sess"], _FINBERT["inputs"]
         if not finbert_available():
-            _FINBERT["loaded"] = True
             return None, None, []
         import onnxruntime as ort
         from tokenizers import Tokenizer
@@ -51,7 +51,10 @@ def _load_finbert():
         opts.intra_op_num_threads = 2
         sess = ort.InferenceSession(str(FINBERT_DIR / "model_quantized.onnx"), sess_options=opts, providers=["CPUExecutionProvider"])
         in_names = [i.name for i in sess.get_inputs()]
-        _FINBERT.update(loaded=True, tok=tok, sess=sess, inputs=in_names)
+        config=json.loads((FINBERT_DIR/'config.json').read_text(encoding='utf-8'))
+        labels=[config['id2label'][str(i)].lower() for i in range(3)]
+        if set(labels)!={'positive','negative','neutral'}:raise ValueError('Unexpected FinBERT label mapping')
+        _FINBERT.update(loaded=True, tok=tok, sess=sess, inputs=in_names,labels=labels)
         return tok, sess, in_names
 
 
@@ -71,7 +74,8 @@ def score_sentiment(text: str) -> dict:
         logits = sess.run(None, feed)[0][0]
         shifted = logits - np.max(logits)
         probs = np.exp(shifted) / np.sum(np.exp(shifted))
-        p_pos, p_neg, p_neu = float(probs[0]), float(probs[1]), float(probs[2])
+        mapped=dict(zip(_FINBERT['labels'],map(float,probs)))
+        p_pos,p_neg,p_neu=mapped['positive'],mapped['negative'],mapped['neutral']
         pol = round(p_pos - p_neg, 4)
         lbl = "positive" if p_pos >= max(p_neg, p_neu) else "negative" if p_neg >= max(p_pos, p_neu) else "neutral"
         return {"label": lbl, "polarity": pol, "positive": round(p_pos, 4), "negative": round(p_neg, 4),

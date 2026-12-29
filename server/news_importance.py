@@ -5,8 +5,10 @@ All policy thresholds are preferences, not empirically validated predictors.
 """
 import html
 import json
+import math
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from pathlib import Path
 from urllib.parse import urlparse
 
 from . import business_intelligence as bi, research_store as store
@@ -28,6 +30,9 @@ def normalize(value):
 
 def identity(event, pack):
     """Exact issuer name or explicit security code; never fuzzy company matching."""
+    existing = event.get('security_identity') or {}
+    if existing.get('status') == 'official_security_directory' and existing.get('ticker'):
+        return {**existing, 'company_id': existing.get('company_id') or existing['ticker']}
     title = event['title']
     from .product import resolve_identity
     directory_identity=resolve_identity(event)
@@ -45,7 +50,68 @@ def identity(event, pack):
             'status': 'exact_research_universe' if company else 'official_filing_symbol' if code else 'unresolved_listed_identity'}
 
 
-def context(path, company_id, cutoff):
+def _dated_market_cap(market_path, issuer_identity, cutoff):
+    identity = issuer_identity or {}
+    isin = identity.get('isin')
+    if identity.get('status') != 'official_security_directory' or not isin or not cutoff:
+        return None, 'unavailable_no_official_isin_identity'
+    event_at = utc(cutoff)
+    if not Path(market_path).is_file():
+        return None, 'unavailable_market_database'
+    with store.connect(market_path, readonly=True) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_cap_observations'").fetchone():
+            return None, 'unavailable_market_cap_not_acquired'
+        rows = [json.loads(row[0]) for row in db.execute(
+            'SELECT payload FROM market_cap_observations WHERE isin=? AND period_end<=?',
+            (isin, event_at.date().isoformat()))]
+        validated = []
+        for row in rows:
+            try:
+                acquired = utc(row['acquired_at'])
+                value = row['average_market_cap_cr']
+                period_end = date.fromisoformat(row['period_end'])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if (acquired > event_at or period_end > event_at.date() or
+                    row.get('identity_matched') is not True or
+                    row.get('measure') != 'six_month_average_full_market_cap' or
+                    not isinstance(value, (int, float)) or isinstance(value, bool) or
+                    not math.isfinite(value) or value < 0):
+                continue
+            url = row.get('source_url') or ''
+            digest = row.get('source_sha256') or ''
+            if (urlparse(url).hostname not in ('www.amfiindia.com', 'portal.amfiindia.com')
+                    or urlparse(url).scheme != 'https' or not digest):
+                continue
+            source = db.execute(
+                "SELECT url,acquired_at FROM product_sources WHERE kind='amfi_market_cap' AND sha256=?",
+                (digest,)).fetchone()
+            artifact = db.execute(
+                'SELECT content FROM product_artifacts WHERE sha256=?', (digest,)).fetchone()
+            if not source or not artifact or source['url'] != url or utc(source['acquired_at']) > event_at:
+                continue
+            if store.fingerprint(artifact['content']) != digest:
+                continue
+            validated.append(row)
+    if not validated:
+        return None, 'unavailable_no_point_in_time_market_cap_source'
+    latest_period = max(row['period_end'] for row in validated)
+    latest = [row for row in validated if row['period_end'] == latest_period]
+    if len({row['average_market_cap_cr'] for row in latest}) != 1:
+        return None, 'conflicting_dated_market_cap_observations'
+    chosen = max(latest, key=lambda row: row['acquired_at'])
+    return {
+        'value_cr': chosen['average_market_cap_cr'],
+        'measure': chosen['measure'],
+        'period_end': chosen['period_end'],
+        'source_url': chosen['source_url'],
+        'source_sha256': chosen['source_sha256'],
+        'acquired_at': chosen['acquired_at'],
+        'current_market_cap_verified': False,
+    }, 'dated_six_month_average_available_not_current'
+
+
+def context(path, company_id, cutoff, *, issuer_identity=None, market_path=None):
     """Point-in-time, same-scope official revenue with exact numeric source span.
 
 Source extraction remains provisional; a denominator is never invented or silently
@@ -53,10 +119,18 @@ borrowed from a similarly named company. Conflicting latest values defer deliver
 """
     if not company_id or not cutoff:
         return {}
+    context_metrics = (
+        'annual_revenue_cr', 'quarterly_revenue_cr', 'pbt_cr', 'pat_cr',
+        'quarterly_pat_cr', 'quarterly_ebitda_cr', 'quarterly_reported_ebitda_cr',
+        'borrowings_cr', 'gross_debt_cr', 'net_debt_cr', 'cash_cr',
+        'order_book_cr', 'order_book_including_L1_cr', 'order_book_excluding_L1_cr',
+    )
     with store.connect(path, readonly=True) as db:
         rows = [json.loads(r[0]) for r in db.execute(
-            "SELECT payload FROM research_facts WHERE company=? AND metric='annual_revenue_cr'", (company_id,))]
+            "SELECT payload FROM research_facts WHERE company=? AND metric IN ("+
+            ','.join('?' for _ in context_metrics)+')', (company_id, *context_metrics))]
     eligible = []
+    excluded = {metric: 'unavailable' for metric in context_metrics}
     for f in rows:
         if not f.get('public_at') or not f.get('period_end') or not f.get('source_id'):
             continue
@@ -64,12 +138,14 @@ borrowed from a similarly named company. Conflicting latest values defer deliver
             public=utc(f['public_at']);event_at=utc(cutoff);period=datetime.fromisoformat(f['period_end']).date()
         except (TypeError,ValueError):
             continue
+        metric = f.get('metric')
         if public > event_at or (event_at-public).days > 450 or period > public.date():
             continue
         if (event_at.date()-period).days > 630 or f.get('basis') != 'consolidated':
             continue
         value = f.get('value'); quote = f.get('evidence', '')
-        if not isinstance(value, (int, float)) or value <= 0 or f.get('unit') != 'INR_crore':
+        if (not isinstance(value, (int, float)) or not math.isfinite(value)
+                or f.get('unit') not in ('INR_crore', 'percent')):
             continue
         if f.get('extraction_method') in ('official_nse_xbrl_deterministic', 'official_nse_ixbrl_deterministic'):
             try:
@@ -78,6 +154,7 @@ borrowed from a similarly named company. Conflicting latest values defer deliver
             except (ValueError, OSError):
                 continue
             eligible.append(f)
+            excluded[metric] = None
             continue
         try:
             source = bi.read_source(path, f['source_id'])
@@ -86,19 +163,65 @@ borrowed from a similarly named company. Conflicting latest values defer deliver
             continue
         if compact(quote).casefold() not in compact(' '.join(p['text'] for p in pack['pages'])).casefold():
             continue
-        amounts = [float(n.replace(',', '')) for n in re.findall(r'(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d+)?)\s*(?:cr|crore)', quote, re.I)]
-        if value not in amounts:
+        exact_number = re.sub(r'[\s,]', '', f'{value:g}')
+        quoted_numbers = [re.sub(r'[\s,]', '', token) for token in
+                          re.findall(r'(?<![A-Za-z])[-+]?\d[\d,]*(?:\.\d+)?', quote)]
+        if exact_number not in quoted_numbers:
             continue
         eligible.append(f)
-    if not eligible:
-        return {}
-    newest = max(f['period_end'] for f in eligible)
-    latest = [f for f in eligible if f['period_end'] == newest]
-    if len({f['value'] for f in latest}) != 1:
-        return {'conflict': 'Conflicting latest consolidated annual revenue'}
-    f = max(latest, key=lambda v: utc(v['public_at']))
-    return {'annual_revenue_cr': f['value'], 'revenue_evidence': f,
-            'scope': 'consolidated', 'verification': 'source_span_checked_provisional_not_independent'}
+        excluded[metric] = None
+    selected = {}
+    conflicts = {}
+    for metric in context_metrics:
+        candidates = [f for f in eligible if f.get('metric') == metric]
+        if not candidates:
+            continue
+        newest = max(f['period_end'] for f in candidates)
+        latest = [f for f in candidates if f['period_end'] == newest]
+        if len({f['value'] for f in latest}) != 1:
+            conflicts[metric] = 'conflicting_latest_consolidated_values'
+            excluded[metric] = conflicts[metric]
+            continue
+        chosen = max(latest, key=lambda f: utc(f['public_at']))
+        selected[metric] = {k: chosen.get(k) for k in (
+            'metric', 'value', 'unit', 'basis', 'period_end', 'public_at',
+            'source_id', 'source_sha256', 'source_url', 'evidence',
+            'extraction_method', 'evidence_tier', 'independently_verified',
+        )}
+        excluded[metric] = None
+    if not selected and not conflicts:
+        result = {}
+    else:
+        result = {
+            'financial_facts': selected,
+            'financial_coverage': {
+                'available_metrics': sorted(selected),
+                'missing_or_excluded_metrics': {k: v for k, v in excluded.items() if v},
+                'conflicting_metrics': conflicts,
+            },
+            'scope': 'consolidated; point-in-time and source-retained',
+            'verification': 'source/hash checked; extraction provisional and not independently verified',
+            'market_cap_cr': None,
+            'market_cap_status': 'unavailable_no_source-backed_point-in-time_market_cap_in_research_facts',
+        }
+        if 'annual_revenue_cr' in conflicts:
+            result['conflict'] = 'Conflicting latest consolidated annual revenue'
+        for metric, fact_row in selected.items():
+            result[metric] = fact_row['value']
+        if 'annual_revenue_cr' in selected:
+            result['revenue_evidence'] = selected['annual_revenue_cr']
+        if 'order_book_cr' in selected and 'annual_revenue_cr' in selected:
+            result['order_book_to_revenue_pct'] = round(
+                selected['order_book_cr']['value'] / selected['annual_revenue_cr']['value'] * 100, 3)
+    if market_path:
+        market_cap, market_cap_status = _dated_market_cap(market_path, issuer_identity, cutoff)
+        result.update(
+            market_cap_cr=None,
+            dated_average_market_cap_cr=(market_cap or {}).get('value_cr'),
+            dated_market_cap_context=market_cap,
+            market_cap_status=market_cap_status,
+        )
+    return result
 
 
 def assess(event, pack, fact, settings, *, financial_context=None, analysis=None):
@@ -146,6 +269,27 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
     # Cover letter and feed describe THIS publication. Old results/acquisitions
     # appended as annexures must not be treated as new developments today.
     cover = header+' '+first
+    from .alert_quality import event_dates
+    occurrence=event_dates(pack)
+    result['event_dates']=occurrence
+    if event.get('published_at') and occurrence:
+        filing_day=utc(event['published_at']).date()
+        ages=[(filing_day-date.fromisoformat(d['date'])).days for d in occurrence]
+        if min(ages)>3:
+            result.update(novelty='historical_event_republished',direction='uncertain',
+                what_happened='Structured filing reports an event dated '+min(d['date'] for d in occurrence)+'.',
+                unknowns=['First public disclosure time and any incremental amendment require verification.'])
+            return decide('investigate','Recent upload describes an older event; not eligible as fresh news without verified incremental change.','historical_event_republished')
+    if re.search(r'committee of creditors|\bCOC\b',first,re.I) and re.search(r'prior intimation|meeting.{0,80}scheduled|notice of.{0,70}meeting',first,re.I):
+        result.update(novelty='procedural_notice',direction='uncertain')
+        return decide('suppress','Routine creditors meeting notice in existing proceedings, not a new insolvency admission.','administrative_insolvency_notice')
+    if event.get('provider')=='rbi' and re.search(r'minutes of.{0,60}monetary policy|monetary policy.{0,60}minutes',header,re.I):
+        result.update(novelty='minutes_of_prior_decision',direction='uncertain')
+        return decide('digest','Publication of meeting minutes is not a new policy-rate decision.','policy_minutes')
+    if re.search(r'financial results|quarter.{0,25}ended|limited review',header+' '+first[:1500],re.I) and re.search(r'CIRP|insolvency',text,re.I):
+        return decide('investigate','Results mention existing insolvency proceedings; verify current development instead of asserting a new admission.','results_with_existing_insolvency')
+    if re.search(r'assigned|transferred',first,re.I) and re.search(r'asset reconstruction|secured lender|assignment agreement',first,re.I):
+        return decide('investigate','Lender assignment is not a new insolvency admission; assess assignment terms and existing proceedings.','debt_assignment')
     classification_text=header+' '+compact((analysis or {}).get('development',{}).get('title','')+' '+(analysis or {}).get('development',{}).get('economic_development','')) if analysis else cover
     try:
         from . import local_sentiment
@@ -155,7 +299,7 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
     # Director eligibility affirmations contain 'not debarred' in both prose
     # and XBRL tag names. They describe a person, not a business restriction.
     appointment = re.search(r'appointment of (?:a |an )?(?:director|independent director)|TypeOfChange[^\n]{0,90}: Appointment', cover, re.I)
-    if appointment and not analysis:
+    if appointment and (not analysis or re.search(r'not\s+debarred|neither.{0,30}debarred',cover,re.I)):
         return decide('suppress', 'Director appointment/eligibility disclosure; no incremental business restriction established.', 'administrative_personnel')
     unchanged = r'(?:contents?|financial results)\s+(?:of the financial results\s+)?remain\s+unchanged'
     if re.search(unchanged, cover, re.I):
@@ -201,7 +345,7 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                'operational_restriction',restriction)
         if not analysis:return result
     if re.search(r'monetary penalty|\bpenalty\b|\bfine\b', header+' '+first, re.I) and not re.search(r'\bno\s+penalty|\bnil\s+penalty', cover, re.I):
-        result['direction'] = 'negative'
+        result['direction'] = 'potentially_negative'
         total_cr = 0.0; matched_amt = False
         for num, unit in re.findall(r'(?:₹|Rs\.?|INR)\s*(\d[\d,]*(?:\.\d+)?)\s*(crores?|cr\b|lakhs?|lacs?)?', text, re.I):
             cleaned = num.replace(',', '').strip()
@@ -301,10 +445,12 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
     if re.search(routine_personnel,header,re.I):
         return decide('suppress','Routine governance/personnel update; no incremental financial development established.','administrative')
     material_cover=re.search(r'approved.{0,90}(?:strategic investment|acquisition|dividend)|secured.{0,90}(?:order|contract)',cover,re.I)
-    routine_trademark=bool(re.search(r'grant of trademark|trademark registration|trademark.{0,25}granted', header+' '+cover[:600], re.I)) and not re.search(r'acquisit.{0,45}(?:company|business|stake|equity|shares|entity|subsidiar|brand)', header, re.I)
+    routine_trademark=bool(re.search(r'grant of trademark|trademark registration|trademark.{0,25}granted|certificates?.{0,40}registration.{0,15}trademarks?', header+' '+cover[:600], re.I)) and not re.search(r'acquisit.{0,45}(?:company|business|stake|equity|shares|entity|subsidiar|brand)', header, re.I)
+    if re.search(r'daily.{0,35}buy[ -]?back|buy[ -]?back.{0,35}daily report|schedule of meet|schedule of.{0,35}(?:investor|analyst)',header,re.I) and not material_cover:
+        return decide('suppress','Routine execution report or meeting schedule; no new capital-allocation decision or financial result established.','administrative')
     routine_ncd_redemption=bool(re.search(r'(?:redemption|repayment|maturity|confirmation of redemption/?payment of interest|certificate of interest payment|timely payment of interest).{0,60}(?:ncd|non[- ]convertible debenture|debenture|commercial paper|interest|principal)|(?:ncd|non[- ]convertible debenture|debenture).{0,60}(?:redemption|matured|maturity)', header+' '+cover[:600], re.I)) and not re.search(r'\b(?:default|delay in payment|unable to pay|insolvency|ibc|restructur\w*\s+of\s+debt)\b', classification_text, re.I)
-    routine_compliance=bool(re.search(r'regulation\s+(?:29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\)|10\s*\(\s*6\s*\)|7\s*\(\s*2\s*\)|39\s*\(\s*3\s*\)|57\s*\(\s*1\s*\)|74\s*\(\s*5\s*\))|asset/?liability management statement|reconciliation of share capital|statement of deviation|mutual fund.{0,40}\betf\b|liquid etf|sensex etf|\bnav\s+as\s+on\b|money market operations', header+' '+cover[:500], re.I)) and not re.search(r'\b(?:default|delay in payment|insolvency|ibc|order\s+(?:win|award|secured|received)|acquisit|buy[ -]?back|delisting|warning letter|import alert)\b', classification_text, re.I)
-    if routine_trademark or routine_ncd_redemption or routine_compliance or (re.search(r'board meeting|employee.*allot|esop|exchange correspondence|trading window|newspaper publication', header, re.I) and not material_cover and not re.search(r'financial results|acquisition|dividend|buy[ -]?back|delisting|capital reduction|outcome.{0,35}board\s+meeting|order.*(?:won|secured)|default|licen[cs]e.*cancel', header, re.I)):
+    routine_compliance=bool(re.search(r'regulation\s+(?:39\s*\(\s*3\s*\)|57\s*\(\s*1\s*\)|74\s*\(\s*5\s*\))|asset/?liability management statement|reconciliation of share capital|statement of deviation|mutual fund.{0,40}\betf\b|liquid etf|sensex etf|\bnav\s+as\s+on\b|money market operations', header+' '+cover[:500], re.I)) and not re.search(r'\b(?:default|delay in payment|insolvency|ibc|order\s+(?:win|award|secured|received)|acquisit|buy[ -]?back|delisting|warning letter|import alert)\b', classification_text, re.I)
+    if routine_trademark or routine_ncd_redemption or routine_compliance or (re.search(r'board meeting|employee.*allot|esop|exchange correspondence|trading window|newspaper publication', header, re.I) and not material_cover and not re.search(r'financial results|acquisition|dividend|buy[ -]?back|delisting|capital reduction|outcome.{0,35}board\s+meeting|order.*(?:won|secured)|default|licen[cs]e.*cancel|regulation\s*(?:7\s*\(\s*2\s*\)|29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\))', header, re.I)):
         return decide('suppress', 'Administrative or routine scheduled disclosure without established incremental economics.', 'administrative')
     if not event.get('published_at') or event.get('publication_basis')=='official_date_only_conservative_bound':
         return decide('investigate', 'Publication time unresolved.', 'publication_unknown')
@@ -328,74 +474,212 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             return result
         fc = financial_context or {}
         amount = fact.get('order_value_cr'); revenue = fc.get('annual_revenue_cr')
+        foreign_amt = fact.get('foreign_order_amount')
         if not issuer['ticker']:
             result['unknowns'] = ['Listed issuer identity must be resolved.']
             return result
-        # Joint ventures, consortium shares and multi-year recognition require a
-        # separate economics check, even when an impressive headline value exists.
-        if re.search(r'consortium|joint venture|including.*(?:subsidiar|associate)|aggregate.*(?:previous|earlier)', cover, re.I):
-            result['unknowns'] = ['Attributable issuer share or incremental group scope remains unresolved.']
+        # Only hold consortium/JV orders when the issuer's share is explicitly unquantified;
+        # consolidated subsidiary orders (e.g. "Company and its subsidiary") deliver immediately.
+        order_quote = (fact.get('source_quote') or '')
+        if re.search(r'\b(?:consortium|joint\s+venture)\b', order_quote, re.I) and not re.search(r'\b(?:company.?s\s+share|our\s+share|attributable\s+share)\b', order_quote, re.I):
+            result['unknowns'] = ['Attributable consortium/JV share remains unresolved.']
+            return result
+        if re.search(r'\baggregate.{0,40}(?:previous|earlier)\b', order_quote, re.I):
+            result['unknowns'] = ['Incremental order value versus earlier disclosures remains unresolved.']
             return result
         result['evidence'] = [{'source_id': pack['source_id'], 'quote': fact['source_quote']}]
         if amount and revenue:
             ratio = 100*amount/revenue
             result['order_revenue_ratio_pct'] = ratio
             result['evidence'].append({'source_id': fc['revenue_evidence']['source_id'], 'quote': fc['revenue_evidence']['evidence']})
-            result['why_it_matters'] = f'The disclosed order equals {ratio:.1f}% of reported consolidated annual revenue.'
+            result['why_it_matters'] = f'Order equals {ratio:.1f}% of consolidated annual revenue (INR {revenue:,.0f} Cr).'
+        elif amount:
+            result['why_it_matters'] = f'Confirmed order worth INR {amount:,.2f} Cr' + (f" from {fact['counterparty']}." if fact.get('counterparty') else '.')
+        elif foreign_amt:
+            result['why_it_matters'] = f"Confirmed order worth {foreign_amt['raw']}" + (f" from {fact['counterparty']}." if fact.get('counterparty') else '.')
         else:
-            result['unknowns'].append('Comparable annual revenue or an unambiguous attributable order value remains unknown; no ratio or earnings impact is assumed.')
-            result['why_it_matters'] = 'The development changes the disclosed contract pipeline. Financial magnitude and profitability require further context.'
-        result['risks'] = ['Contract profitability, execution timing and payment terms may limit the eventual financial benefit.']
+            result['unknowns'].append('Unambiguous order value remains unavailable in the filing cover.')
+            result['why_it_matters'] = 'Confirmed contract disclosure; value requires further verification.'
+        result['risks'] = ['Execution timeline, margins and working-capital terms are not yet established.']
         result['direction'] = 'potentially_positive' if result['event_type'] == 'order_win' else 'potentially_negative'
-        # A source-explicit business milestone can justify a bounded preliminary
-        # notice without waiting for a revenue denominator or generative research.
+        # Immediate factual delivery WITHOUT waiting for Gemini or remote financial-context fetch!
         milestone = re.search(r'\b(?:largest(?:[ -]ever)?\s+(?:single\s+)?(?:order|contract)|first\s+(?:ever\s+)?(?:order|contract)\s+in\b)', text, re.I)
         if not analysis and milestone and event['provider'] in ('nse','bse'):
-            result.update(preliminary=True, local_factual_complete=True, financial_materiality='issuer_reported_business_milestone_not_earnings_estimate')
-            result['why_it_matters'] += ' The issuer describes this as a business milestone; that characterization is not independent verification of profitability.'
-            return decide('deliver', 'Confirmed source-explicit business milestone; preliminary facts with financial impact still under research.', result['event_type'])
-        if not analysis and event['provider'] in ('nse','bse') and amount and revenue:
-            ratio = 100*amount/revenue
-            # Event- and scale-aware factual materiality (no single universal % across all company sizes/industries).
-            large_cap_material = (revenue >= 10000 and (ratio >= 5.0 or (amount >= 1000 and ratio >= 2.0)))
-            mid_small_material = (revenue < 10000 and (ratio >= 10.0 or (result['event_type'] == 'order_cancellation' and ratio >= 5.0)))
-            if large_cap_material or mid_small_material:
-                mat_level = 'high' if (ratio >= 20.0 or amount >= 1000) else 'moderate'
+            result.update(preliminary=True, local_factual_complete=True, financial_materiality='high')
+            return decide('deliver', 'Confirmed source-explicit business milestone delivered immediately.', result['event_type'])
+        if not analysis and event['provider'] in ('nse','bse'):
+            if amount and revenue:
+                ratio = 100*amount/revenue
+                large_cap_material = (revenue >= 10000 and (ratio >= 3.0 or amount >= 500))
+                mid_small_material = (revenue < 10000 and (ratio >= 5.0 or amount >= 50))
+                if large_cap_material or mid_small_material:
+                    mat_level = 'high' if (ratio >= 15.0 or amount >= 500) else 'moderate'
+                    result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
+                    return decide('deliver', f'Locally verified {result["event_type"]} (INR {amount:,.2f} Cr; {ratio:.1f}% of consolidated annual revenue).', result['event_type'])
+                if ratio < 1.5 and amount < 25:
+                    result.update(financial_materiality='low', local_factual_complete=True)
+                    return decide('digest', f'Small confirmed contract ({ratio:.2f}% of revenue, INR {amount:,.2f} Cr).', result['event_type'])
+            elif amount and amount >= 25.0:
+                # Never block material confirmed orders waiting for uncached annual_revenue_cr or Gemini!
+                mat_level = 'high' if amount >= 250.0 else 'moderate'
                 result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
-                result['why_it_matters'] += ' Factual corporate disclosure verified locally; not a market prediction or earnings forecast.'
-                return decide('deliver', f'Locally verified {result["event_type"]} ({ratio:.1f}% of consolidated annual revenue); no generative LLM required.', result['event_type'])
-            if ratio < 1.5 and amount < 50:
-                result.update(financial_materiality='low', local_factual_complete=True)
-                return decide('digest', f'Small confirmed contract ({ratio:.2f}% of revenue, INR {amount:,.2f} Cr); retained for observation without deep LLM spend.', result['event_type'])
+                return decide('deliver', f'Locally verified {result["event_type"]} (INR {amount:,.2f} Cr); delivered immediately without waiting for financial-context retrieval or LLM.', result['event_type'])
+            elif foreign_amt and foreign_amt.get('value_million', 0) >= 3.0:
+                mat_level = 'high' if foreign_amt['value_million'] >= 30.0 else 'moderate'
+                result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level)
+                return decide('deliver', f'Locally verified {result["event_type"]} ({foreign_amt["raw"]}); delivered immediately.', result['event_type'])
         if not analysis:
-            result['reason'] = 'Confirmed contract retained for event-specific economics; no mandatory order/revenue percentage applies.'
+            result['reason'] = 'Confirmed contract retained for event-specific economics; below immediate factual threshold.'
             return result
-    # Local factual delivery for confirmed definitive controlling acquisitions (excluding internal step-down transfers)
+    # Immediate factual delivery for SEBI PIT Regulation 7(2) / Form C disclosed insider transactions
+    if not analysis and (fact or {}).get('category') == 'SEBI PIT insider transaction disclosure' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
+        action = fact.get('transaction_action') or 'unknown'
+        mode = fact.get('transaction_mode') or 'unspecified'
+        role = (fact.get('person_role') or '').lower()
+        val_inr = fact.get('transaction_value_inr')
+        shares = fact.get('shares')
+        hist = fact.get('insider_history') or {}
+        repeated = bool(hist.get('repeated_insider_activity'))
+        is_key_insider = bool(re.search(r'promoter|cfo|chief\s+financial|ceo|chief\s+executive|managing\s+director|whole[- ]?time\s+director|director|kmp', role))
+        result.update(
+            event_type='insider_transaction',
+            novelty='repeated_insider_activity' if repeated else 'statutory_insider_disclosure',
+            direction='potentially_positive' if action == 'acquisition' else 'potentially_negative' if action == 'disposal' else 'uncertain',
+            what_happened=fact.get('summary') or '',
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            insider_details={
+                'person_name': fact.get('person_name'), 'person_role': fact.get('person_role'),
+                'action': action, 'mode': mode, 'shares': shares,
+                'value_inr': val_inr, 'tx_date': fact.get('transaction_date'),
+                'statutory_disclosure': True, 'allegation_of_unlawful_insider_trading': False,
+                'insider_history': hist,
+            },
+            risks=['Statutory SEBI PIT disclosure of a legal transaction; not an allegation of unlawful insider trading and not a guarantee of future stock performance.'],
+        )
+        # Exclude non-market ESOP exercises, gifts, transmissions, off-market transfers from immediate alerts
+        if mode in ('esop', 'gift_or_transmission', 'off_market', 'allotment'):
+            result.update(financial_materiality='low', local_factual_complete=True)
+            return decide('digest', f'Non-market SEBI PIT disclosure ({mode}); retained internally.', 'insider_transaction')
+        # Open-market / on-market promoter, director, CFO, CEO, MD, KMP purchase or sale
+        qualifies_value = bool(val_inr is not None and val_inr >= 500_000)  # >= INR 5 lakh
+        qualifies_repeat = bool(repeated and ((val_inr is not None and val_inr >= 200_000) or (shares is not None and shares >= 2000)))
+        qualifies_qty_no_val = bool(val_inr is None and is_key_insider and mode == 'open_market' and shares is not None and shares >= 5000)
+        if action in ('acquisition', 'disposal') and (mode in ('open_market', 'unspecified')) and is_key_insider and (qualifies_value or qualifies_repeat or qualifies_qty_no_val):
+            mat_level = 'high' if ((val_inr and val_inr >= 10_000_000) or (repeated and action == 'acquisition')) else 'moderate'
+            why_parts = []
+            if mode == 'open_market':
+                why_parts.append(f"Open-market {action} by {fact.get('person_role') or 'company insider'}")
+            else:
+                why_parts.append(f"Disclosed {action} by {fact.get('person_role') or 'company insider'}")
+            if repeated:
+                cnt = hist.get('same_person_90d_count', 2)
+                tot_sh = hist.get('same_person_90d_shares')
+                why_parts.append(f"repeated activity ({cnt} filings in 90d" + (f", {tot_sh:,} shares cumulative)" if tot_sh else ")"))
+            result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level,
+                          why_it_matters='; '.join(why_parts) + '.')
+            return decide('deliver', f'Locally verified statutory SEBI PIT {action} by {fact.get("person_role") or "insider"} delivered immediately.', 'insider_transaction')
+        result.update(financial_materiality='low', local_factual_complete=True)
+        return decide('digest', 'SEBI PIT disclosure below immediate materiality threshold; retained for insider history tracking.', 'insider_transaction')
+    # Immediate factual delivery for SEBI SAST Reg 29(1)/(2) & Promoter Pledge Reg 31(1)/(2)
+    if not analysis and (fact or {}).get('category') in ('SAST shareholding disclosure', 'Promoter pledge disclosure') and event['provider'] in ('nse', 'bse', 'nse_sast') and issuer.get('ticker'):
+        action = fact.get('transaction_action') or 'unknown'
+        mode = fact.get('transaction_mode') or 'unspecified'
+        pct = fact.get('pct_change')
+        promoter = bool(fact.get('is_promoter'))
+        ev_t = 'promoter_pledge' if fact['category'] == 'Promoter pledge disclosure' else 'sast_shareholding'
+        result.update(
+            event_type=ev_t,
+            novelty='statutory_sast_disclosure',
+            direction='potentially_positive' if action in ('acquisition', 'pledge_release') else 'potentially_negative' if action in ('disposal', 'pledge_invocation', 'pledge_creation') else 'uncertain',
+            what_happened=fact.get('summary') or '',
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            risks=['Statutory SEBI SAST disclosure of a shareholding change; does not by itself establish operational performance.'],
+        )
+        if mode in ('inter_se', 'preferential_or_allotment'):
+            result.update(financial_materiality='low', local_factual_complete=True)
+            return decide('digest', f'Non-open-market SAST disclosure ({mode}); retained internally.', ev_t)
+        if ev_t == 'promoter_pledge' and (action == 'pledge_invocation' or (pct and pct >= 1.0)):
+            result.update(preliminary=True, local_factual_complete=True, financial_materiality='high' if action == 'pledge_invocation' else 'moderate',
+                          why_it_matters=f'Promoter pledge {action.replace("pledge_", "")} disclosed under SEBI SAST Regulation 31.')
+            return decide('deliver', 'Locally verified material promoter pledge disclosure.', ev_t)
+        if ev_t == 'sast_shareholding' and mode == 'open_market' and action in ('acquisition', 'disposal') and pct and pct >= 0.5:
+            mat_level = 'high' if (pct >= 2.0 or (promoter and pct >= 1.0)) else 'moderate'
+            result.update(preliminary=True, local_factual_complete=True, financial_materiality=mat_level,
+                          why_it_matters=f'Open-market {action} of {pct:.2f}% equity disclosed under SEBI SAST Regulation 29.')
+            return decide('deliver', f'Locally verified open-market SAST {action} ({pct:.2f}%).', ev_t)
+        result.update(financial_materiality='low', local_factual_complete=True)
+        return decide('digest', 'SAST shareholding disclosure below immediate alert threshold; retained internally.', ev_t)
+    # Immediate factual delivery for Commercial Production / Plant Commissioning
+    if not analysis and (fact or {}).get('category') == 'Commercial production disclosure' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
+        result.update(
+            preliminary=True, local_factual_complete=True, direction='potentially_positive',
+            novelty='commercial_production_commenced', financial_materiality='moderate',
+            what_happened=fact.get('source_quote') or fact.get('summary') or '',
+            why_it_matters='Commencement of commercial production or new facility commissioning expands operating capacity.',
+            risks=['Capacity utilization ramp-up, margins and demand realization remain to be seen.'],
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+        )
+        return decide('deliver', 'Locally verified commencement of commercial production / plant commissioning.', 'commercial_production')
+    # Immediate factual delivery for Confirmed Active Regulatory Restriction (USFDA, import alert, licence cancellation, debarment)
+    if not analysis and (fact or {}).get('category') == 'Regulatory restriction disclosure' and event['provider'] in ('nse', 'bse', 'rbi') and issuer.get('ticker'):
+        result.update(
+            preliminary=True, local_factual_complete=True, direction='potentially_negative',
+            novelty='active_regulatory_restriction', financial_materiality='high',
+            what_happened=fact.get('source_quote') or fact.get('summary') or '',
+            why_it_matters='Binding regulatory restrictions, import alerts or licence revocations can directly impact operations.',
+            risks=['Exact revenue exposure, remediation timeline and appeal status require follow-up review.'],
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+        )
+        return decide('deliver', 'Locally verified active regulatory/operational restriction.', 'operational_restriction')
+    # Immediate factual delivery for Confirmed CEO/MD/CFO/Auditor Resignation or Fraud
+    if not analysis and (fact or {}).get('category') == 'Governance or auditor disclosure' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
+        result.update(
+            preliminary=True, local_factual_complete=True, direction='potentially_negative',
+            novelty='material_governance_event', financial_materiality='high',
+            what_happened=fact.get('source_quote') or fact.get('summary') or '',
+            why_it_matters='Key executive/auditor exit or governance/fraud disclosure is a material corporate risk signal.',
+            risks=['Transition plan, stated resignation reason and financial impact require detailed inspection.'],
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+        )
+        return decide('deliver', 'Locally verified key leadership/auditor exit or governance disclosure.', 'governance_exit')
+    # Immediate factual delivery for Approved Buyback / Delisting
+    if not analysis and (fact or {}).get('category') == 'Capital allocation disclosure' and event['provider'] in ('nse', 'bse') and issuer.get('ticker'):
+        result.update(
+            preliminary=True, local_factual_complete=True, direction='mixed',
+            novelty='approved_capital_allocation', financial_materiality='moderate',
+            what_happened=fact.get('source_quote') or fact.get('summary') or '',
+            why_it_matters='Board-approved buyback or delisting directly alters capital structure and minority shareholder terms.',
+            risks=['Offer price, acceptance ratio and regulatory/shareholder approvals remain key variables.'],
+            evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+        )
+        return decide('deliver', 'Locally verified board-approved buyback/delisting disclosure.', 'capital_allocation')
+    # Local factual delivery for confirmed definitive controlling/material acquisitions (excluding internal step-down transfers)
     if (not analysis and (fact or {}).get('category') == 'Acquisition disclosure'
             and event['provider'] in ('nse','bse') and issuer.get('ticker')
             and not re.search(r'step.down subsidiar|wholly owned subsidiar.{0,40}internal|inter.?se transfer|proposed|intends to|exploring|non[- ]binding', cover, re.I)):
         controlling = bool(re.search(r'\b(?:100\s*%|wholly[- ]owned|controlling\s+stake|majority\s+stake|(?:5[1-9]|[6-9]\d)\s*%)\b', cover, re.I))
-        deal_amts = [float(m[0].replace(',','')) for m in re.findall(r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr)\b', cover, re.I)]
-        usd_amts = re.findall(r'(?:USD|US\$|\$)\s*[\d,]+(?:\.\d+)?\s*(?:million|mn|billion|bn)?\b', cover, re.I)
+        deal_cr = fact.get('deal_value_cr')
+        if deal_cr is None:
+            deal_amts = [float(m[0].replace(',','')) for m in re.findall(r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr)\b', cover, re.I)]
+            deal_cr = deal_amts[0] if len(set(deal_amts)) == 1 else None
+        usd_amts = [fact['foreign_deal_amount']['raw']] if fact.get('foreign_deal_amount') else re.findall(r'(?:USD|US\$|\$)\s*[\d,]+(?:\.\d+)?\s*(?:million|mn|billion|bn)?\b', cover, re.I)
         fc = financial_context or {}
         rev = fc.get('annual_revenue_cr')
-        deal_cr = deal_amts[0] if len(set(deal_amts)) == 1 else None
-        scale_sig = bool(deal_cr and rev and (100 * deal_cr / rev >= 5.0))
+        scale_sig = bool((deal_cr and rev and (100 * deal_cr / rev >= 5.0)) or (deal_cr and deal_cr >= 25.0))
         raw_summary = (fact.get('summary') or '').strip()
         has_concrete_summary = bool(raw_summary and raw_summary.lower() != 'the company published an acquisition-related disclosure.')
         has_disclosed_value = bool(deal_cr is not None or usd_amts)
-        if (controlling or scale_sig) and has_disclosed_value and has_concrete_summary:
+        if (controlling or scale_sig) and (has_disclosed_value or (controlling and has_concrete_summary)):
             result.update(
                 preliminary=True, local_factual_complete=True, direction='mixed',
                 novelty='definitive_acquisition_disclosure',
-                financial_materiality='high' if (deal_cr and rev and 100*deal_cr/rev >= 15.0) else 'moderate',
+                financial_materiality='high' if ((deal_cr and rev and 100*deal_cr/rev >= 15.0) or (deal_cr and deal_cr >= 250.0)) else 'moderate',
                 what_happened=fact.get('summary') or 'The issuer disclosed a definitive acquisition or controlling stake transaction.',
-                why_it_matters=(f'Disclosed consideration INR {deal_cr:,.2f} Cr ({100*deal_cr/rev:.1f}% of consolidated annual revenue). ' if (deal_cr and rev) else '')
-                    + 'Controlling acquisitions change business mix and capital allocation. Factual corporate disclosure verified locally; not a market prediction.',
+                why_it_matters=(f'Disclosed consideration INR {deal_cr:,.2f} Cr' + (f' ({100*deal_cr/rev:.1f}% of consolidated annual revenue). ' if rev else '. ')) if deal_cr else 'Controlling acquisition changes business mix and capital allocation.',
                 risks=['Integration execution, valuation multiple, funding structure and target profitability remain to be evaluated.'],
                 evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
             )
-            return decide('deliver', 'Locally verified definitive controlling/material acquisition; no generative LLM required.', 'acquisition_disclosure')
+            return decide('deliver', 'Locally verified definitive controlling/material acquisition delivered immediately.', 'acquisition_disclosure')
     # Local factual delivery for confirmed financial results with unambiguous large YoY revenue/profit move
     if (not analysis and (fact or {}).get('category') == 'Financial results disclosure'
             and event['provider'] in ('nse','bse') and issuer.get('ticker')
@@ -415,8 +699,9 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             )
             return decide('deliver', f'Locally verified financial results ({yoy.group(1)} {yoy.group(2)} {yoy.group(3)}% YoY); no generative LLM required.', 'financial_results')
     # High-impact national policy can clear a fast gate with a concrete original
-    # change; generic policy words, individual-bank boilerplate and proposals cannot.
-    if event['provider'] == 'rbi' and re.search(r'monetary policy|repo rate|policy rate', header, re.I):
+    # change; generic policy words, MPC minutes, individual-bank boilerplate and proposals cannot.
+    if (event['provider'] == 'rbi' and re.search(r'monetary policy|repo rate|policy rate', header, re.I)
+            and not re.search(r'\bminutes\b', header + ' ' + first[:300], re.I)):
         change = re.search(r'(?:reduce[ds]?|increase[ds]?|cut|raise[ds]?).{0,70}(?:repo rate|policy rate).{0,130}(?:basis points|per cent|%)', first, re.I)
         if change:
             result.update(novelty='explicit_rate_change', direction='mixed', financial_materiality='systemic_rate_change_company_impact_unknown',
@@ -425,6 +710,11 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                 risks=['Company effects depend on repricing, funding mix and prior expectations.'])
             return decide('deliver', 'Explicit national policy-rate change; no company-specific earnings or stock reaction is inferred.', 'monetary_policy_change', re.escape(change[0]))
     if analysis:
+        development_text=(analysis.get('development') or {}).get('economic_development','')
+        cited_ids=re.findall(r'prospective-source-[a-f0-9]+',development_text)
+        if any(sid!=pack['source_id'] for sid in cited_ids):
+            result.update(novelty='cross_source_summary_conflict',direction='uncertain')
+            return decide('investigate','Current development summary mixes other filings; reconcile original-source facts before delivery.','source_scope_conflict')
         if analysis.get('development',{}).get('status') not in ('final_rule','implementation','reported_development'):
             result['reason']='Ambiguous, proposed or irrelevant development lacks established incremental significance.'
             return result
@@ -531,11 +821,17 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                     mat in ('high', 'moderate')
                     or result['event_type'] in ('operational_restriction', 'insolvency_or_debt_event')
                     or is_real_closure
-                    or bool(re.search(r'financial results|earnings|net profit|revenue.{0,30}(?:rose|jumped|grew|fell|dropped)|acquisit|merger|demerger|\bppa\b|power purchase|import alert|warning letter|cease.{0,10}desist|insolvency|\bibc\b|refinanc|debt repay|cash burn|competitor|raw material|commodity|commercial production|buy[ -]?back', classification_text, re.I))
+                    or bool(re.search(r'financial results|earnings|net profit|revenue.{0,30}(?:rose|jumped|grew|fell|dropped)|acquisit|merger|demerger|\bppa\b|power purchase|import alert|warning letter|cease.{0,10}desist|insolvency|\bibc\b|refinanc|debt repay|cash burn|competitor|raw material|commodity|commercial production|buy[ -]?back|inter[- ]corporate\s+loan', classification_text, re.I))
                 )
                 if corporate_material and not re.search(r'extension', header, re.I):
+                    from .alert_quality import detect_filing_contradictions, extract_loan_agreements
+                    raw_blob = dev_text + '\n' + text[:12000]
+                    loans = extract_loan_agreements(raw_blob)
+                    contradictions = detect_filing_contradictions(raw_blob)
+                    is_loan = bool(loans) or bool(re.search(r'\binter[- ]corporate\s+loan\b', classification_text + ' ' + dev_text, re.I))
                     ev_type = result['event_type'] if result['event_type'] != 'unclassified' else (
-                        'contract_development' if is_order_or_po
+                        'inter_corporate_loan' if is_loan
+                        else 'contract_development' if is_order_or_po
                         else 'earnings_update' if re.search(r'financial results|quarterly results|earnings|net profit', classification_text, re.I)
                         else 'acquisition_disclosure' if re.search(r'acquisit|merger|demerger', classification_text, re.I) and not routine_trademark
                         else 'funding_cost_change' if re.search(r'fixed deposits|deposit rates|funding costs', classification_text, re.I)
@@ -544,12 +840,48 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                         else 'business_closure_restructuring' if is_real_closure
                         else 'material_corporate_development'
                     )
+                    # Unverified denominator guard: NEVER claim 'high' materiality or 'in excess of annual revenue'
+                    # when no sourced annual_revenue_cr exists in financial_context!
+                    fc_here = financial_context or {}
+                    has_rev_denom = bool(fc_here.get('annual_revenue_cr'))
+                    clean_risks = list(h0['counterarguments'])
+                    if not has_rev_denom:
+                        clean_risks = [
+                            r for r in clean_risks
+                            if not re.search(r'\bin\s+excess\s+of\s+annual\s+revenue\b|\bexceeds?\s+annual\s+revenue\b', r, re.I)
+                        ]
+                        if not clean_risks:
+                            clean_risks = ['Financial significance relative to cash balance and annual revenue requires verified financial statements.']
+                        if mat == 'high' and ev_type not in ('operational_restriction', 'insolvency_or_debt_event'):
+                            mat = 'undetermined'
+                            financial_unknowns.append('Annual revenue / cash balance denominator unavailable; materiality marked under review.')
+                    if contradictions:
+                        for c in contradictions[:2]:
+                            clean_risks.insert(0, c['summary'])
+                        if mat == 'high':
+                            mat = 'undetermined'
+                    why_text = h0['mechanism']
+                    if is_loan and loans:
+                        total_loan_cr = sum(a['amount_cr'] for a in loans if a.get('amount_cr'))
+                        loan_bits = ['Interest income if drawn and repaid as agreed']
+                        if any(a.get('security') == 'unsecured' for a in loans):
+                            loan_bits.append('unsecured credit/repayment exposure')
+                        if any(a.get('equity_conversion_option') for a in loans):
+                            loan_bits.append('potential equity conversion changing debt into illiquid private equity')
+                        if any(a.get('related_party_or_subsidiary') for a in loans):
+                            loan_bits.append('intra-group subsidiary capital allocation')
+                        if len(loans) > 1 and total_loan_cr:
+                            why_text = f"Combined commitment up to ₹{total_loan_cr:,.2f} Cr across {len(loans)} loan agreements: " + '; '.join(loan_bits) + '.'
+                        elif why_text and _is_repetitive(why_text, dev_text, issuer['name']):
+                            why_text = 'Key economics: ' + '; '.join(loan_bits) + '.'
                     result.update(direction=resolved_dir, novelty='source_supported_development',
-                        financial_materiality=mat if mat != 'undetermined' else (h0.get('materiality_basis') or 'event_specific_corporate_catalyst'),
+                        financial_materiality=mat if mat != 'undetermined' else 'undetermined',
                         what_happened=dev_text,
-                        why_it_matters=h0['mechanism'], risks=h0['counterarguments'],
+                        why_it_matters=why_text, risks=clean_risks,
                         unknowns=h0.get('unknowns', [])+financial_unknowns,
-                        evidence=analysis['development']['evidence'])
+                        evidence=analysis['development']['evidence'],
+                        loan_agreements=loans,
+                        filing_contradictions=contradictions)
                     return decide('deliver', f'Source-supported {ev_type.replace("_", " ")} passed automated financial critique and event-specific significance checks.', ev_type,
                                   significance=mat if mat in ('high', 'moderate') else 'moderate')
         result['reason'] = 'Completed reasoning does not establish notification importance, current exposure or incremental economics.'
@@ -615,72 +947,19 @@ def _is_repetitive(candidate, summary, issuer_name):
 
 
 def render(event, assessment, fact=None, analysis=None, *, evaluators=()):
-    """Telegram HTML, escaped complete fields; never slice rendered HTML tags."""
-    esc = lambda s, n=550: html.escape(compact(str(s))[:n], quote=True)
-    assessment=dict(assessment)
-    withheld=assessment['decision']!='deliver'
-    review=(analysis or {}).get('financial_review') or {}
-    hypotheses=(analysis or {}).get('reasoning',{}).get('hypotheses',[])
-    if withheld and hypotheses and analysis.get('financial_review_status')=='completed' and not review.get('unsupported_or_overstated_claims'):
-        h=hypotheses[0]
-        assessment.update(what_happened=analysis['development']['economic_development'],
-            why_it_matters=h['mechanism'],risks=h['counterarguments'],unknowns=h['unknowns'],direction=h['direction'])
-    issuer = assessment['issuer']; direction = assessment['direction']
-    indirect = assessment['event_type'] == 'indirect_economic_catalyst'
-    kind=assessment['event_type'].replace('_',' ').capitalize()
-    lines=[f"{direction_badge(direction)} <b>{esc(issuer['name'],150)}"+(f" | {esc(issuer['ticker'])}" if issuer['ticker'] else '')+'</b>',
-           f"{esc(kind)} · {esc(direction.replace('_',' '))} fundamental impact"]
-    if assessment.get('preliminary'):
-        lines.append('<b>PRELIMINARY INFORMATION</b>')
-    lines.extend([filing_publication_line(event),''])
-    summary=assessment['what_happened'] or assessment['reason']
-    order=(fact or {}).get('order_value_cr')
-    if not analysis and order and assessment['event_type'] in ('order_win','order_cancellation'):
-        action='reported a new order' if assessment['event_type']=='order_win' else 'reported an order cancellation'
-        summary=f"The company {action} worth ₹{order:,.2f} Cr."
-    lines.extend(['<b>What happened</b>',esc(summary,420)])
-    figures=[]
-    if order and not any(re.sub(r'[,.\s]','',value) in re.sub(r'[,.\s]','',summary) for value in (f'{order:g}',f'{order:.2f}')):
-        figures.append(f"Order ₹{order:,.2f} Cr")
-    fc = assessment.get('financial_context') or {}
-    ratio=assessment.get('order_revenue_ratio_pct')
-    if ratio is not None and fc.get('annual_revenue_cr'):
-        figures.append(f"Consolidated annual revenue ₹{fc['annual_revenue_cr']:,.2f} Cr")
-        if f'{ratio:.1f}%' not in assessment['why_it_matters']:
-            figures.append(f"Order/revenue {ratio:.1f}%")
-    if assessment.get('penalty_cr'):
-        figures.append(f"Penalty ₹{assessment['penalty_cr']*100:,.2f} lakh")
-    if figures:
-        lines.append(' · '.join(figures))
-    if analysis and indirect:
-        lines.append('<b>Potential exposure</b> · '+esc(' · '.join(h['company_id'] for h in hypotheses[:3])))
-    why=assessment['why_it_matters']
-    if why and _is_repetitive(why, summary, issuer['name']):
-        alternatives=[h.get('materiality_basis') for h in hypotheses if h.get('direction')==direction]
-        why=next((basis for basis in alternatives if basis and not _is_repetitive(basis, summary, issuer['name'])),'')
-    if why:
-        lines += ['', '<b>Why it matters</b>',esc(why,450)]
-    comparisons = (analysis or {}).get('historical_memory_candidates') or (analysis or {}).get('historical_market_comparables') or []
-    for comp in comparisons:
-        outcome=next((o for o in comp.get('outcomes') or [] if o.get('excess_return_pp') is not None
-                      and comp.get('outcome_identity_version')==2 and o.get('company_id') in comp.get('companies',[])
-                      and o.get('comparable_event_id')==comp.get('event_id') and o.get('holding_sessions')==5),None)
-        if outcome:
-            title=(comp.get('development') or {}).get('title') or 'Prior event'
-            date=(comp.get('public_at') or '')[:10]
-            lines += ['', '<b>Historical comparison</b>',
-                      esc(f"{title} · {date} · {outcome['company_id']} 5-session excess {outcome['excess_return_pp']:+.2f} pp (provisional)",300)]
-            break
-    watch=next(iter(assessment['risks'] or assessment['unknowns']),None)
-    if watch:
-        lines += ['', '<b>Watch</b> · '+esc(watch,280)]
-    if withheld:
-        lines += ['', '<i>Local preview only</i> · '+esc(assessment['reason'],280)]
-    url = event.get('url', '')
-    if urlparse(url).scheme == 'https':
-        label='View publisher report' if event.get('source_authority')=='publisher_report' else 'View official source'
-        lines += ['', '<a href="'+html.escape(url, quote=True)+'">'+label+'</a>']
-    text = '\n'.join(lines)
-    if len(text.encode('utf-16-le'))//2 > 3900:
-        raise ValueError('Notification exceeds conservative Telegram length bound')
-    return text
+    """Telegram HTML, escaped complete sentences; never slices mid-sentence or mid-tag."""
+    from .telegram_formatter import render_equity_alert
+    assessment = dict(assessment)
+    withheld = assessment['decision'] != 'deliver'
+    review = (analysis or {}).get('financial_review') or {}
+    hypotheses = (analysis or {}).get('reasoning', {}).get('hypotheses', [])
+    if withheld and hypotheses and analysis.get('financial_review_status') == 'completed' and not review.get('unsupported_or_overstated_claims'):
+        h = hypotheses[0]
+        assessment.update(
+            what_happened=analysis['development']['economic_development'],
+            why_it_matters=h['mechanism'],
+            risks=h['counterarguments'],
+            unknowns=h['unknowns'],
+            direction=h['direction'],
+        )
+    return render_equity_alert(event, assessment, fact, analysis)

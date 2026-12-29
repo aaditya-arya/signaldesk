@@ -1,0 +1,29 @@
+[Unit]
+Description=SignalDesk private equity and commodity research
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=10min
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=signaldesk
+Group=signaldesk
+WorkingDirectory=/opt/signaldesk
+ExecStart=/opt/signaldesk/.venv/bin/python -m tools.run_live --port 3000
+Restart=on-failure
+RestartSec=15s
+Environment=PYTHONUNBUFFERED=1
+Environment=SIGNALDESK_CLOUD_BOOTSTRAP=1
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=MALLOC_ARENA_MAX=2
+MemoryMax=1500M
+TasksMax=128
+NoNewPrivileges=true
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

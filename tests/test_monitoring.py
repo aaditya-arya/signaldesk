@@ -1,6 +1,7 @@
 """Isolated lifecycle and scheduling tests with explicitly fictional filings."""
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -9,6 +10,8 @@ from server import live_paper as live, monitoring as mon, research_store as stor
 
 class MonitoringTests(unittest.TestCase):
     def setUp(self):
+        mode=patch('server.volume_shockers.enabled',return_value=False)
+        mode.start();self.addCleanup(mode.stop)
         directory=tempfile.TemporaryDirectory();self.addCleanup(directory.cleanup)
         self.path=Path(directory.name)/'live.db';live.initialize(self.path)
         self.company={'company_key':'INE000000001','ticker':'FIXTURE','name':'Fixture Company'}

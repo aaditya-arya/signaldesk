@@ -104,7 +104,7 @@ def run(path=None,*,limit=None,stop_event=None):
             (result['status'],store.encode({**task,'last_observation_check_at':store.stamp(),'observation':result}),row['id']))
         results.append({'task_id':row['id'],**result})
     value={'checked_at':store.stamp(),'pending_before_batch':pending,'acquisition':'explicit_retained_price_reuse_no_fresh_broker_request','results':results}
-    out=bi.ROOT/'research/results/prospective/outcomes.json';out.write_text(json.dumps(value,indent=2),encoding='utf-8')
+    out=bi.ROOT/'research/results/prospective/outcomes.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(value,indent=2),encoding='utf-8')
     print(json.dumps({'tasks_checked':len(results),'observed':sum(r['status'].startswith('observed') for r in results)}))
     return value
 

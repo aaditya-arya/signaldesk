@@ -1,0 +1,58 @@
+# TEMPLATE ONLY. It is outside .github/workflows and therefore cannot run.
+# Move only after a production branch, restricted tailnet identity and secrets
+# have been reviewed, and after the first manual unified bootstrap is healthy.
+name: SignalDesk selective production update
+on:
+  push:
+    branches: [signaldesk-production-approved]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-build-deploy:
+    if: github.ref == 'refs/heads/signaldesk-production-approved'
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Offline application tests
+        run: |
+          python -m pip install -r requirements-dev.txt pytest
+          python -m pytest -q tests/test_unified_cloud.py tests/test_deployment_phase11.py tests/test_commodity_bootstrap_isolation.py tests/test_live_paper.py tests/test_commodity.py tests/test_commodity_phase1.py
+      - name: Build and verify code-only package
+        run: |
+          npm ci
+          npm run build
+          python -m tools.package_update
+          python -m tools.verify_update release/signaldesk-update.zip
+          sha256sum release/signaldesk-update.zip
+      - name: Join restricted private tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:signaldesk-ci
+      - name: Verify pinned SSH identity and deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.SIGNALDESK_DEPLOY_HOST }}
+          DEPLOY_KEY: ${{ secrets.SIGNALDESK_DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.SIGNALDESK_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/signaldesk-deploy-key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
+          sha="$(sha256sum release/signaldesk-update.zip | cut -d' ' -f1)"
+          remote="/tmp/signaldesk-update-${sha:0:16}.zip"
+          ssh_args=(-i "$RUNNER_TEMP/signaldesk-deploy-key" -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o BatchMode=yes)
+          ssh "${ssh_args[@]}" "signaldesk-deploy@$DEPLOY_HOST" 'df -B1 /opt/signaldesk'
+          scp "${ssh_args[@]}" release/signaldesk-update.zip "signaldesk-deploy@$DEPLOY_HOST:$remote"
+          ssh "${ssh_args[@]}" "signaldesk-deploy@$DEPLOY_HOST" "sudo -n /usr/local/sbin/signaldesk-deploy '$remote' '$sha'"
+          rm -f "$RUNNER_TEMP/signaldesk-deploy-key" "$RUNNER_TEMP/known_hosts"

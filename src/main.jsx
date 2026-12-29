@@ -12,6 +12,7 @@ import { ThemeToggle } from './ThemeToggle'
 import { ProjectGuide } from './ProjectGuide'
 import { ResearchDashboard } from './Research'
 import { MarketWorkspace } from './MarketWorkspace'
+import { OperationsView } from './OperationsView'
 import { useSnapshot } from './CoreViews'
 import { installGlobalFluidClicks } from './motion'
 import './styles.css'
@@ -21,39 +22,34 @@ import './product.css'
 import './intelligence.css'
 import './studio3d.css'
 import './fluid.css'
+import './orbit.css'
 
 const PRIMARY = [
-  { route: 'live', label: 'Live', icon: Radio },
-  { route: 'news', label: 'News', icon: ListFilter },
-  { route: 'driftwatch', label: 'DriftWatch 2.0', icon: BarChart3 },
   { route: 'commodities', label: 'Commodities', icon: Flame },
-  { route: 'monitoring', label: 'Monitoring', icon: Activity },
-  { route: 'engine', label: 'Engine', icon: Sparkles },
+  { route: 'live', label: 'Equities', icon: Activity },
+  { route: 'news', label: 'News', icon: Radio },
+  { route: 'intelligence', label: 'Intelligence', icon: Sparkles },
+  { route: 'memory', label: 'Memory', icon: BookOpen },
 ]
 
 const SECONDARY = [
-  { route: 'memory', label: 'Historical Memory & Learning', icon: BookOpen },
-  { route: 'companies', label: 'Companies', icon: Building2 },
-  { route: 'research', label: 'Historical Research', icon: FlaskConical },
-  { route: 'project', label: 'Project Guide', icon: BookOpen },
+  { route: 'learning', label: 'Learning' },
+  { route: 'companies', label: 'Companies' },
+  { route: 'operations', label: 'Operations' },
 ]
 
 const PRIMARY_ROUTES = PRIMARY.map(p => p.route)
 
-const ALL_ROUTES = new Set([
-  ...PRIMARY.map(p => p.route),
-  ...SECONDARY.map(p => p.route),
-  'intelligence', 'learning', 'imported', 'outcomes', 'simulator',
-])
+const ALL_ROUTES = new Set([...PRIMARY, ...SECONDARY].map(p => p.route))
 
-const WORKSPACE_ROUTES = new Set(['live', 'news', 'driftwatch', 'commodities', 'monitoring', 'memory', 'learning', 'intelligence', 'companies'])
+const WORKSPACE_ROUTES = new Set([...ALL_ROUTES].filter(route => route !== 'operations'))
 const LEGACY_WORKSPACE_ROUTES = new Set(['imported', 'outcomes', 'simulator'])
 
 function getRoute() {
   const raw = window.location.hash.slice(1).split('?')[0]
-  if (!raw || raw === 'overview' || raw === 'market') return 'live'
+  if (!raw || raw === 'overview' || raw === 'market' || raw === 'volume-shockers') return 'commodities'
   const mapped = ({ screener: 'news', calendar: 'news', events: 'news' })[raw] || raw
-  return ALL_ROUTES.has(mapped) ? mapped : 'live'
+  return ALL_ROUTES.has(mapped) ? mapped : 'commodities'
 }
 
 function StatusPill({ runtime }) {
@@ -330,8 +326,13 @@ function App() {
       <main className="s3d-main">
         <div className="s3d-route-stage" key={active} data-dir={navDir}>
           {WORKSPACE_ROUTES.has(active) && (
-            <MarketWorkspace route={active} runtime={runtime} refreshTick={refreshTick} />
+            runtime?.operating_focus === 'stopped' ||
+            (runtime?.operating_focus === 'equities_only' && active === 'commodities') ||
+            (runtime?.operating_focus === 'commodities_only' && active !== 'commodities')
+              ? <section className="s3d-card s3d-empty"><h2>{active} collection is disabled</h2><p>Operating mode: {runtime?.operating_focus}. Open Operations for the saved intent and worker state.</p></section>
+              : <MarketWorkspace route={active} runtime={runtime} refreshTick={refreshTick} />
           )}
+          {active === 'operations' && <OperationsView runtime={runtime} refreshTick={refreshTick} />}
           {active === 'engine' && <EngineDashboard />}
           {active === 'project' && <ProjectGuide />}
           {active === 'research' && <ResearchDashboard />}

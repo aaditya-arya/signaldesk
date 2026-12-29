@@ -37,14 +37,15 @@ def timestamp(item):
 
 def outlook_direction(drivers):
     directions = {item['direction'] for item in drivers if item['confidence'] != 'open_status_unconfirmed'}
-    if 'mixed' in directions or OPPOSITE <= directions:
+    if OPPOSITE <= directions:
         return 'mixed'
     return next(iter(directions & OPPOSITE), 'undetermined')
 
 
 def macro_background(context):
     from .commodity_knowledge import normalize_monthly_volume
-    for key, direction in (('dry_gas_production', 'potentially_negative'), ('lng_exports', 'potentially_positive')):
+    for key, direction in (('dry_gas_production', 'potentially_negative'), ('lng_exports', 'potentially_positive'),
+                           ('domestic_consumption', 'potentially_positive')):
         row = context.get('gas_flows', {}).get(key) or {}
         if row.get('value') is None or not row.get('period'):
             continue
@@ -77,7 +78,7 @@ def macro_background(context):
             'asset': 'natural_gas', 'key': key + ':' + row['period'], 'family': key, 'as_of': None,
             'observation_date': row['period'] + '-01', 'title': row['name'],
             'facts': f"{row['period']}: {norm['daily_rate']:.2f} Bcf/day ({row['value']:,.0f} Bcf / {norm['days_in_month']}d){prior_str}; {fact_tail}.",
-            'why': 'Calendar-normalized monthly US supply or export-flow trend (Bcf/day).',
+            'why': 'Calendar-normalized US monthly flow in Bcf/day. Higher supply loosens the balance; higher use or exports tighten it, other flows equal.',
             'gaps': 'Monthly EIA flow totals lag daily operating conditions and must be normalized by days in month.',
             'links': [row['source_url']], 'direction': resolved_dir,
             'importance': 'context', 'alert_category': 'context', 'horizon': 'medium',
@@ -137,7 +138,7 @@ def _commodity_unknowns(asset, drivers, context, mcx_quote):
     if not mcx_quote or not mcx_quote.get('last_price'):
         unknowns.append('Live MCX futures price & basis unavailable.')
     if asset == 'natural_gas':
-        if not any(d['family'] == 'storage' and d['confidence'] == 'official_actual_and_retained_consensus' for d in drivers):
+        if not any(d['family'] == 'storage' and d['confidence'] == 'official_actual_and_verified_consensus' for d in drivers):
             unknowns.append('Pre-release EIA storage market consensus unavailable.')
         models_present = set()
         for d in drivers:
@@ -152,7 +153,7 @@ def _commodity_unknowns(asset, drivers, context, mcx_quote):
             unknowns.append('Matching GFS confirmation unavailable for current revision window.')
         unknowns.append('Daily real-time dry-gas production & LNG feedgas flows not directly metered (EIA monthly lags).')
     elif asset == 'crude_oil':
-        if not any(d['family'] == 'inventory' and d['confidence'] == 'official_actual_and_retained_consensus' for d in drivers):
+        if not any(d['family'] == 'inventory' and d['confidence'] == 'official_actual_and_verified_consensus' for d in drivers):
             unknowns.append('Pre-release EIA petroleum consensus unavailable (using seasonal median comparison).')
         if (context.get('sources') or {}).get('opec', {}).get('error'):
             unknowns.append('OPEC+ official release feed currently blocked/unavailable (HTTP 403).')
@@ -170,8 +171,12 @@ def _commodity_unknowns(asset, drivers, context, mcx_quote):
 
 def build(items, context, *, now):
     from .commodity_knowledge import COMMODITY_KNOWLEDGE, classify_horizon
+    from . import cross_commodity as cc
     assets = {asset: {} for asset in BENCHMARKS}
     mcx_all = (context.get('mcx_benchmarks') or {}).get('quotes') or {}
+    macro_all = context.get('macro') or {}
+    metals_eval = cc.evaluate_precious_metals(macro_all, context.get('positioning') or {}, mcx_all)
+    crude_balance = cc.evaluate_crude_balance(context.get('crude_oil'), macro_all)
     for item in sorted([*items, *macro_background(context)], key=lambda x: timestamp(x) or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
         stamp = timestamp(item)
         if not stamp or stamp > now:
@@ -191,12 +196,15 @@ def build(items, context, *, now):
             confidence = 'open_status_unconfirmed'
         assets[item['asset']][key] = {
             'event_key': item['key'], 'family': family, 'title': item['title'], 'fact': item['facts'],
-            'source_time': item.get('as_of'), 'source_date': item.get('observation_date'), 'direction': item['direction'],
+            'source_time': item.get('as_of'), 'source_date': item.get('observation_date'),
+            'received_at': item.get('received_at'), 'direction': item['direction'],
             'horizon': horizon, 'intelligence_horizon': classify_horizon(family, horizon),
             'confidence': confidence, 'importance': item['importance'],
             'alert_category': item.get('alert_category', 'context'), 'urgency': item.get('urgency', 'routine'),
             'fresh': bool(item.get('fresh')), 'mechanism': item['why'], 'uncertainty': item['gaps'],
             'sources': item['links'], 'facility': facility, 'duration': None,
+            'evidence_group':item.get('evidence_group') or item['key'],
+            'comparisons':item.get('comparisons'),
             'operating_state': item.get('operating_state'), 'context_only': context_only,
             'international_lng_direction': item.get('international_lng_direction'),
             'supporting_notes': list(item.get('supporting_factors') or []),
@@ -256,10 +264,30 @@ def build(items, context, *, now):
             ev for ev in (context.get('calendar') or [])
             if any(tok in (ev.get('label') or '').lower() for tok in cal_match)
         ][:4]
+        from . import learning_feedback
+        mem_path = commodity.DB.parent / 'intelligence-memory.sqlite3'
+        analogues_ctx = (
+            learning_feedback.retrieve_analogues(
+                mem_path, subject_kind='commodity', subject_id=asset,
+                horizon='30m', decision_at=now.isoformat(), limit=5,
+            ) if mem_path.is_file() else {
+                'matched_independent_clusters': 0, 'observed_return_samples': 0,
+                'evidence_tier': 'insufficient_historical_evidence',
+                'validated_for_operational_weighting': False, 'analogues': [],
+            }
+        )
         result[asset] = {
             'asset': asset,
             'benchmark': BENCHMARKS[asset]['name'],
             'direction': outlook_direction(material),
+            'historical_analogues': analogues_ctx,
+            'evidence_sufficiency': 'sufficient_for_conditional_direction' if any(d['direction'] in OPPOSITE and d['confidence']!='open_status_unconfirmed' for d in material) else 'insufficient',
+            'data_freshness': 'current' if any(d['fresh'] and d['direction'] in OPPOSITE for d in material) else 'older_or_unverified',
+            'investigation_status': 'rule_assessed' if material else 'abstained_insufficient_evidence',
+            'forecast_horizon': sorted({d['horizon'] for d in material}),
+            'contradiction_status': ('cross_driver_conflict' if OPPOSITE <= {d['direction'] for d in material} else
+                                     'within_source_or_unresolved' if any(d['direction']=='mixed' for d in material) else 'none'),
+            'independent_evidence_groups':len({d['evidence_group'] for d in material}),
             'by_horizon': {h: outlook_direction([item for item in material if item['horizon'] == h]) for h in HORIZONS},
             'horizons_grouped': {
                 'short_term': [d for d in drivers if d.get('intelligence_horizon') in ('short_term_catalyst', 'daily_development', 'weekly_development')],
@@ -284,6 +312,18 @@ def build(items, context, *, now):
                 'oldest_source': min(stamps) if stamps else None,
             },
             'mcx_context': mcx_q,
+            'asset_analytics': (
+                crude_balance if asset == 'crude_oil'
+                else metals_eval['gold'] if asset == 'gold'
+                else metals_eval['silver'] if asset == 'silver'
+                else {'weather_models': sorted((context.get('weather') or {}).keys())}
+            ),
+            'invalidation_conditions': [
+                s.get('watch_to_invalidate') for s in (knowledge.get('structural_theses') or []) if s.get('watch_to_invalidate')
+            ] + (
+                ['Subsequent GFS/ECMWF runs reverse the temperature revision or fail to converge on intensity.']
+                if asset == 'natural_gas' else []
+            ),
             'drivers': drivers,
             'unresolved': [item for item in drivers if item.get('operating_state') == 'disrupted'],
             'basis': 'Conditional fundamental drivers. No market probability.',
@@ -309,10 +349,10 @@ def refresh(path=commodity.DB, *, now=None):
                 'drivers': [{k: d[k] for k in ('event_key', 'direction', 'importance', 'fact')} for d in result['drivers']],
             })
             if old and old['content_hash'] == digest:
-                saved = json.loads(old['payload'])
-                saved['mcx_context'] = result.get('mcx_context')
-                saved['material_outlook_change'] = False
-                current[asset] = saved
+                # Recompute freshness and evidence states even when the
+                # substantive driver set has not changed since the snapshot.
+                result['captured_at']=json.loads(old['payload']).get('captured_at')
+                result['material_outlook_change']=False
                 continue
             previous = json.loads(old['payload']) if old else {}
             new_keys = {driver['event_key'] for driver in result['drivers']}
@@ -356,9 +396,10 @@ def refresh(path=commodity.DB, *, now=None):
             has_substantive = bool(result['direction'] != 'undetermined' or any(
                 d.get('alert_category') in ('breaking_material', 'evolving_fundamental') for d in result['drivers']
             ))
-            if material_change or (not has_ledger and has_substantive):
+            mcx = result.get('mcx_context') or {}
+            # A prior-day or otherwise delayed quote is context, never an assessment entry.
+            if (material_change or (not has_ledger and has_substantive)) and mcx.get('status') == 'LIVE':
                 lid = store.fingerprint([asset, digest, now.date().isoformat()])[:24]
-                mcx = result.get('mcx_context') or {}
                 db.execute(
                     'INSERT OR IGNORE INTO commodity_assessment_ledger VALUES(?,?,?,?,?,?,?,?,?)',
                     (

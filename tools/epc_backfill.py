@@ -20,14 +20,16 @@ from tools.historical_backfill import archive_records
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT/'runtime/historical/epc.sqlite3'
 MANIFEST = ROOT/'runtime/historical/epc-sources.json'
-UA = 'SignalDeskResearch'
+UA = 'SignalDesk/1.0 (financial-research-client; non-commercial)'
+_GLOBAL_ROBOTS_CACHE = {}  # host -> (expires_monotonic, RobotFileParser)
 ALLOWED = {'www.kecrpg.com','www.kalpataruprojects.com','kalpataruprojects.com',
            'kalpataru-projects.s3.ap-south-1.amazonaws.com','www.skipperlimited.com',
            'www.techno.co.in','techno.co.in','www.bajelprojects.com','bajelprojects.com',
            'transrail.in','www.ncclimited.com','ncclimited.com','powermechprojects.com','www.hginfra.com',
            'www.pncinfratech.com','www.ircon.org','ircon.org','www.larsentoubro.com',
            'nsearchives.nseindia.com','nsearchives.nseindia.in','www.nseindia.com','www.nseindia.in',
-           'www.pib.gov.in','pib.gov.in'}
+           'www.pib.gov.in','pib.gov.in','api.eia.gov','api.open-meteo.com','ensemble-api.open-meteo.com',
+           'www.cpc.ncep.noaa.gov','home.treasury.gov'}
 PRIORITY = re.compile(r'\borders?\b|contract|award|cancel|amendment|termination', re.I)
 EXCLUDE = re.compile(r'NCLT|court order|postal ballot|trading window|purchase order policy',re.I)
 FINANCIAL = re.compile(r'financial.*(?:result|performance)|earnings|investor.*presentation|press.*result|quarter.*result',re.I)
@@ -65,22 +67,31 @@ class Acquisition:
                 self.reused+=1
                 return bytes(row[0]),row[1],True
         host = urlsplit(url).netloc
+        now_m = time.monotonic()
+        cached_robot = _GLOBAL_ROBOTS_CACHE.get(host)
         if host not in self.robots:
-            robot_url='https://'+host+'/robots.txt'
-            rp=RobotFileParser(robot_url)
-            try:
-                with urlopen(Request(robot_url,headers={'User-Agent':UA}),timeout=15) as response:
-                    body=response.read(200_000)
-                rp.parse(body.decode(errors='replace').splitlines())
-                store.artifact(self.db,robot_url,body,'text/plain')
-            except Exception as error:
-                # A missing robots file is distinct from an explicit denial. Sources remain personal research only.
-                rp.parse([])
-            self.robots[host]=rp
+            if cached_robot and cached_robot[0] > now_m:
+                self.robots[host] = cached_robot[1]
+            else:
+                robot_url='https://'+host+'/robots.txt'
+                rp=RobotFileParser(robot_url)
+                try:
+                    with urlopen(Request(robot_url,headers={'User-Agent':UA,'Accept':'text/plain,*/*;q=0.8'}),timeout=12) as response:
+                        body=response.read(200_000)
+                    rp.parse(body.decode(errors='replace').splitlines())
+                except Exception:
+                    # A missing robots file is distinct from an explicit denial. Sources remain personal research only.
+                    rp.parse([])
+                self.robots[host]=rp
+                _GLOBAL_ROBOTS_CACHE[host] = (now_m + 6 * 3600, rp)
         if not self.robots[host].can_fetch(UA,url):
             raise ValueError('robots.txt disallows this research crawler path')
         time.sleep(.65)
-        with urlopen(Request(url,headers={'User-Agent':UA+' personal noncommercial research/0.2'}),timeout=30) as response:
+        req_headers = {
+            'User-Agent': UA,
+            'Accept': 'application/json, text/csv, application/xml, text/xml, text/html, application/pdf;q=0.9, */*;q=0.8',
+        }
+        with urlopen(Request(url,headers=req_headers),timeout=30) as response:
             safe_url(response.url)
             ctype=response.headers.get_content_type()
             chunks=[];size=0;started=time.monotonic()

@@ -3,8 +3,10 @@ import csv
 import io
 import json
 import math
+import os
 import re
 import statistics
+import time
 import zipfile
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -12,27 +14,20 @@ from urllib.parse import urlencode, urljoin
 from urllib.request import Request, urlopen
 from bs4 import BeautifulSoup
 
-from . import commodity, research_store as store
+from . import commodity, research_store as store, weather_intelligence as wi
 from .public_research import PublicResearch, utc
 
-WEATHER_URL = 'https://single-runs-api.open-meteo.com/v1/forecast'
-LOCATIONS = (
-    ('New England • Boston',42.36,-71.06,15116205),
-    ('Middle Atlantic • Philadelphia',39.95,-75.16,42492943),
-    ('East North Central • Chicago',41.88,-87.63,47368533),
-    ('West North Central • Des Moines',41.59,-93.62,21616921),
-    ('South Atlantic • Atlanta',33.75,-84.39,66089734),
-    ('East South Central • Nashville',36.16,-86.78,19402234),
-    ('West South Central • Dallas',32.78,-96.80,40774139),
-    ('Mountain • Denver',39.74,-104.99,24919150),
-    ('Pacific • Sacramento',38.58,-121.49,53669422),
-)
-WEATHER_SAMPLE='census_divisions_2020_v1'
-WEATHER_WEIGHTS='https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_division_2020_tab20_us.html'
-WEATHER_HOURS={'gfs_global':384,'ecmwf_ifs025':360}
+WEATHER_URL = wi.WEATHER_SINGLE_RUN_URL
+LOCATIONS = tuple((label, lat, lon, pop) for label, lat, lon, pop, _ in wi.LOCATIONS)
+WEATHER_SAMPLE = wi.WEATHER_SAMPLE
+WEATHER_WEIGHTS = wi.WEATHER_WEIGHTS_SOURCE
+WEATHER_HOURS = {'gfs_global': 384, 'ecmwf_ifs025': 360}
 FRED_URL = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
 FRED_SERIES = {
     'DFII10': ('US 10-year real yield', '%'),
+    'DGS10': ('US 10-year nominal Treasury yield', '%'),
+    'DGS2': ('US 2-year nominal Treasury yield', '%'),
+    'T10YIE': ('US 10-year breakeven inflation', '%'),
     'DTWEXBGS': ('Broad US dollar index', 'index points'),
     'DFF': ('Effective federal funds rate', '%'),
     'DEXINUS': ('USD/INR reference rate', 'INR per USD'),
@@ -40,6 +35,11 @@ FRED_SERIES = {
     'DCOILWTICO': ('WTI Cushing spot crude', 'USD per barrel'),
     'DCOILBRENTEU': ('Europe Brent spot crude', 'USD per barrel'),
     'PCOPPUSDM': ('Global copper price (industrial demand proxy)', 'USD per metric ton'),
+    'CPIAUCSL': ('US Consumer Price Index (CPI)', 'index 1982-84=100'),
+    'CPILFESL': ('US Core CPI (ex food & energy)', 'index 1982-84=100'),
+    'PCEPI': ('US PCE Price Index', 'index 2017=100'),
+    'UNRATE': ('US Unemployment Rate', '%'),
+    'INDPRO': ('US Industrial Production Index', 'index 2017=100'),
 }
 COT_URL = 'https://publicreporting.cftc.gov/resource/72hh-3qpy.json'
 COT_CONTRACTS = {'088691':'gold','084691':'silver','067651':'crude_oil','023651':'natural_gas'}
@@ -51,10 +51,96 @@ FED_SCHEDULE = 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
 OPEC_PRESS = 'https://www.opec.org/press-releases.html'
 ARC_GAS = 'https://www.getarcresearch.com/commodities/natural-gas'
 GAS_MONTHLY = {
+    'domestic_consumption': ('https://www.eia.gov/dnav/ng/hist/n9140us2m.htm','U.S. Natural Gas Total Consumption'),
     'dry_gas_production': ('https://www.eia.gov/dnav/ng/hist/n9070us2m.htm','U.S. Dry Natural Gas Production'),
     'lng_exports': ('https://www.eia.gov/dnav/ng/hist/n9133us2m.htm','Liquefied U.S. Natural Gas Exports'),
 }
-MODELS={'gfs_global':6,'ecmwf_ifs025':12}
+MODELS = {'gfs_global': 6, 'ecmwf_ifs025': 12}
+
+SOURCE_CADENCE = {
+    'poll': ('weekly', 7 * 86400, 'Bcf', 'EIA Weekly Natural Gas Storage'),
+    'crude_oil': ('weekly', 7 * 86400, 'million barrels', 'EIA Weekly Petroleum Status Report'),
+    'weather_gfs_global': ('6_hourly', 6 * 3600, 'HDD/CDD (°F base 65)', 'Open-Meteo NOAA GFS Single-Run'),
+    'weather_ecmwf_ifs025': ('12_hourly', 12 * 3600, 'HDD/CDD (°F base 65)', 'Open-Meteo ECMWF IFS Single-Run'),
+    'noaa_observations': ('hourly', 3 * 3600, 'degrees Fahrenheit', 'NOAA NWS station observations'),
+    'fred': ('daily_and_monthly', 3 * 86400, 'mixed_macro', 'Federal Reserve Economic Data (FRED)'),
+    'positioning': ('weekly', 8 * 86400, 'contracts', 'CFTC Disaggregated COT'),
+    'dry_gas_production': ('monthly_lagged', 45 * 86400, 'Bcf/day (calendar-normalized)', 'EIA Monthly Dry Gas Production'),
+    'domestic_consumption': ('monthly_lagged', 45 * 86400, 'Bcf/day (calendar-normalized)', 'EIA Monthly NG Consumption'),
+    'lng_exports': ('monthly_lagged', 45 * 86400, 'Bcf/day (calendar-normalized)', 'EIA Monthly LNG Exports'),
+    'mcx_benchmarks': ('realtime_30s', 900, 'INR', 'Angel One SmartAPI MCX'),
+    'opec': ('ad_hoc', 14 * 86400, 'calendar', 'OPEC Press Releases'),
+    'steo': ('monthly', 35 * 86400, 'calendar', 'EIA Short-Term Energy Outlook'),
+    'fomc': ('scheduled', 30 * 86400, 'calendar', 'Federal Reserve FOMC Calendar'),
+    'arc_individual_forecast': ('weekly', 7 * 86400, 'Bcf', 'Arc Research NG Estimate'),
+}
+
+
+def normalize_source_record(key: str, state: dict, *, source_url: str | None = None,
+                            observation_period: str | None = None, published_at: str | None = None,
+                            available_at: str | None = None, first_seen_at: str | None = None,
+                            now: datetime | None = None) -> dict:
+    """Emit standardized provenance/freshness envelope for every provider."""
+    now = now or datetime.now(timezone.utc)
+    cadence, stale_after_s, units, label = SOURCE_CADENCE.get(key, ('periodic', 7 * 86400, 'mixed', key))
+    acquired_at = state.get('last_success_at')
+    processed_at = state.get('last_attempt_at')
+    fcat = state.get('failure_category')
+    if not fcat and (state.get('error') or state.get('error_detail')):
+        err_txt = f"{state.get('error') or ''} {state.get('error_detail') or ''}".lower()
+        if 'certificate_verify_failed' in err_txt or 'ssl' in err_txt:
+            fcat = 'tls_certificate_error'
+        elif 'just a moment' in err_txt or 'cloudflare' in err_txt or 'bot' in err_txt:
+            fcat = 'provider_bot_challenge'
+        elif '403' in err_txt or 'access denied' in err_txt:
+            fcat = 'access_denied'
+        elif 'timeout' in err_txt or 'timed out' in err_txt:
+            fcat = 'network_timeout'
+        else:
+            fcat = 'provider_error'
+    status = state.get('source_status') or 'unknown'
+    age_s = None
+    if acquired_at:
+        try:
+            age_s = max(0.0, (now - utc(acquired_at)).total_seconds())
+        except (TypeError, ValueError):
+            age_s = None
+    if status == 'unavailable' or fcat:
+        freshness = 'unavailable' if age_s is None else 'stale_degraded'
+        verification = 'failed_collection'
+    elif age_s is None:
+        freshness = 'never_acquired'
+        verification = 'unverified'
+    elif age_s > stale_after_s:
+        freshness = 'stale'
+        verification = 'acquired_but_overdue'
+    else:
+        freshness = 'fresh'
+        verification = 'official_or_verified_feed'
+    next_ep = state.get('next_poll_epoch')
+    expected_next = (
+        datetime.fromtimestamp(float(next_ep), timezone.utc).isoformat()
+        if isinstance(next_ep, (int, float)) and next_ep > 1_000_000_000 else None
+    )
+    return {
+        'source': label,
+        'source_key': key,
+        'source_url': source_url,
+        'observation_period': observation_period,
+        'published_at': published_at,
+        'available_at': available_at,
+        'first_seen_at': first_seen_at or acquired_at,
+        'acquired_at': acquired_at,
+        'processed_at': processed_at,
+        'units': units,
+        'update_frequency': cadence,
+        'expected_next_update': expected_next,
+        'freshness_status': freshness,
+        'verification_status': verification,
+        'failure_category': fcat,
+        'data_age_seconds': round(age_s) if age_s is not None else None,
+        'latency_seconds': state.get('latency_seconds'),
+    }
 
 
 def source_state(path, key):
@@ -91,43 +177,17 @@ def series_received_at(path, key, values):
 
 
 def weather_url(model, issued):
+    hours = wi.max_supported_hours(model, issued)
     return WEATHER_URL+'?'+urlencode({
         'latitude':','.join(str(lat) for _,lat,_,_ in LOCATIONS),
         'longitude':','.join(str(lon) for _,_,lon,_ in LOCATIONS),
         'models':model,'run':issued.strftime('%Y-%m-%dT%H:%M'),'timezone':'GMT',
-        'hourly':'temperature_2m','temperature_unit':'fahrenheit','forecast_hours':WEATHER_HOURS[model],
+        'hourly':'temperature_2m','temperature_unit':'fahrenheit','forecast_hours':hours,
     })
 
 
-def degree_days(content, issued):
-    rows = json.loads(content)
-    if not isinstance(rows,list) or len(rows)!=len(LOCATIONS):
-        raise ValueError('Weather response does not cover the full location sample')
-    by_day = defaultdict(list)
-    grids = []
-    for (_,lat,lon,weight), row in zip(LOCATIONS,rows):
-        if (abs(row['latitude']-lat)>0.35 or abs(row['longitude']-lon)>0.35
-                or row['utc_offset_seconds']!=0 or row['hourly_units']['temperature_2m']!='°F'):
-            raise ValueError('Weather response has an unexpected grid, timezone or unit')
-        grids.append([row['latitude'],row['longitude']])
-        times, values = (row['hourly'][k] for k in ('time','temperature_2m'))
-        if len(times)!=len(values) or not times or datetime.fromisoformat(times[0]).replace(tzinfo=timezone.utc)!=issued:
-            raise ValueError('Weather data does not begin at the requested model issue time')
-        hourly = defaultdict(dict)
-        for time,value in zip(times,values):
-            stamp = datetime.fromisoformat(time)
-            if isinstance(value,(int,float)) and math.isfinite(value) and stamp.minute==0:
-                hourly[stamp.date().isoformat()][stamp.hour] = value
-        for day, hours in hourly.items():
-            if len(hours)==24:
-                mean = sum(hours.values())/24
-                by_day[day].append((max(0,65-mean),max(0,mean-65),weight))
-    population=sum(weight for *_,weight in LOCATIONS)
-    days = {day:{'hdd':round(sum(h*w for h,_,w in values)/population,3),
-                 'cdd':round(sum(c*w for _,c,w in values)/population,3)}
-            for day,values in sorted(by_day.items()) if len(values)==len(LOCATIONS)}
-    if not days:
-        raise ValueError('Weather response has no complete forecast days across the sample')
+def degree_days(content, issued, *, model=None):
+    days, grids, _diag = wi.compute_degree_days(content, issued, model=model)
     return days, grids
 
 
@@ -144,32 +204,60 @@ def weather_runs(path, model, cycle_hours):
     missing = [issue for issue in reversed(expected) if issue.isoformat() not in existing]
     if not missing:
         return
+    meta = wi.fetch_model_metadata(model)
     for issued in missing:
         url = weather_url(model,issued)
         # This is a documented machine API endpoint for non-commercial use.
-        with urlopen(Request(url,headers={'User-Agent':'SignalDesk/0.3','Accept':'application/json'}),timeout=15) as response:
+        with urlopen(Request(url,headers={'User-Agent':'SignalDesk/1.0 (financial-research-client)','Accept':'application/json'}),timeout=15) as response:
             if not response.url.startswith(WEATHER_URL+'?'):
                 raise ValueError('Unexpected redirect from the weather API')
             content=response.read(1_200_001)
         if len(content)>1_200_000:
             raise ValueError('Weather API response exceeds the sample size bound')
-        days, grids = degree_days(content,issued)
+        days, grids, diag = wi.compute_degree_days(content, issued, model=model)
         store.artifact(path,url,content,'application/json')
         acquired = store.stamp()
         available_est = (issued + timedelta(hours=lag_hours)).isoformat()
-        pop_total = round(sum(w for *_, w in LOCATIONS), 2)
-        run = {'model':model,'issued_at':issued.isoformat(),'model_initialized_at':issued.isoformat(),
-               'estimated_available_at':available_est,'acquired_at':acquired,'collected_at':acquired,
-               'days':days,'grid':grids,'source_url':url,'source_sha256':store.fingerprint(content),
-               'sampling_version':WEATHER_SAMPLE,'weighting_source':WEATHER_WEIGHTS,
-               'population_weight_total_millions':pop_total,'division_count':len(LOCATIONS),
-               'forecast_kind':'deterministic','weighting':'One city grid per U.S. Census division, weighted by 2020 division population.'}
+        # NEVER attribute a current meta.json timestamp to an older historical run!
+        # Accept meta.json availability ONLY when meta's exact run init matches THIS issued run
+        # and the run is live-observed (within 24h of init).
+        provider_avail = None
+        provider_mod = None
+        if meta and meta.get('last_run_initialisation_time') == issued.isoformat():
+            if abs((now - issued).total_seconds()) <= 24 * 3600:
+                provider_avail = meta.get('last_run_availability_time')
+                provider_mod = meta.get('last_run_modification_time')
+        run = {
+            'model': model,
+            'issued_at': issued.isoformat(),
+            'model_initialized_at': issued.isoformat(),
+            'provider_available_at': provider_avail,
+            'provider_modified_at': provider_mod,
+            'estimated_available_at': provider_avail or available_est,
+            'availability_basis': 'provider_meta_observed_for_run' if provider_avail else 'unverified_historical_first_seen_only',
+            'first_seen_at': acquired,
+            'acquired_at': acquired,
+            'collected_at': acquired,
+            'max_supported_hours': diag['max_supported_hours'],
+            'days': days,
+            'grid': grids,
+            'diagnostics': diag,
+            'source_url': url,
+            'source_sha256': store.fingerprint(content),
+            'sampling_version': WEATHER_SAMPLE,
+            'weighting_source': WEATHER_WEIGHTS,
+            'population_weight_total_millions': wi.TOTAL_POPULATION_MILLIONS,
+            'gas_weight_total_pct': wi.TOTAL_GAS_WEIGHT,
+            'division_count': len(LOCATIONS),
+            'forecast_kind': 'deterministic',
+            'weighting': 'One city grid per U.S. Census division, weighted by 2020 division population and EIA RECS gas-heating exposure.',
+        }
         with store.connect(path) as db:
             db.execute('INSERT OR IGNORE INTO commodity_forecast_runs VALUES(?,?,?,?)',
                        (versioned_model,run['issued_at'],acquired,store.encode(run)))
 
 
-def compare_runs(previous, latest):
+def compare_runs(previous, latest, *, run_history=None):
     if (previous['model']!=latest['model'] or previous['grid']!=latest['grid']
             or previous.get('sampling_version')!=latest.get('sampling_version')):
         return None
@@ -178,33 +266,85 @@ def compare_runs(previous, latest):
         return None
     metrics = {}
     for name in ('hdd','cdd'):
-        before = sum(previous['days'][day][name] for day in common)
-        after = sum(latest['days'][day][name] for day in common)
-        metrics[name] = {'previous':round(before,2),'latest':round(after,2),'change':round(after-before,2),
-                         'change_pct':round((after-before)/before*100,2) if before else None}
-    return {'model':latest['model'],'common_dates':common,'previous_issued_at':previous['issued_at'],
-            'latest_issued_at':latest['issued_at'],'model_initialized_at':latest.get('model_initialized_at', latest['issued_at']),
-            'estimated_available_at':latest.get('estimated_available_at'),
-            'latest_acquired_at':latest['acquired_at'],'collected_at':latest.get('collected_at', latest['acquired_at']),
-            'latest_source':latest['source_url'],'previous_source':previous['source_url'],
-            'weighting':latest.get('weighting','Equal weights across 8 US city grid points. UTC days and 65 °F base.'),
-            'weighting_source':latest.get('weighting_source'),
-            'population_weight_total_millions':latest.get('population_weight_total_millions', round(sum(w for *_, w in LOCATIONS), 2)),
-            'division_count':latest.get('division_count', len(LOCATIONS)),
-            'sampling_version':latest.get('sampling_version'),
-            'forecast_kind':latest.get('forecast_kind','deterministic'),
-            'daily':{day:{metric:{'previous':previous['days'][day][metric],'latest':latest['days'][day][metric]}
-                          for metric in ('hdd','cdd')} for day in common},
-            **metrics}
+        # Keep unrounded floats internally; round display summaries at presentation
+        before = sum(float(previous['days'][day][name]) for day in common)
+        after = sum(float(latest['days'][day][name]) for day in common)
+        metrics[name] = {
+            'previous': round(before, 2), 'latest': round(after, 2),
+            'change': round(after - before, 2),
+            'change_pct': round((after - before) / before * 100, 2) if before else None,
+            'previous_exact': before, 'latest_exact': after, 'change_exact': after - before,
+        }
+    # Optional gas-weighted HDD/CDD totals when available on both runs
+    gw_metrics = {}
+    if all('gwhdd' in previous['days'][d] and 'gwhdd' in latest['days'][d] for d in common):
+        for name in ('gwhdd', 'gwcdd'):
+            before = sum(float(previous['days'][d][name]) for d in common)
+            after = sum(float(latest['days'][d][name]) for d in common)
+            gw_metrics[name] = {
+                'previous': round(before, 2), 'latest': round(after, 2),
+                'change': round(after - before, 2),
+                'change_pct': round((after - before) / before * 100, 2) if before else None,
+                'previous_exact': before, 'latest_exact': after, 'change_exact': after - before,
+            }
+    try:
+        step_hours = round((utc(latest['issued_at']) - utc(previous['issued_at'])).total_seconds() / 3600.0, 1)
+    except (TypeError, ValueError):
+        step_hours = None
+    daily = {}
+    for day in common:
+        normal = wi.seasonal_normal_dd(day)
+        entry = {
+            metric: {
+                'previous': float(previous['days'][day][metric]),
+                'latest': float(latest['days'][day][metric]),
+            } for metric in ('hdd', 'cdd')
+        }
+        if 'gwhdd' in latest['days'][day] and 'gwhdd' in previous['days'][day]:
+            entry['gwhdd'] = {'previous': float(previous['days'][day]['gwhdd']), 'latest': float(latest['days'][day]['gwhdd'])}
+            entry['gwcdd'] = {'previous': float(previous['days'][day]['gwcdd']), 'latest': float(latest['days'][day]['gwcdd'])}
+        entry['normal_hdd'] = normal['hdd']
+        entry['normal_cdd'] = normal['cdd']
+        entry['normal_gwhdd'] = normal['gwhdd']
+        if 'regions' in latest['days'][day]:
+            entry['regions'] = latest['days'][day]['regions']
+        daily[day] = entry
+    return {
+        'model': latest['model'], 'common_dates': common,
+        'previous_issued_at': previous['issued_at'],
+        'latest_issued_at': latest['issued_at'],
+        'revision_step_hours': step_hours,
+        'model_initialized_at': latest.get('model_initialized_at', latest['issued_at']),
+        'provider_available_at': latest.get('provider_available_at'),
+        'estimated_available_at': latest.get('estimated_available_at'),
+        'availability_basis': latest.get('availability_basis', 'nominal_lag_estimate'),
+        'first_seen_at': latest.get('first_seen_at', latest['acquired_at']),
+        'latest_acquired_at': latest['acquired_at'],
+        'collected_at': latest.get('collected_at', latest['acquired_at']),
+        'max_supported_hours': latest.get('max_supported_hours'),
+        'latest_source': latest['source_url'], 'previous_source': previous['source_url'],
+        'weighting': latest.get('weighting', 'One city grid per U.S. Census division, 2020 population + gas-heating weighted. UTC days, 65 °F base.'),
+        'weighting_source': latest.get('weighting_source'),
+        'population_weight_total_millions': wi.TOTAL_POPULATION_MILLIONS,
+        'gas_weight_total_pct': wi.TOTAL_GAS_WEIGHT,
+        'division_count': latest.get('division_count', len(LOCATIONS)),
+        'sampling_version': latest.get('sampling_version'),
+        'forecast_kind': latest.get('forecast_kind', 'deterministic'),
+        'run_history_count': len(run_history) if run_history else 2,
+        'run_history': [{'issued_at': r['issued_at'], 'days': r['days']} for r in (run_history or [latest, previous])[:4]],
+        'daily': daily,
+        **metrics,
+        **gw_metrics,
+    }
 
 
 def latest_weather(path, model, *, cutoff='9999'):
     with store.connect(path,readonly=True) as db:
-        query='SELECT payload FROM commodity_forecast_runs WHERE model=? AND acquired_at<? ORDER BY issued_at DESC LIMIT 2'
+        query='SELECT payload FROM commodity_forecast_runs WHERE model=? AND acquired_at<? ORDER BY issued_at DESC LIMIT 4'
         runs=[json.loads(row[0]) for row in db.execute(query,(model+'@'+WEATHER_SAMPLE,cutoff))]
         if len(runs)<2:
             runs=[json.loads(row[0]) for row in db.execute(query,(model,cutoff))]
-    return compare_runs(runs[1],runs[0]) if len(runs)==2 else None
+    return compare_runs(runs[1],runs[0], run_history=runs) if len(runs)>=2 else None
 
 
 def parse_fred(raw, today):
@@ -249,11 +389,34 @@ def parse_fred(raw, today):
 
 
 def fetch_fred(client):
+    """Fetch FRED macro series in fast small batches (avoiding 45s multi-series ZIP timeouts)."""
     today=datetime.now(commodity.EASTERN).date()
-    # 120-day lookback captures both daily benchmarks (WTI, Brent, HH, USD/INR, DFII10) and monthly copper (PCOPPUSDM)
-    url=FRED_URL+'?'+urlencode({'id':','.join(FRED_SERIES),'cosd':(today-timedelta(days=120)).isoformat()})
-    raw,_=client.fetch(url)
-    return {'source_url':url,'source_sha256':store.fingerprint(raw),'series':parse_fred(raw,today)}
+    cosd=(today-timedelta(days=150)).isoformat()
+    combined={}
+    hashes=[]
+    series_keys=list(FRED_SERIES)
+    # Fetch individually or in small batches so one slow series never breaks the whole macro refresh
+    for key in series_keys:
+        url=FRED_URL+'?'+urlencode({'id':key,'cosd':cosd})
+        try:
+            raw,_=client.fetch(url,persist_artifact=False)
+            parsed=parse_fred(raw,today)
+            combined.update(parsed)
+            hashes.append(store.fingerprint(raw))
+        except Exception:
+            continue
+    if not combined:
+        # Fallback: single combined request (also preserves unit-test mock compatibility)
+        url=FRED_URL+'?'+urlencode({'id':','.join(FRED_SERIES),'cosd':cosd})
+        raw,_=client.fetch(url)
+        return {'source_url':url,'source_sha256':store.fingerprint(raw),'series':parse_fred(raw,today)}
+    return {
+        'source_url': FRED_URL + '?' + urlencode({'id': ','.join(sorted(combined)), 'cosd': cosd}),
+        'source_sha256': store.fingerprint(hashes),
+        'series': combined,
+        'series_acquired': len(combined),
+        'series_requested': len(series_keys),
+    }
 
 
 def fetch_cot(client):
@@ -345,7 +508,8 @@ def parse_oil(table, history, schedule, *, previous_context=None):
     names={'WCSSTUS1':'spr','WGTSTUS1':'gasoline','WDISTUS1':'distillates',
            'WCRFPUS2':'production','WCRIMUS2':'imports','WCREXUS2':'exports',
            'WCRRIUS2':'refinery_crude_input','WPULEUS3':'refinery_utilization',
-           'WGFUPUS2':'gasoline_supplied','WDIUPUS2':'distillates_supplied'}
+           'WGFUPUS2':'gasoline_supplied','WDIUPUS2':'distillates_supplied',
+           'W_EPC0_SAX_YCUOK_MBBL':'cushing_stocks'}
     table_prev={}
     for row in rows:
         if (row['Date']==prev_week.isoformat() and row['Frequency']=='Weekly' and row['Value']
@@ -387,28 +551,119 @@ def parse_oil(table, history, schedule, *, previous_context=None):
             'details':changes,'balance':balance,'next_release':oil_release(week+timedelta(days=7),overrides)}
 
 
-def fetch_oil(client, *, previous_context=None):
-    table,_=client.fetch(OIL_TABLE)
-    history,_=client.fetch(OIL_HISTORY)
-    schedule,_=client.fetch(OIL_SCHEDULE)
-    return parse_oil(table,history,schedule,previous_context=previous_context)
-
-
-def fetch_gas_monthly(client, url, label):
-    raw,_=client.fetch(url)
-    soup=BeautifulSoup(raw,'html.parser')
-    if not soup.title or label not in soup.title.get_text(' ',strip=True):
-        raise ValueError('EIA monthly data label does not match requested series')
-    values={}
-    for row in table_rows(raw):
-        if len(row)!=13 or not re.fullmatch(r'20\d{2}',row[0]):
+def fetch_oil_api_v2(*, previous_context=None):
+    """Official EIA Open Data API v2 fallback for weekly US commercial crude & product stocks."""
+    api_key = (os.getenv('EIA_API_KEY') or '').strip() or 'DEMO_KEY'
+    url = (
+        f'https://api.eia.gov/v2/petroleum/sum/sndw/data/?api_key={api_key}'
+        '&frequency=weekly&data[0]=value'
+        '&facets[series][]=WCESTUS1&facets[series][]=WCSSTUS1'
+        '&facets[series][]=WGTSTUS1&facets[series][]=WDISTUS1'
+        '&facets[series][]=WCRFPUS2&facets[series][]=WPULEUS3'
+        '&facets[series][]=W_EPC0_SAX_YCUOK_MBBL'
+        '&sort[0][column]=period&sort[0][direction]=desc&length=60'
+    )
+    req = Request(url, headers={'User-Agent': 'SignalDesk/1.0 (financial-research-client)', 'Accept': 'application/json'})
+    with urlopen(req, timeout=20) as resp:
+        raw = resp.read(500_000)
+    rows = (json.loads(raw).get('response') or {}).get('data') or []
+    by_series = defaultdict(dict)
+    for row in rows:
+        sid = row.get('series')
+        period = row.get('period')
+        val = row.get('value')
+        if sid and period and val is not None:
+            try:
+                fv = float(val)
+                if math.isfinite(fv):
+                    by_series[sid][period] = (fv, row.get('series-description') or sid, row.get('units') or '')
+            except (TypeError, ValueError):
+                pass
+    crude_pts = sorted(by_series.get('WCESTUS1', {}).items())
+    if len(crude_pts) < 2:
+        raise ValueError('EIA API v2 returned fewer than 2 weekly commercial crude observations')
+    prev_period, (prior_val, _, _) = crude_pts[-2]
+    curr_period, (curr_val, _, _) = crude_pts[-1]
+    week = date.fromisoformat(curr_period)
+    release_day = week + timedelta(days=5)
+    sched_dt = commodity.official_time(release_day.strftime('%B %d, %Y'), '10:30 a.m.')
+    names = {
+        'WCSSTUS1': 'spr', 'WGTSTUS1': 'gasoline', 'WDISTUS1': 'distillates',
+        'WCRFPUS2': 'production', 'WPULEUS3': 'refinery_utilization',
+        'W_EPC0_SAX_YCUOK_MBBL': 'cushing_stocks',
+    }
+    details, balance = {}, {}
+    for code, field_key in names.items():
+        pts = sorted(by_series.get(code, {}).items())
+        if not pts:
             continue
-        for month,cell in enumerate(row[1:],1):
-            if re.fullmatch(r'[0-9,]+',cell):
-                day=date(int(row[0]),month,1)
-                values[day.isoformat()[:7]]=int(cell.replace(',',''))/1000
+        p_curr, (v_curr, desc, units) = pts[-1]
+        v_prev = pts[-2][1][0] if len(pts) >= 2 else None
+        entry = {
+            'name': desc, 'value': v_curr, 'unit': units,
+            'previous': v_prev, 'change': round(v_curr - v_prev, 3) if v_prev is not None else None,
+        }
+        details[code] = entry
+        balance[field_key] = entry
+    public_url = 'https://api.eia.gov/v2/petroleum/sum/sndw/data/'
+    next_event = oil_release(week + timedelta(days=7), {})
+    return {
+        'week_ending': week.isoformat(),
+        'scheduled_at': sched_dt.isoformat(),
+        'release_time_basis': 'eia_api_v2_standard_schedule',
+        'release_date': release_day.isoformat(),
+        'source_url': public_url,
+        'source_sha256': store.fingerprint(raw),
+        'acquired_at': store.stamp(),
+        'stock_million_bbl': curr_val / 1000.0,
+        'previous_million_bbl': prior_val / 1000.0,
+        'net_change_million_bbl': round((curr_val - prior_val) / 1000.0, 3),
+        'seasonal_typical_change_million_bbl': (previous_context or {}).get('seasonal_typical_change_million_bbl'),
+        'seasonal_sample_years': (previous_context or {}).get('seasonal_sample_years', 0),
+        'details': details,
+        'balance': balance,
+        'next_release': next_event,
+    }
+
+
+def fetch_oil(client, *, previous_context=None):
+    try:
+        table,_=client.fetch(OIL_TABLE)
+        history,_=client.fetch(OIL_HISTORY)
+        schedule,_=client.fetch(OIL_SCHEDULE)
+        return parse_oil(table,history,schedule,previous_context=previous_context)
+    except Exception:
+        return fetch_oil_api_v2(previous_context=previous_context)
+
+
+def fetch_gas_monthly(path, url, label):
+    series=url.rsplit('/',1)[-1].split('.')[0].upper()
+    if not series.endswith('M'):
+        raise ValueError('Expected a monthly EIA history path')
+    series=series[:-1]
+    if (url,label) not in GAS_MONTHLY.values():
+        raise ValueError('Unknown monthly EIA series')
+    api_key=(os.getenv('EIA_API_KEY') or '').strip() or 'DEMO_KEY'
+    api_url=f'https://api.eia.gov/v2/seriesid/NG.{series}.M?api_key={api_key}&length=2'
+    public_data_url=f'https://api.eia.gov/v2/seriesid/NG.{series}.M?length=2' if api_key!='DEMO_KEY' else api_url
+    # The public EIA Open Data API is a JSON service with a documented demo key
+    # (or an optional user-supplied EIA_API_KEY in the local environment).
+    # Fetch two monthly records directly; keep HTTP errors visible to run_source.
+    with urlopen(api_url,timeout=20) as response:
+        raw=response.read(100001)
+    if len(raw)>100000:
+        raise ValueError('Oversized EIA monthly response')
+    values={}
+    for row in json.loads(raw)['response']['data']:
+        if row['series']!=series or row['units'].upper()!='MMCF' or not re.fullmatch(r'\d{4}-(?:0[1-9]|1[0-2])',row['period']):
+            raise ValueError('Unexpected EIA series identity, period or units')
+        value=float(row['value'])/1000
+        if not math.isfinite(value) or value<0:
+            raise ValueError('Invalid EIA monthly volume')
+        values[row['period']]=value
     if not values:
         raise ValueError('EIA monthly table contains no dated volumes')
+    store.artifact(path,public_data_url,raw,'application/json')
     periods=sorted(values)[-2:]
     from .commodity_knowledge import normalize_monthly_volume
     norm=normalize_monthly_volume(
@@ -420,7 +675,7 @@ def fetch_gas_monthly(client, url, label):
             'comparison_period':periods[0] if len(periods)==2 else None,
             'change':round(values[periods[-1]]-values[periods[0]],3) if len(periods)==2 else None,
             **norm,
-            'source_url':url,'source_sha256':store.fingerprint(raw)}
+            'source_url':url,'data_url':public_data_url,'source_sha256':store.fingerprint(raw)}
 
 
 def fetch_steo(client):
@@ -535,16 +790,26 @@ def run_source(path, key, interval, load, *, force=False, retain_summary=False, 
     now=datetime.now(timezone.utc)
     if not force and state.get('next_poll_epoch',0)>now.timestamp():
         return False
+    started=time.monotonic()
     try:
         result=load()
         if callable(interval):
             interval=interval(result)
-        state={'source_status':'acquired','last_success_at':store.stamp()}
+        state={'source_status':'acquired','last_success_at':store.stamp(),
+               'latency_seconds':round(time.monotonic()-started,3)}
         if retain_summary:
             state['summary']=result
     except (OSError,ValueError,KeyError,IndexError,TypeError,zipfile.BadZipFile) as exc:
+        message=str(exc).lower()
+        category=('rate_limited' if '429' in message or 'rate limit' in message else
+                  'tls_certificate_error' if 'certificate_verify_failed' in message or 'ssl' in message else
+                  'provider_bot_challenge' if ('403' in message and 'cloudflare' in message) or ('just a moment' in message) else
+                  'access_denied' if '403' in message else
+                  'authentication_failed' if '401' in message or 'authentication' in message else
+                  'transport_failure' if isinstance(exc,OSError) else 'invalid_source_data')
         state={'source_status':'unavailable','last_success_at':state.get('last_success_at'),
-               'error':str(exc)[:220]}
+               'latency_seconds':round(time.monotonic()-started,3),
+               'failure_category':category,'error_type':type(exc).__name__}
         if callable(error_interval):
             interval=error_interval(now)
         else:
@@ -587,7 +852,7 @@ def refresh_crude(path=commodity.DB, *, force=False):
 
 def refresh_context(path=commodity.DB, *, force=False, include_crude=True, on_alert_sources=None):
     commodity.initialize(path)
-    client=PublicResearch(path,max_requests=16)
+    client=PublicResearch(path,max_requests=32)
 
     def collect(key, load):
         result=load()
@@ -598,7 +863,9 @@ def refresh_context(path=commodity.DB, *, force=False, include_crude=True, on_al
         run_source(path,key,interval,load,force=force)
 
     for model,cycle in MODELS.items():
-        refresh('weather_'+model,45*60,lambda:weather_runs(path,model,cycle))
+        refresh('weather_'+model,45*60,lambda m=model,c=cycle:weather_runs(path,m,c))
+    refresh('noaa_observations',3600,lambda:collect('noaa_observations',wi.fetch_noaa_observations))
+    refresh('weather_ensemble',3*3600,lambda:collect('weather_ensemble',lambda:wi.fetch_ensemble_spread('gfs_seamless') or {'unavailable':True}))
     if include_crude:
         refresh_crude(path,force=force)
     refresh('fred',6*3600,lambda:collect('fred',lambda:fetch_fred(client)))
@@ -606,11 +873,11 @@ def refresh_context(path=commodity.DB, *, force=False, include_crude=True, on_al
     if on_alert_sources:
         on_alert_sources()
     for name,(url,label) in GAS_MONTHLY.items():
-        refresh(name,12*3600,lambda:collect(name,lambda:fetch_gas_monthly(client,url,label)))
+        refresh(name,12*3600,lambda u=url,l=label:collect(name,lambda:fetch_gas_monthly(path,u,l)))
     year=datetime.now(commodity.EASTERN).year
     for target in (year,year+1):
         key=f'bls_{target}'
-        refresh(key,12*3600,lambda:collect(key,lambda:fetch_bls(client,target)))
+        refresh(key,12*3600,lambda t=target,k=key:collect(k,lambda:fetch_bls(client,t)))
     refresh('steo',12*3600,lambda:collect('steo',lambda:fetch_steo(client)))
     refresh('fomc',12*3600,lambda:collect('fomc',lambda:fetch_fed(client)))
     refresh('opec',6*3600,lambda:collect('opec',lambda:fetch_opec(client)))
@@ -625,6 +892,23 @@ def context_status(path=commodity.DB):
             return {}
         states={row['key']:json.loads(row['payload']) for row in db.execute(
             "SELECT key,payload FROM commodity_source_state WHERE key!='poll'")}
+    observed_now=datetime.now(timezone.utc)
+    diagnostics={}
+    for key,state in states.items():
+        success=state.get('last_success_at')
+        try:age=round(max(0,(observed_now-utc(success)).total_seconds())) if success else None
+        except (TypeError,ValueError):age=None
+        error=str(state.get('error') or '').lower()
+        category=state.get('failure_category') or (
+            'rate_limited' if 'rate' in error or '429' in error else
+            'authentication_failed' if 'login' in error or 'authentication' in error or 'token' in error else
+            'access_denied' if '403' in error else
+            'transport_failure' if error else None)
+        diagnostics[key]={'source_status':state.get('source_status'),
+                          'last_attempt_at':state.get('last_attempt_at'),
+                          'last_success_at':success,'latency_seconds':state.get('latency_seconds'),
+                          'failure_category':category,'next_retry_epoch':state.get('next_poll_epoch'),
+                          'data_age_seconds':age}
     year=datetime.now(commodity.EASTERN).year
     calendar=[]
     for key in ('verified_calendar','steo','fomc','opec',f'bls_{year}',f'bls_{year+1}'):
@@ -644,10 +928,32 @@ def context_status(path=commodity.DB):
         upcoming_forecast=None
     macro=(latest_context(path,'fred') or {}).get('series',{})
     positioning=(latest_context(path,'positioning') or {}).get('series',{})
-    return {'weather':{model:latest_weather(path,model) for model in MODELS},'crude_oil':oil,
+    from .commodity_knowledge import normalize_monthly_volume
+    gas_flows={}
+    for name in GAS_MONTHLY:
+        flow=latest_context(path,name)
+        if isinstance(flow,dict) and flow.get('value') is not None and flow.get('period') and flow.get('daily_rate') is None:
+            norm=normalize_monthly_volume(
+                flow['period'], flow['value'],
+                flow.get('comparison_period'),
+                raw_change=flow.get('change'),
+            )
+            flow={**flow, **norm}
+        gas_flows[name]=flow
+    from .commodity_market import quote_snapshot
+    normalized_sources = {
+        key: normalize_source_record(key, state, now=observed_now)
+        for key, state in states.items()
+    }
+    return {'weather':{model:latest_weather(path,model) for model in MODELS},
+            'noaa_observations':latest_context(path,'noaa_observations'),
+            'weather_ensemble':latest_context(path,'weather_ensemble'),
+            'crude_oil':oil,
             'macro':macro,'positioning':positioning,
-            'mcx_benchmarks':latest_context(path,'mcx_benchmarks'),
+            'mcx_benchmarks':quote_snapshot(path),
             'received_at':{'macro':series_received_at(path,'fred',macro),
                            'positioning':series_received_at(path,'positioning',positioning)},
-            'gas_flows':{name:latest_context(path,name) for name in GAS_MONTHLY},
-            'upcoming_gas_forecast':upcoming_forecast,'calendar':upcoming[:10], 'sources':states}
+            'gas_flows':gas_flows,
+            'upcoming_gas_forecast':upcoming_forecast,'calendar':upcoming[:10], 'sources':states,
+            'normalized_sources':normalized_sources,
+            'collector_diagnostics':diagnostics}

@@ -43,8 +43,8 @@ def inference_credentials():
         key=os.getenv(variable,'').strip()
         if key and key not in credentials.values():
             credentials[slot]=key
-    if (key:=groq_api_key()):
-        credentials['groq']=key
+    # User disabled Groq. Keep historical records, but never expose its key to
+    # a runtime router, even if the old environment variable still exists.
     return credentials
 
 
@@ -242,13 +242,13 @@ class RouterState:
                        (model,until,reason))
 
     def defer_service(self, model, retry_delay=0):
-        """Give an overloaded model a break shared by all live workers."""
+        """Give an overloaded (503/timeout) model a progressively longer break shared by all live workers."""
         now = time.time()
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             previous = db.execute('SELECT streak,last_failure FROM service_failures WHERE model=?',(model,)).fetchone()
-            streak = min(5, previous['streak']+1) if previous and previous['last_failure']>=now-900 else 1
-            deadline = now + max(retry_delay, min(300, 20*2**(streak-1)))
+            streak = min(6, previous['streak']+1) if previous and previous['last_failure']>=now-1800 else 1
+            deadline = now + max(retry_delay, min(900, 45*2**(streak-1)))
             db.execute('INSERT OR REPLACE INTO service_failures VALUES(?,?,?)',(model,streak,now))
             db.execute("""INSERT INTO health VALUES(?,?,?) ON CONFLICT(model) DO UPDATE SET
                         until=excluded.until, reason=excluded.reason WHERE excluded.until>health.until""",
@@ -386,6 +386,25 @@ class RouterState:
         with self.connect() as db:
             db.execute('UPDATE calls SET tokens=?,result=? WHERE id=?',
                        (r.get('usage',{}).get(token_key) or r['reserved_input_token_upper_bound'],store.encode(r),r['id']))
+
+    def finalize_call_outcome(self, call_id, outcome_status, *, event_id=None, useful=None):
+        """Record downstream application validation & usefulness so calls do not remain 'pending_validation'."""
+        allowed = ('validated_useful', 'validated_abstained', 'validated_suppressed', 'validation_rejected')
+        if outcome_status not in allowed:
+            raise ValueError(f'Invalid call outcome status: {outcome_status}')
+        with self.connect() as db:
+            row = db.execute('SELECT result FROM calls WHERE id=?', (call_id,)).fetchone()
+            if not row or not row['result']:
+                return False
+            data = json.loads(row['result'])
+            data['application_validation_status'] = outcome_status
+            if event_id is not None:
+                data['event_id'] = event_id
+            if useful is not None:
+                data['useful_for_conclusion'] = bool(useful)
+            data['status'] = outcome_status
+            db.execute('UPDATE calls SET result=? WHERE id=?', (store.encode(data), call_id))
+            return True
 
     def snapshot(self):
         with self.connect() as db:

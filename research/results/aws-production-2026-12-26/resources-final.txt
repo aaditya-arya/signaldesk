@@ -1,0 +1,9 @@
+﻿ActiveState=active
+MainPID=14673
+NRestarts=0
+ExecMainStartTimestamp=Sat 2026-12-26 13:39:44 UTC
+MemoryCurrent=859275264
+MemoryPeak=955813888
+CPUUsageNSec=141874906000
+      Avail
+14909562880

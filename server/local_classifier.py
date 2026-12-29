@@ -111,8 +111,8 @@ def predict(text: str, *, model_path: Path | None = None) -> dict | None:
     if model.get("bin_coef") is not None and model.get("bin_gate"):
         z = float(np.dot(model["bin_coef"], vec) + model["bin_intercept"])
         bin_routine_prob = round(1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z)))), 4)
-        bin_routine_hc = bool(model["n_val"] >= 50 and bin_routine_prob >= float(model["bin_gate"]["threshold"]))
-    hc = bool(q and model["n_val"] >= 50 and prob >= float(q["threshold"]))
+        bin_routine_hc = bool(model["n_val"] >= 50 and float(model['bin_gate'].get('heldout_precision',0)) >= .92 and bin_routine_prob >= float(model["bin_gate"]["threshold"]))
+    hc = bool(q and float(q.get('heldout_precision',0)) >= .92 and model["n_val"] >= 50 and prob >= float(q["threshold"]))
     if bin_routine_hc and not hc:
         cls = "routine_administrative"
         prob = bin_routine_prob

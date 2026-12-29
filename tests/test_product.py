@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
+from unittest.mock import patch
 from server import product as p
 
 
@@ -25,6 +26,14 @@ class ProductTests(unittest.TestCase):
         self.assertEqual(p.search('%',path=self.path)['total'],0)
         self.assertIsNone(p.resolve_identity({'title':'Another Test Limited'},path=self.path))
         self.assertEqual(p.resolve_identity({'title':'Test Ltd'},path=self.path)['company_key'],'INE000A01010')
+
+    def test_bse_traded_file_is_not_reported_as_full_bse_universe(self):
+        with patch.object(p,'pipeline',return_value={}):
+            coverage=p.overview(path=self.path)['coverage']['exchange_universe_coverage']
+        self.assertEqual(coverage['bse_full_listing_universe']['status'],'not_acquired')
+        self.assertEqual(coverage['bse_traded_session_file']['distinct_traded_equity_isins'],1)
+        self.assertIn('not the full BSE listed universe',coverage['bse_traded_session_file']['coverage'])
+        self.assertIn('not used as a substitute',coverage['company_name_matching'].lower())
 
     def test_calendar_keeps_proposals_and_date_types_separate_from_declared_actions(self):
         p.retain('nse_meetings','https://official.invalid/meetings',json.dumps([

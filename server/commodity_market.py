@@ -1,9 +1,10 @@
 """Measure observed 30-minute MCX reactions around the EIA release window."""
 import json
 import math
+import time
 from datetime import datetime, timedelta, timezone
 
-from . import commodity, commodity_sources as sources, research_store as store
+from . import commodity, commodity_sources as sources, research_store as store, market_schedule
 from . import commodity_news
 from .commodity_benchmarks import BENCHMARKS, asset_for_root
 from .public_research import utc
@@ -80,16 +81,69 @@ def position_quotes(path, positions, *, now=None):
             'next_poll_epoch':now.timestamp()+300})
 
 
-def refresh_benchmark_quotes(path=commodity.DB, *, now=None):
-    """Fetch 1 single SmartAPI batch quote for the 4 active nearest MCX benchmark contracts (09:00-23:55 IST).
+def _ensure_rollover_table(path):
+    with store.connect(path) as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS commodity_contract_rollovers(
+            id TEXT PRIMARY KEY, asset TEXT NOT NULL, rolled_at TEXT NOT NULL,
+            previous_symbol TEXT, previous_expiry TEXT,
+            new_symbol TEXT NOT NULL, new_expiry TEXT NOT NULL,
+            reason TEXT NOT NULL, payload TEXT NOT NULL)""")
 
-    Runs at most once every 15 minutes to stay well under Angel One rate limits.
-    Missing price data never prevents evidence-supported fundamental alerts.
+
+def record_rollover_if_changed(path, asset, new_contract, *, now=None):
+    """Explicitly record every MCX active-contract rollover so contract changes are never silent."""
+    now = now or datetime.now(timezone.utc)
+    _ensure_rollover_table(path)
+    state_key = f'active_contract:{asset}'
+    prior = sources.source_state(path, state_key)
+    if prior.get('symbol') == new_contract['symbol'] and prior.get('expiry') == new_contract['expiry']:
+        return None
+    reason = 'initial_contract_selection' if not prior.get('symbol') else 'expiry_rollover_window'
+    entry = {
+        'asset': asset,
+        'rolled_at': now.isoformat(),
+        'previous_symbol': prior.get('symbol'),
+        'previous_expiry': prior.get('expiry'),
+        'previous_token': prior.get('token'),
+        'new_symbol': new_contract['symbol'],
+        'new_expiry': new_contract['expiry'],
+        'new_token': str(new_contract['token']),
+        'reason': reason,
+    }
+    rid = store.fingerprint([asset, prior.get('symbol'), new_contract['symbol'], new_contract['expiry']])[:24]
+    with store.connect(path) as db:
+        db.execute(
+            'INSERT OR IGNORE INTO commodity_contract_rollovers VALUES(?,?,?,?,?,?,?,?,?)',
+            (rid, asset, entry['rolled_at'], entry['previous_symbol'], entry['previous_expiry'],
+             entry['new_symbol'], entry['new_expiry'], reason, store.encode(entry)),
+        )
+    sources.save_source_state(path, state_key, {
+        'symbol': new_contract['symbol'], 'expiry': new_contract['expiry'],
+        'token': str(new_contract['token']), 'selected_at': entry['rolled_at'],
+    })
+    return entry
+
+
+def rollover_history(path=commodity.DB, *, limit=20):
+    if not path.exists():
+        return []
+    with store.connect(path, readonly=True) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='commodity_contract_rollovers'").fetchone():
+            return []
+        return [json.loads(r[0]) for r in db.execute(
+            'SELECT payload FROM commodity_contract_rollovers ORDER BY rolled_at DESC LIMIT ?', (limit,)
+        )]
+
+
+def refresh_benchmark_quotes(path=commodity.DB, *, now=None, ws_stream=None):
+    """Fetch 4 active nearest MCX benchmark quotes (preferring live WebSocket v2 ticks with REST fallback).
+
+    Runs at most once every 30 seconds while MCX is open.
+    Preserves volume & open interest, records explicit contract rollovers, and deduplicates
+    unchanged snapshots so commodity.sqlite3 does not grow unboundedly.
     """
     now=now or datetime.now(timezone.utc)
-    local=now.astimezone(commodity.INDIA)
-    close=(23,30) if now.astimezone(commodity.EASTERN).dst() else (23,55)
-    if local.weekday()>=5 or not (9,0)<=(local.hour,local.minute)<=close:
+    if not market_schedule.is_mcx_open(now):
         return None
     if sources.source_state(path,'mcx_benchmarks').get('next_poll_epoch',0)>now.timestamp():
         return sources.latest_context(path,'mcx_benchmarks')
@@ -101,51 +155,195 @@ def refresh_benchmark_quotes(path=commodity.DB, *, now=None):
         for asset in ROOTS:
             try:
                 c=contract_at(master,asset,now)
+                record_rollover_if_changed(path, asset, c, now=now)
                 contracts[str(c['token'])]={**c,'asset':asset,'benchmark':BENCHMARKS[asset]['name']}
             except ValueError:
                 continue
         if not contracts:
             raise ValueError('No nearest unexpired MCX contracts resolved from instrument master')
-        result=SmartAPI().quotes({'MCX':list(contracts)})
+
         stamp=store.stamp()
         quotes={}
-        for row in result.get('fetched',[]):
-            c=contracts.get(str(row.get('symbolToken')))
-            if not c or row.get('exchange')!='MCX' or row.get('tradingSymbol')!=c['symbol']:
-                continue
-            ltp=float(row.get('ltp') or 0)
-            if not math.isfinite(ltp) or ltp<=0:
-                continue
-            prev_close=float(row.get('close') or 0)
-            pct=round((ltp-prev_close)/prev_close*100,2) if prev_close>0 and math.isfinite(prev_close) else None
-            feed_at=None
-            if row.get('exchFeedTime'):
-                try:
-                    feed_at=datetime.strptime(row['exchFeedTime'],'%d-%b-%Y %H:%M:%S').replace(tzinfo=commodity.INDIA).isoformat()
-                except ValueError:
-                    pass
-            quotes[c['asset']]={
-                'asset':c['asset'],'symbol':c['symbol'],'expiry':c['expiry'],'token':c['token'],
-                'exchange':'MCX','benchmark':c['benchmark'],'last_price':ltp,'prev_close':prev_close or None,
-                'change_pct':pct,'feed_time':feed_at,'acquired_at':stamp,
-                'freshness':'fresh' if feed_at and timedelta(seconds=-15)<=utc(stamp)-utc(feed_at)<=timedelta(minutes=5) else 'delayed_or_unverified',
-                'source':'Angel One SmartAPI FULL quote',
-            }
+        transport_used='rest_fallback'
+        # 1. Prefer fresh WebSocket v2 ticks when streaming is active
+        ws_ticks = ws_stream.latest_ticks(max_age_seconds=90.0) if ws_stream is not None else {}
+        missing_tokens = []
+        for tok, c in contracts.items():
+            tick = ws_ticks.get(('MCX', tok))
+            if tick and tick.get('last_price'):
+                ltp = float(tick['last_price'])
+                prev_close = float(tick.get('prev_close') or 0)
+                pct = round((ltp - prev_close) / prev_close * 100, 2) if prev_close > 0 else None
+                feed_at = tick.get('feed_time')
+                quotes[c['asset']] = {
+                    'asset': c['asset'], 'symbol': c['symbol'], 'expiry': c['expiry'], 'token': c['token'],
+                    'exchange': 'MCX', 'benchmark': c['benchmark'], 'last_price': ltp,
+                    'prev_close': prev_close or None, 'change_pct': pct,
+                    'volume': tick.get('volume'), 'open_interest': tick.get('open_interest'),
+                    'total_buy_qty': tick.get('total_buy_qty'), 'total_sell_qty': tick.get('total_sell_qty'),
+                    'open': tick.get('open'), 'high': tick.get('high'), 'low': tick.get('low'),
+                    'feed_time': feed_at, 'acquired_at': stamp,
+                    'freshness': 'fresh', 'transport': 'websocket_v2',
+                    'source': 'Angel One SmartAPI WebSocket v2',
+                }
+                transport_used = 'websocket_v2'
+            else:
+                missing_tokens.append(tok)
+
+        # 2. REST FULL-quote fallback for any tokens not covered by WebSocket
+        if missing_tokens:
+            result=SmartAPI().quotes({'MCX':missing_tokens})
+            for row in result.get('fetched',[]):
+                c=contracts.get(str(row.get('symbolToken')))
+                if not c or row.get('exchange')!='MCX' or row.get('tradingSymbol')!=c['symbol']:
+                    continue
+                ltp=float(row.get('ltp') or 0)
+                if not math.isfinite(ltp) or ltp<=0:
+                    continue
+                prev_close=float(row.get('close') or 0)
+                pct=round((ltp-prev_close)/prev_close*100,2) if prev_close>0 and math.isfinite(prev_close) else None
+                feed_at=None
+                if row.get('exchFeedTime'):
+                    try:
+                        feed_at=datetime.strptime(row['exchFeedTime'],'%d-%b-%Y %H:%M:%S').replace(tzinfo=commodity.INDIA).isoformat()
+                    except ValueError:
+                        pass
+                def _opt_num(val):
+                    try:
+                        v = float(val)
+                        return v if math.isfinite(v) and v >= 0 else None
+                    except (TypeError, ValueError):
+                        return None
+                quotes[c['asset']]={
+                    'asset':c['asset'],'symbol':c['symbol'],'expiry':c['expiry'],'token':c['token'],
+                    'exchange':'MCX','benchmark':c['benchmark'],'last_price':ltp,'prev_close':prev_close or None,
+                    'change_pct':pct,'volume':_opt_num(row.get('tradeVolume')),
+                    'open_interest':_opt_num(row.get('opnInterest') or row.get('openInterest')),
+                    'total_buy_qty':_opt_num(row.get('totBuyQuan')),
+                    'total_sell_qty':_opt_num(row.get('totSellQuan')),
+                    'open':_opt_num(row.get('open')),'high':_opt_num(row.get('high')),'low':_opt_num(row.get('low')),
+                    'feed_time':feed_at,'acquired_at':stamp,'transport':'rest_full_quote',
+                    'freshness':'fresh' if feed_at and timedelta(seconds=-15)<=utc(stamp)-utc(feed_at)<=timedelta(minutes=5) else 'delayed_or_unverified',
+                    'source':'Angel One SmartAPI FULL quote',
+                }
         if not quotes:
             raise ValueError('Broker returned no valid MCX benchmark quotes')
-        payload={'acquired_at':stamp,'quotes':quotes}
-        sources.capture(path,'mcx_benchmarks',payload)
-        return {'matched':len(quotes),'assets':sorted(quotes)}
+        payload={'acquired_at':stamp,'transport':transport_used,'quotes':quotes}
+        # Deduplicate unchanged quote batches inside commodity_context_versions (avoid 1800 identical rows/day)
+        prior_batch = sources.latest_context(path, 'mcx_benchmarks') or {}
+        sig_new = {a: (q.get('symbol'), q.get('last_price'), q.get('volume'), q.get('open_interest'), q.get('feed_time')) for a, q in quotes.items()}
+        sig_old = {a: (q.get('symbol'), q.get('last_price'), q.get('volume'), q.get('open_interest'), q.get('feed_time')) for a, q in (prior_batch.get('quotes') or {}).items()}
+        if sig_new != sig_old:
+            sources.capture(path,'mcx_benchmarks',payload, store.fingerprint(['mcx_v2', sig_new]))
+        return {'matched':len(quotes),'assets':sorted(quotes),'transport':transport_used}
 
+    started=time.monotonic()
     try:
-        sources.run_source(path,'mcx_benchmarks',900,load,retain_summary=True)
-        return sources.latest_context(path,'mcx_benchmarks')
-    except (RuntimeError,ProviderError,ValueError) as exc:
+        result=load()
         sources.save_source_state(path,'mcx_benchmarks',{
-            'source_status':'unavailable','error':str(exc)[:180],'last_attempt_at':store.stamp(),
-            'next_poll_epoch':now.timestamp()+900,
+            'source_status':'acquired','last_attempt_at':store.stamp(),
+            'last_success_at':store.stamp(),'latency_seconds':round(time.monotonic()-started,3),
+            'failure_category':None,'next_poll_epoch':now.timestamp()+30,'summary':result,
         })
         return sources.latest_context(path,'mcx_benchmarks')
+    except (RuntimeError,ProviderError,ValueError,OSError) as exc:
+        prior=sources.source_state(path,'mcx_benchmarks')
+        category='invalid_quote'
+        retry=300
+        if getattr(exc, 'failure_category', None) == 'network_timeout':
+            category='network_timeout_or_blocked';retry=300
+        elif isinstance(exc,ProviderError):
+            status=exc.detail.get('http_status')
+            response=str(exc.detail.get('response','')).lower()
+            if status==401 or (status==403 and any(t in response for t in ('token','session','authentication'))):
+                category='authentication_failed';retry=900
+            elif status==429 or 'exceeding access rate' in response:
+                category='rate_limited';retry=900
+            elif status in (500,502,503,504):
+                category='provider_unavailable';retry=120
+            else:
+                category='provider_rejected';retry=900
+        elif isinstance(exc,RuntimeError):
+            msg = str(exc).lower()
+            if 'timeout' in msg or 'unreachable' in msg:
+                category='network_timeout_or_blocked';retry=300
+            elif 'authentication' in msg or 'login' in msg:
+                category='authentication_failed';retry=900
+            else:
+                category='transport_failure';retry=120
+        elif isinstance(exc,OSError):
+            category='transport_failure';retry=120
+        elif 'credential' in str(exc).lower() or 'api key' in str(exc).lower():
+            category='authentication_failed';retry=900
+        elif 'instrument' in str(exc).lower() or 'contract' in str(exc).lower():
+            category='instrument_unavailable';retry=3600
+        sources.save_source_state(path,'mcx_benchmarks',{
+            'source_status':'unavailable','failure_category':category,
+            'last_success_at':prior.get('last_success_at'),
+            'last_attempt_at':store.stamp(),'latency_seconds':round(time.monotonic()-started,3),
+            'next_poll_epoch':now.timestamp()+retry,
+        })
+        return sources.latest_context(path,'mcx_benchmarks')
+
+
+def quote_snapshot(path=commodity.DB, *, now=None):
+    """Recompute current status; never silently present stale or closed-market quotes as LIVE."""
+    now=now or datetime.now(timezone.utc)
+    state=sources.source_state(path,'mcx_benchmarks')
+    batch=sources.latest_context(path,'mcx_benchmarks') or {}
+    open_now=market_schedule.is_mcx_open(now)
+    fcat=state.get('failure_category')
+    failure_status_map={
+        'authentication_failed': 'AUTHENTICATION FAILED',
+        'network_timeout_or_blocked': 'NETWORK BLOCKED',
+        'rate_limited': 'RATE LIMITED',
+        'provider_unavailable': 'PROVIDER UNAVAILABLE',
+        'instrument_unavailable': 'CONTRACT UNAVAILABLE',
+        'transport_failure': 'TRANSPORT FAILURE',
+    }
+    quotes={}
+    for asset in BENCHMARKS:
+        saved=(batch.get('quotes') or {}).get(asset)
+        if not saved or saved.get('last_price') is None:
+            item_fcat = (saved or {}).get('failure_category') or fcat
+            if item_fcat and item_fcat in failure_status_map:
+                missing_status = failure_status_map[item_fcat]
+            elif item_fcat == 'network_timeout':
+                missing_status = 'NETWORK BLOCKED'
+            elif not open_now:
+                missing_status = 'MARKET CLOSED'
+            else:
+                missing_status = 'UNAVAILABLE'
+            quotes[asset]={'asset':asset,'status':missing_status,'is_live':False,
+                           'last_attempt_at':state.get('last_attempt_at'),
+                           'last_success_at':state.get('last_success_at'),'failure_category':item_fcat}
+            continue
+        try:
+            feed_age=max(0,(now-utc(saved['feed_time'])).total_seconds()) if saved.get('feed_time') else None
+        except (TypeError,ValueError):
+            feed_age=None
+        if open_now and fcat in failure_status_map:
+            status=failure_status_map[fcat]
+        elif not open_now:
+            status='MARKET CLOSED'
+        elif feed_age is None or feed_age>15*60:
+            status='STALE'
+        elif feed_age>3*60:
+            status='DELAYED'
+        else:
+            status='LIVE'
+        quotes[asset]={**saved,'status':status,'is_live':status=='LIVE',
+                       'freshness':status.lower().replace(' ','_'),
+                       'data_age_seconds':round(feed_age) if feed_age is not None else None,
+                       'last_attempt_at':state.get('last_attempt_at'),
+                       'last_success_at':state.get('last_success_at'),
+                       'failure_category':fcat,
+                       'next_retry_epoch':state.get('next_poll_epoch'),
+                       'collector_latency_seconds':state.get('latency_seconds')}
+    return {**batch,'quotes':quotes,'source_status':state.get('source_status'),
+            'last_attempt_at':state.get('last_attempt_at'),'last_success_at':state.get('last_success_at'),
+            'failure_category':fcat,'next_retry_epoch':state.get('next_poll_epoch'),
+            'rollovers':rollover_history(path, limit=8)}
 
 
 def contract_at(master, asset, start):
@@ -338,7 +536,7 @@ def observe_ledger_outcomes(comm_db=commodity.DB, *, corr_db=None, now=None, for
                 PRIMARY KEY (source_ledger, ledger_id)
             );
         """)
-        done={(r[0],r[1]) for r in db.execute('SELECT source_ledger,ledger_id FROM commodity_ledger_outcomes')}
+        done={(r[0],r[1]) for r in db.execute("SELECT source_ledger,ledger_id FROM commodity_ledger_outcomes WHERE status IN ('observed_120m','market_closed_no_bars')")}
 
     pending=[]
     # 1. Fundamental assessment ledger (commodity_assessment_ledger)

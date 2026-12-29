@@ -1,0 +1,21 @@
+{
+  "starting_cash": 100000,
+  "risk_rupees": 250,
+  "max_notional": 10000,
+  "max_trades_per_day": 3,
+  "max_daily_loss": 750,
+  "tick_size": 0.05,
+  "pivot_lookback": 20,
+  "pivot_confirmation_bars": 2,
+  "entry_offset_ticks": 1,
+  "stop_buffer_ticks": 2,
+  "stop_atr_fraction": 0.25,
+  "reward_risk": 2,
+  "pending_expiry_minutes": 30,
+  "last_entry": "15:00",
+  "square_off": "15:15",
+  "slippage_bps": 5,
+  "brokerage_per_executed_order": 20,
+  "mode": "offline_paper_only",
+  "note": "Provisional research defaults, not optimized or approved for real trading. One open position per virtual account. NSE EQ only."
+}

@@ -1,5 +1,15 @@
 # SignalDesk commodity intelligence
 
+## Commodity focus selected on 22 December 2026
+
+Live research is scoped to natural gas, crude oil, gold and silver. Equity collection, volume scanning, company research and equity alerts are disabled by the saved operating focus. The saved worker intent remains stopped until the user starts the system. The commodity dashboard opens first.
+
+Natural gas research tracks MCX contract quotes, EIA storage versus its dated five-year reference, separate pre-release expectations, GFS and ECMWF forecast revisions, heating demand, production, domestic consumption and LNG exports. Production, consumption and realized exports currently come from monthly EIA releases. Monthly observations must not be described as daily live flows. MCX quotes poll no more frequently than 30 seconds during the exchange session. Quote volume spikes, open interest, NOAA-specific forecasts and daily production or feedgas require source and coverage work.
+
+Crude research tracks WTI and Brent references, MCX contracts, EIA crude and refined-product stocks, OPEC releases, operator disruptions and sourced geopolitical news. API inventory expectations, rig counts, China demand, strategic reserve changes and complete refinery utilization need their own verified feeds and timing checks.
+
+For every sent commodity alert, retain the Telegram receipt time and the exact MCX contract known before sending. Observe its subsequent minute bars and record data gaps. A price move cannot establish that the alert caused it. The existing receipt observer measures a bounded two-hour window. Five-minute, 15-minute, one-hour, four-hour and next-day outcome fields must be implemented and validated before any predictive accuracy claim. Automatic trading remains disabled.
+
 Explain what changed in commodity supply, demand or financial conditions, how it differed from market expectations, and whether the evidence changes the fundamental outlook. Record observed market reactions separately, with their own source, contract and time window.
 
 ## Operating scope

@@ -11,6 +11,11 @@ from tools.paper_fixture import bundle
 
 
 class ReadOnlySmartAPITests(unittest.TestCase):
+    def setUp(self):
+        # Tests use one credential fixture but independent mocked broker sessions.
+        SmartAPI._sessions.clear()
+        SmartAPI._shared_calls.clear()
+
     def test_transport_enforces_overall_download_deadline(self):
         with patch('server.smartapi.urlopen',return_value=io.BytesIO(b'{"status":true}')), \
                 patch('server.smartapi.time.monotonic',side_effect=[0,1,31]):

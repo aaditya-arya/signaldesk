@@ -1,0 +1,32 @@
+[
+  {
+    "slot": "primary",
+    "model": "gemini-3.5-flash-lite",
+    "status": "generated_pending_application_validation",
+    "http_status": 200,
+    "output": {
+      "word": "connected"
+    },
+    "requests": 1
+  },
+  {
+    "slot": "secondary",
+    "model": "gemini-secondary:gemini-3.5-flash-lite",
+    "status": "generated_pending_application_validation",
+    "http_status": 200,
+    "output": {
+      "word": "connected"
+    },
+    "requests": 1
+  },
+  {
+    "slot": "premium",
+    "model": "gemini-premium:gemini-3.5-flash-lite",
+    "status": "generated_pending_application_validation",
+    "http_status": 200,
+    "output": {
+      "word": "connected"
+    },
+    "requests": 1
+  }
+]

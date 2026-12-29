@@ -1,0 +1,1212 @@
+﻿{
+    "all_router_calls":  [
+
+                         ],
+    "application_root":  "/opt/signaldesk",
+    "collector_state":  {
+                            "arc_individual_forecast":  {
+                                                            "failure_category":  null,
+                                                            "last_attempt_at":  "2026-12-21T14:41:18.284643+00:00",
+                                                            "last_success_at":  "2026-12-21T14:41:25.886203+00:00",
+                                                            "latency_seconds":  null,
+                                                            "next_poll_epoch":  1797885685.886266,
+                                                            "source_status":  "acquired"
+                                                        },
+                            "bls_2026":  {
+                                             "failure_category":  "access_denied",
+                                             "last_attempt_at":  "2026-12-21T14:41:10.838239+00:00",
+                                             "last_success_at":  null,
+                                             "latency_seconds":  null,
+                                             "next_poll_epoch":  1797864971.899206,
+                                             "source_status":  "unavailable"
+                                         },
+                            "bls_2027":  {
+                                             "failure_category":  "access_denied",
+                                             "last_attempt_at":  "2026-12-21T14:41:11.946362+00:00",
+                                             "last_success_at":  null,
+                                             "latency_seconds":  null,
+                                             "next_poll_epoch":  1797864972.684446,
+                                             "source_status":  "unavailable"
+                                         },
+                            "crude_oil":  {
+                                              "failure_category":  null,
+                                              "last_attempt_at":  "2026-12-18T11:47:34.717139+00:00",
+                                              "last_success_at":  "2026-12-18T11:48:00.996524+00:00",
+                                              "latency_seconds":  null,
+                                              "next_poll_epoch":  1797598080.996543,
+                                              "source_status":  "acquired"
+                                          },
+                            "domestic_consumption":  {
+                                                         "failure_category":  "transport_or_parse_failure",
+                                                         "last_attempt_at":  "2026-12-21T14:41:06.275191+00:00",
+                                                         "last_success_at":  null,
+                                                         "latency_seconds":  null,
+                                                         "next_poll_epoch":  1797864967.882997,
+                                                         "source_status":  "unavailable"
+                                                     },
+                            "dry_gas_production":  {
+                                                       "failure_category":  "transport_or_parse_failure",
+                                                       "last_attempt_at":  "2026-12-21T14:41:07.922743+00:00",
+                                                       "last_success_at":  "2026-12-18T05:13:10.080273+00:00",
+                                                       "latency_seconds":  null,
+                                                       "next_poll_epoch":  1797864969.282418,
+                                                       "source_status":  "unavailable"
+                                                   },
+                            "fomc":  {
+                                         "failure_category":  null,
+                                         "last_attempt_at":  "2026-12-21T14:41:13.668034+00:00",
+                                         "last_success_at":  "2026-12-21T14:41:16.861911+00:00",
+                                         "latency_seconds":  null,
+                                         "next_poll_epoch":  1797907276.861976,
+                                         "source_status":  "acquired"
+                                     },
+                            "fred":  {
+                                         "failure_category":  "transport_or_parse_failure",
+                                         "last_attempt_at":  "2026-12-21T14:40:27.383368+00:00",
+                                         "last_success_at":  "2026-12-18T05:12:49.811499+00:00",
+                                         "latency_seconds":  null,
+                                         "next_poll_epoch":  1797864962.820893,
+                                         "source_status":  "unavailable"
+                                     },
+                            "ledger_outcomes":  {
+                                                    "failure_category":  "rate_limited",
+                                                    "last_attempt_at":  "2026-12-18T11:49:17.006921+00:00",
+                                                    "last_success_at":  null,
+                                                    "latency_seconds":  null,
+                                                    "next_poll_epoch":  1797596342.930615,
+                                                    "source_status":  "partial"
+                                                },
+                            "lng_exports":  {
+                                                "failure_category":  "transport_or_parse_failure",
+                                                "last_attempt_at":  "2026-12-21T14:41:09.336023+00:00",
+                                                "last_success_at":  "2026-12-18T05:13:11.422212+00:00",
+                                                "latency_seconds":  null,
+                                                "next_poll_epoch":  1797864970.77346,
+                                                "source_status":  "unavailable"
+                                            },
+                            "mcx":  {
+                                        "failure_category":  null,
+                                        "last_attempt_at":  "2026-12-18T05:44:26.993853+00:00",
+                                        "last_success_at":  null,
+                                        "latency_seconds":  null,
+                                        "next_poll_epoch":  1797574463.159967,
+                                        "source_status":  "acquired"
+                                    },
+                            "mcx_benchmarks":  {
+                                                   "failure_category":  null,
+                                                   "last_attempt_at":  "2026-12-18T11:49:01.932896+00:00",
+                                                   "last_success_at":  "2026-12-18T11:49:02.692218+00:00",
+                                                   "latency_seconds":  null,
+                                                   "next_poll_epoch":  1797595442.692241,
+                                                   "source_status":  "acquired"
+                                               },
+                            "news_cheniere":  {
+                                                  "failure_category":  null,
+                                                  "last_attempt_at":  "2026-12-18T11:57:52.186409+00:00",
+                                                  "last_success_at":  "2026-12-18T11:57:56.042916+00:00",
+                                                  "latency_seconds":  null,
+                                                  "next_poll_epoch":  1797595676.042934,
+                                                  "source_status":  "acquired"
+                                              },
+                            "news_ecb":  {
+                                             "failure_category":  null,
+                                             "last_attempt_at":  "2026-12-18T12:02:48.811361+00:00",
+                                             "last_success_at":  "2026-12-18T12:02:51.168220+00:00",
+                                             "latency_seconds":  null,
+                                             "next_poll_epoch":  1797596271.168242,
+                                             "source_status":  "acquired"
+                                         },
+                            "news_eia_press":  {
+                                                   "failure_category":  null,
+                                                   "last_attempt_at":  "2026-12-18T12:02:48.855200+00:00",
+                                                   "last_success_at":  "2026-12-18T12:02:51.366288+00:00",
+                                                   "latency_seconds":  null,
+                                                   "next_poll_epoch":  1797596271.366309,
+                                                   "source_status":  "acquired"
+                                               },
+                            "news_eia_today":  {
+                                                   "failure_category":  null,
+                                                   "last_attempt_at":  "2026-12-18T11:47:34.593424+00:00",
+                                                   "last_success_at":  "2026-12-18T11:47:43.783185+00:00",
+                                                   "latency_seconds":  null,
+                                                   "next_poll_epoch":  1797596263.783209,
+                                                   "source_status":  "acquired"
+                                               },
+                            "news_et_commodities":  {
+                                                        "failure_category":  null,
+                                                        "last_attempt_at":  "2026-12-18T12:02:51.681816+00:00",
+                                                        "last_success_at":  "2026-12-18T12:02:52.882460+00:00",
+                                                        "latency_seconds":  null,
+                                                        "next_poll_epoch":  1797595672.882485,
+                                                        "source_status":  "acquired"
+                                                    },
+                            "news_fed":  {
+                                             "failure_category":  null,
+                                             "last_attempt_at":  "2026-12-18T12:02:46.722285+00:00",
+                                             "last_success_at":  "2026-12-18T12:02:48.406922+00:00",
+                                             "latency_seconds":  null,
+                                             "next_poll_epoch":  1797595668.406944,
+                                             "source_status":  "acquired"
+                                         },
+                            "news_freeport":  {
+                                                  "failure_category":  null,
+                                                  "last_attempt_at":  "2026-12-18T11:57:52.098716+00:00",
+                                                  "last_success_at":  "2026-12-18T11:57:58.291844+00:00",
+                                                  "latency_seconds":  null,
+                                                  "next_poll_epoch":  1797595678.29187,
+                                                  "source_status":  "acquired"
+                                              },
+                            "news_nhc":  {
+                                             "failure_category":  null,
+                                             "last_attempt_at":  "2026-12-18T12:02:54.181038+00:00",
+                                             "last_success_at":  "2026-12-18T12:02:56.202683+00:00",
+                                             "latency_seconds":  null,
+                                             "next_poll_epoch":  1797595676.20271,
+                                             "source_status":  "acquired"
+                                         },
+                            "news_ofac":  {
+                                              "failure_category":  null,
+                                              "last_attempt_at":  "2026-12-18T12:02:53.419837+00:00",
+                                              "last_success_at":  "2026-12-18T12:02:55.326068+00:00",
+                                              "latency_seconds":  null,
+                                              "next_poll_epoch":  1797595675.326088,
+                                              "source_status":  "acquired"
+                                          },
+                            "opec":  {
+                                         "failure_category":  "access_denied",
+                                         "last_attempt_at":  "2026-12-21T14:41:16.898458+00:00",
+                                         "last_success_at":  null,
+                                         "latency_seconds":  null,
+                                         "next_poll_epoch":  1797864978.250571,
+                                         "source_status":  "unavailable"
+                                     },
+                            "poll":  {
+                                         "failure_category":  null,
+                                         "last_attempt_at":  "2026-12-18T11:47:34.338027+00:00",
+                                         "last_success_at":  "2026-12-18T11:47:48.122625+00:00",
+                                         "latency_seconds":  null,
+                                         "next_poll_epoch":  1797616068.122625,
+                                         "source_status":  "fresh_response"
+                                     },
+                            "positioning":  {
+                                                "failure_category":  null,
+                                                "last_attempt_at":  "2026-12-21T14:41:02.852250+00:00",
+                                                "last_success_at":  "2026-12-21T14:41:06.227134+00:00",
+                                                "latency_seconds":  null,
+                                                "next_poll_epoch":  1797885666.22717,
+                                                "source_status":  "acquired"
+                                            },
+                            "steo":  {
+                                         "failure_category":  "access_denied",
+                                         "last_attempt_at":  "2026-12-21T14:41:12.717660+00:00",
+                                         "last_success_at":  "2026-12-18T05:13:18.339807+00:00",
+                                         "latency_seconds":  null,
+                                         "next_poll_epoch":  1797864973.617993,
+                                         "source_status":  "unavailable"
+                                     },
+                            "weather_ecmwf_ifs025":  {
+                                                         "failure_category":  null,
+                                                         "last_attempt_at":  "2026-12-21T14:40:23.744996+00:00",
+                                                         "last_success_at":  "2026-12-21T14:40:27.328850+00:00",
+                                                         "latency_seconds":  null,
+                                                         "next_poll_epoch":  1797866727.328921,
+                                                         "source_status":  "acquired"
+                                                     },
+                            "weather_gfs_global":  {
+                                                       "failure_category":  null,
+                                                       "last_attempt_at":  "2026-12-21T14:40:20.661536+00:00",
+                                                       "last_success_at":  "2026-12-21T14:40:23.713047+00:00",
+                                                       "latency_seconds":  null,
+                                                       "next_poll_epoch":  1797866723.713111,
+                                                       "source_status":  "acquired"
+                                                   }
+                        },
+    "commodity_model_calls":  {
+                                  "status":  "not_attributable_from_router_schema"
+                              },
+    "configuration_presence":  {
+                                   "broker_keys_in_env_file":  {
+                                                                   "ANGEL_API_KEY":  true,
+                                                                   "ANGEL_CLIENT_CODE":  true,
+                                                                   "ANGEL_PIN":  true,
+                                                                   "ANGEL_TOTP_SECRET":  true
+                                                               },
+                                   "env_file_present":  true,
+                                   "gemini_key_present_in_env_file":  true,
+                                   "instrument_master_present":  true,
+                                   "operating_focus_file_present":  true,
+                                   "telegram_keys_in_env_file":  {
+                                                                     "TELEGRAM_BOT_TOKEN":  true,
+                                                                     "TELEGRAM_CHAT_ID":  true
+                                                                 }
+                               },
+    "database_dependencies":  {
+                                  "commodity":  {
+                                                    "basis":  "unix_mode_bits_for_running_pid",
+                                                    "exists":  true,
+                                                    "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                    "required_in_commodity_only":  true,
+                                                    "service_writeable":  true
+                                                },
+                                  "equity_product":  {
+                                                         "basis":  "unix_mode_bits_for_running_pid",
+                                                         "exists":  true,
+                                                         "path":  "/opt/signaldesk/runtime/market.sqlite3",
+                                                         "product_state_table_present":  false,
+                                                         "required_in_commodity_only":  false,
+                                                         "service_writeable":  true
+                                                     },
+                                  "equity_research":  {
+                                                          "basis":  "unix_mode_bits_for_running_pid",
+                                                          "exists":  true,
+                                                          "path":  "/opt/signaldesk/runtime/historical/epc.sqlite3",
+                                                          "required_in_commodity_only":  false,
+                                                          "service_writeable":  true
+                                                      },
+                                  "live_controls":  {
+                                                        "basis":  "unix_mode_bits_for_running_pid",
+                                                        "exists":  true,
+                                                        "path":  "/opt/signaldesk/runtime/live-paper.sqlite3",
+                                                        "required_in_commodity_only":  true,
+                                                        "service_writeable":  true
+                                                    }
+                              },
+    "databases":  [
+                      {
+                          "bytes":  122687488,
+                          "path":  "runtime/commodity.sqlite3"
+                      },
+                      {
+                          "bytes":  159744,
+                          "path":  "runtime/historical/epc.sqlite3"
+                      },
+                      {
+                          "bytes":  53248,
+                          "path":  "runtime/inference/gemini/router.sqlite3"
+                      },
+                      {
+                          "bytes":  217927680,
+                          "path":  "runtime/live-paper.sqlite3"
+                      },
+                      {
+                          "bytes":  0,
+                          "path":  "runtime/market.sqlite3"
+                      },
+                      {
+                          "bytes":  1228800,
+                          "path":  "runtime/signal-correlation.sqlite3"
+                      },
+                      {
+                          "bytes":  19472384,
+                          "path":  "signaldesk.sqlite3"
+                      }
+                  ],
+    "eia":  {
+                "crude_collector":  {
+                                        "failure_category":  null,
+                                        "last_attempt_at":  "2026-12-18T11:47:34.717139+00:00",
+                                        "last_success_at":  "2026-12-18T11:48:00.996524+00:00",
+                                        "latency_seconds":  null,
+                                        "next_poll_epoch":  1797598080.996543,
+                                        "source_status":  "acquired"
+                                    },
+                "gas_collector":  {
+                                      "failure_category":  null,
+                                      "last_attempt_at":  "2026-12-18T11:47:34.338027+00:00",
+                                      "last_success_at":  "2026-12-18T11:47:48.122625+00:00",
+                                      "latency_seconds":  null,
+                                      "next_poll_epoch":  1797616068.122625,
+                                      "source_status":  "fresh_response"
+                                  },
+                "gas_latest":  {
+                                   "acquired_at":  "2026-12-18T05:11:45.854735+00:00",
+                                   "week_ending":  "2026-12-11"
+                               }
+            },
+    "execution_diagnosis":  {
+                                "collector_rows":  {
+                                                       "arc_individual_forecast":  {
+                                                                                       "database":  {
+                                                                                                        "basis":  "unix_mode_bits_for_running_pid",
+                                                                                                        "exists":  true,
+                                                                                                        "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                                        "service_writeable":  true
+                                                                                                    },
+                                                                                       "effective_enabled":  false,
+                                                                                       "last_collection_attempt":  "2026-12-21T14:41:18.284643+00:00",
+                                                                                       "last_exception_category":  null,
+                                                                                       "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                                       "last_successful_persistence":  "2026-12-21T14:41:25.886203+00:00",
+                                                                                       "next_source_poll_utc":  "2026-12-21T20:41:25.886266+00:00",
+                                                                                       "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                                       "skip_reason":  "saved_operating_intent_stopped",
+                                                                                       "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                                       "worker":  "commodity_context"
+                                                                                   },
+                                                       "bls_2026":  {
+                                                                        "database":  {
+                                                                                         "basis":  "unix_mode_bits_for_running_pid",
+                                                                                         "exists":  true,
+                                                                                         "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                         "service_writeable":  true
+                                                                                     },
+                                                                        "effective_enabled":  false,
+                                                                        "last_collection_attempt":  "2026-12-21T14:41:10.838239+00:00",
+                                                                        "last_exception_category":  "access_denied",
+                                                                        "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                        "last_successful_persistence":  null,
+                                                                        "next_source_poll_utc":  "2026-12-21T14:56:11.899206+00:00",
+                                                                        "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                        "skip_reason":  "saved_operating_intent_stopped",
+                                                                        "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                        "worker":  "commodity_context"
+                                                                    },
+                                                       "bls_2027":  {
+                                                                        "database":  {
+                                                                                         "basis":  "unix_mode_bits_for_running_pid",
+                                                                                         "exists":  true,
+                                                                                         "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                         "service_writeable":  true
+                                                                                     },
+                                                                        "effective_enabled":  false,
+                                                                        "last_collection_attempt":  "2026-12-21T14:41:11.946362+00:00",
+                                                                        "last_exception_category":  "access_denied",
+                                                                        "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                        "last_successful_persistence":  null,
+                                                                        "next_source_poll_utc":  "2026-12-21T14:56:12.684446+00:00",
+                                                                        "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                        "skip_reason":  "saved_operating_intent_stopped",
+                                                                        "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                        "worker":  "commodity_context"
+                                                                    },
+                                                       "crude_oil":  {
+                                                                         "database":  {
+                                                                                          "basis":  "unix_mode_bits_for_running_pid",
+                                                                                          "exists":  true,
+                                                                                          "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                          "service_writeable":  true
+                                                                                      },
+                                                                         "effective_enabled":  false,
+                                                                         "last_collection_attempt":  "2026-12-18T11:47:34.717139+00:00",
+                                                                         "last_exception_category":  null,
+                                                                         "last_loop_heartbeat":  "2026-12-26T13:28:37.205998+00:00",
+                                                                         "last_successful_persistence":  "2026-12-18T11:48:00.996524+00:00",
+                                                                         "next_source_poll_utc":  "2026-12-18T12:48:00.996543+00:00",
+                                                                         "next_worker_iteration_utc":  "2026-12-26T13:28:42.205998+00:00",
+                                                                         "skip_reason":  "saved_operating_intent_stopped",
+                                                                         "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                         "worker":  "commodity_crude"
+                                                                     },
+                                                       "domestic_consumption":  {
+                                                                                    "database":  {
+                                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                                     "exists":  true,
+                                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                                     "service_writeable":  true
+                                                                                                 },
+                                                                                    "effective_enabled":  false,
+                                                                                    "last_collection_attempt":  "2026-12-21T14:41:06.275191+00:00",
+                                                                                    "last_exception_category":  "transport_or_parse_failure",
+                                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                                    "last_successful_persistence":  null,
+                                                                                    "next_source_poll_utc":  "2026-12-21T14:56:07.882997+00:00",
+                                                                                    "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                                    "worker":  "commodity_context"
+                                                                                },
+                                                       "dry_gas_production":  {
+                                                                                  "database":  {
+                                                                                                   "basis":  "unix_mode_bits_for_running_pid",
+                                                                                                   "exists":  true,
+                                                                                                   "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                                   "service_writeable":  true
+                                                                                               },
+                                                                                  "effective_enabled":  false,
+                                                                                  "last_collection_attempt":  "2026-12-21T14:41:07.922743+00:00",
+                                                                                  "last_exception_category":  "transport_or_parse_failure",
+                                                                                  "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                                  "last_successful_persistence":  "2026-12-18T05:13:10.080273+00:00",
+                                                                                  "next_source_poll_utc":  "2026-12-21T14:56:09.282418+00:00",
+                                                                                  "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                                  "skip_reason":  "saved_operating_intent_stopped",
+                                                                                  "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                                  "worker":  "commodity_context"
+                                                                              },
+                                                       "fomc":  {
+                                                                    "database":  {
+                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                     "exists":  true,
+                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                     "service_writeable":  true
+                                                                                 },
+                                                                    "effective_enabled":  false,
+                                                                    "last_collection_attempt":  "2026-12-21T14:41:13.668034+00:00",
+                                                                    "last_exception_category":  null,
+                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                    "last_successful_persistence":  "2026-12-21T14:41:16.861911+00:00",
+                                                                    "next_source_poll_utc":  "2026-12-22T02:41:16.861976+00:00",
+                                                                    "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                    "worker":  "commodity_context"
+                                                                },
+                                                       "fred":  {
+                                                                    "database":  {
+                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                     "exists":  true,
+                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                     "service_writeable":  true
+                                                                                 },
+                                                                    "effective_enabled":  false,
+                                                                    "last_collection_attempt":  "2026-12-21T14:40:27.383368+00:00",
+                                                                    "last_exception_category":  "transport_or_parse_failure",
+                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                    "last_successful_persistence":  "2026-12-18T05:12:49.811499+00:00",
+                                                                    "next_source_poll_utc":  "2026-12-21T14:56:02.820893+00:00",
+                                                                    "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                    "worker":  "commodity_context"
+                                                                },
+                                                       "lng_exports":  {
+                                                                           "database":  {
+                                                                                            "basis":  "unix_mode_bits_for_running_pid",
+                                                                                            "exists":  true,
+                                                                                            "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                            "service_writeable":  true
+                                                                                        },
+                                                                           "effective_enabled":  false,
+                                                                           "last_collection_attempt":  "2026-12-21T14:41:09.336023+00:00",
+                                                                           "last_exception_category":  "transport_or_parse_failure",
+                                                                           "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                           "last_successful_persistence":  "2026-12-18T05:13:11.422212+00:00",
+                                                                           "next_source_poll_utc":  "2026-12-21T14:56:10.773460+00:00",
+                                                                           "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                           "skip_reason":  "saved_operating_intent_stopped",
+                                                                           "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                           "worker":  "commodity_context"
+                                                                       },
+                                                       "mcx_benchmarks":  {
+                                                                              "database":  {
+                                                                                               "basis":  "unix_mode_bits_for_running_pid",
+                                                                                               "exists":  true,
+                                                                                               "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                               "service_writeable":  true
+                                                                                           },
+                                                                              "effective_enabled":  false,
+                                                                              "last_collection_attempt":  "2026-12-18T11:49:01.932896+00:00",
+                                                                              "last_exception_category":  null,
+                                                                              "last_loop_heartbeat":  "2026-12-26T13:28:10.241852+00:00",
+                                                                              "last_successful_persistence":  "2026-12-18T11:49:02.692218+00:00",
+                                                                              "next_source_poll_utc":  "2026-12-18T12:04:02.692241+00:00",
+                                                                              "next_worker_iteration_utc":  "2026-12-26T13:28:40.241852+00:00",
+                                                                              "skip_reason":  "saved_operating_intent_stopped",
+                                                                              "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                              "worker":  "commodity_quotes"
+                                                                          },
+                                                       "news_cheniere":  {
+                                                                             "database":  {
+                                                                                              "basis":  "unix_mode_bits_for_running_pid",
+                                                                                              "exists":  true,
+                                                                                              "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                              "service_writeable":  true
+                                                                                          },
+                                                                             "effective_enabled":  false,
+                                                                             "last_collection_attempt":  "2026-12-18T11:57:52.186409+00:00",
+                                                                             "last_exception_category":  null,
+                                                                             "last_loop_heartbeat":  "2026-12-26T13:28:39.390987+00:00",
+                                                                             "last_successful_persistence":  "2026-12-18T11:57:56.042916+00:00",
+                                                                             "next_source_poll_utc":  "2026-12-18T12:07:56.042934+00:00",
+                                                                             "next_worker_iteration_utc":  "2026-12-26T13:29:09.390987+00:00",
+                                                                             "skip_reason":  "saved_operating_intent_stopped",
+                                                                             "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                             "worker":  "commodity_news_cheniere"
+                                                                         },
+                                                       "news_ecb":  {
+                                                                        "database":  {
+                                                                                         "basis":  "unix_mode_bits_for_running_pid",
+                                                                                         "exists":  true,
+                                                                                         "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                         "service_writeable":  true
+                                                                                     },
+                                                                        "effective_enabled":  false,
+                                                                        "last_collection_attempt":  "2026-12-18T12:02:48.811361+00:00",
+                                                                        "last_exception_category":  null,
+                                                                        "last_loop_heartbeat":  "2026-12-26T13:28:39.440810+00:00",
+                                                                        "last_successful_persistence":  "2026-12-18T12:02:51.168220+00:00",
+                                                                        "next_source_poll_utc":  "2026-12-18T12:17:51.168242+00:00",
+                                                                        "next_worker_iteration_utc":  "2026-12-26T13:29:09.440810+00:00",
+                                                                        "skip_reason":  "saved_operating_intent_stopped",
+                                                                        "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                        "worker":  "commodity_news_ecb"
+                                                                    },
+                                                       "news_eia_press":  {
+                                                                              "database":  {
+                                                                                               "basis":  "unix_mode_bits_for_running_pid",
+                                                                                               "exists":  true,
+                                                                                               "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                               "service_writeable":  true
+                                                                                           },
+                                                                              "effective_enabled":  false,
+                                                                              "last_collection_attempt":  "2026-12-18T12:02:48.855200+00:00",
+                                                                              "last_exception_category":  null,
+                                                                              "last_loop_heartbeat":  "2026-12-26T13:28:10.291900+00:00",
+                                                                              "last_successful_persistence":  "2026-12-18T12:02:51.366288+00:00",
+                                                                              "next_source_poll_utc":  "2026-12-18T12:17:51.366309+00:00",
+                                                                              "next_worker_iteration_utc":  "2026-12-26T13:28:40.291900+00:00",
+                                                                              "skip_reason":  "saved_operating_intent_stopped",
+                                                                              "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                              "worker":  "commodity_news_eia_press"
+                                                                          },
+                                                       "news_eia_today":  {
+                                                                              "database":  {
+                                                                                               "basis":  "unix_mode_bits_for_running_pid",
+                                                                                               "exists":  true,
+                                                                                               "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                               "service_writeable":  true
+                                                                                           },
+                                                                              "effective_enabled":  false,
+                                                                              "last_collection_attempt":  "2026-12-18T11:47:34.593424+00:00",
+                                                                              "last_exception_category":  null,
+                                                                              "last_loop_heartbeat":  "2026-12-26T13:28:10.179410+00:00",
+                                                                              "last_successful_persistence":  "2026-12-18T11:47:43.783185+00:00",
+                                                                              "next_source_poll_utc":  "2026-12-18T12:17:43.783209+00:00",
+                                                                              "next_worker_iteration_utc":  "2026-12-26T13:28:40.179410+00:00",
+                                                                              "skip_reason":  "saved_operating_intent_stopped",
+                                                                              "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                              "worker":  "commodity_news_eia_today"
+                                                                          },
+                                                       "news_et_commodities":  {
+                                                                                   "database":  {
+                                                                                                    "basis":  "unix_mode_bits_for_running_pid",
+                                                                                                    "exists":  true,
+                                                                                                    "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                                    "service_writeable":  true
+                                                                                                },
+                                                                                   "effective_enabled":  false,
+                                                                                   "last_collection_attempt":  "2026-12-18T12:02:51.681816+00:00",
+                                                                                   "last_exception_category":  null,
+                                                                                   "last_loop_heartbeat":  "2026-12-26T13:28:10.542445+00:00",
+                                                                                   "last_successful_persistence":  "2026-12-18T12:02:52.882460+00:00",
+                                                                                   "next_source_poll_utc":  "2026-12-18T12:07:52.882485+00:00",
+                                                                                   "next_worker_iteration_utc":  "2026-12-26T13:28:40.542445+00:00",
+                                                                                   "skip_reason":  "saved_operating_intent_stopped",
+                                                                                   "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                                   "worker":  "commodity_news_et_commodities"
+                                                                               },
+                                                       "news_fed":  {
+                                                                        "database":  {
+                                                                                         "basis":  "unix_mode_bits_for_running_pid",
+                                                                                         "exists":  true,
+                                                                                         "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                         "service_writeable":  true
+                                                                                     },
+                                                                        "effective_enabled":  false,
+                                                                        "last_collection_attempt":  "2026-12-18T12:02:46.722285+00:00",
+                                                                        "last_exception_category":  null,
+                                                                        "last_loop_heartbeat":  "2026-12-26T13:28:10.506634+00:00",
+                                                                        "last_successful_persistence":  "2026-12-18T12:02:48.406922+00:00",
+                                                                        "next_source_poll_utc":  "2026-12-18T12:07:48.406944+00:00",
+                                                                        "next_worker_iteration_utc":  "2026-12-26T13:28:40.506634+00:00",
+                                                                        "skip_reason":  "saved_operating_intent_stopped",
+                                                                        "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                        "worker":  "commodity_news_fed"
+                                                                    },
+                                                       "news_freeport":  {
+                                                                             "database":  {
+                                                                                              "basis":  "unix_mode_bits_for_running_pid",
+                                                                                              "exists":  true,
+                                                                                              "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                              "service_writeable":  true
+                                                                                          },
+                                                                             "effective_enabled":  false,
+                                                                             "last_collection_attempt":  "2026-12-18T11:57:52.098716+00:00",
+                                                                             "last_exception_category":  null,
+                                                                             "last_loop_heartbeat":  "2026-12-26T13:28:11.041616+00:00",
+                                                                             "last_successful_persistence":  "2026-12-18T11:57:58.291844+00:00",
+                                                                             "next_source_poll_utc":  "2026-12-18T12:07:58.291870+00:00",
+                                                                             "next_worker_iteration_utc":  "2026-12-26T13:28:41.041616+00:00",
+                                                                             "skip_reason":  "saved_operating_intent_stopped",
+                                                                             "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                             "worker":  "commodity_news_freeport"
+                                                                         },
+                                                       "news_nhc":  {
+                                                                        "database":  {
+                                                                                         "basis":  "unix_mode_bits_for_running_pid",
+                                                                                         "exists":  true,
+                                                                                         "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                         "service_writeable":  true
+                                                                                     },
+                                                                        "effective_enabled":  false,
+                                                                        "last_collection_attempt":  "2026-12-18T12:02:54.181038+00:00",
+                                                                        "last_exception_category":  null,
+                                                                        "last_loop_heartbeat":  "2026-12-26T13:28:39.671075+00:00",
+                                                                        "last_successful_persistence":  "2026-12-18T12:02:56.202683+00:00",
+                                                                        "next_source_poll_utc":  "2026-12-18T12:07:56.202710+00:00",
+                                                                        "next_worker_iteration_utc":  "2026-12-26T13:29:09.671075+00:00",
+                                                                        "skip_reason":  "saved_operating_intent_stopped",
+                                                                        "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                        "worker":  "commodity_news_nhc"
+                                                                    },
+                                                       "news_ofac":  {
+                                                                         "database":  {
+                                                                                          "basis":  "unix_mode_bits_for_running_pid",
+                                                                                          "exists":  true,
+                                                                                          "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                          "service_writeable":  true
+                                                                                      },
+                                                                         "effective_enabled":  false,
+                                                                         "last_collection_attempt":  "2026-12-18T12:02:53.419837+00:00",
+                                                                         "last_exception_category":  null,
+                                                                         "last_loop_heartbeat":  "2026-12-26T13:28:39.644460+00:00",
+                                                                         "last_successful_persistence":  "2026-12-18T12:02:55.326068+00:00",
+                                                                         "next_source_poll_utc":  "2026-12-18T12:07:55.326088+00:00",
+                                                                         "next_worker_iteration_utc":  "2026-12-26T13:29:09.644460+00:00",
+                                                                         "skip_reason":  "saved_operating_intent_stopped",
+                                                                         "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                         "worker":  "commodity_news_ofac"
+                                                                     },
+                                                       "opec":  {
+                                                                    "database":  {
+                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                     "exists":  true,
+                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                     "service_writeable":  true
+                                                                                 },
+                                                                    "effective_enabled":  false,
+                                                                    "last_collection_attempt":  "2026-12-21T14:41:16.898458+00:00",
+                                                                    "last_exception_category":  "access_denied",
+                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                    "last_successful_persistence":  null,
+                                                                    "next_source_poll_utc":  "2026-12-21T14:56:18.250571+00:00",
+                                                                    "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                    "worker":  "commodity_context"
+                                                                },
+                                                       "poll":  {
+                                                                    "database":  {
+                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                     "exists":  true,
+                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                     "service_writeable":  true
+                                                                                 },
+                                                                    "effective_enabled":  false,
+                                                                    "last_collection_attempt":  "2026-12-18T11:47:34.338027+00:00",
+                                                                    "last_exception_category":  null,
+                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:36.468853+00:00",
+                                                                    "last_successful_persistence":  "2026-12-18T11:47:48.122625+00:00",
+                                                                    "next_source_poll_utc":  "2026-12-18T17:47:48.122625+00:00",
+                                                                    "next_worker_iteration_utc":  "2026-12-26T13:28:41.468853+00:00",
+                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                    "worker":  "commodity"
+                                                                },
+                                                       "positioning":  {
+                                                                           "database":  {
+                                                                                            "basis":  "unix_mode_bits_for_running_pid",
+                                                                                            "exists":  true,
+                                                                                            "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                            "service_writeable":  true
+                                                                                        },
+                                                                           "effective_enabled":  false,
+                                                                           "last_collection_attempt":  "2026-12-21T14:41:02.852250+00:00",
+                                                                           "last_exception_category":  null,
+                                                                           "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                           "last_successful_persistence":  "2026-12-21T14:41:06.227134+00:00",
+                                                                           "next_source_poll_utc":  "2026-12-21T20:41:06.227170+00:00",
+                                                                           "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                           "skip_reason":  "saved_operating_intent_stopped",
+                                                                           "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                           "worker":  "commodity_context"
+                                                                       },
+                                                       "steo":  {
+                                                                    "database":  {
+                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                     "exists":  true,
+                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                     "service_writeable":  true
+                                                                                 },
+                                                                    "effective_enabled":  false,
+                                                                    "last_collection_attempt":  "2026-12-21T14:41:12.717660+00:00",
+                                                                    "last_exception_category":  "access_denied",
+                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                    "last_successful_persistence":  "2026-12-18T05:13:18.339807+00:00",
+                                                                    "next_source_poll_utc":  "2026-12-21T14:56:13.617993+00:00",
+                                                                    "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                    "worker":  "commodity_context"
+                                                                },
+                                                       "weather_ecmwf_ifs025":  {
+                                                                                    "database":  {
+                                                                                                     "basis":  "unix_mode_bits_for_running_pid",
+                                                                                                     "exists":  true,
+                                                                                                     "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                                     "service_writeable":  true
+                                                                                                 },
+                                                                                    "effective_enabled":  false,
+                                                                                    "last_collection_attempt":  "2026-12-21T14:40:23.744996+00:00",
+                                                                                    "last_exception_category":  null,
+                                                                                    "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                                    "last_successful_persistence":  "2026-12-21T14:40:27.328850+00:00",
+                                                                                    "next_source_poll_utc":  "2026-12-21T15:25:27.328921+00:00",
+                                                                                    "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                                    "skip_reason":  "saved_operating_intent_stopped",
+                                                                                    "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                                    "worker":  "commodity_context"
+                                                                                },
+                                                       "weather_gfs_global":  {
+                                                                                  "database":  {
+                                                                                                   "basis":  "unix_mode_bits_for_running_pid",
+                                                                                                   "exists":  true,
+                                                                                                   "path":  "/opt/signaldesk/runtime/commodity.sqlite3",
+                                                                                                   "service_writeable":  true
+                                                                                               },
+                                                                                  "effective_enabled":  false,
+                                                                                  "last_collection_attempt":  "2026-12-21T14:40:20.661536+00:00",
+                                                                                  "last_exception_category":  null,
+                                                                                  "last_loop_heartbeat":  "2026-12-26T13:28:07.927284+00:00",
+                                                                                  "last_successful_persistence":  "2026-12-21T14:40:23.713047+00:00",
+                                                                                  "next_source_poll_utc":  "2026-12-21T15:25:23.713111+00:00",
+                                                                                  "next_worker_iteration_utc":  "2026-12-26T13:29:07.927284+00:00",
+                                                                                  "skip_reason":  "saved_operating_intent_stopped",
+                                                                                  "skip_reason_basis":  "inferred_from_saved_state_and_scheduler",
+                                                                                  "worker":  "commodity_context"
+                                                                              }
+                                                   },
+                                "effective_collectors_enabled":  false,
+                                "interpretation_note":  "Heartbeat records a loop entry, not proof that acquisition was attempted.",
+                                "operating_focus":  "commodities_only",
+                                "saved_component_collectors_enabled":  true,
+                                "saved_intent":  {
+                                                     "changed_at":  "2026-12-22T14:57:11.147099+00:00",
+                                                     "mode":  "STOPPED",
+                                                     "origin":  "windows_stop_button",
+                                                     "reason":  "Explicit local launcher operation"
+                                                 }
+                            },
+    "last_broker_authentication_failure":  {
+                                               "status":  "not_observed_in_retained_state"
+                                           },
+    "latest_collector_failures":  [
+                                      {
+                                          "collector":  "opec",
+                                          "failure_category":  "access_denied",
+                                          "last_attempt_at":  "2026-12-21T14:41:16.898458+00:00",
+                                          "last_success_at":  null,
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864978.250571,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "steo",
+                                          "failure_category":  "access_denied",
+                                          "last_attempt_at":  "2026-12-21T14:41:12.717660+00:00",
+                                          "last_success_at":  "2026-12-18T05:13:18.339807+00:00",
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864973.617993,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "bls_2027",
+                                          "failure_category":  "access_denied",
+                                          "last_attempt_at":  "2026-12-21T14:41:11.946362+00:00",
+                                          "last_success_at":  null,
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864972.684446,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "bls_2026",
+                                          "failure_category":  "access_denied",
+                                          "last_attempt_at":  "2026-12-21T14:41:10.838239+00:00",
+                                          "last_success_at":  null,
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864971.899206,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "lng_exports",
+                                          "failure_category":  "transport_or_parse_failure",
+                                          "last_attempt_at":  "2026-12-21T14:41:09.336023+00:00",
+                                          "last_success_at":  "2026-12-18T05:13:11.422212+00:00",
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864970.77346,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "dry_gas_production",
+                                          "failure_category":  "transport_or_parse_failure",
+                                          "last_attempt_at":  "2026-12-21T14:41:07.922743+00:00",
+                                          "last_success_at":  "2026-12-18T05:13:10.080273+00:00",
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864969.282418,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "domestic_consumption",
+                                          "failure_category":  "transport_or_parse_failure",
+                                          "last_attempt_at":  "2026-12-21T14:41:06.275191+00:00",
+                                          "last_success_at":  null,
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864967.882997,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "fred",
+                                          "failure_category":  "transport_or_parse_failure",
+                                          "last_attempt_at":  "2026-12-21T14:40:27.383368+00:00",
+                                          "last_success_at":  "2026-12-18T05:12:49.811499+00:00",
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797864962.820893,
+                                          "source_status":  "unavailable"
+                                      },
+                                      {
+                                          "collector":  "ledger_outcomes",
+                                          "failure_category":  "rate_limited",
+                                          "last_attempt_at":  "2026-12-18T11:49:17.006921+00:00",
+                                          "last_success_at":  null,
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797596342.930615,
+                                          "source_status":  "partial"
+                                      }
+                                  ],
+    "latest_outcome":  {
+                           "observed_at":  "2026-12-18T11:49:14.990419+00:00",
+                           "status":  "observed_120m"
+                       },
+    "mcx_quotes":  {
+                       "crude_oil":  {
+                                         "acquired_at":  "2026-12-18T11:49:02.671732+00:00",
+                                         "batch_acquired_at":  "2026-12-18T11:49:02.673041+00:00",
+                                         "expiry":  "2027-01-19",
+                                         "feed_time":  "2026-12-18T17:19:01+05:30",
+                                         "last_price":  7446.0,
+                                         "observed_age_seconds":  697179,
+                                         "symbol":  "CRUDEOIL19JAN27FUT"
+                                     },
+                       "gold":  {
+                                    "acquired_at":  "2026-12-18T11:49:02.671732+00:00",
+                                    "batch_acquired_at":  "2026-12-18T11:49:02.673041+00:00",
+                                    "expiry":  "2027-02-05",
+                                    "feed_time":  "2026-12-18T17:19:01+05:30",
+                                    "last_price":  125276.0,
+                                    "observed_age_seconds":  697179,
+                                    "symbol":  "GOLD05FEB27FUT"
+                                },
+                       "natural_gas":  {
+                                           "acquired_at":  "2026-12-18T11:49:02.671732+00:00",
+                                           "batch_acquired_at":  "2026-12-18T11:49:02.673041+00:00",
+                                           "expiry":  "2026-12-28",
+                                           "feed_time":  "2026-12-18T17:19:00+05:30",
+                                           "last_price":  331.2,
+                                           "observed_age_seconds":  697180,
+                                           "symbol":  "NATURALGAS28DEC26FUT"
+                                       },
+                       "silver":  {
+                                      "acquired_at":  "2026-12-18T11:49:02.671732+00:00",
+                                      "batch_acquired_at":  "2026-12-18T11:49:02.673041+00:00",
+                                      "expiry":  "2027-03-05",
+                                      "feed_time":  "2026-12-18T17:19:01+05:30",
+                                      "last_price":  149999.0,
+                                      "observed_age_seconds":  697179,
+                                      "symbol":  "SILVER05MAR27FUT"
+                                  }
+                   },
+    "observed_at_utc":  "2026-12-26T13:28:40.248250+00:00",
+    "quote_collector":  {
+                            "failure_category":  null,
+                            "last_attempt_at":  "2026-12-18T11:49:01.932896+00:00",
+                            "last_success_at":  "2026-12-18T11:49:02.692218+00:00",
+                            "latency_seconds":  null,
+                            "next_poll_epoch":  1797595442.692241,
+                            "source_status":  "acquired"
+                        },
+    "resources":  {
+                      "disk":  {
+                                   "free_bytes":  15750643712,
+                                   "total_bytes":  19594608640
+                               },
+                      "process_cpu_percent":  "0.7",
+                      "process_rss_mib":  72.0,
+                      "process_uptime_seconds":  109805
+                  },
+    "service":  {
+                    "ActiveState":  "active",
+                    "ExecMainStartTimestamp":  "Fri 2026-12-25 06:58:34 UTC",
+                    "MainPID":  "9116",
+                    "NRestarts":  "0",
+                    "SubState":  "running"
+                },
+    "telegram":  {
+                     "counts":  [
+                                    {
+                                        "count":  101,
+                                        "status":  "sent"
+                                    }
+                                ],
+                     "latest_receipt":  {
+                                            "at":  "2026-12-21T06:26:37.049183+00:00",
+                                            "status":  "sent"
+                                        }
+                 },
+    "version":  {
+                    "backend_disk_id":  "73f1b89fb3873c2dc670",
+                    "backend_loaded_at":  "2026-12-25T06:58:35.037086+00:00",
+                    "backend_loaded_id":  "73f1b89fb3873c2dc670",
+                    "backend_matches_disk":  true,
+                    "basis":  "running_endpoint",
+                    "frontend_served":  {
+                                            "built_at":  "2026-12-22T15:14:34.224Z",
+                                            "id":  "1618d6c3788d6d8bf2e2"
+                                        },
+                    "restart_required":  false
+                },
+    "weather":  {
+                    "ecmwf_collector":  {
+                                            "failure_category":  null,
+                                            "last_attempt_at":  "2026-12-21T14:40:23.744996+00:00",
+                                            "last_success_at":  "2026-12-21T14:40:27.328850+00:00",
+                                            "latency_seconds":  null,
+                                            "next_poll_epoch":  1797866727.328921,
+                                            "source_status":  "acquired"
+                                        },
+                    "gfs_collector":  {
+                                          "failure_category":  null,
+                                          "last_attempt_at":  "2026-12-21T14:40:20.661536+00:00",
+                                          "last_success_at":  "2026-12-21T14:40:23.713047+00:00",
+                                          "latency_seconds":  null,
+                                          "next_poll_epoch":  1797866723.713111,
+                                          "source_status":  "acquired"
+                                      },
+                    "latest_forecasts":  [
+                                             {
+                                                 "acquired_at":  "2026-12-21T14:40:27.288565+00:00",
+                                                 "issued_at":  "2026-12-21T00:00:00+00:00",
+                                                 "model":  "ecmwf_ifs025@census_divisions_2020_v1"
+                                             },
+                                             {
+                                                 "acquired_at":  "2026-12-21T14:40:25.468164+00:00",
+                                                 "issued_at":  "2026-12-20T12:00:00+00:00",
+                                                 "model":  "ecmwf_ifs025@census_divisions_2020_v1"
+                                             }
+                                         ]
+                },
+    "workers":  {
+                    "live_health":  {
+                                        "mode":  "commodities_only",
+                                        "status":  "running",
+                                        "workers":  {
+                                                        "alert_followups":  true,
+                                                        "commodity":  true,
+                                                        "commodity_context":  true,
+                                                        "commodity_crude":  true,
+                                                        "commodity_quotes":  true,
+                                                        "delivery":  true
+                                                    }
+                                    },
+                    "retained_status":  {
+                                            "alert_followups":  {
+                                                                    "at":  null,
+                                                                    "error":  null,
+                                                                    "heartbeat_at":  "2026-12-26T13:28:31.949139+00:00",
+                                                                    "status":  "running"
+                                                                },
+                                            "collectors":  {
+                                                               "at":  null,
+                                                               "error":  null,
+                                                               "heartbeat_at":  "2026-12-22T14:56:59.467677+00:00",
+                                                               "status":  "running"
+                                                           },
+                                            "commodity":  {
+                                                              "at":  null,
+                                                              "error":  null,
+                                                              "heartbeat_at":  "2026-12-26T13:28:36.468853+00:00",
+                                                              "status":  "running"
+                                                          },
+                                            "commodity_context":  {
+                                                                      "at":  null,
+                                                                      "error":  null,
+                                                                      "heartbeat_at":  "2026-12-26T13:28:07.927284+00:00",
+                                                                      "status":  "running"
+                                                                  },
+                                            "commodity_crude":  {
+                                                                    "at":  null,
+                                                                    "error":  null,
+                                                                    "heartbeat_at":  "2026-12-26T13:28:37.205998+00:00",
+                                                                    "status":  "running"
+                                                                },
+                                            "commodity_news_cheniere":  {
+                                                                            "at":  null,
+                                                                            "error":  null,
+                                                                            "heartbeat_at":  "2026-12-26T13:28:39.390987+00:00",
+                                                                            "status":  "running"
+                                                                        },
+                                            "commodity_news_ecb":  {
+                                                                       "at":  null,
+                                                                       "error":  null,
+                                                                       "heartbeat_at":  "2026-12-26T13:28:39.440810+00:00",
+                                                                       "status":  "running"
+                                                                   },
+                                            "commodity_news_eia_press":  {
+                                                                             "at":  null,
+                                                                             "error":  null,
+                                                                             "heartbeat_at":  "2026-12-26T13:28:10.291900+00:00",
+                                                                             "status":  "running"
+                                                                         },
+                                            "commodity_news_eia_today":  {
+                                                                             "at":  null,
+                                                                             "error":  null,
+                                                                             "heartbeat_at":  "2026-12-26T13:28:10.179410+00:00",
+                                                                             "status":  "running"
+                                                                         },
+                                            "commodity_news_et_commodities":  {
+                                                                                  "at":  null,
+                                                                                  "error":  null,
+                                                                                  "heartbeat_at":  "2026-12-26T13:28:10.542445+00:00",
+                                                                                  "status":  "running"
+                                                                              },
+                                            "commodity_news_fed":  {
+                                                                       "at":  null,
+                                                                       "error":  null,
+                                                                       "heartbeat_at":  "2026-12-26T13:28:10.506634+00:00",
+                                                                       "status":  "running"
+                                                                   },
+                                            "commodity_news_freeport":  {
+                                                                            "at":  null,
+                                                                            "error":  null,
+                                                                            "heartbeat_at":  "2026-12-26T13:28:11.041616+00:00",
+                                                                            "status":  "running"
+                                                                        },
+                                            "commodity_news_nhc":  {
+                                                                       "at":  null,
+                                                                       "error":  null,
+                                                                       "heartbeat_at":  "2026-12-26T13:28:39.671075+00:00",
+                                                                       "status":  "running"
+                                                                   },
+                                            "commodity_news_ofac":  {
+                                                                        "at":  null,
+                                                                        "error":  null,
+                                                                        "heartbeat_at":  "2026-12-26T13:28:39.644460+00:00",
+                                                                        "status":  "running"
+                                                                    },
+                                            "commodity_positions":  {
+                                                                        "at":  null,
+                                                                        "error":  null,
+                                                                        "heartbeat_at":  "2026-12-18T12:04:35.909719+00:00",
+                                                                        "status":  "running"
+                                                                    },
+                                            "commodity_quotes":  {
+                                                                     "at":  null,
+                                                                     "error":  null,
+                                                                     "heartbeat_at":  "2026-12-26T13:28:10.241852+00:00",
+                                                                     "status":  "running"
+                                                                 },
+                                            "commodity_technical_fast":  {
+                                                                             "at":  null,
+                                                                             "error":  null,
+                                                                             "heartbeat_at":  "2026-12-18T12:05:06.872912+00:00",
+                                                                             "status":  "running"
+                                                                         },
+                                            "delivery":  {
+                                                             "at":  null,
+                                                             "error":  null,
+                                                             "heartbeat_at":  "2026-12-26T13:28:39.547967+00:00",
+                                                             "status":  "running"
+                                                         },
+                                            "driftwatch_engine":  {
+                                                                      "at":  null,
+                                                                      "error":  null,
+                                                                      "heartbeat_at":  "2026-12-18T12:04:05.343438+00:00",
+                                                                      "status":  "running"
+                                                                  },
+                                            "fast":  {
+                                                         "at":  null,
+                                                         "error":  null,
+                                                         "heartbeat_at":  "2026-12-22T14:57:11.433880+00:00",
+                                                         "status":  "running"
+                                                     },
+                                            "fast2":  {
+                                                          "at":  null,
+                                                          "error":  null,
+                                                          "heartbeat_at":  "2026-12-22T14:57:11.203046+00:00",
+                                                          "status":  "running"
+                                                      },
+                                            "maintenance":  {
+                                                                "at":  null,
+                                                                "error":  null,
+                                                                "heartbeat_at":  "2026-12-18T12:04:54.074678+00:00",
+                                                                "status":  "running"
+                                                            },
+                                            "market":  {
+                                                           "at":  null,
+                                                           "error":  null,
+                                                           "heartbeat_at":  "2026-12-18T12:05:15.069658+00:00",
+                                                           "status":  "running"
+                                                       },
+                                            "model_capacity":  {
+                                                                   "at":  null,
+                                                                   "error":  null,
+                                                                   "heartbeat_at":  "2026-12-26T13:28:10.501971+00:00",
+                                                                   "status":  "running"
+                                                               },
+                                            "outcome_prices":  {
+                                                                   "at":  null,
+                                                                   "error":  null,
+                                                                   "heartbeat_at":  "2026-12-18T12:02:37.607920+00:00",
+                                                                   "status":  "running"
+                                                               },
+                                            "personal_monitoring":  {
+                                                                        "at":  null,
+                                                                        "error":  null,
+                                                                        "heartbeat_at":  "2026-12-18T12:05:05.674578+00:00",
+                                                                        "status":  "running"
+                                                                    },
+                                            "qualification":  {
+                                                                  "at":  null,
+                                                                  "error":  null,
+                                                                  "heartbeat_at":  "2026-12-18T12:05:07.044782+00:00",
+                                                                  "status":  "running"
+                                                              },
+                                            "research":  {
+                                                             "at":  null,
+                                                             "error":  null,
+                                                             "heartbeat_at":  "2026-12-22T14:57:10.244286+00:00",
+                                                             "status":  "running"
+                                                         },
+                                            "research2":  {
+                                                              "at":  null,
+                                                              "error":  null,
+                                                              "heartbeat_at":  "2026-12-22T14:57:11.385958+00:00",
+                                                              "status":  "running"
+                                                          },
+                                            "shortlist_dossiers":  {
+                                                                       "at":  null,
+                                                                       "error":  null,
+                                                                       "heartbeat_at":  "2026-12-18T17:52:28.558002+00:00",
+                                                                       "status":  "running"
+                                                                   },
+                                            "shortlist_research":  {
+                                                                       "at":  null,
+                                                                       "error":  null,
+                                                                       "heartbeat_at":  "2026-12-22T14:57:10.552893+00:00",
+                                                                       "status":  "running"
+                                                                   },
+                                            "telegram_commands":  {
+                                                                      "at":  null,
+                                                                      "error":  null,
+                                                                      "heartbeat_at":  "2026-12-18T12:05:17.840847+00:00",
+                                                                      "status":  "running"
+                                                                  },
+                                            "volume_shockers":  {
+                                                                    "at":  null,
+                                                                    "error":  null,
+                                                                    "heartbeat_at":  "2026-12-22T14:57:06.741787+00:00",
+                                                                    "status":  "running"
+                                                                }
+                                        }
+                }
+}
+

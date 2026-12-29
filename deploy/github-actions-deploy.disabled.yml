@@ -1,0 +1,56 @@
+# Review template only. This file is outside .github/workflows and cannot run.
+# Even if moved there, the deploy job remains disabled until its guard is changed.
+name: SignalDesk selective production update (disabled)
+on:
+  workflow_dispatch:
+jobs:
+  offline_checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt -r 2.0/requirements-dev.txt
+      - run: npm ci
+      - run: python -m pytest tests/test_aws_diagnostics_phase11.py tests/test_deployment_phase11.py tests/test_commodity_phase1.py tests/test_commodity.py tests/test_continuous_commodity.py tests/test_smartapi.py tests/test_smartapi_session.py tests/test_live_paper.py -q
+      - run: npm run build
+      - run: python -m tools.package_update
+      - run: python -m tools.verify_update release/signaldesk-update.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: code-only-update
+          path: |
+            release/signaldesk-update.zip
+            deploy/linux/deployment.py
+  deploy:
+    if: ${{ false }} # Explicit review and configuration required before any AWS access.
+    needs: offline_checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: code-only-update
+      - name: Configure private SSH credentials
+        env:
+          DEPLOY_KEY: ${{ secrets.SIGNALDESK_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.SIGNALDESK_DEPLOY_HOST }}
+          KNOWN_HOSTS: ${{ secrets.SIGNALDESK_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+      - name: Transfer and apply with SQLite backup, health check and code rollback
+        env:
+          DEPLOY_HOST: ${{ secrets.SIGNALDESK_DEPLOY_HOST }}
+        run: |
+          ARCHIVE_SHA="$(sha256sum signaldesk-update.zip | cut -d ' ' -f1)"
+          scp signaldesk-update.zip "ubuntu@$DEPLOY_HOST:/tmp/signaldesk-update.zip"
+          scp deploy/linux/deployment.py "ubuntu@$DEPLOY_HOST:/tmp/signaldesk-deployment.py"
+          ssh "ubuntu@$DEPLOY_HOST" \
+            "sudo -n python3 /tmp/signaldesk-deployment.py apply /tmp/signaldesk-update.zip $ARCHIVE_SHA"

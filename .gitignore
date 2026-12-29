@@ -12,6 +12,8 @@ __pycache__/
 runtime/
 junk/
 tmp/
+release/
+deploy/private/
 SignalDesk Control.lnk
 
 # Large generated/binary research snapshots (reproducible or retained locally; not needed in git)

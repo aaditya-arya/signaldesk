@@ -11,6 +11,71 @@ from .public_research import utc
 POSITION_STATES = ('watching', 'long', 'short', 'exited', 'archived')
 ACTIVE = ('long', 'short')
 IST = ZoneInfo('Asia/Kolkata')
+
+
+def position_performance(position, quote):
+    """Marked comparison only; no price, execution or profitability is invented."""
+    if not quote or quote.get('price') is None or not position.get('entry_price'):
+        return {'change_pct':None,'unrealized_pnl':None,'reason':'Entry or observed price unavailable'}
+    if position.get('entry_date') and str(quote.get('observed_at',''))[:10]<position['entry_date']:
+        return {'change_pct':None,'unrealized_pnl':None,'reason':'Price observation predates entry'}
+    entry=position['entry_price'];price=quote['price']
+    multiplier=-1 if position.get('status')=='short' else 1
+    difference=(price-entry)*multiplier
+    return {'change_pct':difference/entry*100,'unrealized_pnl':difference*position['quantity'] if position.get('quantity') else None,
+            'reason':'Marked price comparison before brokerage, taxes and slippage; not realized profit'}
+
+
+def marked_positions(path):
+    from .live_paper import get
+    from .volume_shockers import snapshot as scanner_snapshot
+    positions=snapshot(path)['positions']
+    quotes=get(path,'personal_position_quotes',{}).get('quotes',{})
+    retained={r['ticker']:r for r in scanner_snapshot().get('rows',[])}
+    result=[]
+    for p in positions:
+        quote=quotes.get(p['ticker'])
+        fallback=retained.get(p['ticker'])
+        if fallback and (not quote or utc(fallback['observed_at'])>utc(quote['observed_at'])):
+            quote={'price':fallback['price'],'observed_at':fallback['observed_at'],'mode':fallback.get('data_mode','historical_replay'),'source':fallback.get('volume_source') or 'SmartAPI quote'}
+        if quote:
+            quote=dict(quote)
+            quote['stale']=(datetime.now(timezone.utc)-utc(quote['observed_at'])).total_seconds()>180
+        result.append({**p,'quote':quote,'performance':position_performance(p,quote)})
+    return result
+
+
+def refresh_position_quotes(path, client_factory):
+    from .live_paper import get,put
+    from .market_schedule import is_nse_trading_day
+    import time
+    local=datetime.now(IST)
+    if not is_nse_trading_day(local.date()) or not (9,15)<=(local.hour,local.minute)<(15,30):return
+    previous=get(path,'personal_position_quotes',{})
+    if time.time()-previous.get('epoch',0)<60:return
+    positions=[p for p in snapshot(path)['positions'] if p['status'] in ('watching',*ACTIVE) and not p.get('commodity_contract')]
+    if not positions:return
+    from .product import DB
+    with store.connect(DB,readonly=True) as db:
+        securities=[dict(r) for r in db.execute("SELECT ticker,token,exchange,isin FROM securities WHERE status='current' AND token IS NOT NULL")]
+    targets=[]
+    for p in positions:
+        found=next((s for s in securities if s['isin']==p['company_key'] and s['exchange']=='NSE'),None)
+        if found:targets.append(found)
+    # Rotate positions when a watchlist exceeds one provider batch.
+    offset=previous.get('offset',0)%max(1,len(targets));batch=(targets[offset:]+targets[:offset])[:50]
+    if not batch:return
+    try:
+        raw=client_factory().quotes({'NSE':[x['token'] for x in batch]})
+        quotes=previous.get('quotes',{});lookup={str(x['token']):x['ticker'] for x in batch}
+        for q in raw.get('fetched',[]):
+            ticker=lookup.get(str(q.get('symbolToken')))
+            if ticker and float(q.get('ltp') or 0)>0:
+                quotes[ticker]={'price':float(q['ltp']),'observed_at':store.stamp(),'mode':'live','source':'SmartAPI FULL quote'}
+        put(path,'personal_position_quotes',{'quotes':quotes,'epoch':time.time(),'offset':offset+len(batch),'error':None})
+    except Exception as exc:
+        from .smartapi import sanitized
+        put(path,'personal_position_quotes',{**previous,'epoch':time.time(),'error':sanitized(str(exc))[:200]})
 RULES = {
     'contract': (('cancelled', r'\b(?:tender|contract|letter of award)\b[^.]{0,65}\b(?:cancelled|terminated)\b'),
                  ('realization_reported', r'\b(?:received payment|recognized revenue)\b[^.]{0,80}\b(?:project|contract)\b'),
@@ -271,11 +336,11 @@ def official_identity(symbol):
     from . import product
     raw=symbol.strip().upper()
     exchange, _, raw = raw.partition(':') if ':' in raw else ('','',raw)
-    if not re.fullmatch(r'[A-Z0-9&._-]{1,24}',raw) or exchange not in ('','NSE','BSE'):
+    if exchange not in ('','NSE','BSE'):
         raise ValueError('Use an official ticker, ISIN, NSE:TICKER or BSE:SCRIPCODE')
     with store.connect(product.DB,readonly=True) as db:
         matches=db.execute("""SELECT DISTINCT isin FROM securities WHERE status='current'
-            AND (ticker=? OR isin=? OR id=?) AND (?='' OR exchange=?)""",(raw,raw,'BSE:'+raw,exchange,exchange)).fetchall()
+            AND (ticker=? OR isin=? OR id=? OR upper(name)=?) AND (?='' OR exchange=?)""",(raw,raw,'BSE:'+raw,raw,exchange,exchange)).fetchall()
     if len(matches)>1:
         raise ValueError('Ticker is ambiguous. Confirm the issuer by sending its ISIN or an exchange-qualified ticker.')
     if not matches:

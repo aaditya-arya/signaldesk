@@ -1,0 +1,83 @@
+[
+  {
+    "slot": "primary",
+    "model": "gemini-2.5-flash-lite",
+    "local_availability": {
+      "provider": "gemini",
+      "credential_slot": "primary",
+      "qualified_tasks": [],
+      "candidate_tasks": [],
+      "local_reserved_requests_today": 0,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 0,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 19,
+      "not_before_epoch": 1797768405.7741303,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_rate_limit_observation": null,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "pending"
+    }
+  },
+  {
+    "slot": "secondary",
+    "model": "gemini-secondary:gemini-2.5-flash-lite",
+    "local_availability": {
+      "provider": "gemini",
+      "credential_slot": "secondary",
+      "qualified_tasks": [],
+      "candidate_tasks": [],
+      "local_reserved_requests_today": 0,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 0,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 19,
+      "not_before_epoch": 1797768405.7741303,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_rate_limit_observation": null,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "pending"
+    }
+  },
+  {
+    "slot": "premium",
+    "model": "gemini-premium:gemini-2.5-flash-lite",
+    "local_availability": {
+      "provider": "gemini",
+      "credential_slot": "premium",
+      "qualified_tasks": [],
+      "candidate_tasks": [],
+      "local_reserved_requests_today": 0,
+      "local_unresolved_reservations": 0,
+      "local_failed_requests_today": 0,
+      "local_daily_limit": 19,
+      "configured_provider_rpd": 20,
+      "safety_fractions": {
+        "daily_fraction": 0.95,
+        "minute_fraction": 0.8,
+        "token_fraction": 0.85
+      },
+      "estimated_local_remaining_requests": 19,
+      "not_before_epoch": 1797768405.7741303,
+      "reasons": [],
+      "provider_quota_exhausted": false,
+      "provider_rate_limit_observation": null,
+      "provider_remaining_quota_known": false,
+      "qualification_status": "pending"
+    }
+  }
+]

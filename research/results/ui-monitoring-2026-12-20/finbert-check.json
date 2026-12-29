@@ -1,0 +1,116 @@
+{
+  "available": true,
+  "cases": [
+    {
+      "case": "Clear profit growth",
+      "text": "The company reported a 30% increase in net profit.",
+      "finbert": {
+        "label": "positive",
+        "polarity": 0.9128,
+        "positive": 0.9281,
+        "negative": 0.0153,
+        "neutral": 0.0566,
+        "engine": "finbert_onnx_int8",
+        "supplementary_only": true
+      },
+      "lexicon": {
+        "label": "positive",
+        "polarity": 0.5714,
+        "positive": 1.0,
+        "negative": 0.0,
+        "engine": "financial_lexicon_v1",
+        "supplementary_only": true
+      },
+      "seconds": 1.047
+    },
+    {
+      "case": "Debt default",
+      "text": "The company defaulted on its debt repayment.",
+      "finbert": {
+        "label": "negative",
+        "polarity": -0.3912,
+        "positive": 0.124,
+        "negative": 0.5152,
+        "neutral": 0.3608,
+        "engine": "finbert_onnx_int8",
+        "supplementary_only": true
+      },
+      "lexicon": {
+        "label": "negative",
+        "polarity": -0.4,
+        "positive": 0.0,
+        "negative": 1.0,
+        "engine": "financial_lexicon_v1",
+        "supplementary_only": true
+      },
+      "seconds": 0.0155
+    },
+    {
+      "case": "Procedural notice",
+      "text": "The board meeting will be held on Monday.",
+      "finbert": {
+        "label": "neutral",
+        "polarity": -0.028,
+        "positive": 0.0711,
+        "negative": 0.0991,
+        "neutral": 0.8298,
+        "engine": "finbert_onnx_int8",
+        "supplementary_only": true
+      },
+      "lexicon": {
+        "label": "neutral",
+        "polarity": 0.0,
+        "positive": 0.0,
+        "negative": 0.0,
+        "engine": "financial_lexicon_v1",
+        "supplementary_only": true
+      },
+      "seconds": 0.0094
+    },
+    {
+      "case": "Loss-making closure",
+      "text": "The company will close loss-making operations to reduce cash burn.",
+      "finbert": {
+        "label": "negative",
+        "polarity": -0.6363,
+        "positive": 0.0742,
+        "negative": 0.7106,
+        "neutral": 0.2152,
+        "engine": "finbert_onnx_int8",
+        "supplementary_only": true
+      },
+      "lexicon": {
+        "label": "negative",
+        "polarity": -0.5714,
+        "positive": 0.0,
+        "negative": 1.0,
+        "engine": "financial_lexicon_v1",
+        "supplementary_only": true
+      },
+      "seconds": 0.012
+    },
+    {
+      "case": "Tega stale contract",
+      "text": "The company uploaded a filing today about an order received three months ago.",
+      "finbert": {
+        "label": "neutral",
+        "polarity": -0.1464,
+        "positive": 0.1457,
+        "negative": 0.2921,
+        "neutral": 0.5623,
+        "engine": "finbert_onnx_int8",
+        "supplementary_only": true
+      },
+      "lexicon": {
+        "label": "neutral",
+        "polarity": 0.0,
+        "positive": 0.0,
+        "negative": 0.0,
+        "engine": "financial_lexicon_v1",
+        "supplementary_only": true
+      },
+      "seconds": 0.018
+    }
+  ],
+  "purpose": "Illustrative sentiment behavior check, not evidence of financial correctness or predictive accuracy"
+}

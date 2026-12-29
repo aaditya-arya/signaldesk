@@ -17,10 +17,14 @@ SOURCES={
     'rbi':{'url':'https://www.rbi.org.in/pressreleases_rss.xml','kind':'feed'},
     'pib':{'url':'https://www.pib.gov.in/AllRelease.aspx?reg=3&lang=1','kind':'html_or_feed'},
     'bse':{'url':'https://www.bseindia.com/data/xml/announcements.xml','kind':'feed'},
+    'nse_sast':{'url':'https://www.nseindia.com/api/corporate-sast-reg29?index=equities','kind':'feed'},
+    'nse_largedeals':{'url':'https://www.nseindia.com/api/snapshot-capital-market-largedeal','kind':'feed'},
     'bs_earnings':{'url':'https://www.business-standard.com/rss/companies/quarterly-results-10103.rss','kind':'feed','authority':'publisher_report'},
     'bs_companies':{'url':'https://www.business-standard.com/rss/companies-101.rss','kind':'feed','authority':'publisher_report'},
     'bs_markets':{'url':'https://www.business-standard.com/rss/markets/stock-market-news-10618.rss','kind':'feed','authority':'publisher_report'},
     'et_markets':{'url':'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms','kind':'feed','authority':'publisher_report'},
+    'livemint_markets':{'url':'https://www.livemint.com/rss/markets','kind':'feed','authority':'publisher_report'},
+    'moneycontrol_reports':{'url':'https://www.moneycontrol.com/rss/marketreports.xml','kind':'feed','authority':'publisher_report'},
 }
 COMPANY_SOURCES={
     'KEC':{'indexes':['https://www.kecrpg.com/stock-exchange-intimations','https://www.kecrpg.com/financials']},
@@ -29,15 +33,16 @@ COMPANY_SOURCES={
         'https://www.icici.bank.in/about-us/quarterly-financial-results',
         'https://www.icici.bank.in/about-us/annual']},
 }
-HOSTS={'data.sec.gov','www.sec.gov','www.icici.bank.in','www.icicibank.com','ir.eia.gov','www.eia.gov',
-       'single-runs-api.open-meteo.com','fred.stlouisfed.org','publicreporting.cftc.gov',
+HOSTS={'data.sec.gov','www.sec.gov','www.icici.bank.in','www.icicibank.com','ir.eia.gov','www.eia.gov','api.eia.gov',
+       'single-runs-api.open-meteo.com','api.open-meteo.com','ensemble-api.open-meteo.com',
+       'www.cpc.ncep.noaa.gov','fred.stlouisfed.org','publicreporting.cftc.gov',
        'www.federalreserve.gov','www.bls.gov','www.opec.org','www.getarcresearch.com',
-       'www.nhc.noaa.gov','ofac.treasury.gov','freeportlng.com','lngir.cheniere.com',
+       'www.nhc.noaa.gov','ofac.treasury.gov','home.treasury.gov','freeportlng.com','lngir.cheniere.com',
        'www.kecrpg.com','www.ircon.org','ircon.org',
        'nsearchives.nseindia.com','nsearchives.nseindia.in','www.nseindia.in','www.nseindia.com',
        'www.rbi.org.in','www.pib.gov.in','pib.gov.in','www.federalregister.gov','www.govinfo.gov',
        'www.bseindia.com','api.bseindia.com','www.business-standard.com','economictimes.indiatimes.com',
-       'www.ecb.europa.eu'}
+       'www.livemint.com','www.moneycontrol.com','www.ecb.europa.eu','img.etimg.com'}
 
 
 def utc(value):
@@ -134,6 +139,64 @@ def feed_items(content, url, limit=20):
     stripped = text.lstrip()
     if stripped.startswith('{'):
         data = json.loads(stripped)
+        # Official NSE Bulk / Block deals feed
+        if 'BULK_DEALS_DATA' in data or 'BLOCK_DEALS_DATA' in data:
+            result = []
+            as_on = (data.get('as_on_date') or '').strip()
+            for deal_kind, key in (('Block Deal', 'BLOCK_DEALS_DATA'), ('Bulk Deal', 'BULK_DEALS_DATA')):
+                for row in (data.get(key) or [])[:limit]:
+                    sym = (row.get('symbol') or '').strip()
+                    name = (row.get('name') or sym).strip()
+                    client = (row.get('clientName') or '').strip()
+                    side = (row.get('buySell') or '').strip().upper()
+                    qty_s = str(row.get('qty') or '').replace(',', '').strip()
+                    watp_s = str(row.get('watp') or '').replace(',', '').strip()
+                    try:
+                        qty = int(float(qty_s)) if qty_s else 0
+                        watp = float(watp_s) if watp_s else 0.0
+                    except ValueError:
+                        qty, watp = 0, 0.0
+                    val_cr = round((qty * watp) / 1e7, 2) if (qty and watp) else 0.0
+                    if val_cr < 10.0:
+                        continue
+                    dt_s = (row.get('date') or as_on).strip()
+                    desc = f"NSE {deal_kind}: {client} {side} {qty:,} shares of {name} at INR {watp:,.2f} (~INR {val_cr:,.2f} Cr) on {dt_s}"
+                    item_id = store.fingerprint([deal_kind, sym, client, side, qty, dt_s])
+                    result.append({
+                        'title': name, 'ticker': sym, 'description': desc,
+                        'url': f"{url}#deal={item_id[:16]}",
+                        'publication_assertion': dt_s,
+                        'status': 'index_lead_not_verified_event',
+                        'identity': item_id,
+                        'largedeal_meta': {'deal_kind': deal_kind, 'symbol': sym, 'client': client, 'side': side, 'qty': qty, 'watp': watp, 'value_cr': val_cr, 'date': dt_s},
+                    })
+                    if len(result) >= limit:
+                        return result
+            return result
+        # Official NSE SAST Regulation 29 feed
+        if 'acqNameList' in data and isinstance(data.get('data'), list):
+            result = []
+            for row in (data.get('data') or [])[:limit]:
+                sym = (row.get('symbol') or '').strip()
+                company = (row.get('company') or sym).strip()
+                acq_name = (row.get('acquirerName') or '').strip()
+                sale_type = (row.get('acqSaleType') or '').strip()
+                mode = (row.get('acquisitionMode') or '').strip()
+                reg = (row.get('regType') or 'Reg 29').strip()
+                qty = row.get('noOfShareAcq') or row.get('noOfShareSale') or ''
+                pct = row.get('totAcqShare') or row.get('totSaleShare') or ''
+                aft = row.get('totAftShare') or ''
+                att = (row.get('attachement') or row.get('attachment') or '').strip()
+                pub = (row.get('timestamp') or row.get('sysTime') or '').strip()
+                link = att if att.startswith('https://') else f"{url}#sast={row.get('application_no') or store.fingerprint([sym, acq_name, pub])[:16]}"
+                desc = f"Disclosure under {reg} of SEBI (SAST) Regulations: {acq_name} ({sale_type}, {mode}) {qty} shares ({pct}%, post-holding {aft}%)."
+                result.append({
+                    'title': company, 'ticker': sym, 'description': desc, 'url': link,
+                    'publication_assertion': pub, 'status': 'index_lead_not_verified_event',
+                    'identity': store.fingerprint([link, company]),
+                    'sast_meta': row,
+                })
+            return result
         rows = data.get('Table') or data.get('data') or []
         result = []
         for row in rows[:limit]:
@@ -182,7 +245,16 @@ def feed_items(content, url, limit=20):
             prid=re.search(r'PRID=(\d+)',item['url'],re.I)
             return day,int(prid[1]) if prid else 0
         return sorted(result,key=release_order,reverse=True)[:limit]
-    root=ET.fromstring(content)
+    try:
+        root=ET.fromstring(content)
+    except ET.ParseError:
+        # NSE RSS occasionally truncates mid-stream; recover all complete <item>...</item> nodes
+        # instead of failing the whole poll and triggering a multi-minute backoff.
+        chunks = re.findall(r'<item\b[^>]*>.*?</item>', text, flags=re.S | re.I)
+        if not chunks:
+            raise
+        recovered = '<rss><channel>' + ''.join(chunks[:max(limit, 50)]) + '</channel></rss>'
+        root = ET.fromstring(recovered.encode('utf-8', errors='replace'))
     items=root.findall('.//item')
     if not items:items=root.findall('.//{http://www.w3.org/2005/Atom}entry')
     result=[];seen=set()
@@ -640,7 +712,7 @@ def acquire_nse_financials(path, ticker, *, cutoff=None, max_requests=4, client=
             'documents': acquired_docs, 'facts': all_facts, 'segment_claims': all_segments, 'requests': acq.requests}
 
 
-def acquire_company_knowledge(path, ticker, *, cutoff=None, client=None, llm_client=None, max_requests=4):
+def acquire_company_knowledge(path, ticker, *, cutoff=None, client=None, llm_client=None, max_requests=4, lookback_days=180):
     """Automatically accumulate and cache financials, segments, and business profile claims for any NSE issuer."""
     from datetime import timedelta
     from . import business_intelligence as bi
@@ -665,7 +737,7 @@ def acquire_company_knowledge(path, ticker, *, cutoff=None, client=None, llm_cli
     if acq.requests >= acq.max_requests:
         return {'company_id': ticker, 'financials': fin, 'reused_cached_claims': cached_biz, 'profile_docs_acquired': 0, 'claims_extracted': 0}
 
-    from_ist = (cutoff_dt - timedelta(days=180)).astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d-%m-%Y')
+    from_ist = (cutoff_dt - timedelta(days=lookback_days)).astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d-%m-%Y')
     to_ist = cutoff_dt.astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d-%m-%Y')
     docs_acquired = 0; extracted = 0
     try:

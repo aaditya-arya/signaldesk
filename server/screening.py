@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from pydantic import Field
-from . import business_intelligence as bi, research_store as store
+from . import business_intelligence as bi, product, research_store as store
 from .public_research import PublicResearch, utc
 
 
@@ -123,7 +123,7 @@ def publication(raw,provider,acquired):
             try:value=datetime.fromisoformat(cleaned)
             except ValueError:return None,'unparseable_publication_assertion'
     if value.tzinfo is None:
-        if provider not in ('nse','rbi','pib','bse'):return None,'timezone_unknown'
+        if provider not in ('nse','rbi','pib','bse','nse_sast','nse_largedeals'):return None,'timezone_unknown'
         value=value.replace(tzinfo=ZoneInfo('Asia/Kolkata'))
     value=value.astimezone(timezone.utc)
     if value>utc(acquired):return None,'publication_after_acquisition'
@@ -192,7 +192,21 @@ def live_timestamps(item, provider, acquired, content=None):
 
 
 def relevance(item):
+    from .institutional_research import is_lead
+    if is_lead(item):
+        return 'investigate'
     text=item['title']+' '+item.get('description','')
+    material_governance=bool(re.search(
+        r'\b(?:resign(?:ation|ed|s)?|removed|terminated|fraud|forgery|embezzl|'
+        r'accounting irregularit|misconduct|whistle.?blower|investigation|'
+        r'qualified opinion|adverse opinion|going concern|auditor.{0,35}(?:concern|resign|qualified|adverse)|'
+        r'ceo.{0,25}(?:resign(?:s|ed|ation)?|exit)|managing director.{0,25}(?:resign(?:s|ed|ation)?|exit))\b',text,re.I))
+    if material_governance:
+        return 'investigate'
+    routine_director=bool(re.search(
+        r'\bappointment of (?:an? )?(?:independent|non[- ]executive) director\b',text,re.I))
+    if routine_director and not re.search(r'\b(?:resign|fraud|investigation|qualified|adverse|concern)\b',text,re.I):
+        return 'filtered_administrative'
     if re.search(r'\brsi\b|\bvwap\b|\bmacd\b|candlestick|technical (?:pick|outlook|analysis)|stocks to buy today|stocks to sell today',text,re.I) and not re.search(r'earnings|revenue|net profit|contract|acquisition|refinanc|cash burn|restructur|regulat',text,re.I):
         return 'filtered_technical_commentary'
     if re.search(r'\bbuy[ -]?back\b|\bdelisting\b|capital reduction|outcome.{0,35}board\s+meeting',text,re.I):
@@ -205,10 +219,33 @@ def relevance(item):
         r'acquisit|merger|amalgamat|demerger|joint venture|strategic investment|tariff|duty|safeguard|'
         r'anti.?dumping|ban\b|restrict|cease.{0,15}desist|warning letter|import alert|penalty|fine\b|'
         r'repo|policy rate|interest rate|liquidity|capital|financial results|earnings|revenue|profit|loss\b|'
-        r'q[1-4]\s*fy|capacity|factory|plant|demand|commodity|copper|steel|crude|price\s+(?:hike|cut)|'
+        r'q[1-4]\s*fy|capacity|factory|plant|demand|commodity|copper|steel|crude|oil|tanker|geopolitical|attack|shipping route|price\s+(?:hike|cut)|'
         r'transcript.{0,35}(?:earnings|conference)\s+call|guidance|margin\s+(?:outlook|expectation|pressure|expansion)|'
         r'regulat|approval|warning|default|insolvency|restructur|supply|export|invest|scheme|cabinet|outlay|budget|ministry|auction|government securit',
         text,re.I))
+    # Trading window closures are always routine administrative notices, even when they
+    # mention SEBI (Prohibition of Insider Trading) Regulations or upcoming financial results.
+    if re.search(
+        r'\b(?:closure\s+of\s+trading\s+window|trading\s+window\s+(?:closure|shall\s+remain|will\s+remain|is\s+closed)|'
+        r'subject:\s*trading\s+window)\b',
+        text, re.I,
+    ):
+        return 'filtered_administrative'
+    # SEBI PIT Reg 7(2) / Form C, SAST Reg 29(1)/(2), and Promoter Pledge Reg 31(1)/(2)
+    # disclosures MUST NEVER be discarded as administrative — always inspect document content.
+    if re.search(
+        r'regulation\s*(?:7\s*\(\s*2\s*\)|29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\))|\bform\s*[- ]?c\b.{0,80}(?:pit|insider)',
+        text, re.I,
+    ):
+        return 'investigate'
+    # Generic exchange categories (Press Release, Media Release, Company Updates, General Updates,
+    # Investor Presentation, Outcome of Board Meeting) must be inspected from document content.
+    if item.get('provider') in ('nse', 'bse') and re.search(
+        r'\b(?:press\s+release|media\s+release|investor\s+presentation|outcome\s+of\s+(?:the\s+)?board\s+meeting|'
+        r'general\s+updates?|company\s+update|please\s+find\s+attach|pls\s+refer\s+the\s+attach)\b',
+        text, re.I,
+    ):
+        return 'investigate'
     admin=bool(re.search(
         r'investor meet|analyst meet|registrar|share transfer agent|trading window|postal ballot|e.?voting|'
         r'news\s*paper\s+(?:publication|advertisement)|duplicate share|loss of share|demateriali|compliance certificate|investor grievance|'
@@ -217,20 +254,44 @@ def relevance(item):
         r'fixation of.*hearing|contents?\s+(?:of the financial results\s+)?remain\s+unchanged|'
         r'\besop\b|employee stock option|allotment of.{0,45}equity shares.{0,45}(?:esop|employee|option)|'
         r'grant of trademark|trademark registration|trademark.{0,25}granted|copyright registration|'
-        r'regulation\s+(?:29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\)|10\s*\(\s*[56]\s*\)|7\s*\(\s*2\s*\)|39\s*\(\s*3\s*\)|57\s*\(\s*1\s*\)|74\s*\(\s*5\s*\))|'
+        r'regulation\s+(?:39\s*\(\s*3\s*\)|57\s*\(\s*1\s*\)|74\s*\(\s*5\s*\))|'
         r'confirmation of redemption/?payment of interest|certificate of interest payment|timely payment of interest|'
         r'payment of interest and principal|asset/?liability management statement|reconciliation of share capital|'
         r'statement of deviation|mutual fund.{0,40}\betf\b|liquid etf|sensex etf|nifty.{0,30}etf|\bnav\s+as\s+on\b|^nav$|\bidcw\b|'
         r'money market operations|change in registered office',
         text,re.I))
-    # Do not let the SEBI SAST Act title ("Substantial Acquisition of Shares & Takeovers") override Reg 29/10(5) admin filtering.
-    override_text=re.sub(r'substantial\s+acquisition\s+of\s+shares\s*(?:&|and)\s*takeovers?', '', text, flags=re.I)
+    override_text=text
     if admin and not re.search(
         r'financial results|transcript|earnings call|contract|order\s+(?:win|award|secured|received|worth)|acquisit|default|delay in payment|'
         r'unable to pay|insolvency|ibc|cease.{0,15}desist|import alert|warning letter|strategic investment|'
+        r'resign(?:ation|ed)?|auditor.{0,35}(?:concern|resign|qualified|adverse)|fraud|forgery|misconduct|'
         r'licen[cs]e.{0,25}(?:cancel|revok)|buy[ -]?back|delisting',
         override_text,re.I):
         return 'filtered_administrative'
+    if item.get('provider')=='pib':
+        specific_policy=bool(re.search(
+            r'\b(?:tax|gst|import duty|export duty|tariff|anti.?dumping|quota|'
+            r'production.linked|pli|procurement|price control|electricity|power|'
+            r'oil|gas|petroleum|coal|steel|cement|fertili[sz]er|pharma|drug|'
+            r'medical device|automobile|solar|renewable|telecom|bank|insurance|'
+            r'railway|aviation|shipping|port|export|import|real estate|housing|'
+            r'agriculture|food processing|textile|electronics|semiconductor|'
+            r'infrastructure|government funding|capital outlay)\b',text,re.I))
+        actionable_policy=bool(re.search(
+            r'\b(?:notified|notification|implemented|comes into force|effective from|'
+            r'approves?|approved|amends?|amended|raises?|increases?|cuts?|reduces?|'
+            r'restricts?|bans?|imposes?|withdraws?|allocates?|funding|scheme|policy)\b',text,re.I))
+        if not (specific_policy and actionable_policy):
+            return 'filtered_low_policy_relevance'
+    if item.get('provider') in ('bs_earnings','bs_companies','bs_markets','et_markets','livemint_markets','moneycontrol_reports'):
+        primary_catalyst=bool(re.search(
+            r'\b(?:order|contract|acquisition|merger|fraud|auditor|resign|'
+            r'earnings|results|default|insolvency|warning|ban|tariff|duty|'
+            r'sanction|shutdown|disruption|outage|production cut|policy rate|'
+            r'inflation|central bank|crude oil|natural gas|\boil\b|gold|silver|'
+            r'commodity supply|shipping route|middle east|tanker|geopolitical|attack)\b',text,re.I))
+        if not item.get('issuer_resolved') and not primary_catalyst:
+            return 'filtered_secondary_context'
     return 'investigate' if economic else 'investigate_uncertain'
 
 
@@ -296,7 +357,9 @@ def resolve_assessment(path,event,assessment,client,*,progress=None,max_requests
         pack=bi.source_pack(bi.read_source(path,event['document_source_id']),event['published_at'],
             max_chars=16000,max_pages=8)
         from . import news_importance as importance
-        fc=(event.get('importance') or {}).get('financial_context') or original.get('financial_context') or (importance.context(path,direct[0],event.get('published_at')) if direct else None)
+        fc=(event.get('importance') or {}).get('financial_context') or original.get('financial_context') or (
+            importance.context(path,direct[0],event.get('published_at'),
+                issuer_identity=event.get('security_identity'),market_path=product.DB) if direct else None)
         revised=bi.complete_pending_review(client,path,original,pack,direct_company_ids=direct,financial_context=fc or None,progress=progress)
         revised['resolution']['parent_assessment_id']=assessment['id']
         revised['id']=store.fingerprint(revised)
@@ -369,7 +432,9 @@ this expanded reading. No stock direction or outside knowledge. Do not treat dis
     for citation in development.evidence:bi.check_citation(citation,packs)
     corrected={**original,'development':development.model_dump(),'classification_call_id':cid}
     from . import news_importance as importance
-    fc=(event.get('importance') or {}).get('financial_context') or (importance.context(path,direct[0],event.get('published_at')) if direct else None)
+    fc=(event.get('importance') or {}).get('financial_context') or (
+        importance.context(path,direct[0],event.get('published_at'),
+            issuer_identity=event.get('security_identity'),market_path=product.DB) if direct else None)
     revised=bi.revise(client,path,corrected,pack,direct_company_ids=direct,financial_context=fc or None,progress=progress)
     from tools.complete_intelligence_cycles import comparable_memory,price_series
     memory_path=bi.ROOT/'runtime/active-research/external-memory.json'
@@ -463,8 +528,13 @@ def run_session(*,path=None,results=None,max_requests=20,max_documents=10,max_ca
             local = classify_official_filing(*batch[0]) if model_priority in ('live','live_critical') else None
             local_ml = None; local_ml_pred = None
             if not local and model_priority in ('live','live_critical'):
-                from . import local_classifier
-                local_ml, local_ml_pred = local_classifier.classify_locally(*batch[0])
+                try:
+                    from . import local_classifier
+                    local_ml, local_ml_pred = local_classifier.classify_locally(*batch[0])
+                except ImportError:
+                    # Local model dependencies are optional in the compact cloud package.
+                    # Continue with provider classification rather than deferring research.
+                    pass
             if local:
                 if progress:progress('classification','Reusing a source-checked exchange filing and issuer identity')
                 local_classifications+=1
@@ -609,25 +679,51 @@ def run_session(*,path=None,results=None,max_requests=20,max_documents=10,max_ca
                         except Exception:
                             pass
                     from . import news_importance as importance
-                    fc=(event.get('importance') or {}).get('financial_context') or (importance.context(path,direct_ids[0],event.get('published_at')) if direct_ids else None)
-                    if (model_priority in ('live','live_critical') and financial_refresh_allowed and not fc and event.get('fast_fact')
+                    fc=(event.get('importance') or {}).get('financial_context') or (
+                        importance.context(path,direct_ids[0],event.get('published_at'),
+                            issuer_identity=event.get('security_identity'),market_path=product.DB)
+                        if direct_ids else None)
+                    if (model_priority in ('live','live_critical') and financial_refresh_allowed
+                            and not (fc or {}).get('annual_revenue_cr')
                             and direct_ids and direct_ids[0] not in financial_refresh_attempts):
                         from .public_research import acquire_nse_financials
                         try:
                             acquire_nse_financials(path,direct_ids[0],cutoff=event['published_at'],max_requests=4)
-                            fc=importance.context(path,direct_ids[0],event['published_at'])
+                            fc=importance.context(path,direct_ids[0],event['published_at'],
+                                issuer_identity=event.get('security_identity'),market_path=product.DB)
                         except (OSError,ValueError):
                             pass
                     cutoff=store.stamp()
-                    analysis=bi.analyze(client,path,pack,classification_record=record,knowledge_cutoff=cutoff,allow_pending_review=True,
-                        company_mentions=item.model_dump()['company_mentions'],direct_company_ids=direct_ids,financial_context=fc or None,progress=progress)
                     from tools.complete_intelligence_cycles import comparable_memory,price_series
                     memory_path=bi.ROOT/'runtime/active-research/external-memory.json'
-                    if progress:progress('history','Retrieving prior developments and observed outcomes')
                     memory=json.loads(memory_path.read_text(encoding='utf-8')) if memory_path.exists() else []
-                    # Candidate retrieval is distinct from validated economic comparability.
+                    history_seed={
+                        'event_source':{'source_id':pack['source_id'],'source_sha256':pack['source_sha256'],
+                                        'public_at':pack['public_at']},
+                        'development':item.development.model_dump(),
+                        'reasoning':{'hypotheses':[{'company_id':cid} for cid in direct_ids]},
+                        'financial_context':fc or {},
+                        'knowledge_cutoff':cutoff,
+                    }
+                    if progress:progress('history','Retrieving prior source-backed developments before reasoning')
+                    historical_memory=comparable_memory(
+                        history_seed,memory,lambda:price_series(path),path=path)
+                    from . import research_theses
+                    thesis_company_ids = list(dict.fromkeys(direct_ids))
+                    for mention in item.company_mentions[:4]:
+                        resolved = _resolve_company(mention.company_name, event)
+                        if resolved and resolved not in thesis_company_ids:
+                            thesis_company_ids.append(resolved)
+                    active_theses = []
+                    for company_id in thesis_company_ids[:4]:
+                        active_theses.extend(research_theses.active(
+                            path, subject_kind='company', subject_id=company_id, limit=2))
+                    active_theses = active_theses[:8]
+                    analysis=bi.analyze(client,path,pack,classification_record=record,knowledge_cutoff=cutoff,allow_pending_review=True,
+                        company_mentions=item.model_dump()['company_mentions'],direct_company_ids=direct_ids,
+                        financial_context=fc or None,historical_memory_candidates=historical_memory,
+                        active_theses=active_theses,persist_theses=True,progress=progress)
                     analysis['financial_context']=fc
-                    analysis['historical_memory_candidates']=comparable_memory(analysis,memory,lambda:price_series(path),path=path)
                     analysis['news_company_mentions']=item.model_dump()['company_mentions']
                     analysis['classification_method']=LOCAL_CLASSIFICATION if local else local_classifier.LOCAL_ML_METHOD if local_ml else 'provider'
                     hypotheses=analysis['reasoning']['hypotheses'];review=analysis.get('financial_review') or {}

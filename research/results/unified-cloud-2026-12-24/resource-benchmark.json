@@ -1,0 +1,1 @@
+﻿{"aws_2gb_sufficiency": "unverified", "commodity_events": 250, "cpu_seconds": 3.422, "equity_events": 2500, "external_api_requests": 0, "kind": "offline_fixture_not_live_capacity_proof", "learning_status": "insufficient_evidence", "peak_process_rss_bytes": 45596672, "queued_jobs": 1000, "sqlite_bytes": 1183744, "wall_seconds": 8.452}

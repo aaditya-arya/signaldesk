@@ -48,6 +48,30 @@ CRITICAL_OVERRIDE_REASONS = frozenset({
     'extreme_market_activity',
 })
 
+# MCX's published 2026 metal and energy calendar, with separate morning/evening
+# sessions. Refresh from the exchange before using another calendar year.
+# https://www.mcxindia.com/market-operations/trading-surveillance/trading-holidays
+MCX_2026_SESSIONS = {
+    '2026-01-01': (True, False), '2026-01-26': (False, False),
+    '2026-03-03': (False, True), '2026-03-26': (False, True),
+    '2026-03-31': (False, True), '2026-04-03': (False, False),
+    '2026-04-14': (False, True), '2026-05-01': (False, True),
+    '2026-05-28': (False, True), '2026-06-26': (False, True),
+    '2026-09-14': (False, True), '2026-10-02': (False, False),
+    '2026-10-20': (False, True), '2026-11-10': (False, True),
+    '2026-11-24': (False, True), '2026-12-25': (False, False),
+}
+MCX_2027_SESSIONS = {
+    # MCX/TRD/719/2026, issued 22 December 2026.
+    # https://www.mcxindia.com/docs/default-source/circulars/english/2026/december/circular-719-2026.pdf
+    '2027-01-01': (True, False), '2027-01-26': (False, False),
+    '2027-03-10': (False, True), '2027-03-22': (False, True),
+    '2027-03-26': (False, False), '2027-04-14': (False, True),
+    '2027-04-15': (False, True), '2027-04-19': (False, True),
+    '2027-05-17': (False, True), '2027-06-16': (False, True),
+    '2027-10-29': (False, False),
+}
+
 
 def is_us_dst(now: datetime | None = None) -> bool:
     now = now or datetime.now(timezone.utc)
@@ -74,11 +98,13 @@ def is_mcx_open(now: datetime | None = None, holidays: set[str] | None = None) -
     local = now.astimezone(IST)
     if local.weekday() >= 5:
         return False
-    # Major national holidays close MCX morning session; evening often remains open except Republic/Independence/Gandhi Jayanti
-    if local.date().isoformat() in {'2026-01-26', '2026-08-15', '2026-10-02', '2026-12-25'}:
+    if holidays is not None and local.date().isoformat() in holidays:
         return False
+    sessions = MCX_2026_SESSIONS if local.year==2026 else MCX_2027_SESSIONS if local.year==2027 else {}
+    morning, evening = sessions.get(local.date().isoformat(), (True, True))
     close_hm = mcx_session_close_ist(now)
-    return (9, 0) <= (local.hour, local.minute) <= close_hm
+    hm = (local.hour, local.minute)
+    return ((9, 0) <= hm < (17, 0) and morning) or ((17, 0) <= hm <= close_hm and evening)
 
 
 def upcoming_release_window(calendar_events: list[dict] | None, now: datetime | None = None,

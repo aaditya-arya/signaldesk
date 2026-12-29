@@ -11,9 +11,16 @@ from server import live_paper as live, research_store as store
 
 class LivePaperTests(unittest.TestCase):
     def setUp(self):
+        # Generic queue and delivery fixtures have no live scanner identities.
+        # Explicitly exercise scanner mode in the commodity integration case below.
+        mode=patch.object(live.volume_shockers,'enabled',return_value=False)
+        mode.start();self.addCleanup(mode.stop)
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.path=Path(self.temp.name)/'live.sqlite3'
-        self.service=live.LivePaper(path=self.path,research_path=Path(self.temp.name)/'research.sqlite3')
+        scope=patch.object(live.operating_focus,'mode',return_value='equities_only')
+        scope.start();self.addCleanup(scope.stop)
+        with patch.object(live.operating_focus,'equities_enabled',return_value=True):
+            self.service=live.LivePaper(path=self.path,research_path=Path(self.temp.name)/'research.sqlite3')
 
     def test_no_predictive_delivery_or_unknown_controls(self):
         for updates in ({'level3':True},{'real_trading':True},{'daily_alert_limit':-1},{'telegram':'yes'}):
@@ -22,7 +29,9 @@ class LivePaperTests(unittest.TestCase):
 
     def test_start_initializes_the_inventory_workers_database(self):
         commodity_path=Path(self.temp.name)/'commodity.sqlite3'
-        with patch.object(live.commodity,'DB',commodity_path), patch.object(self.service,'start_worker'), \
+        with patch.object(live.operating_focus,'mode',return_value='commodities_only'), \
+                patch.object(live.operating_focus,'commodities_enabled',return_value=True), \
+                patch.object(live.commodity,'DB',commodity_path), patch.object(self.service,'start_worker'), \
                 patch.object(self.service,'supervise_workers'):
             self.service.start()
         try:
@@ -40,11 +49,11 @@ class LivePaperTests(unittest.TestCase):
                   'event_type':'order_win','what_happened':'Source facts','reason':'Fixture',
                   'why_it_matters':'','risks':[],'unknowns':[]}
         body=live.level1_text(event,None,decision)
-        self.assertIn('Published (BSE feed)</b> · 14 Dec 2026 · 04:29:33 PM IST',body)
+        self.assertIn('14 Dec 2026 · 4:29 PM IST',body)
         self.assertNotIn('15 Dec 2026',body)
-        self.assertNotIn('04:48:00 PM IST',body)
+        self.assertNotIn('4:48 PM IST',body)
         event['publication_basis']='official_date_only_conservative_bound'
-        self.assertIn('Published (BSE feed)</b> · time unavailable',live.level1_text(event,None,decision))
+        self.assertIn('Published time unavailable',live.level1_text(event,None,decision))
 
     def test_rate_limit_notice_waits_and_is_deduplicated_across_restart(self):
         start=time.time()
@@ -67,7 +76,7 @@ class LivePaperTests(unittest.TestCase):
         with store.connect(self.path,readonly=True) as db:
             rows=db.execute('SELECT level,state,payload FROM live_alerts').fetchall()
         self.assertEqual(len(rows),1)
-        self.assertEqual((rows[0]['level'],rows[0]['state']),(0,'pending'))
+        self.assertEqual((rows[0]['level'],rows[0]['state']),(0,'held_internal_market_trigger'))
         self.assertEqual(json.loads(rows[0]['payload'])['text'],'Consolidated fixture')
         with (
             patch.object(live,'RouterState'),
@@ -150,9 +159,11 @@ class LivePaperTests(unittest.TestCase):
         live.enqueue_alert(self.path,'stock',1,'Equity alert',importance_decision=gate)
         live.enqueue_alert(self.path,'crude',2,'Commodity alert',importance_decision=gate,
             commodity_notice={'key':'inventory:fixture','asset':'crude_oil','as_of':now})
-        with patch('server.live_paper.telegram_send',return_value={'status':'sent','message_id':101}) as send:
+        with patch.object(live.volume_shockers,'selection_predicate',return_value=lambda _:False), patch('server.live_paper.telegram_send',return_value={'status':'sent','message_id':101}) as send:
             self.service.deliver()
         send.assert_called_once_with('Commodity alert',parse_mode='HTML')
+        with store.connect(self.path) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM alert_followups").fetchone()[0],1)
 
     def test_active_equity_risk_precedes_a_routine_commodity_release(self):
         from server import news_importance as imp
@@ -191,7 +202,7 @@ class LivePaperTests(unittest.TestCase):
         self.assertNotIn('AI ·',text)
         self.assertNotIn('gemini-3.6-flash',text)
         self.assertNotIn('gemma-4-31b-it',text)
-        self.assertIn('Why it matters',text)
+        self.assertIn('Potential impact',text)
         self.assertNotIn('Historical research pending',text)
 
     def test_unknown_delivery_receipt_is_never_automatically_retried(self):

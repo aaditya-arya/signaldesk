@@ -1,0 +1,28 @@
+{
+  "min_score": 80,
+  "max_age_hours": 6,
+  "poll_seconds": 600,
+  "max_alerts_per_cycle": 3,
+  "max_alerts_per_hour": 5,
+  "queries": [
+    "India company earnings acquisition order contract regulator when:6h",
+    "India RBI monetary policy inflation interest rate when:6h",
+    "gold silver crude oil natural gas OPEC supply production inventory when:6h"
+  ],
+  "trusted_sources": ["Reuters", "Bloomberg", "The Economic Times", "Economic Times", "Business Standard", "Mint", "Moneycontrol", "CNBC TV18", "CNBCTV18", "The Hindu BusinessLine", "BusinessLine", "Financial Express", "NSE India", "BSE India", "Reserve Bank of India", "PIB", "MCX"],
+  "entities": {
+    "RELIANCE": ["Reliance Industries"],
+    "SBIN": ["State Bank of India"],
+    "HDFCBANK": ["HDFC Bank"],
+    "GOLD": ["gold"],
+    "SILVER": ["silver"],
+    "CRUDEOIL": ["crude oil", "OPEC", "Brent"],
+    "NATURALGAS": ["natural gas"],
+    "COPPER": ["copper"],
+    "ALUMINIUM": ["aluminium", "aluminum"],
+    "ZINC": ["zinc"],
+    "LEAD": ["lead prices", "lead output"],
+    "NICKEL": ["nickel"],
+    "INDIA MACRO": ["RBI", "Reserve Bank of India", "India inflation", "India GDP", "Union Budget"]
+  }
+}

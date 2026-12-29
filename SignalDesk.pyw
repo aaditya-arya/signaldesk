@@ -69,7 +69,7 @@ def main():
 
     start=tk.Button(buttons,text='▶  Start system',command=lambda:action('Start'),bg='#245d75',fg='white',font=('Segoe UI',11,'bold'),relief='flat',padx=18,pady=12,cursor='hand2');start.pack(side='left',fill='x',expand=True,padx=(0,7))
     stop=tk.Button(buttons,text='■  Stop system',command=lambda:action('Stop'),bg='#dce5ed',fg='#34526b',font=('Segoe UI',11,'bold'),relief='flat',padx=18,pady=12,cursor='hand2');stop.pack(side='left',fill='x',expand=True,padx=(7,0))
-    tk.Button(frame,text='Open dashboard  ↗',command=lambda:webbrowser.open('http://127.0.0.1:3000/#market'),bg='#edf2f4',fg='#315d9c',font=('Segoe UI',11),relief='flat',cursor='hand2').pack(anchor='w',pady=(18,0))
+    tk.Button(frame,text='Open dashboard  ↗',command=lambda:webbrowser.open('http://127.0.0.1:3000/#commodities'),bg='#edf2f4',fg='#315d9c',font=('Segoe UI',11),relief='flat',cursor='hand2').pack(anchor='w',pady=(18,0))
     tk.Button(frame,text='View logs',command=lambda:os.startfile(str(ROOT/'runtime/logs')),bg='#edf2f4',fg='#61758a',font=('Segoe UI',10),relief='flat',cursor='hand2').pack(anchor='w')
     tk.Label(frame,text='Closing this window leaves background services as they are.\nUse Stop system to end collection, research and delivery.',font=('Segoe UI',9),fg='#61758a',bg='#edf2f4',justify='left').pack(anchor='w',pady=(12,0))
 

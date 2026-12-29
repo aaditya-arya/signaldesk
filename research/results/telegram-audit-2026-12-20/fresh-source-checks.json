@@ -1,0 +1,110 @@
+[
+  {
+    "receipt_id": 99,
+    "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+    "http_status": 200,
+    "fresh_sha256": "e4f94b3cca07f54d610331926df5b7900fb86b4395f3638eb627fafd4a18d2b8",
+    "matches_retained": false,
+    "bytes": 144135
+  },
+  {
+    "receipt_id": 98,
+    "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_3094_WebXMLFile_20261218_171503491.xml",
+    "http_status": 200,
+    "fresh_sha256": "c307259480543dc1e4f6633e6c0c8afabecde2591c619f122828e63186273c85",
+    "matches_retained": true,
+    "bytes": 11633
+  },
+  {
+    "receipt_id": 97,
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/67907336-6b36-42c4-82af-e83eb1445495.pdf",
+    "http_status": 200,
+    "fresh_sha256": "10f8c33bb34210f5c2f0cea7ad471322d50dd2d1586e49a55ee3303e20c2a56b",
+    "matches_retained": true,
+    "bytes": 1391117
+  },
+  {
+    "receipt_id": 96,
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9edb3650-349e-4b5b-a1fa-5941c3db2df3.pdf",
+    "http_status": 200,
+    "fresh_sha256": "3992fa7e91da2b1bb1930d06ea98dc8ac306a84606e30a63e4e7b1c5ce94b7ab",
+    "matches_retained": true,
+    "bytes": 268111
+  },
+  {
+    "receipt_id": 95,
+    "status": "separate_commodity_verification_required"
+  },
+  {
+    "receipt_id": 94,
+    "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2329_WebXMLFile_20261218_150930004.xml",
+    "http_status": 200,
+    "fresh_sha256": "7d2abfe7029b96ad8f89794344f63017b9afb9f71fd980c4518cc20ace72d517",
+    "matches_retained": true,
+    "bytes": 7300
+  },
+  {
+    "receipt_id": 93,
+    "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19890_WebXMLFile_20261218_140600622.xml",
+    "http_status": 200,
+    "fresh_sha256": "0139d805cf8cc6fc60722a9283b78e91505922d858f1dc1228e1137f5d00e121",
+    "matches_retained": true,
+    "bytes": 9762
+  },
+  {
+    "receipt_id": 92,
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/59abdf37-2d00-4105-83d3-3c002194e923.pdf",
+    "http_status": 200,
+    "fresh_sha256": "218fa2398a6a69c62e7e5302dc2196b14fa7ae429459b3761b2063b91c0864b5",
+    "matches_retained": true,
+    "bytes": 716142
+  },
+  {
+    "receipt_id": 91,
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/210eff7f-11b6-4722-bc7c-2679a2ad0996.pdf",
+    "http_status": 200,
+    "fresh_sha256": "4580660d2e67bef42176c956234586326be38587d92a6e2bf3011247a4321f89",
+    "matches_retained": true,
+    "bytes": 141338
+  },
+  {
+    "receipt_id": 90,
+    "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2662_WebXMLFile_20261217_163949133.xml",
+    "http_status": 200,
+    "fresh_sha256": "b2828f12b0cc5c3d00c8028be251dc9cffcdd62a180c7e3d3a41273d82452af1",
+    "matches_retained": true,
+    "bytes": 6594
+  },
+  {
+    "receipt_id": 89,
+    "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_7462_WebXMLFile_20261218_113556806.xml",
+    "http_status": 200,
+    "fresh_sha256": "db689ace9e5d3420fa8359ac326838194fccf482e5fabdd831d129a95dc28957",
+    "matches_retained": true,
+    "bytes": 6771
+  },
+  {
+    "receipt_id": 88,
+    "status": "separate_commodity_verification_required"
+  },
+  {
+    "receipt_id": 87,
+    "url": "https://www.business-standard.com/companies/news/vedanta-in-talks-with-odisha-for-fresh-bauxite-supplies-at-current-rates-126121701163_1.html",
+    "http_status": 200,
+    "fresh_sha256": "7f24e6ad013de5fbff782da7cae6fea8a2594ba88d31e3bcddbca3f9722d4e11",
+    "matches_retained": true,
+    "bytes": 198969
+  },
+  {
+    "receipt_id": 86,
+    "url": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2370_WebXMLFile_20261218_111809879.xml",
+    "http_status": 200,
+    "fresh_sha256": "a5fa202c814080ef2ba115614176fce3d235ef76216271d87da7392e51896090",
+    "matches_retained": true,
+    "bytes": 8106
+  },
+  {
+    "receipt_id": 85,
+    "status": "separate_commodity_verification_required"
+  }
+]

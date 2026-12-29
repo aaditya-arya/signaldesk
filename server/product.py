@@ -12,6 +12,7 @@ import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -44,6 +45,7 @@ def initialize(path=DB):
         CREATE INDEX IF NOT EXISTS securities_isin ON securities(isin);
         CREATE TABLE IF NOT EXISTS security_aliases(alias_norm TEXT PRIMARY KEY,isin TEXT NOT NULL,alias_raw TEXT,effective_date TEXT,basis TEXT,source_url TEXT);
         CREATE TABLE IF NOT EXISTS corporate_calendar(id TEXT PRIMARY KEY,company_key TEXT,event_date TEXT,kind TEXT,payload TEXT);
+        CREATE TABLE IF NOT EXISTS market_cap_observations(isin TEXT,period_end TEXT,source_sha256 TEXT,payload TEXT,PRIMARY KEY(isin,period_end,source_sha256));
         CREATE TABLE IF NOT EXISTS market_quotes(id TEXT PRIMARY KEY,company_key TEXT,quoted_at TEXT,acquired_at TEXT,payload TEXT);
         CREATE TABLE IF NOT EXISTS market_quote_samples(id TEXT,quoted_at TEXT,value REAL,PRIMARY KEY(id,quoted_at));
         CREATE TABLE IF NOT EXISTS product_state(key TEXT PRIMARY KEY,payload TEXT);
@@ -66,7 +68,7 @@ def retain(kind,url,raw,*,acquired_at=None,path=DB):
 
 
 def fetch(url,maximum=80000000):
-    with urlopen(Request(url,headers={'User-Agent':'SignalDesk/0.3 personal-paper-research','Accept':'application/json,text/csv'}),timeout=25) as response:
+    with urlopen(Request(url,headers={'User-Agent':'SignalDesk/1.0 (financial-research-client)','Accept':'application/json,text/csv,*/*;q=0.8'}),timeout=25) as response:
         if response.url.split('/')[2]!=url.split('/')[2]:raise ValueError('Unexpected source redirect; review required')
         raw=response.read(maximum+1)
     if len(raw)>maximum:raise ValueError('Source size bound exceeded')
@@ -226,6 +228,14 @@ def _load_identity_index(path):
 def resolve_identity(event,*,path=DB):
     if not Path(path).exists():return None
     title=(event.get('title') or '').strip();desc=(event.get('description') or '').strip()
+    # BSE index titles append the numeric scrip code to the issuer name.  The
+    # downloaded BSE trading directory may be unavailable, but an exact
+    # normalized name can still resolve to a sourced NSE/ISIN identity.
+    suffix = None
+    if event.get('provider') == 'bse':
+        suffix=re.search(r'\s*\((\d{6})\)\s*$',title)
+        if suffix and str(event.get('ticker') or '') == suffix[1]:
+            title=title[:suffix.start()].strip()
     direct=re.sub(r'^Reserve Bank of India imposes monetary penalty on\s+','',title,flags=re.I).strip()
     direct_head=re.split(r'\s+(?:-|—|\||:)\s+',direct,maxsplit=1)[0].strip()
     idx=_load_identity_index(path)
@@ -285,6 +295,19 @@ def resolve_identity(event,*,path=DB):
                 'alias_effective_date':a['effective_date'],
                 'rename_or_demerger_note':'Matched sourced historical rename/symbol change; verify pre/post-effective-date entity continuity.'})
             if hit:return hit
+    # The BSE corporate index itself supplies a name and scrip code even when
+    # the separately downloaded security directory is unavailable. Keep this
+    # lower-confidence identity distinct from a sourced ISIN or broker token.
+    source_url = event.get('url') or ''
+    host = (urlparse(source_url).hostname or '').lower()
+    if (event.get('provider') == 'bse' and suffix and code == suffix[1]
+            and host in ('bseindia.com', 'www.bseindia.com')
+            and event.get('feed_source_sha256')):
+        return {'name': title, 'ticker': code, 'company_key': f'BSE:{code}',
+                'isin': None, 'exchange': 'BSE', 'instrument_token': None,
+                'status': 'official_bse_index_identity_without_directory_match',
+                'source_url': source_url,
+                'source_sha256': event['feed_source_sha256']}
     return None
 
 
@@ -632,7 +655,16 @@ def overview(*,path=DB):
         companies=db.execute("SELECT COUNT(DISTINCT isin) FROM securities WHERE status='current'").fetchone()[0]
         exchanges=dict(db.execute("SELECT exchange,COUNT(*) FROM securities WHERE status='current' GROUP BY exchange").fetchall())
         sources=[{k:r[k] for k in ('kind','acquired_at','url','sha256')} for r in db.execute('SELECT * FROM product_sources')]
+        bse_source=db.execute("SELECT s.*,a.content FROM product_sources s JOIN product_artifacts a USING(sha256) WHERE s.kind='bse_equity_bhavcopy'").fetchone()
         samples={q['id']:[{'at':r[0],'value':r[1]} for r in db.execute('SELECT quoted_at,value FROM market_quote_samples WHERE id=? ORDER BY quoted_at DESC LIMIT 80',(q['id'],))][::-1] for q in quotes if q.get('role')=='index'}
+    bse_traded_isins=set()
+    if bse_source:
+        bse_traded_isins={
+            row.get('ISIN') for row in csv_rows(bse_source['content'])
+            if row.get('FinInstrmTp')=='STK' and re.fullmatch(r'IN[A-Z0-9]{10}',row.get('ISIN',''))
+        }
+    source_state=state('sources',path=path)
+    bse_session=(source_state.get('results',{}).get('bse_equity_bhavcopy') or {})
     equities=[q for q in quotes if q.get('role')=='equity' and q.get('percent_change') is not None]
     p=pipeline();latest=max((q.get('acquired_at','') for q in quotes),default=None)
     return {'as_of':store.stamp(),'indices':[q for q in quotes if q.get('role')=='index'],
@@ -643,6 +675,25 @@ def overview(*,path=DB):
         'market_status':state('market',path=path),'latest_market_acquisition':latest,'market_quotes_n':len(quotes),
         'coverage':{'directory_isin_groups':companies,'exchange_rows':exchanges,'quoted_equities':len(equities),
             'identified_live_news':p.get('identified_news',0),'historical_universe':12,'sources':sources,
+            'exchange_universe_coverage':{
+                'nse_official_listings':{
+                    'status':'snapshot_available' if any(s['kind'] in ('nse_equities','nse_sme') for s in sources) else 'unavailable',
+                    'coverage':'Official NSE mainboard and SME listing snapshots; source and acquisition times are shown separately.',
+                },
+                'bse_full_listing_universe':{
+                    'status':'not_acquired',
+                    'coverage':'No complete official BSE listing-directory feed is retained; no full-universe claim is made.',
+                },
+                'bse_traded_session_file':{
+                    'status':bse_session.get('status','unavailable'),
+                    'session_date':bse_session.get('session_date'),
+                    'distinct_traded_equity_isins':len(bse_traded_isins),
+                    'coverage':'Only STK equities appearing in the latest available official BSE UDiFF Bhavcopy; not the full BSE listed universe.',
+                    'source_sha256':bse_source['sha256'] if bse_source else None,
+                    'acquired_at':bse_source['acquired_at'] if bse_source else None,
+                },
+                'company_name_matching':'Not used as a substitute for official exchange/security identity coverage.',
+            },
             'fundamental_company_count':len({r['company'] for r in _financial_companies()}),
             'limitations':['BSE coverage depends on successfully acquired official equity sources; broker cash rows alone are excluded.',
                 'Market movers describe the quoted subset, not the whole market.','Current security lists do not establish historical name/demerger continuity.']},
@@ -667,7 +718,7 @@ def refresh_market(*,path=DB,master=None,client=None):
             matches=[r for r in master if r.get('exch_seg') in ('NSE','BSE') and r.get('symbol','').casefold()==name.casefold()]
             if len(matches)==1:targets.append({**matches[0],'role':role,'company_key':None})
         with store.connect(path,readonly=True) as db:
-            securities=[dict(r) for r in db.execute("SELECT * FROM securities WHERE status='current' AND token IS NOT NULL AND exchange='NSE' ORDER BY ticker")]
+            securities=[dict(r) for r in db.execute("SELECT * FROM securities WHERE status='current' AND token IS NOT NULL AND exchange IN ('NSE','BSE') ORDER BY ticker")]
         cursor=state('quote_rotation',path=path).get('offset',0)%max(1,len(securities))
         active_keys={e.get('company_key') for e in news(limit=100)['items']}
         selected=[r for r in securities if r['isin'] in active_keys][:20]+(securities[cursor:]+securities[:cursor])[:60]
@@ -708,14 +759,34 @@ def refresh_market(*,path=DB,master=None,client=None):
 
 
 def refresh_sources(*,path=DB):
-    """Bounded daily official refresh. Missing sources never become fake rows."""
+    """Bounded daily official refresh. Walks back up to 10 calendar days for BSE UDiFF Bhavcopy on weekends/holidays."""
     initialize(path);results={}
     for kind,url in SOURCES.items():
         try:retain(kind,url,validate_source(kind,fetch(url)),path=path);results[kind]={'status':'acquired'}
         except Exception as exc:results[kind]={'status':'unavailable','reason':str(exc)[:150]}
-    day=datetime.now(IST).strftime('%Y%m%d');url=f'https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_{day}_F_0000.CSV'
-    try:retain('bse_equity_bhavcopy',url,validate_source('bse_equity_bhavcopy',fetch(url)),path=path);results['bse_equity_bhavcopy']={'status':'acquired','coverage':'traded session equities only'}
-    except Exception as exc:results['bse_equity_bhavcopy']={'status':'unavailable','reason':str(exc)[:150]}
+    # BSE publishes UDiFF Bhavcopy only on trading days after market close; walk back up to 10 days on weekends/holidays.
+    bse_acquired = False
+    bse_last_err = None
+    today_ist = datetime.now(IST).date()
+    for offset in range(0, 10):
+        probe_day = today_ist - timedelta(days=offset)
+        if probe_day.weekday() >= 5:
+            continue
+        day_str = probe_day.strftime('%Y%m%d')
+        url = f'https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_{day_str}_F_0000.CSV'
+        try:
+            raw = validate_source('bse_equity_bhavcopy', fetch(url))
+            retain('bse_equity_bhavcopy', url, raw, path=path)
+            results['bse_equity_bhavcopy'] = {
+                'status': 'acquired', 'session_date': probe_day.isoformat(),
+                'coverage': 'traded session equities (latest available official BSE UDiFF Bhavcopy)',
+            }
+            bse_acquired = True
+            break
+        except Exception as exc:
+            bse_last_err = str(exc)[:150]
+    if not bse_acquired:
+        results['bse_equity_bhavcopy'] = {'status': 'unavailable', 'reason': bse_last_err or 'No recent BSE Bhavcopy found'}
     with store.connect(path,readonly=True) as db:row=db.execute("SELECT content FROM product_sources JOIN product_artifacts USING(sha256) WHERE kind='master_fresh'").fetchone()
     if row:results['directory']=build_directory(json.loads(row[0]),path=path)
     results['aliases']=build_aliases(path=path)

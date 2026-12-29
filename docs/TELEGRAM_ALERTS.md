@@ -1,3 +1,13 @@
+# Current short-message format
+
+Company alerts: issuer/ticker and direction, source publication time, what happened, why it matters, one main risk, optional sourced historical comparison, source link and evaluator attribution when available. Explicit unscaled INR values are displayed in crore/lakh; currency and GST qualifiers remain intact.
+
+Commodity alerts: commodity and catalyst, correctly labelled source/model time, key data, why it matters, one contrary factor plus an essential evidence gap when needed, source link. Forecasts show absolute UTC calendar-date windows, not unexplained trading-day counts. Model initialization is not independently established first public availability. HDD/CDD are heating/cooling-demand indicators, not price predictions. Long supporting-factor lists, generic monitoring lists and unrelated quote/FX lines are omitted. Detailed assessments stay in retained records.
+
+The earlier upload-versus-event-date, policy-minutes and existing-insolvency safeguards still apply. This is a shorter presentation, not a relaxed eligibility policy or evidence of predictive accuracy. See research/results/telegram-audit-2026-12-20/SHORT_PREVIEWS.md. Those formatting fixtures are explicitly fictional; retained-message retests are separately marked. No external messages were sent.
+
+---
+
 # How SignalDesk decides what reaches Telegram
 
 ## Where an announcement can stop

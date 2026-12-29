@@ -74,22 +74,39 @@ def import_amfi(raw,url,*,path=product.DB):
 def refresh_if_due():
     previous=product.state('market_cap_universe')
     if previous.get('next_check_epoch',0)>time.time():return previous
+    allowed_hosts = ('www.amfiindia.com','portal.amfiindia.com','www.amfiindia.in')
     def fetch(url):
-        if urlsplit(url).hostname not in ('www.amfiindia.com','portal.amfiindia.com'):raise ValueError('Unexpected market-cap source host')
-        with urlopen(Request(url,headers={'User-Agent':'SignalDesk/0.3 personal-paper-research'}),timeout=25) as response:
-            if urlsplit(response.url).hostname not in ('www.amfiindia.com','portal.amfiindia.com'):raise ValueError('Unexpected source redirect')
+        if urlsplit(url).hostname not in allowed_hosts:raise ValueError('Unexpected market-cap source host')
+        with urlopen(Request(url,headers={'User-Agent':'SignalDesk/1.0 (financial-research-client)','Accept':'text/html,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*;q=0.8'}),timeout=25) as response:
+            if urlsplit(response.url).hostname not in allowed_hosts:raise ValueError('Unexpected source redirect')
             return response.read(10000000)
     try:
         raw=fetch(INDEX);product.retain('amfi_market_cap_index',INDEX,raw)
-        links=set(re.findall(r'https?[^\s<>"\\]+\.xlsx',raw.decode('utf-8',errors='replace')))
+        decoded=raw.decode('utf-8',errors='replace').replace('\\/', '/')
+        links=set(re.findall(r'https?://[^\s<>"\\\'`]+\.xlsx',decoded))
+        # Also construct official AMFI semi-annual portal URLs (Jun/Dec) if the Next.js page hides static links
+        now_d=datetime.now(timezone.utc).date()
+        for yr in (now_d.year, now_d.year - 1):
+            for mon_day, mon_name in (('31Dec', 'December'), ('30Jun', 'June')):
+                links.add(f'https://www.amfiindia.com/spages/AverageMarketCapitalization{mon_day}{yr}.xlsx')
+                links.add(f'https://portal.amfiindia.com/spages/AverageMarketCapitalization{mon_day}{yr}.xlsx')
         dated=[]
         for url in links:
             match=re.search(r'(\d{2})(Jun|Dec)(20\d{2})',url,re.I)
             if match:
                 period=datetime.strptime(''.join(match.groups()),'%d%b%Y').date()
-                if period<=datetime.now(timezone.utc).date():dated.append((period,url))
-        if not dated:raise ValueError('No dated official market-cap workbook discovered')
-        return import_amfi(fetch(max(dated)[1]),max(dated)[1])
+                if period<=now_d:dated.append((period,url))
+        dated.sort(key=lambda x: x[0], reverse=True)
+        last_exc=None
+        for _period, url in dated[:6]:
+            try:
+                wb=fetch(url)
+                if wb.startswith(b'PK'):
+                    return import_amfi(wb,url)
+            except Exception as exc:
+                last_exc=exc
+                continue
+        raise last_exc or ValueError('No dated official market-cap workbook discovered')
     except Exception as exc:
-        value={**previous,'last_refresh_error':type(exc).__name__,'last_attempt':store.stamp(),'next_check_epoch':time.time()+3600}
+        value={**previous,'last_refresh_error':type(exc).__name__,'last_refresh_detail':str(exc)[:180],'last_attempt':store.stamp(),'next_check_epoch':time.time()+3600}
         product.state('market_cap_universe',value);return value

@@ -75,11 +75,11 @@ try {
         Wait-SignalDeskUrl 'http://127.0.0.1:5173/' $liveFrontend
     }
     Start-Process -FilePath (Join-Path $liveRoot '.venv/Scripts/pythonw.exe') -ArgumentList @('-m','tools.supervise_live') -WorkingDirectory $liveRoot -WindowStyle Hidden | Out-Null
-    Write-Output 'SignalDesk is running: http://127.0.0.1:3000/#market'
+    Write-Output 'SignalDesk is running: http://127.0.0.1:3000/#commodities'
     Write-Output 'Saved worker/alert preferences are retained when PreserveControls is selected. Predictions and trading remain disabled.'
     if ($HoldDelivery) { Write-Output 'External Telegram delivery is held for this process until separately authorized.' }
     Write-Output 'Use Stop SignalDesk.cmd to stop the whole system. Closing this window does not stop it.'
-    if ($OpenDashboard) { Start-Process 'http://127.0.0.1:3000/#market' }
+    if ($OpenDashboard) { Start-Process 'http://127.0.0.1:3000/#commodities' }
 } catch {
     $liveStartupError = $_
     # A failed startup is not a user-requested Stop. Retain RUNNING intent and

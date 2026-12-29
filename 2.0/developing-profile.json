@@ -1,0 +1,10 @@
+{
+  "detector_profile": "developing",
+  "window_min": 6,
+  "window_max": 12,
+  "min_score": 75,
+  "recent_progress_bars": 3,
+  "recent_min_move_share": 0.15,
+  "recent_extreme_bars": 2,
+  "note": "Experimental early watch, not a confirmed long drift or entry instruction. Requires 30–60 minutes of pattern plus preceding baseline."
+}

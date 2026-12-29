@@ -1,0 +1,32 @@
+[
+  {
+    "slot": "primary",
+    "model": "gemini-2.5-flash-lite",
+    "status": "not_completed",
+    "failure_kind": null,
+    "http_status": null,
+    "requests": 0,
+    "error_type": "InferenceError",
+    "seconds": 0.16
+  },
+  {
+    "slot": "secondary",
+    "model": "gemini-secondary:gemini-2.5-flash-lite",
+    "status": "not_completed",
+    "failure_kind": null,
+    "http_status": null,
+    "requests": 0,
+    "error_type": "InferenceError",
+    "seconds": 0.13
+  },
+  {
+    "slot": "premium",
+    "model": "gemini-premium:gemini-2.5-flash-lite",
+    "status": "not_completed",
+    "failure_kind": null,
+    "http_status": null,
+    "requests": 0,
+    "error_type": "InferenceError",
+    "seconds": 0.14
+  }
+]

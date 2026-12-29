@@ -1,0 +1,410 @@
+{
+  "finbert_available": false,
+  "local_classifier_available": true,
+  "roles": [
+    {
+      "role": "classification",
+      "records": 5042,
+      "schema_valid_records": 2980
+    },
+    {
+      "role": "economic_reasoning",
+      "records": 4522,
+      "schema_valid_records": 2387
+    },
+    {
+      "role": "extraction",
+      "records": 1517,
+      "schema_valid_records": 942
+    },
+    {
+      "role": "financial_analysis",
+      "records": 3609,
+      "schema_valid_records": 1590
+    }
+  ],
+  "classification_methods": [
+    {
+      "method": "not_recorded",
+      "analyses": 1868
+    },
+    {
+      "method": "local_distilled_tfidf_logreg_v1",
+      "analyses": 29
+    },
+    {
+      "method": "official_filing_exact_span_v1",
+      "analyses": 17
+    },
+    {
+      "method": "provider",
+      "analyses": 542
+    }
+  ],
+  "source_counts": [
+    {
+      "kind": "official_nse_company_profile_doc",
+      "source_records": 201,
+      "unique_document_hashes": 201
+    },
+    {
+      "kind": "prospective_official_document",
+      "source_records": 4945,
+      "unique_document_hashes": 3895
+    },
+    {
+      "kind": "shortlisted_issuer_official_document",
+      "source_records": 360,
+      "unique_document_hashes": 348
+    }
+  ],
+  "unique_documents_in_selected_source_categories": 4438,
+  "actual_source_checks": [
+    {
+      "receipt": 99,
+      "ticker": null,
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "regulatory_or_penalty",
+        "probability": 0.4458,
+        "probabilities": {
+          "acquisition_or_merger": 0.0108,
+          "capex_or_operations": 0.1063,
+          "debt_or_solvency": 0.0601,
+          "financial_results": 0.0264,
+          "order_win": 0.0172,
+          "other_economic": 0.3201,
+          "regulatory_or_penalty": 0.4458,
+          "routine_administrative": 0.0132
+        },
+        "binary_routine_prob": 0.0169,
+        "qualified_gate": null,
+        "high_confidence": false
+      },
+      "local_classification_accepted": false,
+      "local_status": null
+    },
+    {
+      "receipt": 98,
+      "ticker": "MANINFRA",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "order_win",
+        "probability": 0.9603,
+        "probabilities": {
+          "acquisition_or_merger": 0.0027,
+          "capex_or_operations": 0.0043,
+          "debt_or_solvency": 0.0033,
+          "financial_results": 0.0011,
+          "order_win": 0.9603,
+          "other_economic": 0.0254,
+          "regulatory_or_penalty": 0.0018,
+          "routine_administrative": 0.0011
+        },
+        "binary_routine_prob": 0.0077,
+        "qualified_gate": {
+          "threshold": 0.9,
+          "heldout_precision": 1.0,
+          "heldout_covered": 8
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    },
+    {
+      "receipt": 97,
+      "ticker": "UNITINT",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "financial_results",
+        "probability": 0.7012,
+        "probabilities": {
+          "acquisition_or_merger": 0.0116,
+          "capex_or_operations": 0.0156,
+          "debt_or_solvency": 0.1824,
+          "financial_results": 0.7012,
+          "order_win": 0.0106,
+          "other_economic": 0.0304,
+          "regulatory_or_penalty": 0.0326,
+          "routine_administrative": 0.0155
+        },
+        "binary_routine_prob": 0.0609,
+        "qualified_gate": {
+          "threshold": 0.75,
+          "heldout_precision": 0.9333,
+          "heldout_covered": 15
+        },
+        "high_confidence": false
+      },
+      "local_classification_accepted": false,
+      "local_status": null
+    },
+    {
+      "receipt": 96,
+      "ticker": "AKSHOPTFBR",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "debt_or_solvency",
+        "probability": 0.6204,
+        "probabilities": {
+          "acquisition_or_merger": 0.0303,
+          "capex_or_operations": 0.0791,
+          "debt_or_solvency": 0.6204,
+          "financial_results": 0.0478,
+          "order_win": 0.0324,
+          "other_economic": 0.0859,
+          "regulatory_or_penalty": 0.0781,
+          "routine_administrative": 0.0261
+        },
+        "binary_routine_prob": 0.0704,
+        "qualified_gate": {
+          "threshold": 0.75,
+          "heldout_precision": 0.9,
+          "heldout_covered": 10
+        },
+        "high_confidence": false
+      },
+      "local_classification_accepted": false,
+      "local_status": null
+    },
+    {
+      "receipt": 94,
+      "ticker": "AURIONPRO",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "order_win",
+        "probability": 0.931,
+        "probabilities": {
+          "acquisition_or_merger": 0.0035,
+          "capex_or_operations": 0.0108,
+          "debt_or_solvency": 0.0061,
+          "financial_results": 0.0028,
+          "order_win": 0.931,
+          "other_economic": 0.032,
+          "regulatory_or_penalty": 0.0062,
+          "routine_administrative": 0.0076
+        },
+        "binary_routine_prob": 0.041,
+        "qualified_gate": {
+          "threshold": 0.9,
+          "heldout_precision": 1.0,
+          "heldout_covered": 8
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    },
+    {
+      "receipt": 93,
+      "ticker": "TEGA",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "order_win",
+        "probability": 0.9342,
+        "probabilities": {
+          "acquisition_or_merger": 0.004,
+          "capex_or_operations": 0.0061,
+          "debt_or_solvency": 0.006,
+          "financial_results": 0.0027,
+          "order_win": 0.9342,
+          "other_economic": 0.0334,
+          "regulatory_or_penalty": 0.0051,
+          "routine_administrative": 0.0085
+        },
+        "binary_routine_prob": 0.0465,
+        "qualified_gate": {
+          "threshold": 0.9,
+          "heldout_precision": 1.0,
+          "heldout_covered": 8
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    },
+    {
+      "receipt": 92,
+      "ticker": "ARSHIYA",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "debt_or_solvency",
+        "probability": 0.7917,
+        "probabilities": {
+          "acquisition_or_merger": 0.0203,
+          "capex_or_operations": 0.0248,
+          "debt_or_solvency": 0.7917,
+          "financial_results": 0.0264,
+          "order_win": 0.0226,
+          "other_economic": 0.0686,
+          "regulatory_or_penalty": 0.0144,
+          "routine_administrative": 0.0312
+        },
+        "binary_routine_prob": 0.1141,
+        "qualified_gate": {
+          "threshold": 0.75,
+          "heldout_precision": 0.9,
+          "heldout_covered": 10
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    },
+    {
+      "receipt": 91,
+      "ticker": "ADANIENSOL",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "other_economic",
+        "probability": 0.4867,
+        "probabilities": {
+          "acquisition_or_merger": 0.0782,
+          "capex_or_operations": 0.1621,
+          "debt_or_solvency": 0.0728,
+          "financial_results": 0.014,
+          "order_win": 0.1045,
+          "other_economic": 0.4867,
+          "regulatory_or_penalty": 0.0424,
+          "routine_administrative": 0.0392
+        },
+        "binary_routine_prob": 0.0558,
+        "qualified_gate": {
+          "threshold": 0.75,
+          "heldout_precision": 0.9688,
+          "heldout_covered": 32
+        },
+        "high_confidence": false
+      },
+      "local_classification_accepted": false,
+      "local_status": null
+    },
+    {
+      "receipt": 90,
+      "ticker": "CCCL",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "order_win",
+        "probability": 0.934,
+        "probabilities": {
+          "acquisition_or_merger": 0.0037,
+          "capex_or_operations": 0.007,
+          "debt_or_solvency": 0.0055,
+          "financial_results": 0.0043,
+          "order_win": 0.934,
+          "other_economic": 0.0288,
+          "regulatory_or_penalty": 0.0066,
+          "routine_administrative": 0.0102
+        },
+        "binary_routine_prob": 0.0599,
+        "qualified_gate": {
+          "threshold": 0.9,
+          "heldout_precision": 1.0,
+          "heldout_covered": 8
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    },
+    {
+      "receipt": 89,
+      "ticker": "NEUEON",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "order_win",
+        "probability": 0.9541,
+        "probabilities": {
+          "acquisition_or_merger": 0.0027,
+          "capex_or_operations": 0.006,
+          "debt_or_solvency": 0.0043,
+          "financial_results": 0.0023,
+          "order_win": 0.9541,
+          "other_economic": 0.0209,
+          "regulatory_or_penalty": 0.0037,
+          "routine_administrative": 0.0059
+        },
+        "binary_routine_prob": 0.0483,
+        "qualified_gate": {
+          "threshold": 0.9,
+          "heldout_precision": 1.0,
+          "heldout_covered": 8
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    },
+    {
+      "receipt": 87,
+      "ticker": null,
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "other_economic",
+        "probability": 0.6668,
+        "probabilities": {
+          "acquisition_or_merger": 0.0507,
+          "capex_or_operations": 0.0625,
+          "debt_or_solvency": 0.0818,
+          "financial_results": 0.0143,
+          "order_win": 0.0455,
+          "other_economic": 0.6668,
+          "regulatory_or_penalty": 0.0552,
+          "routine_administrative": 0.0233
+        },
+        "binary_routine_prob": 0.0304,
+        "qualified_gate": {
+          "threshold": 0.75,
+          "heldout_precision": 0.9688,
+          "heldout_covered": 32
+        },
+        "high_confidence": false
+      },
+      "local_classification_accepted": false,
+      "local_status": null
+    },
+    {
+      "receipt": 86,
+      "ticker": "KEC",
+      "sentiment_flip_changes_decision_or_narrative": false,
+      "local_prediction": {
+        "model_version": "local-tfidf-logreg-v2",
+        "predicted_class": "order_win",
+        "probability": 0.9125,
+        "probabilities": {
+          "acquisition_or_merger": 0.0043,
+          "capex_or_operations": 0.015,
+          "debt_or_solvency": 0.0066,
+          "financial_results": 0.0028,
+          "order_win": 0.9125,
+          "other_economic": 0.0462,
+          "regulatory_or_penalty": 0.0047,
+          "routine_administrative": 0.0079
+        },
+        "binary_routine_prob": 0.0374,
+        "qualified_gate": {
+          "threshold": 0.9,
+          "heldout_precision": 1.0,
+          "heldout_covered": 8
+        },
+        "high_confidence": true
+      },
+      "local_classification_accepted": true,
+      "local_status": "reported_development"
+    }
+  ],
+  "external_llm_calls_in_check": 0,
+  "external_telegram_sends_in_check": 0
+}

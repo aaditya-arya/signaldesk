@@ -12,7 +12,7 @@ from . import business_intelligence as bi, commodity, commodity_sources as sourc
 from .public_research import PublicResearch, utc
 
 FEEDS = {
-    'ofac': ('https://ofac.treasury.gov/recent-actions', 300),
+    'ofac': ('https://ofac.treasury.gov/rss.xml', 300),
     'nhc': ('https://www.nhc.noaa.gov/xml/TWOAT.xml', 300),
     'fed': ('https://www.federalreserve.gov/feeds/press_monetary.xml', 300),
     'freeport': ('https://freeportlng.com/contact-media/newsroom', 600),
@@ -59,7 +59,8 @@ def clean(value):
 
 def leads(name, raw):
     url=FEEDS[name][0]
-    if name in ('fed','nhc','cheniere','eia_today','eia_press','ecb','et_commodities'):
+    is_xml = raw.lstrip()[:60].startswith((b'<?xml', b'<rss', b'<feed'))
+    if name in ('fed','nhc','cheniere','eia_today','eia_press','ecb','et_commodities') or (name=='ofac' and is_xml):
         if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():
             raise ValueError('Unexpected XML declaration in publisher feed')
         root=ET.fromstring(raw)
@@ -198,9 +199,12 @@ def interpret(publisher, item, text):
                 'Official EIA research briefings provide fundamental context rather than an intraday price shock.',
                 direction='uncertain',urgency='watch',horizon='medium')
     if publisher=='ecb' and re.search(r'\b(?:monetary policy decisions?|key ecb interest rates?|deposit facility)\b',combined,re.I):
-        fact=sentence(text,r'\b(?:decided to (?:lower|raise|keep)|key ecb interest rates?|deposit facility)\b') or title
+        # Index titles do not contain the actual policy decision.
+        fact=sentence(text,r'\b(?:decided to (?:lower|raise|keep)|key ecb interest rates?|deposit facility)\b') if text.strip() else None
+        if not fact or not re.search(r'\b(?:raise|lower|cut|reduce|increase|hike|keep|maintain)\b',fact,re.I):
+            return None
         direction=('potentially_positive' if re.search(r'\b(?:lower|cut|reduce)\b',fact,re.I)
-                   else 'potentially_negative' if re.search(r'\b(?:raise|hike|increase)\b',fact,re.I) else 'mixed')
+                   else 'potentially_negative' if re.search(r'\b(?:raise|hike|increase)\b',fact,re.I) else 'uncertain')
         return driver(['gold','silver'],'central_bank_decision',title,fact,
             'ECB rate decisions shift global sovereign yields and EUR/USD, indirectly affecting gold and silver.',
             'US real yields, Federal Reserve path, and prior market pricing often dominate precious-metal reactions.',
@@ -254,9 +258,11 @@ def refresh_source(path, name, *, force=False):
             # The feed for outlooks is itself an official source. Read official
             # filings for other material leads, within the per-poll budget.
             use_detail=(name=='fed' and item['title'].casefold()=='federal reserve issues fomc statement'
+                or name=='ecb' and re.search(r'\b(?:monetary policy decisions?|key ecb interest rates?)\b',item['title'],re.I)
                 or name=='ofac' and any(word in item['title'].lower() for word in ('russia','iran','venezuela','oil'))
                 or name=='freeport' and any(word in item['title'].lower() for word in ('restores service','restart','incident','outage','shut','operat','liquefaction','train','update'))
                 or name=='cheniere' and any(word in item['title'].lower() for word in ('operat','shutdown','shut down','outage','incident','investment decision','restart')))
+            detail_source_id=None
             if use_detail:
                 if client.requests>=client.max_requests:
                     continue
@@ -277,16 +283,24 @@ def refresh_source(path, name, *, force=False):
                     if not detail:
                         raise ValueError('Publisher detail contained no usable text')
                     source_hash=store.fingerprint(doc)
+                    detail_source_id='commodity-detail:'+key
+                    store.source(path,detail_source_id,'commodity_official_detail',item['url'],doc,
+                                 {'published_at':item['published_at'],'acquired_at':acquired,'publisher':name},ctype)
                 except (OSError,ValueError,RuntimeError):
                     unavailable+=1
-                    continue
-            result=interpret(name,item,text) if detail or name in ('nhc','eia_today','eia_press','ecb','et_commodities') else None
+                    # Retain the index lead as insufficient evidence. A missing
+                    # article body must never become a policy conclusion.
+                    text=item['description']
+            result=interpret(name,item,text) if detail or name in ('nhc','eia_today','eia_press','et_commodities') else None
             verif=('secondary_market_report' if name in SECONDARY_FEEDS
                    else 'official_publisher_detail' if detail
                    else 'official_publisher_index')
             entry={**item,'id':key,'publisher':name,'occurrence_at':None,'acquired_at':acquired,
                    'verification':verif,
-                   'source_sha256':source_hash,'feed_sha256':store.fingerprint(raw),'feed_url':url,'interpretation':result}
+                   'source_sha256':source_hash,'feed_sha256':store.fingerprint(raw),'feed_url':url,
+                   'detail_source_id':detail_source_id,'article_body':text[:16000] if detail else None,
+                   'interpretation_status':'interpreted' if result else 'insufficient_evidence',
+                   'interpretation':result}
             with store.connect(path) as db:
                 db.execute('INSERT OR IGNORE INTO commodity_developments VALUES(?,?,?,?,?,?)',
                     (key,name,item['url'],item['public_date'],acquired,store.encode(entry)))

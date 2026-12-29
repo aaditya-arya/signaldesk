@@ -35,4 +35,7 @@ def filing_publication_line(event):
     if (basis == 'official_date_only_conservative_bound' or event.get('timestamp_conflicts')
             or event.get('timestamp_verification_status') in ('date_only','unresolved','conflicting_publication_assertions')):
         published = None
-    return timing_line(label, published)
+    line=timing_line(label, published)
+    if basis == 'publisher_feed_assertion_not_independently_verified':
+        line += '\n<i>Publisher timestamp; earliest public disclosure not independently verified.</i>'
+    return line

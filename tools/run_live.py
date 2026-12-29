@@ -26,7 +26,7 @@ def main():
     except RuntimeError:
         print('SignalDesk is already running or starting; no duplicate was launched.',flush=True);return
     (runtime/'live-process.json').write_text(json.dumps({'root':str(root),'backend_pid':os.getpid(),'port':a.port,'command':'tools.run_live'}),encoding='utf-8')
-    print(f'SignalDesk live paper research: http://127.0.0.1:{a.port}/#engine',flush=True)
+    print(f'SignalDesk live paper research: http://127.0.0.1:{a.port}/#commodities',flush=True)
     print('Official news and provisional research delivery enabled. Predictions and trading disabled.',flush=True)
     import uvicorn
     try:uvicorn.run('server.app:app',host='127.0.0.1',port=a.port)

@@ -1,0 +1,254 @@
+[
+  {
+    "receipt_id": 99,
+    "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+    "delivered_ist": "18 Dec 17:25:58",
+    "finding": "FAIL: minutes of Dec 2?4 meeting presented as new policy decision; page date Dec 18 is publication of minutes.",
+    "company": "Minutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026",
+    "published_assertion_ist": "18 Dec 17:00:00",
+    "acquired_ist": "18 Dec 17:17:45",
+    "event_dates": [],
+    "decision": "digest",
+    "reason": "Publication of meeting minutes is not a new policy-rate decision.",
+    "publication_to_delivery_minutes": 25.98,
+    "acquisition_to_delivery_minutes": 8.21
+  },
+  {
+    "receipt_id": 98,
+    "source": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_3094_WebXMLFile_20261218_171503491.xml",
+    "delivered_ist": "18 Dec 17:23:49",
+    "finding": "FAIL: Nov 3 contract reuploaded Dec 18; summary mixed buyback and another contract; related-party flag is true in source.",
+    "company": "Man Infraconstruction Limited",
+    "published_assertion_ist": "18 Dec 17:15:04",
+    "acquired_ist": "18 Dec 17:17:40",
+    "event_dates": [
+      {
+        "field": "DateOfOccurrenceOfEventOrInformation",
+        "date": "2026-11-03"
+      },
+      {
+        "field": "DateOfBaggingOrReceivingOfOrdersOrContracts",
+        "date": "2026-11-03"
+      }
+    ],
+    "decision": "investigate",
+    "reason": "Recent upload describes an older event; not eligible as fresh news without verified incremental change.",
+    "publication_to_delivery_minutes": 8.76,
+    "acquisition_to_delivery_minutes": 6.16
+  },
+  {
+    "receipt_id": 97,
+    "source": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/67907336-6b36-42c4-82af-e83eb1445495.pdf",
+    "delivered_ist": "18 Dec 17:19:54",
+    "finding": "FAIL: results for September 2025 include CIRP admission dated June 26, 2025; not a new insolvency event.",
+    "company": "Unitech International Ltd (531867)",
+    "published_assertion_ist": "18 Dec 17:08:42",
+    "acquired_ist": "18 Dec 17:17:58",
+    "event_dates": [],
+    "decision": "investigate",
+    "reason": "Results mention existing insolvency proceedings; verify current development instead of asserting a new admission.",
+    "publication_to_delivery_minutes": 11.21,
+    "acquisition_to_delivery_minutes": 1.94
+  },
+  {
+    "receipt_id": 96,
+    "source": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9edb3650-349e-4b5b-a1fa-5941c3db2df3.pdf",
+    "delivered_ist": "18 Dec 17:18:52",
+    "finding": "FAIL: lender assignment dated Dec 10, with existing June CIRP and appellate supervision; not a new admission.",
+    "company": "Aksh Optifibre Ltd (532351)",
+    "published_assertion_ist": "18 Dec 17:12:39",
+    "acquired_ist": "18 Dec 17:17:58",
+    "event_dates": [],
+    "decision": "investigate",
+    "reason": "Lender assignment is not a new insolvency admission; assess assignment terms and existing proceedings.",
+    "publication_to_delivery_minutes": 6.23,
+    "acquisition_to_delivery_minutes": 0.9
+  },
+  {
+    "receipt_id": 95,
+    "source": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=42.36%2C39.95%2C41.88%2C41.59%2C33.75%2C36.16%2C32.78%2C39.74%2C38.58&longitude=-71.06%2C-75.16%2C-87.63%2C-93.62%2C-84.39%2C-86.78%2C-96.8%2C-104.99%2C-121.49&models=gfs_global&run=2026-12-17T18%3A00&timezone=GMT&hourly=temperature_2m&temperature_unit=fahrenheit&forecast_hours=384",
+    "delivered_ist": "18 Dec 15:35:01",
+    "finding": "PARTIAL: forecast window dates present, but model initialization is not publication time; prior run/data arithmetic not independently revalidated.",
+    "company": "Natural gas",
+    "published_assertion_ist": "17 Dec 23:30:00",
+    "acquired_ist": "Not in delivery record",
+    "decision": "not independently regenerated"
+  },
+  {
+    "receipt_id": 94,
+    "source": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2329_WebXMLFile_20261218_150930004.xml",
+    "delivered_ist": "18 Dec 15:13:03",
+    "finding": "FAIL: July 30 contract reuploaded Dec 18; wrong acquisition category and mixed unrelated bank contract.",
+    "company": "Aurionpro Solutions Limited",
+    "published_assertion_ist": "18 Dec 15:09:30",
+    "acquired_ist": "18 Dec 15:10:22",
+    "event_dates": [
+      {
+        "field": "DateOfOccurrenceOfEventOrInformation",
+        "date": "2026-07-30"
+      },
+      {
+        "field": "DateOfBaggingOrReceivingOfOrdersOrContracts",
+        "date": "2026-07-30"
+      }
+    ],
+    "decision": "investigate",
+    "reason": "Recent upload describes an older event; not eligible as fresh news without verified incremental change.",
+    "publication_to_delivery_minutes": 3.56,
+    "acquisition_to_delivery_minutes": 2.68
+  },
+  {
+    "receipt_id": 93,
+    "source": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19890_WebXMLFile_20261218_140600622.xml",
+    "delivered_ist": "18 Dec 14:08:27",
+    "finding": "FAIL: Sep 18 event reuploaded Dec 18; INR 1,260,000,000 = 126 Cr; subsidiary/parent scope confused.",
+    "company": "Tega Industries Limited",
+    "published_assertion_ist": "18 Dec 14:06:01",
+    "acquired_ist": "18 Dec 14:07:14",
+    "event_dates": [
+      {
+        "field": "DateOfOccurrenceOfEventOrInformation",
+        "date": "2026-09-18"
+      },
+      {
+        "field": "DateOfBaggingOrReceivingOfOrdersOrContracts",
+        "date": "2026-09-18"
+      }
+    ],
+    "decision": "investigate",
+    "reason": "Recent upload describes an older event; not eligible as fresh news without verified incremental change.",
+    "publication_to_delivery_minutes": 2.44,
+    "acquisition_to_delivery_minutes": 1.22
+  },
+  {
+    "receipt_id": 92,
+    "source": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/59abdf37-2d00-4105-83d3-3c002194e923.pdf",
+    "delivered_ist": "18 Dec 14:00:30",
+    "finding": "FAIL: prior notice of 21st creditors meeting, not a new insolvency admission.",
+    "company": "Arshiya Ltd (506074)",
+    "published_assertion_ist": "18 Dec 13:58:57",
+    "acquired_ist": "18 Dec 14:00:23",
+    "event_dates": [],
+    "decision": "suppress",
+    "reason": "Routine creditors meeting notice in existing proceedings, not a new insolvency admission.",
+    "publication_to_delivery_minutes": 1.56,
+    "acquisition_to_delivery_minutes": 0.12
+  },
+  {
+    "receipt_id": 91,
+    "source": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/210eff7f-11b6-4722-bc7c-2679a2ad0996.pdf",
+    "delivered_ist": "18 Dec 12:47:27",
+    "finding": "PARTIAL: actual PPA execution Dec 18 at 12:21 IST; source states subsidiary and 2500 MW including 750 MW greenshoe. Realization of cash flow remains conditional.",
+    "company": "Adani Energy Solutions Ltd (539254)",
+    "published_assertion_ist": "18 Dec 12:44:02",
+    "acquired_ist": "18 Dec 12:45:24",
+    "event_dates": [],
+    "decision": "investigate",
+    "reason": "Economic significance has not been established.",
+    "publication_to_delivery_minutes": 3.43,
+    "acquisition_to_delivery_minutes": 2.06
+  },
+  {
+    "receipt_id": 90,
+    "source": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2662_WebXMLFile_20261217_163949133.xml",
+    "delivered_ist": "18 Dec 11:50:26",
+    "finding": "PARTIAL: 403 Cr stated in source; received next day, not fresh same-session news; structured awarding/receiving roles need reconciliation.",
+    "company": "Consolidated Construction Consortium Limited",
+    "published_assertion_ist": "17 Dec 16:39:50",
+    "acquired_ist": "17 Dec 16:45:54",
+    "event_dates": [
+      {
+        "field": "DateOfOccurrenceOfEventOrInformation",
+        "date": "2026-12-17"
+      },
+      {
+        "field": "DateOfAwardOfOrdersOrContracts",
+        "date": "2026-12-17"
+      }
+    ],
+    "decision": "investigate",
+    "reason": "Economic significance has not been established.",
+    "publication_to_delivery_minutes": 1150.61,
+    "acquisition_to_delivery_minutes": 1144.53
+  },
+  {
+    "receipt_id": 89,
+    "source": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_7462_WebXMLFile_20261218_113556806.xml",
+    "delivered_ist": "18 Dec 11:48:53",
+    "finding": "FAIL: source event date Sep 30; wrong freshness despite Dec 18 XBRL timestamp.",
+    "company": "Neueon Corporation Limited",
+    "published_assertion_ist": "18 Dec 11:35:57",
+    "acquired_ist": "18 Dec 11:46:32",
+    "event_dates": [
+      {
+        "field": "DateOfOccurrenceOfEventOrInformation",
+        "date": "2026-09-30"
+      },
+      {
+        "field": "DateOfAwardOfOrdersOrContracts",
+        "date": "2026-09-30"
+      }
+    ],
+    "decision": "investigate",
+    "reason": "Recent upload describes an older event; not eligible as fresh news without verified incremental change.",
+    "publication_to_delivery_minutes": 12.95,
+    "acquisition_to_delivery_minutes": 2.36
+  },
+  {
+    "receipt_id": 88,
+    "source": "https://www.mcxindia.com/market-data/spot-market-price",
+    "delivered_ist": "18 Dec 11:41:10",
+    "finding": "UNVERIFIED: technical detector now disabled; delivered alert lacks full date on observed bar, raw candle calculation not revalidated here.",
+    "company": "Natural gas",
+    "published_assertion_ist": "18 Dec 11:41:03",
+    "acquired_ist": "Not in delivery record",
+    "decision": "not independently regenerated"
+  },
+  {
+    "receipt_id": 87,
+    "source": "https://www.business-standard.com/companies/news/vedanta-in-talks-with-odisha-for-fresh-bauxite-supplies-at-current-rates-126121701163_1.html",
+    "delivered_ist": "18 Dec 11:34:59",
+    "finding": "PARTIAL: publisher confirms first publication Dec 17 19:35 IST and disputed 5600 Cr; next-day delivery delayed 15+ hours.",
+    "company": "Vedanta in talks with Odisha for fresh bauxite supplies at current rates",
+    "published_assertion_ist": "17 Dec 19:35:55",
+    "acquired_ist": "18 Dec 10:41:47",
+    "event_dates": [],
+    "decision": "investigate",
+    "reason": "Economic significance has not been established.",
+    "publication_to_delivery_minutes": 959.07,
+    "acquisition_to_delivery_minutes": 53.2
+  },
+  {
+    "receipt_id": 86,
+    "source": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2370_WebXMLFile_20261218_111809879.xml",
+    "delivered_ist": "18 Dec 11:33:30",
+    "finding": "PARTIAL: event Dec 17 vs upload Dec 18; 2135 Cr source-supported; rendered annual-revenue comparison not backed by the alert financial_context.",
+    "company": "KEC International Limited",
+    "published_assertion_ist": "18 Dec 11:18:10",
+    "acquired_ist": "18 Dec 11:26:09",
+    "event_dates": [
+      {
+        "field": "DateOfOccurrenceOfEventOrInformation",
+        "date": "2026-12-17"
+      },
+      {
+        "field": "DateOfBaggingOrReceivingOfOrdersOrContracts",
+        "date": "2026-12-17"
+      }
+    ],
+    "decision": "investigate",
+    "reason": "Economic significance has not been established.",
+    "publication_to_delivery_minutes": 15.34,
+    "acquisition_to_delivery_minutes": 7.35
+  },
+  {
+    "receipt_id": 85,
+    "source": "https://ir.eia.gov/ngs/wngsr.csv",
+    "delivered_ist": "18 Dec 10:41:53",
+    "finding": "PARTIAL: weekly observation ending Dec 11, release asserted Dec 17, delivery Dec 18; historical EIA archive not independently retrieved in this check.",
+    "company": "Natural gas",
+    "published_assertion_ist": "17 Dec 21:00:00",
+    "acquired_ist": "Not in delivery record",
+    "decision": "not independently regenerated"
+  }
+]

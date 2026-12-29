@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import secrets
 import sqlite3
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 from .demo import DEMO_DATE, seed_events, seed_outcomes
@@ -128,68 +128,77 @@ async def lifespan(app: FastAPI):
     name = "signaldesk-demo.sqlite3" if app.state.demo else "signaldesk-paper-fixture.sqlite3" if app.state.fixture else "signaldesk.sqlite3"
     app.state.database = os.getenv("SIGNALDESK_DB", str(ROOT / name))
 
-    with database(app, write=True) as db:
-        db.execute("CREATE TABLE IF NOT EXISTS workspace (mode TEXT NOT NULL)")
-        mode = "demo" if app.state.demo else "paper-fixture" if app.state.fixture else "production"
-        registered = db.execute("SELECT mode FROM workspace").fetchone()
-        if registered is None:
-            db.execute("INSERT INTO workspace VALUES (?)", (mode,))
-        elif registered["mode"] != mode:
-            raise RuntimeError("The database belongs to a different workspace mode.")
-        db.execute("""
-            CREATE TABLE IF NOT EXISTS events (
-                id INTEGER PRIMARY KEY,
-                exchange TEXT NOT NULL,
-                source_id TEXT NOT NULL,
-                published_at TEXT NOT NULL,
-                payload TEXT NOT NULL,
-                history TEXT NOT NULL,
-                UNIQUE(exchange, source_id)
-            )
-        """)
-        db.execute("""
-            CREATE TABLE IF NOT EXISTS outcomes (
-                event_id INTEGER NOT NULL,
-                horizon TEXT NOT NULL,
-                observed_at TEXT NOT NULL,
-                payload TEXT NOT NULL,
-                PRIMARY KEY(event_id, horizon)
-            )
-        """)
-        # Conservative migration: legacy data's local availability is unknown until now.
-        for table in ("events", "outcomes"):
-            columns = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
-            if "available_at" not in columns:
-                db.execute(f"ALTER TABLE {table} ADD COLUMN available_at TEXT")
-            db.execute(f"UPDATE {table} SET available_at = ? WHERE available_at IS NULL", (normalize(datetime.now(timezone.utc)),))
-        db.execute("""CREATE TABLE IF NOT EXISTS paper_runs (
-            event_id INTEGER PRIMARY KEY, import_hash TEXT NOT NULL,
-            evidence TEXT NOT NULL, audit TEXT NOT NULL, jobs TEXT NOT NULL
-        )""")
-        db.execute("""CREATE TABLE IF NOT EXISTS paper_price_batches (
-            event_id INTEGER NOT NULL, sha256 TEXT NOT NULL, received_at TEXT NOT NULL,
-            payload TEXT NOT NULL, PRIMARY KEY(event_id, sha256)
-        )""")
-        if app.state.demo and db.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0:
-            for index, (event, history) in enumerate(seed_events()):
-                event_id = insert_event(db, event, history)
-                for horizon, outcome in seed_outcomes(event, 3 if index < 4 else 4).items():
-                    insert_outcome(db, event_id, horizon, outcome)
+    from . import operating_focus
+    commodity_mode = (not app.state.demo and not app.state.fixture
+                      and not operating_focus.equities_enabled())
+
+    if not commodity_mode:
+        with database(app, write=True) as db:
+            db.execute("CREATE TABLE IF NOT EXISTS workspace (mode TEXT NOT NULL)")
+            mode = "demo" if app.state.demo else "paper-fixture" if app.state.fixture else "production"
+            registered = db.execute("SELECT mode FROM workspace").fetchone()
+            if registered is None:
+                db.execute("INSERT INTO workspace VALUES (?)", (mode,))
+            elif registered["mode"] != mode:
+                raise RuntimeError("The database belongs to a different workspace mode.")
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS events (
+                    id INTEGER PRIMARY KEY,
+                    exchange TEXT NOT NULL,
+                    source_id TEXT NOT NULL,
+                    published_at TEXT NOT NULL,
+                    payload TEXT NOT NULL,
+                    history TEXT NOT NULL,
+                    UNIQUE(exchange, source_id)
+                )
+            """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS outcomes (
+                    event_id INTEGER NOT NULL,
+                    horizon TEXT NOT NULL,
+                    observed_at TEXT NOT NULL,
+                    payload TEXT NOT NULL,
+                    PRIMARY KEY(event_id, horizon)
+                )
+            """)
+            # Conservative migration: legacy data's local availability is unknown until now.
+            for table in ("events", "outcomes"):
+                columns = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
+                if "available_at" not in columns:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN available_at TEXT")
+                db.execute(f"UPDATE {table} SET available_at = ? WHERE available_at IS NULL", (normalize(datetime.now(timezone.utc)),))
+            db.execute("""CREATE TABLE IF NOT EXISTS paper_runs (
+                event_id INTEGER PRIMARY KEY, import_hash TEXT NOT NULL,
+                evidence TEXT NOT NULL, audit TEXT NOT NULL, jobs TEXT NOT NULL
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS paper_price_batches (
+                event_id INTEGER NOT NULL, sha256 TEXT NOT NULL, received_at TEXT NOT NULL,
+                payload TEXT NOT NULL, PRIMARY KEY(event_id, sha256)
+            )""")
+            if app.state.demo and db.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0:
+                for index, (event, history) in enumerate(seed_events()):
+                    event_id = insert_event(db, event, history)
+                    for horizon, outcome in seed_outcomes(event, 3 if index < 4 else 4).items():
+                        insert_outcome(db, event_id, horizon, outcome)
     app.state.engine = None
     app.state.live_paper = None
     if not app.state.demo and not app.state.fixture:
-        from .engine_store import initialize
-        initialize(app.state.database)
-        if os.getenv("SIGNALDESK_ENGINE", "0") == "1":
-            from .engine import Engine
-            app.state.engine = Engine(app)
-            app.state.engine.start()
+        if not commodity_mode:
+            from .engine_store import initialize
+            initialize(app.state.database)
+            if os.getenv("SIGNALDESK_ENGINE", "0") == "1":
+                from .engine import Engine
+                app.state.engine = Engine(app)
+                app.state.engine.start()
         if os.getenv('SIGNALDESK_LIVE_PAPER','0')=='1':
             from .live_paper import LivePaper
             app.state.live_paper=LivePaper()
             app.state.live_paper.start()
             # Pre-warm dashboard read caches asynchronously so initial UI loads instantly
             def _warm_dashboard_caches():
+                from . import operating_focus
+                if not operating_focus.equities_enabled():
+                    return
                 import time as _t
                 _t.sleep(3)
                 try:
@@ -288,11 +297,41 @@ def check_writer(request: Request, authorization: Annotated[str | None, Header()
     token = os.getenv("SIGNALDESK_WRITE_TOKEN")
     if not token:
         raise HTTPException(status_code=503, detail="Configure a write token to import data.")
+    if not authorization and request.cookies.get('signaldesk_local_control'):
+        if not local_control_request(request):
+            raise HTTPException(status_code=403,detail='Local control requires the same-origin loopback dashboard.')
+        authorization='Bearer '+request.cookies['signaldesk_local_control']
     if not secrets.compare_digest((authorization or "").encode(), f"Bearer {token}".encode()):
         raise HTTPException(status_code=401, detail="A valid bearer token is required.")
 
 
 app = FastAPI(title="SignalDesk", version="0.1.0", lifespan=lifespan)
+
+
+def local_control_request(request):
+    from urllib.parse import urlsplit
+    # A private reverse proxy may appear as loopback to FastAPI. Cloud admin
+    # writes require the explicit bearer token, never an auto-issued cookie.
+    if os.getenv('SIGNALDESK_CLOUD_BOOTSTRAP') == '1':
+        return False
+    host=urlsplit(str(request.base_url)).hostname
+    origin=request.headers.get('origin')
+    return (request.client is not None and request.client.host in ('127.0.0.1','::1')
+            and host in ('127.0.0.1','localhost','::1')
+            and (origin == str(request.base_url).rstrip('/') or
+                 (request.method=='GET' and not origin and request.headers.get('sec-fetch-site')=='same-origin')))
+
+
+@app.post('/api/local/session')
+def local_dashboard_session(request:Request):
+    if request.app.state.demo or not local_control_request(request):
+        raise HTTPException(status_code=403,detail='Open the local SignalDesk dashboard to use personal controls.')
+    token=os.getenv('SIGNALDESK_WRITE_TOKEN')
+    if not token:raise HTTPException(status_code=503,detail='Local controls unavailable')
+    response=Response(content='{"ready":true}',media_type='application/json')
+    response.set_cookie('signaldesk_local_control',token,httponly=True,samesite='strict',path='/',max_age=43200)
+    response.headers['Cache-Control']='no-store'
+    return response
 
 
 @app.get("/api/workspace")
@@ -578,8 +617,10 @@ def _ttl_cache(key: str, ttl: float, fn):
         _API_CACHE[key] = (_time.monotonic(), val)
         if len(_API_CACHE) > 64:
             oldest = sorted(_API_CACHE.items(), key=lambda kv: kv[1][0])[:16]
-            for k, _ in oldest:
-                _API_CACHE.pop(k, None)
+            with _API_LOCKS_GUARD:
+                for k, _ in oldest:
+                    _API_CACHE.pop(k, None)
+                    _API_LOCKS.pop(k, None)
         return val
 
 
@@ -603,6 +644,36 @@ async def system_status(request:Request):
     return {'running':True,'pid':os.getpid(),'workspace_id':hashlib.sha256(str(ROOT).casefold().encode()).hexdigest()[:20],
             'live_paper':request.app.state.live_paper is not None,
             'version':ver}
+
+
+@app.get('/api/health')
+def commodity_health(request: Request):
+    from . import operating_focus, operation
+    from .live_paper import DEFAULTS
+    service = request.app.state.live_paper
+    if service is None:
+        return Response('{"status":"stopped"}', status_code=503, media_type='application/json')
+    mode=operating_focus.mode()
+    required={'delivery','alert_followups'}
+    if operating_focus.commodities_enabled():
+        required.update({'commodity','commodity_crude','commodity_context',
+                         'commodity_quotes','commodity_outcomes'})
+    if operating_focus.equities_enabled():
+        required.update({'collectors','fast','research','market','maintenance','outcome_prices'})
+    if mode=='stopped':required=set()
+    alive = {name: bool(service.worker_threads.get(name) and service.worker_threads[name].is_alive())
+             for name in required}
+    controls=operation.snapshot(service.path,DEFAULTS)
+    intent=controls['intent']['mode']
+    state=('disabled' if mode=='stopped' else 'paused' if intent!='RUNNING' else
+           'failed' if required and not any(alive.values()) else
+           'degraded' if not all(alive.values()) else 'running')
+    return Response(json.dumps({'status':state,'process':'alive','mode':mode,
+                                'collection_intent':intent,
+                                'components':{'equities':'enabled' if operating_focus.equities_enabled() else 'disabled',
+                                              'commodities':'enabled' if operating_focus.commodities_enabled() else 'disabled'},
+                                'workers':alive},separators=(',',':')),
+                    status_code=503 if state in ('degraded','failed') else 200,media_type='application/json')
 
 
 @app.get('/api/product/news')
@@ -647,26 +718,41 @@ def live_paper_status(request:Request, compact:bool=False):
 
 @app.get('/api/commodities/natural-gas')
 def natural_gas_storage_status():
+    from . import operating_focus
+    if not operating_focus.commodities_enabled():
+        return {'status':'disabled','operating_focus':operating_focus.mode()}
     from .commodity import status
     return status()
 
 
 @app.get('/api/commodities')
 def commodity_status():
+    from . import operating_focus
+    if not operating_focus.commodities_enabled():
+        return {'status':'disabled','operating_focus':operating_focus.mode()}
     def _build():
         from . import commodity, commodity_alerts, commodity_market, commodity_news, commodity_outlook, commodity_sources, market_schedule, signal_correlation as sc
         from .commodity_benchmarks import BENCHMARKS, daily_reference
         context=commodity_sources.context_status()
+        importance=commodity_alerts.assess()
         tech_path=ROOT/'2.0/runtime/commodities-tech/latest.json'
         tech=json.loads(tech_path.read_text(encoding='utf-8')) if tech_path.exists() else None
         return {'natural_gas_storage':commodity.status(),'context':context,
                 'market':commodity_market.history(),'release_research':commodity_market.release_research(),
-                'importance':commodity_alerts.assess(),'benchmarks':BENCHMARKS,'daily_reference':daily_reference(context),
-                'continuous_news':commodity_news.recent(),'facilities':commodity_news.facility_registry(),
-                'outlook':commodity_outlook.history(),'outlook_ledger':commodity_outlook.ledger_summary(),
+                'importance':importance,'benchmarks':BENCHMARKS,'daily_reference':daily_reference(context),
+                'continuous_news':commodity_news.recent(interpreted=True),'facilities':commodity_news.facility_registry(),
+                'outlook':commodity_outlook.history(),
+                'current_outlook':commodity_outlook.build(importance,context,now=datetime.now(timezone.utc)),
+                'outlook_ledger':commodity_outlook.ledger_summary(),
                 'market_schedule':market_schedule.current_regime(calendar_events=context.get('calendar')),
                 'technical':tech,'commodity_correlation':sc.sync_commodity_correlations()}
     return _ttl_cache('commodities', 30.0, _build)
+
+
+@app.get('/api/alert-followups')
+def telegram_followups():
+    from .alert_followup import recent
+    return {'rows':recent(ROOT/'runtime/live-paper.sqlite3',100)}
 
 
 _DW_SCAN_STATE = {'running': False, 'last_started': 0.0, 'last_error': None}
@@ -732,8 +818,11 @@ def driftwatch_volume_surge():
     }
 
 
-@app.post('/api/driftwatch/volume-surge/scan')
+@app.post('/api/driftwatch/volume-surge/scan', dependencies=[Depends(check_writer)])
 def driftwatch_volume_surge_trigger():
+    from . import volume_shockers
+    if volume_shockers.enabled():
+        raise HTTPException(status_code=409,detail='Legacy detector disabled in Volume Shockers mode')
     """Trigger a bounded, read-only NSE Bhavcopy volume-surge scan inside 2.0/ without touching broker orders."""
     dw_root = ROOT / '2.0'
     if not (dw_root / 'driftwatch' / 'volume_surge.py').exists():
@@ -820,9 +909,21 @@ def monitoring_view(request: Request, company: str | None = None):
     from . import monitoring, commodity, commodity_sources
     service=monitoring_service(request)
     state=monitoring.snapshot(service.path,company_key=company)
+    state['positions']=[p for p in monitoring.marked_positions(service.path) if company is None or p['company_key']==company or p['ticker']==company]
+    from .live_paper import get
+    state['quote_error']=get(service.path,'personal_position_quotes',{}).get('error')
     state['upcoming']=[e for e in monitoring.upcoming(service.path) if company is None or e['company_key']==company]
     state['commodity_quotes']=commodity_sources.latest_context(commodity.DB,'position_quotes') if commodity.DB.exists() else None
     return state
+
+
+@app.get('/api/monitoring/search',dependencies=[Depends(check_writer)])
+def monitoring_search(q:str):
+    from . import product
+    if len(q.strip())<2:return {'companies':[]}
+    with product.store.connect(product.DB,readonly=True) as db:
+        hits=db.execute("SELECT ticker,name,isin FROM securities WHERE status='current' AND exchange='NSE' AND (ticker LIKE ? OR name LIKE ?) ORDER BY CASE WHEN ticker=? THEN 0 ELSE 1 END,ticker LIMIT 12",(q.strip().upper()+'%','%'+q.strip()+'%',q.strip().upper())).fetchall()
+    return {'companies':[dict(r) for r in hits]}
 
 
 @app.put('/api/monitoring/positions/{symbol}',dependencies=[Depends(check_writer)])
@@ -871,6 +972,45 @@ def live_paper_control(updates:dict,request:Request):
     except ValueError as exc:raise HTTPException(422,str(exc))
 
 
+@app.post('/api/operations/mode',dependencies=[Depends(check_writer)])
+def change_operating_mode(updates:dict,request:Request):
+    """Cloud-only audited focus change, followed by a managed service restart."""
+    service=request.app.state.live_paper
+    if service is None:raise HTTPException(409,'Live service is unavailable')
+    if os.name!='posix' or os.getenv('SIGNALDESK_CLOUD_BOOTSTRAP')!='1' or not os.getenv('INVOCATION_ID'):
+        raise HTTPException(409,'Mode changes require the managed cloud service')
+    from . import operating_focus, operation
+    selected=updates.get('mode')
+    if selected not in operating_focus.MODES or set(updates)!={'mode'}:
+        raise HTTPException(422,'Select one supported operating mode')
+    if selected=='stopped':
+        from . import live_paper
+        operation.apply(service.path,live_paper.DEFAULTS,intent='STOPPED',origin='authenticated_mode_control',
+                        reason='Operator selected stopped mode')
+    result=operation.change_focus(service.path,operating_focus.FILE,selected,
+                                  origin='authenticated_mode_control')
+    if result['restart_required']:
+        import threading
+        # Existing production unit uses Restart=on-failure. Exit 75 after
+        # requesting worker drain so systemd loads the selected focus.
+        def restart():
+            service.stop()
+            os._exit(75)
+        threading.Timer(1.5,restart).start()
+    return result
+
+
+@app.get('/api/operations/storage-preview',dependencies=[Depends(check_writer)])
+def storage_cleanup_preview():
+    from tools import storage_housekeeping
+    report=storage_housekeeping.inspect(ROOT)
+    return {'as_of':report['as_of'],'reclaimable_bytes':report['reclaimable_bytes'],
+            'disk_free_bytes':report['disk_free_bytes'],'growth_forecast':report['growth_forecast'],
+            'candidates':[{'path':str(Path(row['path']).relative_to(ROOT)),
+                           'bytes':row['bytes'],'reason':row['reason']}
+                          for row in report['candidates']]}
+
+
 @app.post('/api/live/alerts/{alert_id}/authorize-delivery',dependencies=[Depends(check_writer)])
 def authorize_paper_alert(alert_id:str,request:Request):
     service=request.app.state.live_paper
@@ -889,6 +1029,104 @@ def recycle_live_worker(name:str,request:Request):
 
 from .research_api import router as research_router
 app.include_router(research_router)
+
+@app.get("/api/volume-shockers")
+def volume_shockers_snapshot():
+    from . import volume_shockers
+    return volume_shockers.view(ROOT / "runtime/live-paper.sqlite3")
+
+
+@app.get("/api/learning/feedback")
+def learning_feedback_report():
+    from . import learning_feedback, intelligence_memory
+    mem_path = ROOT / "runtime/intelligence-memory.sqlite3"
+    if not mem_path.exists():
+        intelligence_memory.initialize(mem_path)
+    return _ttl_cache("learning_feedback", 30.0, lambda: learning_feedback.summary_report(mem_path))
+
+
+@app.get("/api/commodities/diagnostics")
+def commodities_diagnostics():
+    def _build():
+        from . import commodity, commodity_sources, commodity_market, ng_pre_event
+        ctx = commodity_sources.context_status(commodity.DB) if commodity.DB.exists() else {}
+        rollovers = commodity_market.rollover_history(commodity.DB, limit=20) if commodity.DB.exists() else []
+        try:
+            ng_ctx = ng_pre_event.live_pre_event_context(commodity.DB)
+        except Exception as exc:
+            ng_ctx = {"available": False, "error": type(exc).__name__}
+        return {
+            "normalized_sources": ctx.get("normalized_sources") or {},
+            "context_status": ctx,
+            "contract_rollovers": rollovers,
+            "ng_pre_event": ng_ctx,
+        }
+    return _ttl_cache("commodities_diagnostics", 20.0, _build)
+
+
+@app.post("/api/commodities/cross-impact")
+def commodities_cross_impact(payload: dict):
+    from . import cross_commodity
+    headline = str(payload.get("headline") or payload.get("title") or "").strip()
+    summary = str(payload.get("summary") or payload.get("body") or "").strip()
+    if not headline and not summary:
+        raise HTTPException(status_code=422, detail="headline or summary is required")
+    return cross_commodity.evaluate_cross_commodity_event(
+        headline,
+        summary,
+        context={"source_url": payload.get("source_url"), "published_at": payload.get("published_at")},
+    ) or {"matched": False, "impacts": {}}
+
+
+@app.get("/api/smartapi/diagnostics")
+def smartapi_diagnostics():
+    from . import smartapi, commodity, commodity_market
+    def _build():
+        diag = smartapi.diagnose_connectivity(timeout=3.0)
+        quotes = commodity_market.quote_snapshot(commodity.DB) if commodity.DB.exists() else {"quotes": {}}
+        return {"connectivity": diag, "commodity_quotes": quotes}
+    return _ttl_cache("smartapi_diagnostics", 45.0, _build)
+
+
+@app.get('/api/operations/intelligence-summary')
+def intelligence_operations_summary():
+    """Read-only, count-based investigation visibility for the private dashboard."""
+    def _build():
+        from . import business_intelligence as bi, commodity, research_store as store, market_investigations, institutional_research
+        equity = {'status': 'unavailable'}
+        if bi.DB.is_file():
+            try:
+                with store.connect(bi.DB, readonly=True) as db:
+                    row = db.execute('''SELECT COUNT(*) AS total,
+                        SUM(CASE WHEN json_extract(payload,'$.financial_review_status')='completed' THEN 1 ELSE 0 END) AS reviewed,
+                        SUM(CASE WHEN json_array_length(json_extract(payload,'$.financial_review.unsupported_or_overstated_claims'))>0 THEN 1 ELSE 0 END) AS critique_flagged,
+                        SUM(CASE WHEN json_extract(payload,'$.reasoning.abstention_reason') IS NOT NULL THEN 1 ELSE 0 END) AS abstained
+                        FROM research_economic_analyses''').fetchone()
+                    equity = {'status':'measured','total':row['total'], 'reviewed':row['reviewed'] or 0,
+                              'critique_flagged':row['critique_flagged'] or 0, 'abstained':row['abstained'] or 0}
+            except (sqlite3.Error, ValueError):
+                pass
+        commodity_ai = {}
+        if commodity.DB.is_file():
+            try:
+                with store.connect(commodity.DB, readonly=True) as db:
+                    for row in db.execute("SELECT key,payload FROM commodity_source_state WHERE key LIKE 'commodity_ai:%'"):
+                        state = json.loads(row['payload'])
+                        commodity_ai[row['key'].split(':',1)[1]] = {
+                            'checked_at':state.get('checked_at'), 'status':state.get('status'),
+                            'model':state.get('model'), 'requests_used':state.get('requests_used'),
+                            'critique_status':state.get('critique_status'),
+                            'critique_verdict':(state.get('critique') or {}).get('verdict'),
+                        }
+            except (sqlite3.Error, ValueError):
+                pass
+        return {'as_of':datetime.now(timezone.utc).isoformat(),
+                'commodity_ai_shadow':os.environ.get('SIGNALDESK_COMMODITY_AI_SHADOW','1')=='1',
+                'commodity_investigations':commodity_ai, 'equity_analyses':equity,
+                'independent_market':market_investigations.summary(ROOT/'runtime/live-paper.sqlite3'),
+                'institutional_research':institutional_research.summary(bi.DB)}
+    return _ttl_cache('intelligence_operations_summary', 20.0, _build)
+
 
 dist = ROOT / "dist"
 if dist.is_dir():

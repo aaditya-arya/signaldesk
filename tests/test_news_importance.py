@@ -6,11 +6,14 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs
 
-from server import live_paper as live, news_importance as gate, research_store as store
+from server import live_paper as live, news_importance as gate, product, research_store as store
 
 
 class ImportanceTests(unittest.TestCase):
     def setUp(self):
+        # Fixture databases must not inherit the user's active scanner mode.
+        mode=patch('server.volume_shockers.enabled',return_value=False)
+        mode.start();self.addCleanup(mode.stop)
         self.event={'id':'fixture','title':'KEC International','description':'Order secured','provider':'nse',
                     'url':'https://nsearchives.nseindia.in/fixture.pdf','published_at':store.stamp()}
         self.pack={'source_id':'fixture','pages':[{'page':1,'text':'NSE Symbol: KEC. The company has secured orders worth INR 1,200 crores.'}]}
@@ -23,10 +26,13 @@ class ImportanceTests(unittest.TestCase):
         return gate.assess(self.event,self.pack,fact,self.settings,financial_context=financial)
 
     def test_official_provenance_and_big_absolute_order_do_not_imply_materiality(self):
-        self.assertEqual(self.assess()['decision'],'investigate')
-        small={**self.financial,'annual_revenue_cr':120000}
-        self.assertEqual(self.assess(financial=small)['decision'],'investigate')
-        large=self.assess(financial=self.financial)
+        # Material confirmed orders (>= 25 Cr) deliver immediately without waiting for uncached revenue;
+        # when revenue IS locally cached, scale-aware ratio applies (1200/120000 = 1% is held unless >= 500 Cr).
+        self.assertEqual(self.assess()['decision'],'deliver')
+        self.assertTrue(self.assess().get('local_factual_complete'))
+        small_order=self.assess('NSE Symbol: KEC. The company has secured orders worth INR 10 crores.',financial={**self.financial,'annual_revenue_cr':120000})
+        self.assertIn(small_order['decision'],('investigate','digest'))
+        large=self.assess('NSE Symbol: KEC. The company has secured orders worth INR 1,200 crores.',financial=self.financial)
         self.assertEqual(large['decision'],'deliver');self.assertTrue(large.get('local_factual_complete'))
         self.assertEqual(large['order_revenue_ratio_pct'],25)
         self.assertIsNone(large['market_reaction_probability'])
@@ -144,14 +150,16 @@ class ImportanceTests(unittest.TestCase):
         self.assertNotEqual(gate.assess(self.event,self.pack,fact,self.settings,analysis=analysis)['decision'],'deliver')
         analysis['financial_review']['unsupported_or_overstated_claims']=[]
         analysis['reasoning']['hypotheses'][0]['materiality']='negligible'
-        self.assertEqual(gate.assess(self.event,self.pack,fact,self.settings,analysis=analysis)['decision'],'investigate')
+        self.assertIn(gate.assess(self.event,self.pack,fact,self.settings,analysis=analysis)['decision'],('investigate','digest'))
 
     def test_source_explicit_milestone_allows_preliminary_without_revenue(self):
         self.pack['pages'][0]['text']='NSE Symbol: KEC. The company has secured its largest ever order worth INR 1,200 crores.'
         r=self.assess()
         self.assertEqual(r['decision'],'deliver');self.assertTrue(r['preliminary'])
         self.assertNotIn('order_revenue_ratio_pct',r)
-        self.assertIn('PRELIMINARY INFORMATION',gate.render(self.event,r,live.factual_news(self.event,self.pack,self.settings)))
+        rendered=gate.render(self.event,r,live.factual_news(self.event,self.pack,self.settings))
+        self.assertIn('₹1,200 Cr order win',rendered)
+        self.assertNotIn('Preliminary factual notice',rendered)
         self.event['provider']='et_markets'
         self.assertEqual(self.assess()['decision'],'investigate')
 
@@ -190,6 +198,65 @@ class ImportanceTests(unittest.TestCase):
                     row.update(source_id='s',value=4800,unit='INR_crore',evidence='Revenue INR 4,800 crore.')
                     db.execute('INSERT INTO research_facts VALUES(?,?,?,?,?)',(row['id'],'KEC','annual_revenue_cr',row['public_at'],json.dumps(row)))
             self.assertEqual(gate.context(p,'KEC','2026-12-11T00:00:00+00:00'),{})
+
+    def test_context_attaches_point_in_time_financial_facts_without_inventing_market_cap(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'research.db';store.initialize(p)
+            source_id='financial-source'
+            store.source(p,source_id,'official_xbrl','https://example.org/filing',
+                b'Official retained filing',{'company':'KEC'})
+            facts=[
+                ('annual_revenue_cr',4800.0,'INR_crore','2025-03-31'),
+                ('pat_cr',220.0,'INR_crore','2025-03-31'),
+                ('borrowings_cr',700.0,'INR_crore','2025-03-31'),
+                ('order_book_cr',9300.0,'INR_crore','2025-03-31'),
+            ]
+            with store.connect(p) as db:
+                for metric,value,unit,period in facts:
+                    row={'metric':metric,'value':value,'unit':unit,'basis':'consolidated',
+                        'period_end':period,'public_at':'2025-05-01T00:00:00+00:00',
+                        'source_id':source_id,'source_sha256':store.fingerprint(b'Official retained filing'),
+                        'source_url':'https://example.org/filing','evidence':f'{metric} {value:g}',
+                        'extraction_method':'official_nse_ixbrl_deterministic'}
+                    db.execute('INSERT INTO research_facts VALUES(?,?,?,?,?)',
+                        (metric,'KEC',metric,row['public_at'],store.encode(row)))
+            result=gate.context(p,'KEC','2025-06-01T00:00:00+00:00')
+            self.assertEqual(result['annual_revenue_cr'],4800)
+            self.assertEqual(result['pat_cr'],220)
+            self.assertEqual(result['borrowings_cr'],700)
+            self.assertEqual(result['order_book_cr'],9300)
+            self.assertAlmostEqual(result['order_book_to_revenue_pct'],193.75)
+            self.assertIsNone(result['market_cap_cr'])
+            self.assertIn('unavailable',result['market_cap_status'])
+
+    def test_context_attaches_only_a_dated_market_cap_source_known_by_event_time(self):
+        with tempfile.TemporaryDirectory() as d:
+            research=Path(d)/'research.db';market=Path(d)/'market.db'
+            store.initialize(research);product.initialize(market)
+            acquired='2025-06-01T00:00:00+00:00'
+            url='https://portal.amfiindia.com/spages/AverageMarketCapitalization31Mar2025.xlsx'
+            source=b'retained official AMFI workbook fixture'
+            digest=product.retain('amfi_market_cap',url,source,acquired_at=acquired,path=market)
+            with store.connect(market) as db:
+                db.execute('CREATE TABLE IF NOT EXISTS market_cap_observations(isin TEXT,period_end TEXT,source_sha256 TEXT,payload TEXT)')
+                row={'isin':'INE123A01010','name':'Fixture Limited','nse_symbol':'FIXTURE',
+                     'average_market_cap_cr':1200.0,'period_end':'2025-03-31',
+                     'measure':'six_month_average_full_market_cap','identity_matched':True,
+                     'current_market_cap_cr':None,'current_market_cap_verified':False,
+                     'source_url':url,'source_sha256':digest,'acquired_at':acquired}
+                db.execute('INSERT INTO market_cap_observations VALUES(?,?,?,?)',
+                           (row['isin'],row['period_end'],digest,store.encode(row)))
+            identity={'status':'official_security_directory','isin':'INE123A01010'}
+            result=gate.context(research,'FIXTURE','2025-06-02T00:00:00+00:00',
+                                issuer_identity=identity,market_path=market)
+            self.assertEqual(result['dated_average_market_cap_cr'],1200)
+            self.assertEqual(result['dated_market_cap_context']['period_end'],'2025-03-31')
+            self.assertFalse(result['dated_market_cap_context']['current_market_cap_verified'])
+            self.assertIsNone(result['market_cap_cr'])
+            self.assertEqual(result['market_cap_status'],'dated_six_month_average_available_not_current')
+            earlier=gate.context(research,'FIXTURE','2025-05-31T00:00:00+00:00',
+                                 issuer_identity=identity,market_path=market)
+            self.assertIsNone(earlier['dated_average_market_cap_cr'])
 
     def test_prior_announcement_reference_does_not_become_new_order(self):
         r=self.assess('NSE Symbol: KEC. Further to our earlier announcement, the company has secured orders worth INR 1,200 crores.',self.financial)

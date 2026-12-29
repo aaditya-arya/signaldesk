@@ -1,0 +1,14 @@
+{
+  "mode": "paper_only",
+  "universe_min_market_cap_crore": 600,
+  "observation": "all_eligible_symbols",
+  "proposed_paper_limits": {
+    "max_margin_fraction_of_equity": 0.2,
+    "max_leverage": 5,
+    "risk_fraction": 0.02,
+    "risk_base": "unresolved",
+    "confidence_sizing_enabled": false
+  },
+  "storage_proposal": {"mode": "local_first", "candles_and_images": "runtime/", "feedback": "local_review_json", "cloud_sync_enabled": false},
+  "note": "Design settings only; not yet consumed by the trading simulator. Confidence must be calibrated before it can influence size. Broker eligibility can reduce leverage."
+}

@@ -1,3 +1,7 @@
+# Historical bootstrap and live workflow ? 18 December 2026
+
+Volume Shockers must remain populated from the latest completed official session when markets are closed. The active workflow now uses market-wide Bhavcopy rankings, equivalent-time intraday volume, persistent candle coverage and source-cached issuer research. Historical replay and current live observations must be visibly distinct; replay can never generate external notifications. Right-side sustained rises allow controlled pullbacks and tapering volume, without asserting institutional ownership. Direction, materiality, novelty and evidence quality remain separate. See docs/VOLUME_SHOCKERS.md for active rules and actual coverage limitations; the initial implementation notes below are historical context, not the current intraday algorithm.
+
 # SignalDesk product vision
 
 ## Phase 3 · Continuous financial intelligence
@@ -340,3 +344,23 @@ The user requested immediate shutdown and simple Windows launchers for the whole
 - Use readable typography, light/dark themes and restrained motion. Make retained counts, filters, company coverage and evidence inspectable.
 - Show real named research checkpoints on news cards and in their drawers. Distinguish active work, pauses, failed evidence checks, skipped routine analysis and recorded decisions. Stage position is not completion percentage or financial confidence.
 - Display operating controls truthfully. A connected website does not mean collection, research or Telegram is enabled. Interface changes must preserve saved operational settings.
+# Current operating direction — Volume shockers, 18 December 2026
+
+The opening workspace is Volume shockers. SmartAPI supplies price versus previous close and traded volume. The top block has price/volume shocks on the left and sustained rising price on the right, allowing volume to taper. These observations do not prove institutional buying. Block 2 is reserved until the user defines it.
+
+Financial document acquisition, interpretation and Telegram delivery are restricted to the active shortlist. Legacy pattern, commodity and broad historical workers are bypassed in this mode, with source retained for rollback. Existing evidence requirements remain intact; price movement does not establish positive fundamentals.
+
+Initial visible defaults: price gain at least 3% with volume at least twice the mean prior full-session volume; sustained rise requires four increasing observations spanning at least five minutes with continued cumulative trading volume. These are screening settings, not validated predictive rules. A minimum of five prior sessions is required for a volume baseline; up to twenty are used. Intraday/full-day comparison is conservative and is not time-of-day relative volume.
+
+Only disposable clutter moves to junk with a manifest. Original research, source documents, databases and receipts remain evidence rather than disposable processed files.
+
+
+
+## Telegram source fidelity ? 20 December 2026
+
+A new exchange upload must not be equated with a new economic event. Preserve event occurrence, first public availability when evidenced, latest upload, acquisition and delivery separately. Telegram publication labels must state their basis and must never imply independently verified earliest dissemination from a feed assertion alone. Render explicit INR amounts in crore/lakh without inventing units or converting foreign exchange. Weather alerts must name exact forecast-valid calendar dates and distinguish initialization from public availability. Existing proceedings, minutes and procedural notices must not become new financial catalysts. Audit evidence is in research/results/telegram-audit-2026-12-20/REPORT.md.
+
+
+## Personal monitoring and model boundaries ? 20 December 2026
+
+The user explicitly wants a coherent futuristic but readable interface and a simple company-name + entry-price monitoring flow. Price snapshots and performance must retain their observation dates and never pretend stale prices are live. Manual monitoring does not enable execution. Groq is disabled; Gemini primary, secondary and premium slots remain. Quantized FinBERT is installed for supplementary financial text sentiment, but cannot replace source facts, event novelty or economic reasoning. Word-based sentiment has no demonstrated superiority. Local TF-IDF shortcuts must enforce their documented precision floor and retain evaluation provenance; teacher-output agreement is not independent factual correctness. See research/results/ui-monitoring-2026-12-20/REPORT.md.

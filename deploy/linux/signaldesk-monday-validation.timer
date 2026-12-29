@@ -1,0 +1,14 @@
+[Unit]
+Description=SignalDesk Monday 28 December market validation, four one-time checks
+
+[Timer]
+OnCalendar=2026-12-28 03:15:00 UTC
+OnCalendar=2026-12-28 03:35:00 UTC
+OnCalendar=2026-12-28 03:50:00 UTC
+OnCalendar=2026-12-28 04:30:00 UTC
+AccuracySec=1s
+RandomizedDelaySec=0
+Unit=signaldesk-monday-validation.service
+
+[Install]
+WantedBy=timers.target

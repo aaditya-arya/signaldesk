@@ -73,21 +73,33 @@ def inventory_decisions(gas, oil):
         deficit = (average - report['working_gas_bcf']) / average if average else None
         if deficit is not None:
             facts += f" Stocks are {-deficit:+.1%} ({surplus_bcf:+,} Bcf) relative to the five-year average." if surplus_bcf is not None else f" Stocks are {-deficit:+.1%} relative to the five-year average."
+        seasonal = report.get('seasonal_net_change_bcf')
+        balance_reason = 'Weekly inventories update the Henry Hub supply-demand balance.'
+        if seasonal is not None:
+            difference = report['net_change_bcf']-seasonal
+            facts += f" Seasonal change {seasonal:+g} Bcf. Storage gap moved from {report['prior_surplus_pct']:+.1f}% to {-deficit:+.1%}."
+            balance_reason = (f"The weekly balance was {abs(difference):g} Bcf "
+                              + ('looser' if difference>0 else 'tighter') + ' than seasonal.' if difference else
+                              'The weekly change matched the seasonal reference.')
         if surprise.get('surprise_bcf') is None:
-            significant_balance = (abs(report['net_change_bcf']) >= 35) or (deficit is not None and abs(deficit) >= 0.05)
+            significant_balance = (seasonal is not None and abs(report['net_change_bcf']-seasonal) >= 35) or (deficit is not None and abs(deficit) >= 0.05)
             supp = []
-            opp = ['Pre-release market consensus is unavailable; cannot measure an expectations surprise.']
-            if report['net_change_bcf'] < 0:
-                supp.append(f"Weekly net withdrawal of {report['net_change_bcf']:,} Bcf reduces working gas inventory.")
-            elif report['net_change_bcf'] > 0:
-                opp.append(f"Weekly net injection of +{report['net_change_bcf']:,} Bcf adds to inventory.")
+            opp = []
+            # An ordinary winter draw is not independently bullish. Compare it
+            # with the seasonal draw before assigning directional support.
+            if seasonal is not None:
+                deviation=report['net_change_bcf']-seasonal
+                if deviation < 0:
+                    supp.append(f"Weekly storage change was {abs(deviation):g} Bcf tighter than its seasonal reference.")
+                elif deviation > 0:
+                    opp.append(f"Weekly storage change was {abs(deviation):g} Bcf looser than its seasonal reference.")
             if surplus_bcf is not None and surplus_bcf > 0:
                 opp.append(f"Total storage remains +{surplus_bcf:,} Bcf above the 5-year seasonal average.")
             elif surplus_bcf is not None and surplus_bcf < 0:
                 supp.append(f"Total storage sits {surplus_bcf:,} Bcf below the 5-year seasonal average.")
             review = decision(
                 'natural_gas', 'storage:' + report['week_ending'], report['released_at'], 'EIA weekly natural gas storage',
-                facts, 'Weekly storage withdrawals or injections update the US Henry Hub supply-demand balance.',
+                facts, balance_reason,
                 'Pre-release market consensus is unavailable. Forecasts and five-year averages are separate comparisons.',
                 [report['source_url']], magnitude=report['net_change_bcf'], threshold=50,
                 received_at=report.get('acquired_at'), time_label='Published (EIA)',
@@ -100,13 +112,19 @@ def inventory_decisions(gas, oil):
                 explanation='EIA storage release evaluated on actual draw/build and 5-year seasonal balance; pre-release market consensus unavailable.',
                 direction=('potentially_positive' if deficit is not None and deficit >= .05 else
                            'potentially_negative' if deficit is not None and deficit <= -.05 else 'uncertain'),
+                evidence_group='eia_storage:'+report['week_ending'],
+                comparisons={'absolute_change_bcf':report['net_change_bcf'],
+                             'seasonal_deviation_bcf':report['net_change_bcf']-seasonal if seasonal is not None else None,
+                             'consensus_surprise_bcf':None,
+                             'stock_surplus_bcf':surplus_bcf},
             )
             yield review
         else:
             delta = surprise['surprise_bcf']
             expected = surprise['expectation']
+            consensus_verified=bool(surprise.get('consensus_independently_verified'))
             tight_reinforce = deficit is not None and deficit >= .05 and delta <= -8
-            is_breaking = abs(delta) >= 15 or tight_reinforce
+            is_breaking = consensus_verified and (abs(delta) >= 15 or tight_reinforce)
             is_evolving = abs(delta) >= 8
             review = decision(
                 'natural_gas', 'storage:' + report['week_ending'], report['released_at'], 'EIA storage surprise',
@@ -116,19 +134,24 @@ def inventory_decisions(gas, oil):
                 [report['source_url'], expected['source_url']], magnitude=delta, threshold=15,
                 received_at=report.get('acquired_at'), time_label='Published (EIA)',
                 direction='potentially_negative' if delta > 0 else 'potentially_positive' if delta < 0 else 'uncertain',
-                evidence_confidence='official_actual_and_retained_consensus',
+                evidence_confidence='official_actual_and_verified_consensus' if consensus_verified else 'official_actual_and_provisional_consensus',
                 alert_category='breaking_material' if is_breaking else ('evolving_fundamental' if is_evolving else 'context'),
             )
             review['urgency'] = 'breaking' if is_breaking else ('developing' if is_evolving else 'scheduled')
-            if tight_reinforce:
+            if tight_reinforce and consensus_verified:
                 review.update(importance='high', explanation='Tighter-than-expected storage reinforced an existing seasonal inventory deficit.')
             elif is_evolving and not is_breaking:
                 review.update(importance='developing')
+            review.update(evidence_group='eia_storage:'+report['week_ending'],
+                          comparisons={'absolute_change_bcf':report['net_change_bcf'],
+                                       'seasonal_deviation_bcf':report['net_change_bcf']-seasonal if seasonal is not None else None,
+                                       'consensus_surprise_bcf':delta,'stock_surplus_bcf':surplus_bcf})
             yield review
 
     if oil:
         baseline = oil.get('seasonal_typical_change_million_bbl')
         expectation = oil.get('consensus')
+        consensus_verified=bool(expectation and expectation.get('verification')=='independently_verified_market_consensus')
         actual = oil['net_change_million_bbl']
         delta = actual - expectation['expected_net_change_million_bbl'] if expectation else (actual - baseline if baseline is not None else 0)
         facts = f"US commercial crude stocks changed {actual:+.2f}M bbl to {oil['stock_million_bbl']:.2f}M bbl (week ending {oil['week_ending']})."
@@ -161,7 +184,7 @@ def inventory_decisions(gas, oil):
                else 'Crude stocks reflect the balance of US production, trade timing and refinery runs.')
         gas_m = abs((balance.get('gasoline') or {}).get('change') or 0) / 1000
         dist_m = abs((balance.get('distillates') or {}).get('change') or 0) / 1000
-        is_breaking = bool((expectation and abs(delta) >= 4 and not disagree) or (confirm and abs(delta) >= 3))
+        is_breaking = bool((consensus_verified and abs(delta) >= 4 and not disagree) or (confirm and abs(delta) >= 3))
         is_evolving = bool(not is_breaking and (abs(delta) >= 2.5 or abs(actual) >= 1.5 or gas_m >= 2.0 or dist_m >= 2.0))
         review = decision(
             'crude_oil', 'inventory:' + oil['week_ending'], oil['scheduled_at'], 'EIA weekly petroleum balance', facts, why,
@@ -170,13 +193,18 @@ def inventory_decisions(gas, oil):
             magnitude=delta, threshold=4 if expectation else 6, received_at=oil.get('acquired_at'),
             time_label='Scheduled release (EIA)',
             direction='mixed' if disagree else 'potentially_negative' if delta > 0 else 'potentially_positive' if delta < 0 else 'uncertain',
-            evidence_confidence='official_actual_and_retained_consensus' if expectation else 'official_seasonal_comparison',
+            evidence_confidence=('official_actual_and_verified_consensus' if consensus_verified else
+                                 'official_actual_and_provisional_consensus' if expectation else 'official_seasonal_comparison'),
             alert_category='breaking_material' if is_breaking else ('evolving_fundamental' if is_evolving else 'context'),
             supporting=supp, opposing=opp,
         )
         review.update(
             urgency='breaking' if is_breaking else ('developing' if is_evolving else 'scheduled'),
             importance='high' if is_breaking else ('developing' if is_evolving else 'watch'),
+            evidence_group='eia_petroleum:'+oil['week_ending'],
+            comparisons={'absolute_change_million_bbl':actual,
+                         'seasonal_deviation_million_bbl':actual-baseline if baseline is not None else None,
+                         'consensus_surprise_million_bbl':actual-expectation['expected_net_change_million_bbl'] if expectation else None},
             explanation=('Unexpected inventory change judged against captured consensus and product balances.'
                          if expectation else 'Seasonal inventory deviation assessed alongside refined products (distinct from market consensus).'),
         )
@@ -184,6 +212,7 @@ def inventory_decisions(gas, oil):
 
 
 def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=None):
+    from . import weather_intelligence as wi
     runs = [(name, run, utc(run['latest_issued_at'])) for name, run in weather.items() if run]
     runs = [item for item in runs if timedelta(0) <= now - item[2] <= timedelta(hours=24)]
     if not runs:
@@ -192,39 +221,113 @@ def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=
     start = issue.date() + timedelta(days=bool(issue.hour))
     for offset, horizon in ((0, 'immediate'), (5, 'short'), (10, 'medium')):
         days = [(start + timedelta(days=offset + day)).isoformat() for day in range(5)]
+        normal_totals = {
+            'hdd': sum(wi.seasonal_normal_dd(d)['hdd'] for d in days),
+            'cdd': sum(wi.seasonal_normal_dd(d)['cdd'] for d in days),
+            'gwhdd': sum(wi.seasonal_normal_dd(d)['gwhdd'] for d in days),
+        }
         for metric, label in (('hdd', 'heating'), ('cdd', 'cooling')):
             changes = []
             for model, run, stamp in runs:
                 if not all(day in run['daily'] for day in days):
                     continue
-                prev = sum(run['daily'][day][metric]['previous'] for day in days)
-                latest = sum(run['daily'][day][metric]['latest'] for day in days)
+                # Enforce authentic per-model forecast horizon (e.g., reject 06Z/18Z ECMWF past 144h)
+                if model in wi.MODEL_SPECS:
+                    covered, _reason = wi.validate_horizon_coverage(model, stamp, days)
+                    if not covered:
+                        continue
+                # Unrounded internal float arithmetic; round only for display
+                prev = sum(float(run['daily'][day][metric]['previous']) for day in days)
+                latest = sum(float(run['daily'][day][metric]['latest']) for day in days)
                 delta = latest - prev
-                changes.append((model, run, stamp, prev, latest, delta, delta / prev if prev else None))
+                pct = delta / prev if prev else None
+                gw_latest = (
+                    sum(float(run['daily'][day]['gwhdd']['latest']) for day in days)
+                    if metric == 'hdd' and all('gwhdd' in run['daily'][day] for day in days) else None
+                )
+                gw_prev = (
+                    sum(float(run['daily'][day]['gwhdd']['previous']) for day in days)
+                    if metric == 'hdd' and all('gwhdd' in run['daily'][day] for day in days) else None
+                )
+                trend = wi.analyze_consecutive_trend(run.get('run_history') or [], days, metric)
+                anomaly = latest - normal_totals[metric]
+                regime = wi.classify_temperature_regime(delta, anomaly, metric)
+                changes.append({
+                    'model': model,
+                    'label': 'GFS' if model.startswith('gfs') else 'ECMWF',
+                    'run': run,
+                    'stamp': stamp,
+                    'previous': prev,
+                    'latest': latest,
+                    'change': delta,
+                    'pct': pct,
+                    'percent_change': pct * 100.0 if pct is not None else None,
+                    'gwhdd_latest': gw_latest,
+                    'gwhdd_change': (gw_latest - gw_prev) if (gw_latest is not None and gw_prev is not None) else None,
+                    'normal': normal_totals[metric],
+                    'anomaly_vs_normal': anomaly,
+                    'regime': regime,
+                    'trend': trend,
+                    'dates': days,
+                    'regional_revisions': wi.regional_forecast_revision(run.get('run_history') or [], days),
+                    'model_initialized_at': run.get('model_initialized_at', run.get('latest_issued_at')),
+                    'previous_initialized_at': run.get('previous_issued_at'),
+                    'revision_step_hours': run.get('revision_step_hours'),
+                    'provider_available_at': run.get('provider_available_at'),
+                    'estimated_available_at': run.get('estimated_available_at'),
+                    'availability_basis': run.get('availability_basis', 'nominal_lag_estimate'),
+                    'first_seen_at': run.get('first_seen_at', run.get('latest_acquired_at')),
+                    'collected_at': run.get('collected_at', run.get('latest_acquired_at')),
+                    'population_weight_total_millions': wi.TOTAL_POPULATION_MILLIONS,
+                    'division_count': run.get('division_count', len(wi.LOCATIONS)),
+                })
             if not changes:
                 continue
-            leading = max(changes, key=lambda x: abs(x[5]))
-            if abs(leading[5]) < 2:
+            leading = max(changes, key=lambda x: abs(x['change']))
+            if abs(leading['change']) < 2.0:
                 continue
-            positive = leading[5] > 0
-            opposing = any(x[5] * leading[5] < 0 and abs(x[5]) >= 5 for x in changes)
-            any_opposite_sign = len(changes) > 1 and any(x[5] * leading[5] < 0 for x in changes)
-            same_direction = len(changes) > 1 and all(x[5] * leading[5] > 0 and abs(x[5]) >= 1.5 for x in changes)
-            consensus_high = len(changes) > 1 and all(
-                x[5] * leading[5] > 0 and abs(x[5]) >= 8 and (x[6] is None or abs(x[6]) >= .08) for x in changes
+
+            agreement = wi.assess_model_agreement(changes)
+            positive = leading['change'] > 0
+            opposing = any(x['change'] * leading['change'] < 0 and abs(x['change']) >= 5.0 for x in changes)
+            any_opposite_sign = agreement['opposite_revision_direction']
+            same_direction = len(changes) > 1 and all(x['change'] * leading['change'] > 0 and abs(x['change']) >= 1.5 for x in changes)
+            severe_disagreement = agreement['severe_intensity_disagreement']
+            still_warmer_than_normal = (
+                metric == 'hdd' and positive and all(x['anomaly_vs_normal'] < -5.0 for x in changes)
             )
-            consensus_developing = len(changes) > 1 and all(x[5] * leading[5] > 0 and abs(x[5]) >= 3.5 for x in changes)
-            solo_high = abs(leading[5]) >= 18 and (leading[6] is None or abs(leading[6]) >= .15)
-            # Significant single-model revision (e.g. GFS +15.7 HDD / +14.2% on Days 11-15) qualifies as evolving_fundamental
-            solo_developing = abs(leading[5]) >= 12.0 and (leading[6] is None or abs(leading[6]) >= 0.10)
-            constrained = tight_storage and positive and leading[5] >= 10
+            any_warmer_than_normal = (
+                metric == 'hdd' and positive and any(x['anomaly_vs_normal'] < -5.0 for x in changes)
+            )
+            consensus_high = (
+                len(changes) > 1 and not severe_disagreement
+                and all(x['change'] * leading['change'] > 0 and abs(x['change']) >= 8.0 and (x['pct'] is None or abs(x['pct']) >= 0.08) for x in changes)
+            )
+            consensus_developing = len(changes) > 1 and all(x['change'] * leading['change'] > 0 and abs(x['change']) >= 3.5 for x in changes)
+            solo_high = (not severe_disagreement) and abs(leading['change']) >= 18.0 and (leading['pct'] is None or abs(leading['pct']) >= 0.15)
+            solo_developing = abs(leading['change']) >= 12.0 and (leading['pct'] is None or abs(leading['pct']) >= 0.10)
+            constrained = tight_storage and positive and leading['change'] >= 10.0
 
-            is_breaking = (horizon != 'medium' and (consensus_high or solo_high or constrained)
-                           and (not opposing or abs(leading[5]) >= 25))
-            is_evolving = (not is_breaking) and (not opposing) and (not any_opposite_sign) and (solo_developing or consensus_developing or constrained)
+            is_breaking = (
+                horizon != 'medium' and not severe_disagreement
+                and (consensus_high or solo_high or constrained)
+                and (not opposing or abs(leading['change']) >= 25.0)
+            )
+            is_evolving = (
+                (not is_breaking) and (not opposing) and (not any_opposite_sign)
+                and (solo_developing or consensus_developing or constrained)
+                and (horizon != 'medium' or same_direction)
+            )
 
-            direction = 'mixed' if (opposing or any_opposite_sign) else ('potentially_positive' if positive else 'potentially_negative')
-            model_names = {'gfs' if m.startswith('gfs') else 'ecmwf' for m, *_ in changes}
+            # Never emit an unqualified bullish badge when models severely disagree on intensity or revise oppositely
+            if opposing or any_opposite_sign:
+                direction = 'mixed'
+            elif severe_disagreement:
+                direction = 'mixed'
+            else:
+                direction = 'potentially_positive' if positive else 'potentially_negative'
+
+            model_names = {'gfs' if m['model'].startswith('gfs') else 'ecmwf' for m in changes}
             missing_model = ('ECMWF' if 'ecmwf' not in model_names else ('GFS' if 'gfs' not in model_names else None))
 
             supp, opp = [], []
@@ -235,15 +338,29 @@ def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=
                 )
                 (supp if positive else opp).append(agree_msg)
             elif any_opposite_sign:
-                opp.append(
-                    f"Models did not agree on direction for Days {offset+1}–{offset+5} (opposite-sign GFS vs ECMWF revisions; unconfirmed single-model shift)."
-                )
+                opp.append(f"Models revised in opposite directions for Days {offset+1}–{offset+5}; cross-model confirmation is absent.")
             elif len(changes) > 1:
-                opp.append(
-                    f"Only one model showed a meaningful revision for Days {offset+1}–{offset+5}; cross-model confirmation is weak."
-                )
+                opp.append(f"Only one model showed a meaningful revision for Days {offset+1}–{offset+5}; cross-model confirmation is weak.")
             elif missing_model:
-                opp.append(f"Equivalent Days {offset+1}–{offset+5} {missing_model} confirmation is currently unavailable (single-model revision).")
+                opp.append(f"Equivalent Days {offset+1}–{offset+5} {missing_model} confirmation is unavailable (single-model revision).")
+
+            if severe_disagreement:
+                opp.append(
+                    f"Models strongly disagree on absolute cold intensity "
+                    f"({agreement['absolute_spread_pct']:.0f}% spread: {min(x['latest'] for x in changes):.1f} vs {max(x['latest'] for x in changes):.1f} {metric.upper()})."
+                )
+            if agreement['mixed_initialization_times']:
+                inits_desc = ', '.join(
+                    f"{x['label']} {utc(x['model_initialized_at']).strftime('%HZ')}" for x in changes
+                )
+                opp.append(f"Models have different initialization times ({inits_desc}); revisions cover different cycle intervals.")
+            if still_warmer_than_normal:
+                opp.append(
+                    f"Both models remain warmer than the ~{normal_totals['hdd']:.0f} HDD seasonal normal despite turning colder."
+                )
+            elif any_warmer_than_normal:
+                warm_models = [f"{x['label']} ({x['latest']:.1f} vs ~{normal_totals['hdd']:.0f} normal)" for x in changes if x['anomaly_vs_normal'] < -5.0]
+                opp.append(f"Still warmer than seasonal normal in {', '.join(warm_models)}.")
             if horizon == 'medium':
                 opp.append('Days 11–15 deterministic forecasts carry elevated meteorological uncertainty.')
             if storage_surplus_bcf is not None and storage_surplus_bcf > 0 and positive:
@@ -251,62 +368,133 @@ def weather_decisions(weather, now, *, tight_storage=False, storage_surplus_bcf=
             elif storage_surplus_bcf is not None and storage_surplus_bcf < 0 and positive:
                 supp.append(f"US storage sits {storage_surplus_bcf:,} Bcf below its 5-year seasonal average.")
 
-            facts = f"Days {offset+1}–{offset+5} ({days[0]} to {days[-1]} UTC), US population-weighted. "
-            facts += '; '.join(
-                f"{'GFS' if model.startswith('gfs') else 'ECMWF'} {prev:.1f} → {latest:.1f} {metric.upper()}"
-                f" ({delta:+.1f}" + (f", {pct:+.1%}" if pct is not None else '') + ')'
-                for model, _, _, prev, latest, delta, pct in changes
-            ) + '.'
+            per_model_facts = []
+            for x in changes:
+                init_utc = utc(x['model_initialized_at']).strftime('%d %b %HZ')
+                pct_s = f", {x['pct']:+.1%}" if x['pct'] is not None else ''
+                norm_s = f" [vs ~{x['normal']:.0f} normal]"
+                per_model_facts.append(
+                    f"{x['label']} ({init_utc} run): {x['previous']:.1f} → {x['latest']:.1f} {metric.upper()} ({x['change']:+.1f}{pct_s}){norm_s}"
+                )
+            facts = f"Forecast period: {days[0]} to {days[-1]} (Days {offset+1}–{offset+5}, UTC). " + '; '.join(per_model_facts) + '.'
             temp_phrase = ('colder' if positive else 'warmer') if metric == 'hdd' else ('hotter' if positive else 'cooler')
-            title = (
-                f"US {label} models diverging (Days {offset+1}–{offset+5})"
-                if (opposing or any_opposite_sign)
-                else f"US forecast turning {temp_phrase} (Days {offset+1}–{offset+5})"
-            )
+            if opposing or any_opposite_sign:
+                title = f"US {label} models diverging ({days[0]} to {days[-1]})"
+            elif severe_disagreement:
+                title = f"US forecast turning {temp_phrase}, models disagree on intensity ({days[0]} to {days[-1]})"
+            elif still_warmer_than_normal:
+                title = f"US forecast turning {temp_phrase}, still warmer than normal ({days[0]} to {days[-1]})"
+            else:
+                title = f"US forecast turning {temp_phrase} ({days[0]} to {days[-1]})"
             why = (
                 'GFS and ECMWF revised in opposite directions; cross-model confirmation is absent.' if (opposing or any_opposite_sign) else
+                f"Both models revised {temp_phrase}, but a {agreement['absolute_spread_pct']:.0f}% absolute HDD gap keeps heating-demand conviction low until models converge."
+                if severe_disagreement else
                 f"{'Colder' if (metric == 'hdd' and positive) else 'Warmer' if metric == 'hdd' else 'Hotter' if positive else 'Cooler'} "
                 f"US forecasts could {'increase' if positive else 'reduce'} residential/power {label} demand and expected EIA storage withdrawals."
             )
             cat = 'breaking_material' if is_breaking else ('evolving_fundamental' if is_evolving else 'context')
+            data_conf = (
+                'under_verification_model_divergence' if severe_disagreement
+                else 'multiple_deterministic_runs' if len(changes) > 1
+                else 'single_deterministic_run'
+            )
+            # Never attribute a newer model's initialization time to an older model; store explicit per-model provenance
+            per_model_provenance = {
+                x['label']: {
+                    'model': x['model'],
+                    'model_initialized_at': x['model_initialized_at'],
+                    'previous_initialized_at': x['previous_initialized_at'],
+                    'revision_step_hours': x['revision_step_hours'],
+                    'provider_available_at': x['provider_available_at'],
+                    'estimated_available_at': x['estimated_available_at'],
+                    'availability_basis': x['availability_basis'],
+                    'first_seen_at': x['first_seen_at'],
+                    'acquired_at': x['collected_at'],
+                    'previous': round(x['previous'], 2),
+                    'latest': round(x['latest'], 2),
+                    'change': round(x['change'], 2),
+                    'change_pct': round(x['percent_change'], 2) if x['percent_change'] is not None else None,
+                    'normal': round(x['normal'], 2),
+                    'anomaly_vs_normal': round(x['anomaly_vs_normal'], 2),
+                    'regime': x['regime'],
+                    'gwhdd_latest': round(x['gwhdd_latest'], 2) if x['gwhdd_latest'] is not None else None,
+                    'gwhdd_change': round(x['gwhdd_change'], 2) if x['gwhdd_change'] is not None else None,
+                    'trend': x['trend'],
+                } for x in changes
+            }
             review = decision(
-                'natural_gas', f'weather:{start}:{offset}:{metric}:{direction}', max(x[2] for x in changes).isoformat(),
+                'natural_gas', f'weather:{start}:{offset}:{metric}:{direction}', max(x['stamp'] for x in changes).isoformat(),
                 title, facts, why,
-                'Deterministic forecast revision; verify confirmation on subsequent GFS/ECMWF runs, production, and LNG feedgas.',
-                [x[1]['latest_source'] for x in changes], magnitude=leading[5], threshold=18,
-                received_at=max((x[1]['latest_acquired_at'] for x in changes), key=utc),
-                time_label='Forecast run (UTC converted to IST)', direction=direction, family='weather', horizon=horizon,
-                evidence_confidence='multiple_deterministic_runs' if len(changes) > 1 else 'single_deterministic_run',
+                'Deterministic forecast revision; verify confirmation on subsequent GFS/ECMWF runs, seasonal normal gap, production, and LNG feedgas.',
+                [x['run']['latest_source'] for x in changes], magnitude=leading['change'], threshold=18,
+                received_at=max((x['collected_at'] for x in changes), key=utc),
+                time_label='Per-model forecast runs (UTC converted to IST)', direction=direction, family='weather', horizon=horizon,
+                evidence_confidence=data_conf,
                 alert_category=cat, supporting=supp, opposing=opp,
             )
             review.update(
                 importance='high' if is_breaking else ('developing' if is_evolving else 'watch'),
                 urgency='breaking' if is_breaking else ('developing' if is_evolving else 'routine'),
-                explanation=('Multi-model or large immediate weather shock.' if is_breaking else
-                             'Significant developing weather revision; single-model confirmation gap explicitly noted.' if is_evolving else
-                             'Moderate weather update retained for trend tracking.'),
+                explanation=(
+                    'Multi-model or large immediate weather shock.' if is_breaking else
+                    'Both models revised in the same direction, but severe absolute HDD intensity disagreement downgrades conviction.' if severe_disagreement else
+                    'Significant developing weather revision; seasonal normal & cross-model context retained.' if is_evolving else
+                    'Moderate weather update retained for trend tracking.'
+                ),
+                forecast_period={'start': days[0], 'end': days[-1], 'window': f'Days {offset+1}–{offset+5}', 'metric': metric},
+                model_agreement=agreement,
+                per_model_provenance=per_model_provenance,
+                seasonal_normal_dd=round(normal_totals[metric], 2),
+                storage_surplus_bcf=storage_surplus_bcf,
                 forecast_evidence=[{
-                    'model': x[0], 'previous': x[3], 'latest': x[4], 'change': x[5],
-                    'percent_change': x[6] * 100 if x[6] is not None else None, 'dates': days,
-                    'model_initialized_at': x[1].get('model_initialized_at', x[1].get('latest_issued_at')),
-                    'estimated_available_at': x[1].get('estimated_available_at'),
-                    'collected_at': x[1].get('collected_at', x[1].get('latest_acquired_at')),
-                    'population_weight_total_millions': x[1].get('population_weight_total_millions'),
-                    'division_count': x[1].get('division_count'),
+                    'model': x['model'], 'label': x['label'],
+                    'previous': round(x['previous'], 3), 'latest': round(x['latest'], 3),
+                    'change': round(x['change'], 3),
+                    'percent_change': round(x['percent_change'], 2) if x['percent_change'] is not None else None,
+                    'normal': round(x['normal'], 2), 'anomaly_vs_normal': round(x['anomaly_vs_normal'], 2),
+                    'regime': x['regime'], 'dates': days,
+                    'model_initialized_at': x['model_initialized_at'],
+                    'previous_initialized_at': x['previous_initialized_at'],
+                    'provider_available_at': x['provider_available_at'],
+                    'estimated_available_at': x['estimated_available_at'],
+                    'first_seen_at': x['first_seen_at'],
+                    'collected_at': x['collected_at'],
+                    'population_weight_total_millions': x['population_weight_total_millions'],
+                    'division_count': x['division_count'],
+                    'regional_revisions': x['regional_revisions'],
                 } for x in changes],
+                regions_affected=[{'model': x['label'], **region}
+                                  for x in changes for region in x['regional_revisions'][:3]],
                 weather_timestamps={
-                    'model_initialized_at': max(x[2] for x in changes).isoformat(),
-                    'estimated_available_at': max((x[1].get('estimated_available_at') for x in changes if x[1].get('estimated_available_at')), default=None),
-                    'collected_at': max((x[1]['latest_acquired_at'] for x in changes), key=utc),
+                    'per_model': {
+                        x['label']: {
+                            'model_initialized_at': x['model_initialized_at'],
+                            'provider_available_at': x['provider_available_at'],
+                            'estimated_available_at': x['estimated_available_at'],
+                            'first_seen_at': x['first_seen_at'],
+                            'acquired_at': x['collected_at'],
+                        } for x in changes
+                    },
+                    'mixed_initialization_times': agreement['mixed_initialization_times'],
+                    'model_initialized_at': max(x['stamp'] for x in changes).isoformat(),
+                    'estimated_available_at': max((x['estimated_available_at'] for x in changes if x.get('estimated_available_at')), default=None),
+                    'collected_at': max((x['collected_at'] for x in changes), key=utc),
                 },
             )
             yield review
 
 
 def metal_decisions(context, now):
-    yields = context['macro'].get('DFII10') or {}
-    dollar = context['macro'].get('DTWEXBGS') or {}
-    copper = context['macro'].get('PCOPPUSDM') or {}
+    from . import cross_commodity as cc
+    macro = context.get('macro') or {}
+    positioning = context.get('positioning') or {}
+    mcx_quotes = (context.get('mcx_benchmarks') or {}).get('quotes') or {}
+    metals = cc.evaluate_precious_metals(macro, positioning, mcx_quotes)
+
+    yields = macro.get('DFII10') or {}
+    dollar = macro.get('DTWEXBGS') or {}
+    copper = macro.get('PCOPPUSDM') or {}
 
     if (yields.get('change') is not None and dollar.get('change') is not None and dollar.get('value', 0) > 0
             and yields.get('comparison_period') == dollar.get('comparison_period') and yields.get('period') == dollar.get('period')
@@ -320,7 +508,9 @@ def metal_decisions(context, now):
                 is_breaking = same_dir and abs(bps) >= 15 and abs(dollar_change) >= 1.0
                 is_evolving = (not is_breaking) and ((same_dir and (abs(bps) >= 8 or abs(dollar_change) >= 0.7)) or abs(bps) >= 12)
                 cat = 'breaking_material' if is_breaking else ('evolving_fundamental' if is_evolving else 'context')
-                opp_gold = ['ETF flows, central-bank buying, geopolitical risk and real-time futures positioning can offset yields/USD.']
+                gold_eval = metals['gold']
+                opp_gold = list(gold_eval['opposing']) + ['ETF flows, central-bank buying, geopolitical risk and real-time futures positioning can offset yields/USD.']
+                gold_dir = ('potentially_negative' if bps > 0 else 'potentially_positive') if same_dir else 'mixed'
                 review = decision(
                     'gold', 'macro:' + yields['period'], received,
                     'US real yields & USD shifting together' if same_dir else 'US real yield / USD macro shift',
@@ -328,28 +518,50 @@ def metal_decisions(context, now):
                     f"and the broad USD index moved {dollar_change:+.2f}% (to {dollar['value']:.2f}).",
                     'Higher US real yields and a firmer dollar raise the opportunity cost of holding non-yielding gold.' if bps > 0
                     else 'Softer US real yields and a weaker dollar ease macro headwinds for gold.',
-                    'Market rate expectations, central-bank flows and live price confirmation remain essential.',
+                    'Distinguish actual Fed moves from changes in already-priced rate expectations; central-bank & ETF flows remain essential.',
                     [yields['source_url'], dollar['source_url']], magnitude=bps, threshold=15,
                     received_at=received, observation_date=yields['period'],
-                    direction=('potentially_negative' if bps > 0 else 'potentially_positive') if same_dir else 'mixed',
-                    alert_category=cat, opposing=opp_gold,
+                    direction=gold_dir,
+                    alert_category=cat, supporting=gold_eval['supporting'][:3], opposing=opp_gold[:3],
                 )
-                review.update(importance='high' if is_breaking else ('developing' if is_evolving else 'watch'))
+                review.update(
+                    importance='high' if is_breaking else ('developing' if is_evolving else 'watch'),
+                    metals_context=gold_eval['metrics'],
+                )
                 yield review
 
-                # Silver: combine monetary driver with copper industrial-demand backdrop
+                # Independent Silver conclusion (never blindly cloning Gold's direction when industrial regime diverges!)
+                sil_eval = metals['silver']
+                sil_dir = 'mixed' if sil_eval['recession_divergence_active'] else (
+                    sil_eval['direction'] if sil_eval['direction'] != 'undetermined' else gold_dir
+                )
                 copper_note = (
-                    f" Industrial backdrop: global copper {copper['value']:,.0f} {copper['unit']} "
+                    f" Industrial backdrop: global copper ${copper['value']:,.0f}/t "
                     f"({copper['change']:+,.0f} vs {copper['comparison_period']})."
                     if copper.get('value') and copper.get('change') is not None
                     else ' Industrial demand & manufacturing PMI context unavailable locally.'
                 )
+                gs_note = (
+                    f" Gold/Silver ratio {sil_eval['metrics']['gold_silver_ratio']:.1f}x."
+                    if sil_eval['metrics'].get('gold_silver_ratio') is not None else ''
+                )
+                sil_why = (
+                    'Safe-haven monetary support competes with weakening industrial demand (copper/production), producing a mixed Silver setup distinct from Gold.'
+                    if sil_eval['recession_divergence_active'] else
+                    review['why'] + ' Silver additionally depends on industrial, solar, and copper demand.'
+                )
                 yield {
                     **review, 'asset': 'silver', 'benchmark': BENCHMARKS['silver']['name'],
-                    'facts': review['facts'] + copper_note,
+                    'direction': sil_dir,
+                    'title': ('Silver faces monetary vs industrial divergence' if sil_eval['recession_divergence_active'] else review['title']),
+                    'facts': review['facts'] + copper_note + gs_note,
+                    'why': sil_why,
+                    'supporting_factors': sil_eval['supporting'][:3],
+                    'opposing_factors': sil_eval['opposing'][:3],
                     'importance': 'developing' if (is_breaking or is_evolving) else 'watch',
                     'alert_category': 'evolving_fundamental' if (is_breaking or is_evolving) else 'context',
-                    'gaps': 'Silver combines monetary sensitivity with industrial/solar/electronics demand; copper and PMI trends can offset USD/yield moves.',
+                    'gaps': 'Silver combines monetary sensitivity with industrial/solar/electronics demand; copper, COMEX stocks, and Chinese PMI can diverge from gold.',
+                    'metals_context': sil_eval['metrics'],
                 }
 
     for asset in ('gold', 'silver'):
@@ -432,21 +644,34 @@ def upcoming_catalyst_decisions(context, gas, oil, now):
 
 
 def news_decisions(events):
+    from . import cross_commodity as cc
     for event in events:
         result = event['interpretation']
+        if not result or (result.get('family')=='central_bank_decision' and
+                          (event.get('verification')!='official_publisher_detail' or not event.get('article_body'))):
+            # Old title-only ECB rows remain in raw storage, never in analysis.
+            continue
+        cross = cc.evaluate_cross_commodity_event(result['headline'], event.get('article_body') or result['fact'])
+        geo = cc.classify_geopolitical_event(result['headline'], event.get('article_body') or result['fact']) if result['family'] in ('opec_or_geopolitical_report', 'energy_sanctions') else None
         for asset in result['assets']:
             # STRICT TIMESTAMP INTEGRITY: NEVER substitute acquired_at for publication time!
             pub_ts = event.get('published_at')
             pub_date = event.get('public_date')
+            direction = result['direction']
+            # Prevent unverified geopolitical speculation headlines from firing strong bullish oil conclusions
+            if geo and asset == 'crude_oil' and geo['severity_tier'] == 'geopolitical_speculation':
+                direction = 'uncertain'
             item = decision(
                 asset, 'news:' + event['id'], pub_ts, result['headline'][:180],
                 result['fact'][:400], result['mechanism'], result['counterargument'], [event['url']],
                 magnitude=0, threshold=1, received_at=event['acquired_at'],
                 observation_date=pub_date if not pub_ts else None,
-                direction=result['direction'], family=result['family'], horizon=result['horizon'],
+                direction=direction, family=result['family'], horizon=result['horizon'],
                 evidence_confidence=event['verification'],
             )
             urgent = result['urgency'] == 'time_sensitive' and event['verification'] == 'official_publisher_detail'
+            if geo and not geo['allow_breaking_alert']:
+                urgent = False
             is_breaking = bool(urgent and pub_ts)
             is_evolving = bool(not is_breaking and result['family'] in ('energy_sanctions', 'lng_outage', 'lng_restart', 'fomc_decision', 'tropical_weather'))
             cat = 'breaking_material' if is_breaking else ('evolving_fundamental' if is_evolving else 'context')
@@ -456,6 +681,8 @@ def news_decisions(events):
                 urgency='breaking' if is_breaking else ('developing' if is_evolving else result['urgency']),
                 news_id=event['id'], facility=result['facility'], operating_state=result['operating_state'],
                 international_lng_direction=result['international_lng_direction'],
+                geopolitical_severity=geo,
+                cross_commodity_impact=cross,
                 explanation='Primary-source event and benchmark-specific mechanism. Undisclosed quantities are left open.',
             )
             yield item
@@ -488,87 +715,13 @@ def assess(path=commodity.DB, *, now=None, inventory_only=False):
                 item['fresh'] = False
         else:
             item['fresh'] = False
+        base = {'breaking_material':8,'evolving_fundamental':6,'upcoming_catalyst':4,'context':2}.get(item.get('alert_category'),2)
+        item['importance_score'] = base + int(item['fresh']) + int(item.get('evidence_confidence')=='official_actual_and_verified_consensus')
+        item['importance_basis'] = 'Research priority: category base (2/4/6/8), +1 fresh, +1 official actual with independently verified consensus.'
     return updates
 
 
-def render(item, *, outlook=None, mcx_quote=None):
-    """Render an informative, structured Commodity Intelligence Telegram alert without fabricated forecasts."""
-    cat = item.get('alert_category') or ('breaking_material' if item.get('importance') == 'high' else 'evolving_fundamental')
-    cat_label = CATEGORY_LABELS.get(cat, 'Commodity update')
-    if item.get('observation_date') and not item.get('as_of'):
-        timing = f"Official notice date · {escape(item['observation_date'])} (exact time unavailable)"
-    elif item.get('as_of'):
-        timing = timing_line(item['time_label'], item['as_of'])
-    else:
-        timing = 'Timestamp requires verification'
-
-    supp = list(item.get('supporting_factors') or [])
-    opp = list(item.get('opposing_factors') or [])
-    if outlook:
-        item_key = item.get('key')
-        item_title = item.get('title')
-        for f in (outlook.get('supporting_factors') or [])[:3]:
-            if isinstance(f, dict) and (f.get('event_key') == item_key or f.get('title') == item_title):
-                continue
-            line = f if isinstance(f, str) else f"{f.get('title')}: {f.get('fact')}"
-            if line and line not in supp and len(supp) < 3:
-                supp.append(line[:220])
-        for f in (outlook.get('opposing_factors') or [])[:3]:
-            if isinstance(f, dict) and (f.get('event_key') == item_key or f.get('title') == item_title):
-                continue
-            line = f if isinstance(f, str) else f"{f.get('title')}: {f.get('fact')}"
-            if line and line not in opp and len(opp) < 3:
-                opp.append(line[:220])
-    if not opp and item.get('gaps'):
-        opp.append(item['gaps'])
-
-    if mcx_quote and mcx_quote.get('last_price'):
-        pct_s = f" ({mcx_quote['change_pct']:+.2f}%)" if mcx_quote.get('change_pct') is not None else ''
-        mcx_line = f"MCX {escape(mcx_quote['symbol'])} (exp {escape(mcx_quote['expiry'])}) · ₹{mcx_quote['last_price']:,.2f}{pct_s} · {escape(mcx_quote.get('freshness', ''))}"
-    else:
-        mcx_line = 'MCX price feed unavailable · Price-reaction probability unvalidated'
-    fx_ref = (outlook or {}).get('international_reference', {}).get('usd_inr')
-    if fx_ref and fx_ref.get('value'):
-        mcx_line += f" · USD/INR ₹{fx_ref['value']:.2f}"
-
-    links = ' · '.join(
-        f'<a href="{escape(url, quote=True)}">Source {index}</a>'
-        for index, url in enumerate(item.get('links') or [], 1) if urlsplit(url).scheme == 'https'
-    )
-
-    header_line = (
-        f"<b>SignalDesk · Scheduled Reminder · Commodity · {LABELS[item['asset']]}</b>"
-        if cat == 'upcoming_catalyst'
-        else f"<b>SignalDesk · Fundamental Update · Commodity · {LABELS[item['asset']]}</b>"
-    )
-    lines = [
-        header_line,
-        f"<i>{escape(cat_label)}" + (" · Informational only (not directional)" if cat == 'upcoming_catalyst' else '') + "</i>",
-        '',
-        f"{direction_badge(item.get('direction'))} <b>{LABELS[item['asset']]} — {escape(item['title'])}</b>",
-        f"{escape(item.get('benchmark', BENCHMARKS[item['asset']]['name']))}",
-        timing,
-        '',
-        '<b>What changed</b>',
-        escape(item['facts']),
-        '',
-        '<b>Why it matters</b>',
-        escape(item['why']),
-    ]
-    if supp:
-        lines += ['', '<b>Supporting factors</b>'] + [f"• {escape(s)}" for s in supp[:3]]
-    if opp:
-        lines += ['', '<b>Opposing factors &amp; gaps</b>'] + [f"• {escape(o)}" for o in opp[:3]]
-
-    assess_label = DIRECTION_LABELS.get(item.get('direction'), 'Direction undetermined')
-    if outlook and outlook.get('direction'):
-        assess_label += f" (Overall outlook: {outlook['direction'].replace('_', ' ')})"
-    lines += [
-        '',
-        f"<b>Assessment</b> · {escape(assess_label)}",
-        f"<b>Monitoring</b> · {escape(MONITORING_HINTS.get(item['asset'], 'Next official releases and market confirmation.'))}",
-        f"<i>Official data checks · No AI · {mcx_line}</i>",
-    ]
-    if links:
-        lines.append(links)
-    return '\n'.join(lines)
+def render(item, *, outlook=None, mcx_quote=None, ai_investigation=None):
+    """Render a mobile-first, 5-second scannable Commodity Intelligence Telegram alert without fabricated forecasts."""
+    from .telegram_formatter import render_commodity_alert
+    return render_commodity_alert(item, outlook=outlook, mcx_quote=mcx_quote, ai_investigation=ai_investigation)
