@@ -49,11 +49,12 @@ class LivePaperTests(unittest.TestCase):
                   'event_type':'order_win','what_happened':'Source facts','reason':'Fixture',
                   'why_it_matters':'','risks':[],'unknowns':[]}
         body=live.level1_text(event,None,decision)
-        self.assertIn('14 Dec 2026 · 4:29 PM IST',body)
-        self.assertNotIn('15 Dec 2026',body)
+        self.assertIn('📅 14 Dec · 4:29 PM IST',body)
+        self.assertNotIn('15 Dec',body)
         self.assertNotIn('4:48 PM IST',body)
+        self.assertNotIn('Sent ',body)
         event['publication_basis']='official_date_only_conservative_bound'
-        self.assertIn('Published time unavailable',live.level1_text(event,None,decision))
+        self.assertNotIn('📅',live.level1_text(event,None,decision))
 
     def test_rate_limit_notice_waits_and_is_deduplicated_across_restart(self):
         start=time.time()
@@ -202,7 +203,8 @@ class LivePaperTests(unittest.TestCase):
         self.assertNotIn('AI ·',text)
         self.assertNotIn('gemini-3.6-flash',text)
         self.assertNotIn('gemma-4-31b-it',text)
-        self.assertIn('Potential impact',text)
+        self.assertIn('Revenue fell.',text)
+        self.assertNotIn('Potential impact',text)
         self.assertNotIn('Historical research pending',text)
 
     def test_unknown_delivery_receipt_is_never_automatically_retried(self):

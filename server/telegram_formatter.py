@@ -1,22 +1,15 @@
-"""Mobile-first, 5-second scannable Telegram notification renderer for SignalDesk.
+"""Mobile-first Telegram presentation renderer for SignalDesk.
 
-Design rules:
-  - Never truncates a sentence halfway (always uses complete_sentences).
-  - Never uses generic phrases like 'material corporate development'.
-  - Never shows green bullish badges when evidence quality is inadequate or weather models severely disagree.
-  - Never manufactures confidence percentages.
-  - Always uses Indian currency formatting (₹X Cr / ₹X lakh) and IST timestamps.
-  - Separates verified facts from inference, and catalyst impact from broader outlook.
-  - Includes official source links AND direct private dashboard deep links.
-  - Supports 8 distinct notification types:
-      1. breaking_development
-      2. investigated_intelligence
-      3. forecast_revision
-      4. scheduled_reminder
-      5. market_reaction
-      6. thesis_invalidation
-      7. follow_up_assessment
-      8. operational_failure
+Global equity format:
+  1. First line: {badge} <b>{Company Name} | {Meaningful Event Headline}</b>
+  2. Second line: 📅 {29 Dec · 3:56 PM IST} (earliest verified public disclosure timestamp)
+  3. One short sentence explaining exactly what happened (never repeating the headline).
+  4. Key numerical facts on individual lines (omitting unavailable optional fields).
+  5. Additional context only when genuinely informative (specific material risks / contradictions).
+  6. Official source and company analysis links at bottom.
+
+Natural Gas weather preserves the existing multi-model layout with delivery timestamps
+and redundant unavailable text removed.
 """
 from __future__ import annotations
 
@@ -51,28 +44,44 @@ ASSET_HEADERS = {
 }
 
 EVENT_TYPE_SHORT_LABELS = {
-    'order_win': 'New order',
-    'order_cancellation': 'Order cancelled',
-    'contract_development': 'Contract update',
+    'order_win': 'Order Win',
+    'order_cancellation': 'Order Cancelled',
+    'contract_development': 'Contract Update',
     'acquisition_disclosure': 'Acquisition',
-    'earnings_update': 'Financial results',
-    'financial_results': 'Financial results',
-    'inter_corporate_loan': 'Inter-corporate loan',
-    'operational_restriction': 'Regulatory restriction',
-    'insolvency_or_debt_event': 'Insolvency / debt event',
-    'business_closure_restructuring': 'Business exit',
-    'capital_return_consideration': 'Capital return',
-    'capital_allocation': 'Buyback / delisting',
-    'commercial_production': 'Commercial production',
-    'governance_exit': 'Leadership / auditor update',
-    'insider_transaction': 'Disclosed insider transaction (SEBI PIT)',
-    'sast_shareholding': 'Substantial shareholding (SEBI SAST)',
-    'promoter_pledge': 'Promoter pledge (SEBI SAST)',
-    'monetary_policy_change': 'RBI policy rate',
-    'indirect_economic_catalyst': 'Policy / sector catalyst',
-    'funding_cost_change': 'Funding cost update',
-    'material_corporate_development': 'Corporate filing',
+    'earnings_update': 'Financial Results',
+    'financial_results': 'Financial Results',
+    'inter_corporate_loan': 'Inter-Corporate Loan',
+    'operational_restriction': 'Regulatory Restriction',
+    'insolvency_or_debt_event': 'Insolvency / Debt Update',
+    'business_closure_restructuring': 'Business Discontinuation',
+    'capital_return_consideration': 'Capital Return',
+    'capital_allocation': 'Buyback / Delisting',
+    'commercial_production': 'Commercial Production Commenced',
+    'governance_exit': 'Leadership / Auditor Exit',
+    'insider_transaction': 'Insider Share Transaction',
+    'sast_shareholding': 'Substantial Shareholding Change',
+    'promoter_pledge': 'Promoter Share Pledge',
+    'monetary_policy_change': 'RBI Policy Update',
+    'indirect_economic_catalyst': 'Sector / Policy Update',
+    'funding_cost_change': 'Funding Cost Update',
+    'material_corporate_development': 'Corporate Update',
 }
+
+# Generic boilerplate risks & filler sentences that add no event-specific information
+_GENERIC_RISK_PATTERNS = (
+    re.compile(r'execution\s+timeline,\s+margins\s+and\s+working[- ]capital\s+terms\s+are\s+not\s+yet\s+established', re.I),
+    re.compile(r'contract\s+profitability,\s+execution\s+timing\s+and\s+payment\s+terms\s+may\s+limit', re.I),
+    re.compile(r'statutory\s+sebi\s+(?:pit|sast)\s+disclosure\s+of\s+a\s+(?:legal\s+transaction|shareholding\s+change)', re.I),
+    re.compile(r'capacity\s+utilization\s+ramp[- ]up,\s+margins\s+and\s+demand\s+realization\s+remain\s+to\s+be\s+seen', re.I),
+    re.compile(r'resolution\s+plan\s+terms,\s+stay\s+orders\s+and\s+creditor\s+recovery\s+outcomes\s+remain\s+uncertain', re.I),
+    re.compile(r'financial\s+significance\s+relative\s+to\s+cash\s+balance\s+and\s+annual\s+revenue\s+requires\s+verified', re.I),
+    re.compile(r'savings,\s+exit\s+costs\s+and\s+lost\s+revenue\s+have\s+not\s+yet\s+been\s+quantified', re.I),
+    re.compile(r'not\s+a\s+(?:market|price)\s+prediction', re.I),
+    re.compile(r'factual\s+(?:corporate\s+)?disclosure\s+verified\s+locally', re.I),
+    re.compile(r'preliminary\s+factual\s+notice', re.I),
+    re.compile(r'annual\s+revenue\s*/\s*cash\s+balance\s+denominator\s+unavailable', re.I),
+    re.compile(r'under\s+review', re.I),
+)
 
 
 def dashboard_base_url() -> str:
@@ -85,29 +94,39 @@ def dashboard_link(fragment: str) -> str:
     return f'{base}/#{frag}'
 
 
+def fmt_ist_compact(iso_ts: str | None) -> str | None:
+    """Format timestamp as '29 Dec · 3:56 PM IST' (mobile-first, no year clutter)."""
+    if not iso_ts:
+        return None
+    try:
+        dt = datetime.fromisoformat(iso_ts.replace('Z', '+00:00')).astimezone(IST)
+        day = str(dt.day)
+        hour = dt.strftime('%I').lstrip('0') or '12'
+        return f"{day} {dt.strftime('%b')} · {hour}:{dt.strftime('%M %p')} IST"
+    except (TypeError, ValueError):
+        return None
+
+
 def fmt_ist_short(iso_ts: str | None) -> str:
     if not iso_ts:
-        return 'Time unverified'
+        return ''
     try:
         dt = datetime.fromisoformat(iso_ts.replace('Z', '+00:00')).astimezone(IST)
         return dt.strftime('%d %b %Y · %I:%M %p IST').lstrip('0').replace(' 0', ' ')
     except (TypeError, ValueError):
-        return 'Time unverified'
+        return ''
 
 
-def fmt_age_label(from_ts: str | None, now: datetime | None = None) -> str | None:
-    if not from_ts:
+def fmt_date_short(iso_or_date: str | None) -> str | None:
+    if not iso_or_date:
         return None
     try:
-        dt = datetime.fromisoformat(from_ts.replace('Z', '+00:00')).astimezone(timezone.utc)
-        ref = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-        mins = max(0, int((ref - dt).total_seconds() // 60))
-        if mins < 60:
-            return f'{mins}m ago'
-        hours, rem = divmod(mins, 60)
-        if hours < 24:
-            return f'{hours}h {rem}m ago' if rem else f'{hours}h ago'
-        return f'{hours // 24}d ago'
+        raw = str(iso_or_date).strip()
+        if len(raw) == 10:
+            dt = datetime.strptime(raw, '%Y-%m-%d')
+        else:
+            dt = datetime.fromisoformat(raw.replace('Z', '+00:00')).astimezone(IST)
+        return f"{dt.day} {dt.strftime('%b %Y')}"
     except (TypeError, ValueError):
         return None
 
@@ -123,11 +142,23 @@ def fmt_date_span(start_iso: str, end_iso: str) -> str:
         return f'{start_iso} to {end_iso}'
 
 
+def fmt_inr_amount(value_inr: float) -> str:
+    if value_inr >= 1e7:
+        return f'₹{value_inr / 1e7:,.2f} Cr'
+    if value_inr >= 1e5:
+        return f'₹{value_inr / 1e5:,.2f} lakh'
+    return f'₹{value_inr:,.0f}'
+
+
+def fmt_cr_amount(value_cr: float) -> str:
+    if abs(value_cr - round(value_cr)) < 0.005:
+        return f'₹{value_cr:,.0f} Cr'
+    return f'₹{value_cr:,.2f} Cr'
+
+
 def safe_badge(direction: str | None, *, evidence_adequate: bool = True, severe_divergence: bool = False) -> str:
     """Never show a green bullish badge when evidence quality is inadequate or models strongly disagree."""
     if severe_divergence or not evidence_adequate:
-        if direction in ('potentially_negative', 'negative'):
-            return '🟡'
         return '🟡'
     if direction in ('positive', 'potentially_positive'):
         return '🟢'
@@ -139,10 +170,67 @@ def safe_badge(direction: str | None, *, evidence_adequate: bool = True, severe_
 
 
 def short_company_name(name: str, ticker: str | None = None) -> str:
-    """Strip legal boilerplate ('Limited', 'Corporation Limited') so headers stay crisp on mobile."""
-    cleaned = re.sub(r'\b(?:corporation\s+limited|private\s+limited|limited|ltd\.?|corp\.?|india\s+limited)\b', '', str(name or ''), flags=re.I)
-    cleaned = ' '.join(cleaned.split()).strip(' -·,')
-    return cleaned or (ticker or str(name or 'Company'))
+    """Strip legal boilerplate ('Limited', 'Private Limited') and title-case ALL-CAPS names."""
+    raw = str(name or '')
+    # Strip trailing BSE scrip code "(537392)"
+    raw = re.sub(r'\s*\(\d{5,7}\)\s*$', '', raw).strip()
+    cleaned = re.sub(r'\b(?:private\s+limited|corporation\s+limited|india\s+limited|limited|limite|ltd\.?|lt\.?)\b', '', raw, flags=re.I)
+    # Strip truncated single-letter BSE registry suffix like "INTERARCH BUILDING SOLUTIONS L"
+    cleaned = re.sub(r'\s+L$', '', cleaned, flags=re.I)
+    cleaned = ' '.join(cleaned.split()).strip(' -·,.')
+    if not cleaned:
+        return ticker or raw or 'Company'
+    # Convert ALL-CAPS exchange registry names cleanly while preserving short acronyms (SPML, UTL, KCP, IDBI)
+    if cleaned.isupper() and len(cleaned) > 6:
+        acronyms = {'SPML', 'UTL', 'KCP', 'IDBI', 'NCLT', 'BHEL', 'NTPC', 'ONGC', 'GAIL', 'BPCL', 'HPCL', 'IOCL', 'RVNL', 'IRCON', 'NBCC', 'KEC', 'KPIL', 'NCC', 'PNC', 'PNCINFRA', 'REIT', 'IT', 'EPC', 'SEBI'}
+        words = []
+        for w in cleaned.split():
+            if w in acronyms or (len(w) <= 3 and w.isalpha() and w not in ('OF', 'AND', 'THE', 'FOR', 'AIR', 'OIL', 'GAS')):
+                words.append(w)
+            elif w in ('OF', 'AND', 'THE', 'FOR'):
+                words.append(w.lower())
+            else:
+                words.append(w.capitalize())
+        cleaned = ' '.join(words)
+    return cleaned
+
+
+def _clean_prose(text: str) -> str:
+    """Strip raw XBRL tags, regulatory boilerplate, and internal processing jargon from display text."""
+    if not text:
+        return ''
+    s = str(text)
+    s = re.sub(r'\b[A-Z][A-Za-z0-9]{10,}\s*\[contextRef=[^\]]+\]\s*:?\s*[^\s]*', '', s)
+    s = re.sub(r'\[contextRef=[^\]]+\]', '', s)
+    s = re.sub(r'\s*\(source_id\s*:\s*[^)]+\)', '', s, flags=re.I)
+    s = re.sub(r'\s*Factual\s+(?:corporate\s+)?disclosure\s+verified\s+locally;?\s*(?:not\s+a\s+(?:market|price)\s+prediction(?:\s+or\s+earnings\s+forecast)?)?\.?', '', s, flags=re.I)
+    s = re.sub(r'\s*Preliminary\s+factual\s+notice\.?', '', s, flags=re.I)
+    s = re.sub(r'\s*Not\s+a\s+(?:market|price)\s+prediction\.?', '', s, flags=re.I)
+    s = re.sub(r'\b(?:pursuant\s+to|in\s+terms\s+of|under)\s+regulation\s+(?:30|7\s*\(\s*2\s*\)|29\s*\(\s*[12]\s*\)|31\s*\(\s*[12]\s*\))[^.,;]{0,90}(?:2011|2015)[, ]*', '', s, flags=re.I)
+    s = re.sub(r'\s+', ' ', s).strip(' ;,-')
+    return s
+
+
+def _is_generic_risk(text: str) -> bool:
+    if not text or not text.strip():
+        return True
+    return any(p.search(text) for p in _GENERIC_RISK_PATTERNS)
+
+
+def _repeats_headline(sentence: str, company: str, headline: str) -> bool:
+    """Return True if sentence adds no information beyond the company + headline."""
+    def toks(val: str) -> set[str]:
+        stop = {'the', 'and', 'for', 'with', 'from', 'that', 'this', 'has', 'have', 'was', 'were',
+                'company', 'limited', 'ltd', 'worth', 'confirmed', 'disclosed', 'received', 'reported',
+                'official', 'filing', 'disclosure', 'statutory', 'sebi', 'pit', 'sast', 'inr', 'cr', 'crore'}
+        return {w for w in re.findall(r'[a-z0-9]{2,}', val.lower()) if w not in stop}
+    s_t = toks(sentence)
+    h_t = toks(f'{company} {headline}')
+    if not s_t:
+        return True
+    if len(s_t - h_t) == 0:
+        return True
+    return len(s_t) >= 4 and (len(s_t & h_t) / len(s_t)) >= 0.70
 
 
 def _safe_links(pairs: list[tuple[str, str]]) -> str:
@@ -159,9 +247,24 @@ def _enforce_telegram_limit(text: str) -> str:
     return text
 
 
+def _iso_date_ist(iso_ts: str | None) -> str | None:
+    if not iso_ts:
+        return None
+    try:
+        raw = str(iso_ts).strip()
+        if len(raw) == 10:
+            return raw
+        return datetime.fromisoformat(raw.replace('Z', '+00:00')).astimezone(IST).date().isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
 def render_commodity_alert(item: dict, *, outlook: dict | None = None, mcx_quote: dict | None = None,
                            now: datetime | None = None, ai_investigation: dict | None = None) -> str:
-    """Render mobile-first Telegram message for Weather, EIA Storage/Crude, Macro, News, or Scheduled Catalyst."""
+    """Render mobile-first Telegram message for Weather, EIA Storage/Crude, Macro, News, or Scheduled Catalyst.
+
+    Natural Gas weather preserves the existing layout, removing only delivery timestamps and redundant text.
+    """
     now = now or datetime.now(timezone.utc)
     asset = item.get('asset', 'natural_gas')
     asset_hdr = ASSET_HEADERS.get(asset, asset.upper().replace('_', ' '))
@@ -170,9 +273,8 @@ def render_commodity_alert(item: dict, *, outlook: dict | None = None, mcx_quote
     direction = item.get('direction') or 'uncertain'
     links = item.get('links') or []
     dash_url = dashboard_link(f'commodities?asset={asset}')
-    now_ist = fmt_ist_short(now.isoformat())
 
-    # 1. WEATHER FORECAST REVISION (Example A design)
+    # 1. WEATHER FORECAST REVISION — preserve existing layout, strip delivery timestamp & redundant text
     if family == 'weather' or str(item.get('key', '')).startswith('weather:'):
         prov = item.get('per_model_provenance') or {}
         agreement = item.get('model_agreement') or {}
@@ -193,18 +295,17 @@ def render_commodity_alert(item: dict, *, outlook: dict | None = None, mcx_quote
                 'Warmer US forecast' if metric == 'HDD' else ('Hotter US forecast' if item.get('magnitude', 0) > 0 else 'Cooler US forecast')
             )
 
-        # Line 1: What changed; Line 2: Why it matters (60-100 word mobile target)
         if opp_dir:
-            why_line = 'GFS and ECMWF moved in opposite directions — hold directional conviction until models align.'
+            why_line = 'GFS and ECMWF moved in opposite directions; directional conviction awaits alignment.'
         elif severe_div:
-            temperature_shift = ("colder" if item.get("magnitude", 0) > 0 else "warmer") if metric == "HDD" else ("hotter" if item.get("magnitude", 0) > 0 else "cooler")
-            why_line = f"Both models shifted {temperature_shift} for {span or 'the window'}, but disagree by {agreement.get('absolute_spread_pct', 0):.0f}% on cold intensity."
+            temperature_shift = ('colder' if item.get('magnitude', 0) > 0 else 'warmer') if metric == 'HDD' else ('hotter' if item.get('magnitude', 0) > 0 else 'cooler')
+            why_line = f"Both models shifted {temperature_shift} for {span or 'the window'}, but disagree by {agreement.get('absolute_spread_pct', 0):.0f}% on intensity."
         elif direction == 'potentially_positive':
             why_line = f"Colder revision raises US heating demand for {span or 'the forecast window'}."
         elif direction == 'potentially_negative':
             why_line = f"Warmer revision lowers US heating demand for {span or 'the forecast window'}."
         else:
-            why_line = f"US heating demand shifted for {span or 'the forecast window'}; cross-model confirmation pending."
+            why_line = f"US heating demand shifted for {span or 'the forecast window'}."
 
         lines = [
             f'{badge} <b>{asset_hdr} · {html.escape(headline)}</b>',
@@ -232,7 +333,7 @@ def render_commodity_alert(item: dict, *, outlook: dict | None = None, mcx_quote
                 elif m['anomaly_vs_normal'] > 5.0:
                     norm_gap = f" · {m['anomaly_vs_normal']:.0f} colder than normal"
             lines.append(
-                f"{flag} <b>{m_lbl}</b> {m['previous']:.1f} → {m['latest']:.1f} HDD ({arrow}{abs(m['change']):.1f}{pct_s}{norm_gap}){html.escape(init_s)}"
+                f"{flag} <b>{m_lbl}</b> {m['previous']:.1f} → {m['latest']:.1f} {metric} ({arrow}{abs(m['change']):.1f}{pct_s}{norm_gap}){html.escape(init_s)}"
             )
         if normal_val:
             lines.append(f'<i>9-division seasonal normal: ~{normal_val:.0f} {metric}</i>')
@@ -245,36 +346,34 @@ def render_commodity_alert(item: dict, *, outlook: dict | None = None, mcx_quote
             )
         if agreement.get('mixed_initialization_times'):
             caveats.append('different initialization times')
-        if severe_div:
-            caveats.append('confidence under verification')
         if caveats:
             joined = '; '.join(caveats)
             lines.append('')
             lines.append('⚠️ ' + html.escape(joined[0].upper() + joined[1:] + '.'))
 
-        px_str = (
-            f"MCX {mcx_quote['symbol']} ₹{mcx_quote['last_price']:,.2f} ({mcx_quote['change_pct']:+.2f}%) · {mcx_quote.get('status', '')}"
-            if mcx_quote and mcx_quote.get('is_live') and mcx_quote.get('last_price')
-            else f"Price unavailable ({(mcx_quote or {}).get('status', 'feed offline')})"
-        )
-        lines.append(f'<b>Price</b> — {html.escape(px_str)}')
-        lines.append('')
-        lines.append(f'<i>Sent {html.escape(now_ist)}</i>')
+        if mcx_quote and mcx_quote.get('is_live') and mcx_quote.get('last_price'):
+            px_str = f"MCX {mcx_quote['symbol']} ₹{mcx_quote['last_price']:,.2f} ({mcx_quote['change_pct']:+.2f}%)"
+            lines.append(f'<b>Price</b> — {html.escape(px_str)}')
+
         link_pairs = [('Full analysis', dash_url)]
         for idx, u in enumerate(links[:2], 1):
             link_pairs.append((f'Model {idx}', u))
         link_bar = _safe_links(link_pairs)
         if link_bar:
+            lines.append('')
             lines.append(link_bar)
         return _enforce_telegram_limit('\n'.join(lines))
 
-    # 2. EIA STORAGE / CRUDE INVENTORY RELEASE (Example C design)
+    # 2. EIA STORAGE / CRUDE INVENTORY RELEASE
     if family in ('storage', 'inventory') or str(item.get('key', '')).startswith(('storage:', 'inventory:')):
         comp = item.get('comparisons') or {}
         is_gas = asset == 'natural_gas'
-        badge = '⚡'
         title_tag = 'EIA Storage' if is_gas else 'EIA Crude Oil'
-        lines = [f'{badge} <b>{asset_hdr} · {title_tag}</b>']
+        pub_s = fmt_ist_compact(item.get('as_of'))
+        lines = [f'⚡ <b>{asset_hdr} | {title_tag}</b>']
+        if pub_s:
+            lines.append(f'📅 {html.escape(pub_s)}')
+        lines.append('')
         if is_gas:
             act = comp.get('absolute_change_bcf')
             seas_dev = comp.get('seasonal_deviation_bcf')
@@ -282,143 +381,223 @@ def render_commodity_alert(item: dict, *, outlook: dict | None = None, mcx_quote
             surplus = comp.get('stock_surplus_bcf')
             if act is not None:
                 verb = 'Withdrawal' if act < 0 else 'Injection'
-                lines.append(f'{verb} — <b>{abs(act):g} Bcf</b> ({act:+g} Bcf)')
+                lines.append(f'{verb}: <b>{abs(act):g} Bcf</b> ({act:+g} Bcf)')
             if surp is not None:
                 exp_v = act - surp if act is not None else None
                 if exp_v is not None:
-                    lines.append(f'Expected — {abs(exp_v):g} Bcf')
+                    lines.append(f'Expected: <b>{abs(exp_v):g} Bcf</b>')
                 e_icon = '🟢' if surp < 0 else ('🔴' if surp > 0 else '⚪')
                 e_txt = 'tighter than expected' if surp < 0 else ('looser than expected' if surp > 0 else 'in line with expectations')
-                lines.append(f'{e_icon} {abs(surp):g} Bcf {e_txt}')
-            else:
-                lines.append('Expected — Consensus unavailable')
+                lines.append(f'{e_icon} <b>{abs(surp):g} Bcf</b> {e_txt}')
             if seas_dev is not None and act is not None:
                 seas_v = act - seas_dev
                 s_icon = '🟢' if seas_dev < 0 else ('🔴' if seas_dev > 0 else '⚪')
                 s_txt = 'tighter than seasonal' if seas_dev < 0 else ('looser than seasonal' if seas_dev > 0 else 'matching seasonal')
-                lines.append(f'Seasonal — {abs(seas_v):g} Bcf · {s_icon} {abs(seas_dev):g} Bcf {s_txt}')
+                lines.append(f'Seasonal: {abs(seas_v):g} Bcf · {s_icon} <b>{abs(seas_dev):g} Bcf</b> {s_txt}')
             if surplus is not None:
-                lines.append(f'Storage vs 5Y avg — <b>{surplus:+,} Bcf</b>')
+                lines.append(f'Storage vs 5Y avg: <b>{surplus:+,} Bcf</b>')
         else:
             act = comp.get('absolute_change_million_bbl')
             seas_dev = comp.get('seasonal_deviation_million_bbl')
             surp = comp.get('consensus_surprise_million_bbl')
             if act is not None:
                 verb = 'Draw' if act < 0 else 'Build'
-                lines.append(f'Commercial crude — <b>{verb} {abs(act):.2f}M bbl</b> ({act:+.2f}M)')
+                lines.append(f'Commercial crude: <b>{verb} {abs(act):.2f}M bbl</b> ({act:+.2f}M)')
             if surp is not None:
                 e_icon = '🟢' if surp < 0 else '🔴'
-                lines.append(f'{e_icon} {abs(surp):.2f}M {"tighter" if surp < 0 else "looser"} than consensus')
+                lines.append(f'{e_icon} <b>{abs(surp):.2f}M</b> {"tighter" if surp < 0 else "looser"} than consensus')
             if seas_dev is not None:
                 s_icon = '🟢' if seas_dev < 0 else '🔴'
-                lines.append(f'{s_icon} {abs(seas_dev):.2f}M {"tighter" if seas_dev < 0 else "looser"} than 5Y seasonal median')
-        lines.append('')
-        lines.append('<b>Interpretation</b>')
-        lines.append(html.escape(complete_sentences(item.get('why') or item.get('facts') or '', 260)))
-        px_str = (
-            f"MCX {mcx_quote['symbol']} ₹{mcx_quote['last_price']:,.2f} ({mcx_quote['change_pct']:+.2f}%)"
-            if mcx_quote and mcx_quote.get('is_live') and mcx_quote.get('last_price')
-            else f"Awaiting verified live feed ({(mcx_quote or {}).get('status', 'unavailable')})"
-        )
-        lines.append(f'<b>Price status</b> — {html.escape(px_str)}')
-        pub_s = fmt_ist_short(item.get('as_of'))
-        lines.append('')
-        time_lbl = item.get('time_label') or 'Published'
-        lines.append(f'<i>{html.escape(time_lbl)} {html.escape(pub_s)} · Sent {html.escape(now_ist)}</i>')
-        link_pairs = [('Full breakdown', dash_url)]
+                lines.append(f'{s_icon} <b>{abs(seas_dev):.2f}M</b> {"tighter" if seas_dev < 0 else "looser"} than 5Y seasonal')
+        why_clean = _clean_prose(item.get('why') or item.get('facts') or '')
+        if why_clean:
+            lines.append('')
+            lines.append(html.escape(complete_sentences(why_clean, 220)))
+        if mcx_quote and mcx_quote.get('is_live') and mcx_quote.get('last_price'):
+            px_str = f"MCX {mcx_quote['symbol']} ₹{mcx_quote['last_price']:,.2f} ({mcx_quote['change_pct']:+.2f}%)"
+            lines.append(f'💹 {html.escape(px_str)}')
+        link_pairs = []
         if links:
             link_pairs.append(('Official EIA', links[0]))
+        link_pairs.append(('Commodity analysis', dash_url))
+        lines.append('')
         lines.append(_safe_links(link_pairs))
         return _enforce_telegram_limit('\n'.join(lines))
 
     # 3. SCHEDULED EVENT REMINDER
     if cat == 'upcoming_catalyst' or family == 'upcoming_catalyst':
         lines = [
-            f'⏰ <b>{asset_hdr} · Upcoming catalyst</b>',
-            html.escape(complete_sentences(item.get('title', 'Scheduled release'), 160)),
-            '',
-            html.escape(complete_sentences(item.get('facts', ''), 320)),
-            '',
-            f'<i>Reminder only — not a directional signal · Sent {html.escape(now_ist)}</i>',
+            f'⏰ <b>{asset_hdr} | Upcoming Catalyst</b>',
+            html.escape(complete_sentences(item.get('title', 'Scheduled release'), 140)),
         ]
-        link_pairs = [('Commodity workspace', dash_url)]
+        facts_s = _clean_prose(item.get('facts', ''))
+        if facts_s:
+            lines.append('')
+            lines.append(html.escape(complete_sentences(facts_s, 240)))
+        link_pairs = []
         if links:
             link_pairs.append(('Official schedule', links[0]))
+        link_pairs.append(('Commodity analysis', dash_url))
+        lines.append('')
         lines.append(_safe_links(link_pairs))
         return _enforce_telegram_limit('\n'.join(lines))
 
     # 4. GENERAL COMMODITY CATALYST (Macro, Geopolitical, LNG, Gold/Silver)
     ev_adequate = item.get('evidence_confidence') not in ('secondary_market_report', 'open_status_unconfirmed', 'under_verification_model_divergence')
     badge = safe_badge(direction, evidence_adequate=ev_adequate)
-    lines = [
-        f'{badge} <b>{asset_hdr} · {html.escape(complete_sentences(item.get("title", "Update"), 110).rstrip("."))}</b>',
-    ]
-    if item.get('as_of'):
-        age = fmt_age_label(item['as_of'], now)
-        lines.append(f"🕒 {html.escape(fmt_ist_short(item['as_of']))}" + (f' ({age})' if age else ''))
+    title_s = complete_sentences(item.get('title', 'Update'), 110).rstrip('.')
+    lines = [f'{badge} <b>{asset_hdr} | {html.escape(title_s)}</b>']
+    pub_s = fmt_ist_compact(item.get('as_of'))
+    if pub_s:
+        lines.append(f'📅 {html.escape(pub_s)}')
     elif item.get('observation_date'):
-        lines.append(f"📅 Notice date: {html.escape(item['observation_date'])} (exact time unverified)")
-    lines.append('')
-    lines.append('<b>Facts</b>')
-    lines.append(html.escape(complete_sentences(item.get('facts', ''), 340)))
-    lines.append('')
-    lines.append('<b>Why it matters</b>')
-    lines.append(html.escape(complete_sentences(item.get('why', ''), 260)))
-    risks = list(dict.fromkeys((item.get('opposing_factors') or []) + ([item['gaps']] if item.get('gaps') else [])))
+        obs_d = fmt_date_short(item['observation_date'])
+        if obs_d:
+            lines.append(f'📅 {html.escape(obs_d)}')
+    facts_s = _clean_prose(item.get('facts', ''))
+    if facts_s:
+        lines.append('')
+        lines.append(html.escape(complete_sentences(facts_s, 240)))
+    why_s = _clean_prose(item.get('why', ''))
+    if why_s and not _repeats_headline(why_s, asset_hdr, title_s) and why_s.lower() != facts_s.lower():
+        lines.append(html.escape(complete_sentences(why_s, 200)))
+    risks = [r for r in dict.fromkeys((item.get('opposing_factors') or []) + ([item['gaps']] if item.get('gaps') else [])) if not _is_generic_risk(r)]
     if risks:
         lines.append('')
-        lines.append(f"<b>Risk / Watch</b> — {html.escape(complete_sentences(risks[0], 220))}")
-    if outlook and outlook.get('direction') and outlook['direction'] != direction:
-        lines.append(f"<b>Broader outlook</b> — {html.escape(outlook['direction'].replace('_', ' ').capitalize())}")
+        lines.append(f"⚠️ {html.escape(complete_sentences(risks[0], 180))}")
     if (ai_investigation and ai_investigation.get('ai_used')
             and (ai_investigation.get('investigation') or {}).get('mechanism')
             and not ai_investigation['investigation'].get('abstain')
             and ai_investigation.get('critique_status') in ('reviewed', 'not_required')):
-        reviewed=ai_investigation['investigation']
-        lines.append(f"<b>Research view</b> — {html.escape(complete_sentences(reviewed['mechanism'], 220))}")
-        balance=reviewed.get('evidence_weighting_explanation')
-        if balance:
-            lines.append(f"<b>Evidence balance</b> — {html.escape(complete_sentences(balance, 220))}")
-        alternatives=reviewed.get('alternative_hypotheses') or []
-        if alternatives:
-            lines.append(f"<b>Alternative</b> — {html.escape(complete_sentences(alternatives[0], 180))}")
-        checks=reviewed.get('next_checks') or (ai_investigation.get('investigation_plan') or {}).get('missing_information') or []
-        if checks:
-            lines.append(f"<b>Next check</b> — {html.escape(complete_sentences(checks[0], 180))}")
-        critique=ai_investigation.get('critique') or {}
-        if ai_investigation.get('critique_status')=='reviewed' and critique.get('independent_reason'):
-            lines.append(f"<b>Critic</b> — {html.escape(complete_sentences(critique['independent_reason'], 180))}")
-    lines.append('')
-    lines.append(f'<i>Sent {html.escape(now_ist)} · Verified data check · Not a price prediction</i>')
-    link_pairs = [('Full analysis', dash_url)]
+        reviewed = ai_investigation['investigation']
+        lines.append(html.escape(complete_sentences(reviewed['mechanism'], 190)))
+    link_pairs = []
     if links:
         link_pairs.append(('Official source', links[0]))
+    link_pairs.append(('Commodity analysis', dash_url))
+    lines.append('')
     lines.append(_safe_links(link_pairs))
     return _enforce_telegram_limit('\n'.join(lines))
+
+
+def _equity_headline(ev_type: str, assessment: dict, fact: dict | None, loans: list[dict]) -> str:
+    order = (fact or {}).get('order_value_cr')
+    foreign_amt = (fact or {}).get('foreign_order_amount')
+    insider = assessment.get('insider_details') or {}
+
+    if ev_type == 'insider_transaction':
+        act = insider.get('action') or (fact or {}).get('transaction_action') or ''
+        role = (insider.get('person_role') or (fact or {}).get('person_role') or '').lower()
+        who_tag = 'CFO' if 'cfo' in role or 'chief financial' in role else (
+            'CEO' if 'ceo' in role or 'chief executive' in role else (
+                'Promoter' if 'promoter' in role else (
+                    'MD' if 'managing director' in role else (
+                        'Director' if 'director' in role else 'Insider'
+                    )
+                )
+            )
+        )
+        if act == 'acquisition':
+            return f'{who_tag} Open-Market Purchase' if insider.get('mode') == 'open_market' else f'{who_tag} Share Purchase'
+        if act == 'disposal':
+            return f'{who_tag} Open-Market Sale' if insider.get('mode') == 'open_market' else f'{who_tag} Share Sale'
+        return f'{who_tag} Share Transaction'
+
+    if ev_type == 'sast_shareholding':
+        act = insider.get('action') or (fact or {}).get('transaction_action') or ''
+        role = (insider.get('person_role') or (fact or {}).get('person_role') or '').lower()
+        who_tag = 'Promoter' if ('promoter' in role or (fact or {}).get('is_promoter')) else 'Major Shareholder'
+        if act == 'acquisition':
+            return f'{who_tag} Stake Acquisition'
+        if act == 'disposal':
+            return f'{who_tag} Stake Sale'
+        return 'Substantial Shareholding Change'
+
+    if ev_type == 'promoter_pledge':
+        act = insider.get('action') or (fact or {}).get('transaction_action') or ''
+        if act == 'pledge_invocation':
+            return 'Promoter Pledge Invoked'
+        if act == 'pledge_release':
+            return 'Promoter Pledge Released'
+        return 'Promoter Shares Pledged'
+
+    if loans:
+        total_cr = sum(a['amount_cr'] for a in loans if a.get('amount_cr'))
+        if len(loans) > 1 and total_cr:
+            return f'{fmt_cr_amount(total_cr)} Inter-Corporate Loans'
+        if total_cr:
+            sec = loans[0].get('security', '')
+            sec_s = f'{sec.capitalize()} ' if sec in ('unsecured', 'secured') else ''
+            return f'{fmt_cr_amount(total_cr)} {sec_s}Loan'
+        return 'Inter-Corporate Loan'
+
+    if ev_type in ('order_win', 'order_cancellation'):
+        suffix = 'Order Win' if ev_type == 'order_win' else 'Order Cancelled'
+        if order:
+            return f'{fmt_cr_amount(order)} {suffix}'
+        if foreign_amt and foreign_amt.get('raw'):
+            return f"{foreign_amt['raw']} {suffix}"
+        return suffix
+
+    if ev_type == 'acquisition_disclosure':
+        deal_cr = (fact or {}).get('deal_value_cr')
+        if deal_cr:
+            return f'{fmt_cr_amount(deal_cr)} Acquisition'
+        return 'Acquisition Update'
+
+    if ev_type == 'insolvency_or_debt_event':
+        wh = (assessment.get('what_happened') or '').lower()
+        if ('nclt' in wh or 'national company law tribunal' in wh) and ('property' in wh or 'application' in wh):
+            return 'NCLT Proceeding Disclosed'
+        if 'cirp' in wh or 'insolvency' in wh:
+            return 'Insolvency Proceedings'
+        if 'default' in wh:
+            return 'Debt Payment Default'
+        return 'Insolvency / Debt Update'
+
+    if ev_type == 'material_corporate_development':
+        wh = (assessment.get('what_happened') or '').lower()
+        if 'inter-corporate loan' in wh or 'loan agreement' in wh:
+            return 'Inter-Corporate Loan'
+        if 'solar' in wh and ('plant' in wh or 'commission' in wh or 'power' in wh):
+            return 'Solar Power Project Update'
+        if 'acquisit' in wh:
+            return 'Acquisition Update'
+        if 'capacity' in wh or 'plant' in wh:
+            return 'Capacity / Plant Update'
+
+    return EVENT_TYPE_SHORT_LABELS.get(ev_type, ev_type.replace('_', ' ').title())
 
 
 def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
                         analysis: dict | None = None, *, now: datetime | None = None,
                         notification_type: str = 'investigated_intelligence') -> str:
-    """Render mobile-first 5-second scannable equity Telegram alert (Example B design).
+    """Render concise, mobile-first Telegram HTML equity alert.
 
-    Guarantees ZERO mid-sentence truncations, ZERO generic 'material corporate development' text,
-    and explicit handling of multi-agreement disclosures (e.g. Neueon ₹40 Cr + ₹50 Cr loans).
+    Strict structure:
+      1. {badge} <b>{Company Name} | {Meaningful Headline}</b>
+      2. 📅 {29 Dec · 3:56 PM IST} (earliest verified public disclosure timestamp)
+      3. One short sentence explaining what happened (never repeating headline).
+      4. Key numerical facts on individual lines (omitting unavailable optional fields).
+      5. Additional context only when genuinely informative (specific risks / contradictions).
+      6. Official source and company analysis links at bottom.
     """
-    now = now or datetime.now(timezone.utc)
     issuer = assessment.get('issuer') or {}
     ticker = issuer.get('ticker') or ''
-    short_name = short_company_name(issuer.get('name') or event.get('title') or 'Company', ticker)
+    raw_name = issuer.get('name') or event.get('title') or ticker or 'Company'
+    company_name = short_company_name(raw_name, ticker)
+    if ticker and ticker.isdecimal() and issuer.get('status') not in (
+        'official_security_directory', 'official_bse_index_identity_without_directory_match', 'exact_research_universe'
+    ):
+        company_name = ticker
+
     direction = assessment.get('direction') or 'uncertain'
     ev_type = assessment.get('event_type') or 'corporate_filing'
-    ev_label = EVENT_TYPE_SHORT_LABELS.get(ev_type, ev_type.replace('_', ' ').capitalize())
     fc = assessment.get('financial_context') or {}
     mat = assessment.get('financial_materiality') or 'undetermined'
     loans = assessment.get('loan_agreements') or []
-    withheld = assessment.get('decision') != 'deliver'
-
     contradictions = assessment.get('filing_contradictions') or []
-    # Never emit green bullish badge when financial denominator/evidence is inadequate or filing contradicts itself
+
     ev_adequate = bool(
         assessment.get('evidence_quality') != 'official_source_incomplete_text'
         and direction in ('potentially_positive', 'potentially_negative', 'mixed')
@@ -426,119 +605,182 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
         and not contradictions
     )
     badge = safe_badge(direction, evidence_adequate=ev_adequate)
+    headline = _equity_headline(ev_type, assessment, fact, loans)
 
-    # Concise headline (no generic 'material corporate development' and no repeated full legal name)
+    # 1. Header line: Company name | Meaningful event headline
+    lines = [f'{badge} <b>{html.escape(company_name)} | {html.escape(headline)}</b>']
+
+    # 2. Second line: earliest verified public disclosure timestamp (NO Sent time, NO relative "2m ago")
+    pub_ts = None
+    if event.get('publication_basis') != 'official_date_only_conservative_bound':
+        pub_ts = event.get('earliest_published_at') or event.get('original_published_at') or event.get('published_at')
+    pub_compact = fmt_ist_compact(pub_ts)
+    if pub_compact:
+        lines.append(f'📅 {html.escape(pub_compact)}')
+
+    # 3. One short sentence explaining what happened (never repeat the headline verbatim)
     order = (fact or {}).get('order_value_cr')
+    foreign_amt = (fact or {}).get('foreign_order_amount')
     insider = assessment.get('insider_details') or {}
-    if insider and ev_type == 'insider_transaction':
-        act = insider.get('action') or 'transaction'
-        headline = 'Promoter / Management Share Purchase (SEBI PIT)' if act == 'acquisition' else (
-            'Promoter / Management Share Sale (SEBI PIT)' if act == 'disposal' else 'Disclosed Insider Transaction (SEBI PIT)'
-        )
-    elif loans:
-        total_cr = sum(a['amount_cr'] for a in loans if a.get('amount_cr'))
-        if len(loans) > 1 and total_cr:
-            headline = f'₹{total_cr:,.0f} Cr loans ({len(loans)} agreements)'
-        elif total_cr:
-            sec = loans[0].get('security', '')
-            sec_s = f'{sec} ' if sec in ('unsecured', 'secured') else ''
-            headline = f'₹{total_cr:,.0f} Cr {sec_s}loan'
-        else:
-            headline = 'Inter-corporate loan'
-    elif order and ev_type in ('order_win', 'order_cancellation'):
-        headline = f"₹{order:,.0f} Cr {'order win' if ev_type == 'order_win' else 'order cancelled'}"
-    else:
-        headline = ev_label
+    is_shareholding = ev_type in ('insider_transaction', 'sast_shareholding', 'promoter_pledge')
 
-    header_ident = ticker if ticker else short_name.upper()[:24]
-    if ticker.isdecimal() and issuer.get('name') and issuer.get('status') in (
-            'official_security_directory','official_bse_index_identity_without_directory_match','exact_research_universe'):
-        header_ident = short_name
-    summary = assessment.get('what_happened') or assessment.get('reason') or ''
-    if not analysis and order and ev_type in ('order_win', 'order_cancellation'):
-        action = 'received a confirmed order' if ev_type == 'order_win' else 'disclosed a contract cancellation'
+    summary = ''
+    if is_shareholding:
+        person = insider.get('person_name') or (fact or {}).get('person_name')
+        role = insider.get('person_role') or (fact or {}).get('person_role')
+        act = insider.get('action') or (fact or {}).get('transaction_action') or ''
+        mode = insider.get('mode') or (fact or {}).get('transaction_mode') or 'unspecified'
+        shares = insider.get('shares') or (fact or {}).get('shares')
+        who_s = f'{person} ({role})' if (person and role) else (person or role or 'A company insider')
+        verb_map = {
+            'acquisition': 'acquired',
+            'disposal': 'sold',
+            'pledge_creation': 'pledged',
+            'pledge_release': 'released a pledge on',
+            'pledge_invocation': 'had a pledge invoked on',
+        }
+        verb = verb_map.get(act, 'reported a transaction in')
+        qty_s = f'{shares:,} shares' if shares else 'equity shares'
+        via_s = ' in the open market' if mode == 'open_market' else ''
+        summary = f'{who_s} {verb} {qty_s} of {company_name}{via_s}.'
+    elif ev_type in ('order_win', 'order_cancellation'):
         cp = (fact or {}).get('counterparty')
-        summary = f'{short_name} {action} worth ₹{order:,.2f} Cr' + (f' from {cp}.' if cp else '.')
-    why = assessment.get('why_it_matters') or ''
-    # Strip internal processing boilerplate so mobile notifications stay concise and factual
-    why = re.sub(r'\s*Factual corporate disclosure verified locally; not a market prediction or earnings forecast\.?', '', why, flags=re.I).strip()
-    distinct_why = why if (why and why.strip().lower() != summary.strip().lower()) else ''
+        proj = (fact or {}).get('project')
+        if ev_type == 'order_win':
+            if cp and proj:
+                summary = f'Awarded a contract by {cp} for {proj[0].lower() + proj[1:] if len(proj) > 1 and proj[0].isupper() and not proj[:2].isupper() else proj}.'
+            elif cp:
+                summary = f'Awarded a confirmed contract by {cp}.'
+            elif proj:
+                summary = f'Secured a confirmed order for {proj[0].lower() + proj[1:] if len(proj) > 1 and proj[0].isupper() and not proj[:2].isupper() else proj}.'
+            else:
+                raw_wh = _clean_prose(assessment.get('what_happened') or '')
+                if raw_wh and not _repeats_headline(raw_wh, company_name, headline):
+                    summary = complete_sentences(raw_wh, 190)
+        else:
+            raw_wh = _clean_prose(assessment.get('what_happened') or '')
+            summary = complete_sentences(raw_wh, 190) if raw_wh else f'Disclosed cancellation of a previously awarded contract.'
+    else:
+        raw_wh = _clean_prose(assessment.get('what_happened') or '')
+        if raw_wh and not _repeats_headline(raw_wh, company_name, headline):
+            summary = complete_sentences(raw_wh, 210)
+        else:
+            raw_why = _clean_prose(assessment.get('why_it_matters') or '')
+            if raw_why and not _repeats_headline(raw_why, company_name, headline):
+                summary = complete_sentences(raw_why, 210)
 
-    # Line 1: Header; Line 2: Verified fact; Line 3: Financial / insider figures (concise, zero internal jargon)
-    lines = [f'{badge} <b>{html.escape(header_ident)} · {html.escape(headline)}</b>']
     if summary:
-        lines.append(html.escape(complete_sentences(summary, 240)))
-    if distinct_why:
-        lines.append(f'<b>Potential impact:</b> {html.escape(complete_sentences(distinct_why, 180))}')
+        lines.append('')
+        lines.append(html.escape(complete_sentences(summary, 210)))
 
-    # Structured scannable facts for insider disclosures, loans, or orders
-    if insider and ev_type == 'insider_transaction':
-        bits = []
-        if insider.get('person_name'):
-            who = insider['person_name'] + (f" ({insider['person_role']})" if insider.get('person_role') else '')
-            bits.append(f'👤 {who}')
-        if insider.get('shares'):
-            bits.append(f"📊 {insider['shares']:,} shares")
-        if insider.get('value_inr'):
-            v = insider['value_inr']
-            bits.append(f"💰 ₹{v/1e7:,.2f} Cr" if v >= 1e7 else f"💰 ₹{v/1e5:,.2f} lakh")
-        if insider.get('mode') and insider['mode'] != 'unspecified':
-            bits.append(insider['mode'].replace('_', ' ').title())
-        if insider.get('tx_date'):
-            bits.append(f"Date: {insider['tx_date']}")
-        if bits:
-            lines.append('')
-            lines.append(html.escape(' · '.join(bits)))
-        hist = insider.get('insider_history') or {}
+    # 4. Key numerical facts on individual lines (bold numbers, omit unavailable optional info)
+    fact_lines: list[str] = []
+    if is_shareholding:
+        person = insider.get('person_name') or (fact or {}).get('person_name')
+        role = insider.get('person_role') or (fact or {}).get('person_role')
+        act = insider.get('action') or (fact or {}).get('transaction_action') or ''
+        mode = insider.get('mode') or (fact or {}).get('transaction_mode') or 'unspecified'
+        shares = insider.get('shares') or (fact or {}).get('shares')
+        val_inr = insider.get('value_inr') or (fact or {}).get('transaction_value_inr')
+        pct_chg = insider.get('pct_change') if insider.get('pct_change') is not None else (fact or {}).get('pct_change')
+        pre_pct = insider.get('pre_holding_pct') if insider.get('pre_holding_pct') is not None else (fact or {}).get('pre_holding_pct')
+        post_pct = insider.get('post_holding_pct') if insider.get('post_holding_pct') is not None else (fact or {}).get('post_holding_pct')
+        tx_date = insider.get('tx_date') or (fact or {}).get('transaction_date')
+
+        party_label = 'Buyer' if act == 'acquisition' else ('Seller' if act == 'disposal' else 'Party')
+        if person:
+            rel_s = f' ({role})' if role else ''
+            fact_lines.append(f'👤 {party_label}: <b>{html.escape(person)}</b>{html.escape(rel_s)}')
+        elif role:
+            fact_lines.append(f'👤 {party_label}: <b>{html.escape(role)}</b>')
+        if shares:
+            pct_s = f' (<b>{pct_chg:.2f}%</b> of equity)' if pct_chg else ''
+            fact_lines.append(f'📊 Shares: <b>{shares:,}</b>{pct_s}')
+        elif pct_chg:
+            fact_lines.append(f'📊 Stake transacted: <b>{pct_chg:.2f}%</b> of equity')
+        if val_inr:
+            fact_lines.append(f'💰 Value: <b>{html.escape(fmt_inr_amount(val_inr))}</b>')
+        if mode and mode != 'unspecified':
+            fact_lines.append(f'🧭 Method: {html.escape(mode.replace("_", " ").capitalize())}')
+        if pre_pct is not None and post_pct is not None:
+            fact_lines.append(f'📈 Holding: <b>{pre_pct:.2f}% → {post_pct:.2f}%</b>')
+        elif post_pct is not None:
+            fact_lines.append(f'📈 Current holding: <b>{post_pct:.2f}%</b>')
+        if tx_date:
+            pub_d = _iso_date_ist(pub_ts)
+            tx_d = _iso_date_ist(tx_date)
+            if tx_d and tx_d != pub_d:
+                tx_fmt = fmt_date_short(tx_d)
+                if tx_fmt:
+                    fact_lines.append(f'🗓️ Trade date: {html.escape(tx_fmt)}')
+        hist = insider.get('insider_history') or (fact or {}).get('insider_history') or {}
         if hist.get('repeated_insider_activity'):
             cnt = hist.get('same_person_90d_count', 2)
             tot_sh = hist.get('same_person_90d_shares')
-            lines.append(html.escape(f"🔁 Repeated activity: {cnt} disclosed filings in 90 days" + (f" ({tot_sh:,} shares total)" if tot_sh else "")))
-        lines.append('<i>Statutory SEBI PIT disclosure of a legal transaction (not an allegation of unlawful insider trading).</i>')
-    elif loans:
-        lines.append('')
-        for idx, lg in enumerate(loans[:3], 1):
-            borrower = lg.get('borrower') or ('Subsidiary' if lg.get('related_party_or_subsidiary') else 'Counterparty')
-            amt_s = f"{'Up to ' if lg.get('is_maximum_commitment') else ''}₹{lg['amount_cr']:,.0f} Cr" if lg.get('amount_cr') else 'Amount N/A'
-            rate_s = f"{lg['interest_rate_pct']:.2f}%" if lg.get('interest_rate_pct') is not None else 'Rate N/A'
-            ten_s = lg.get('tenure') or 'Tenure N/A'
-            sec_s = lg.get('security', 'unspecified').capitalize()
-            tags = [rate_s, ten_s, sec_s]
-            if lg.get('related_party_or_subsidiary'):
-                tags.append('Subsidiary')
-            if lg.get('equity_conversion_option'):
-                tags.append('Convertible')
-            lines.append(f"💰 <b>{html.escape(borrower)}</b> · {html.escape(amt_s)} ({html.escape(' · '.join(tags))})")
-    else:
-        figures = []
+            tot_s = f' ({tot_sh:,} shares total)' if tot_sh else ''
+            fact_lines.append(f'🔁 Prior 90d activity: <b>{cnt} filings</b>{html.escape(tot_s)}')
+
+    elif ev_type in ('order_win', 'order_cancellation'):
+        cp = (fact or {}).get('counterparty')
+        proj = (fact or {}).get('project')
+        dur = (fact or {}).get('execution_duration')
+        if cp:
+            fact_lines.append(f'🏢 Customer: <b>{html.escape(cp)}</b>')
+        if proj and (not summary or proj.lower() not in summary.lower()):
+            fact_lines.append(f'🏗️ Project: {html.escape(complete_sentences(proj, 120).rstrip("."))}')
         if order:
-            figures.append(f'💰 Order: ₹{order:,.2f} Cr')
+            fact_lines.append(f'💰 Order value: <b>{html.escape(fmt_cr_amount(order))}</b>')
+        elif foreign_amt and foreign_amt.get('raw'):
+            fact_lines.append(f"💰 Order value: <b>{html.escape(foreign_amt['raw'])}</b>")
         ratio = assessment.get('order_revenue_ratio_pct')
         if ratio is not None and fc.get('annual_revenue_cr'):
-            figures.append(f"📊 {ratio:.1f}% of ₹{fc['annual_revenue_cr']:,.0f} Cr revenue")
+            fact_lines.append(f"📊 Annual revenue comparison: <b>{ratio:.1f}%</b> of ₹{fc['annual_revenue_cr']:,.0f} Cr")
+        if dur:
+            fact_lines.append(f'⏱️ Execution duration: <b>{html.escape(dur)}</b>')
+
+    elif loans:
+        for lg in loans[:3]:
+            borrower = lg.get('borrower') or ('Subsidiary' if lg.get('related_party_or_subsidiary') else 'Counterparty')
+            bits = []
+            if lg.get('amount_cr'):
+                bits.append(f"{'Up to ' if lg.get('is_maximum_commitment') else ''}{fmt_cr_amount(lg['amount_cr'])}")
+            if lg.get('interest_rate_pct') is not None:
+                bits.append(f"{lg['interest_rate_pct']:.2f}%")
+            if lg.get('tenure'):
+                bits.append(str(lg['tenure']))
+            sec = lg.get('security')
+            if sec and sec != 'unspecified':
+                bits.append(sec.capitalize())
+            if lg.get('equity_conversion_option'):
+                bits.append('Convertible')
+            if bits:
+                fact_lines.append(f"💰 <b>{html.escape(borrower)}</b>: <b>{html.escape(bits[0])}</b>" + (f" ({html.escape(' · '.join(bits[1:]))})" if len(bits) > 1 else ''))
+
+    else:
+        deal_cr = (fact or {}).get('deal_value_cr')
+        if deal_cr:
+            fact_lines.append(f'💰 Transaction value: <b>{html.escape(fmt_cr_amount(deal_cr))}</b>')
         if assessment.get('penalty_cr'):
-            figures.append(f"⚖️ Penalty: ₹{assessment['penalty_cr']*100:,.2f} lakh")
-        if figures:
-            lines.append('')
-            lines.append(' · '.join(figures))
+            fact_lines.append(f"⚖️ Financial amount: <b>{html.escape(fmt_inr_amount(assessment['penalty_cr'] * 1e7))}</b>")
 
-    if contradictions:
+    if fact_lines:
         lines.append('')
-        lines.append(f"⚠️ <b>Filing discrepancy:</b> {html.escape(complete_sentences(contradictions[0]['summary'], 170))}")
+        lines.extend(fact_lines)
 
-    # Key risk / counterargument (skip for insider disclosures since statutory note is already shown)
-    if ev_type != 'insider_transaction':
-        risks = [r for r in (assessment.get('risks') or assessment.get('unknowns') or [])
-                 if not contradictions or r != contradictions[0]['summary']]
-        if risks:
-            lines.append('')
-            lines.append(f'<b>Key risk:</b> {html.escape(complete_sentences(risks[0], 170))}')
+    # 5. Additional context ONLY when genuinely informative (contradictions, specific non-generic risks, verified analogue)
+    context_lines: list[str] = []
+    if contradictions:
+        context_lines.append(f"⚠️ <b>Filing discrepancy:</b> {html.escape(complete_sentences(contradictions[0]['summary'], 170))}")
 
-    # Only show financial significance when verified (avoid internal "Under review (revenue/cash unavailable)" clutter)
-    if mat in ('high', 'moderate') and (fc.get('annual_revenue_cr') or ev_type in ('order_win', 'order_cancellation', 'insider_transaction', 'insolvency_or_debt_event', 'operational_restriction', 'governance_exit')):
-        lines.append(f'<b>Significance:</b> {html.escape(str(mat).replace("_", " ").capitalize())}')
+    if not is_shareholding:
+        # Preserve specific, event-grounded risks; strip generic boilerplate completely
+        cand_risks = [
+            _clean_prose(r) for r in (assessment.get('risks') or [])
+            if r and not _is_generic_risk(r) and (not contradictions or r != contradictions[0]['summary'])
+        ]
+        if cand_risks:
+            context_lines.append(f"⚠️ {html.escape(complete_sentences(cand_risks[0], 170))}")
 
-    # Historical comparable (if verified)
     comparisons = (analysis or {}).get('historical_memory_candidates') or (analysis or {}).get('historical_market_comparables') or []
     for comp in comparisons:
         outcome = next((o for o in comp.get('outcomes') or [] if o.get('excess_return_pp') is not None
@@ -547,30 +789,21 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
         if outcome:
             ctitle = (comp.get('development') or {}).get('title') or 'Prior event'
             cdate = (comp.get('public_at') or '')[:10]
-            lines.append(f"<b>Historical analogue</b> — {html.escape(complete_sentences(ctitle, 90).rstrip('.'))} ({cdate}): {outcome['excess_return_pp']:+.2f} pp 5d excess")
+            context_lines.append(f"📜 Prior comparable ({cdate}): {html.escape(complete_sentences(ctitle, 90).rstrip('.'))} (<b>{outcome['excess_return_pp']:+.2f} pp</b> 5d excess)")
             break
 
-    # Timestamps & information age (strictly earliest known public disclosure; NEVER reset by duplicates!)
-    if event.get('publication_basis') == 'official_date_only_conservative_bound':
-        pub_ts = None
-        pub_s = 'time unavailable'
-        age_s = ''
-    else:
-        pub_ts = event.get('earliest_published_at') or event.get('original_published_at') or event.get('published_at')
-        pub_s = fmt_ist_short(pub_ts) if pub_ts else 'Time unverified'
-        age_s = fmt_age_label(pub_ts, now)
-    sent_s = fmt_ist_short(now.isoformat())
-    lines.append('')
-    lines.append(f"<i>Published {html.escape(pub_s)}" + (f" ({age_s})" if age_s else '') + f" · Sent {html.escape(sent_s)}</i>")
+    if context_lines:
+        lines.append('')
+        lines.extend(context_lines)
 
-    # Source(s) + Dashboard deep links (retain every exchange source link when combined)
+    # 6. Official source(s) + Company analysis links at bottom
     link_pairs = []
     seen_urls = set()
     for src in (event.get('canonical_sources') or []):
         u = src.get('url')
         if u and u not in seen_urls:
             seen_urls.add(u)
-            lbl = f"{(src.get('provider') or 'Exchange').upper()} filing"
+            lbl = f"{(src.get('provider') or 'Exchange').replace('_', ' ').upper()} filing"
             link_pairs.append((lbl, u))
     if event.get('url') and event['url'] not in seen_urls:
         link_pairs.append(('Official filing' if event.get('source_authority') != 'publisher_report' else 'Source report', event['url']))
@@ -582,6 +815,91 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
         link_pairs.append(('Live research', dashboard_link('live')))
     link_bar = _safe_links(link_pairs[:4])
     if link_bar:
+        lines.append('')
+        lines.append(link_bar)
+    return _enforce_telegram_limit('\n'.join(lines))
+
+
+def render_institutional_alert(target: dict, *, analysis: dict | None = None) -> str:
+    """Render concise, mobile-first Telegram HTML alert for Institutional / Brokerage Research.
+
+    Includes institution, rating, previous and revised target, timestamped reference price,
+    implied upside/downside, and actual reasoning (omitting any unavailable optional fields).
+    """
+    ticker = target.get('ticker') or ''
+    company_name = short_company_name(target.get('company_name') or ticker or 'Company', ticker)
+    institution = target.get('institution') or 'Institutional Research'
+    rev_rec = target.get('revised_recommendation')
+    prev_rec = target.get('previous_recommendation')
+    rev_t = target.get('revised_target')
+    prev_t = target.get('previous_target')
+    currency = target.get('currency') or 'INR'
+    sym = '₹' if currency == 'INR' else f'{currency} '
+
+    rec_l = (rev_rec or '').lower()
+    if any(k in rec_l for k in ('buy', 'outperform', 'overweight', 'add', 'accumulate')):
+        badge = '🟢'
+    elif any(k in rec_l for k in ('sell', 'underperform', 'underweight', 'reduce')):
+        badge = '🔴'
+    else:
+        badge = '⚪'
+
+    rating_part = f' {rev_rec}' if rev_rec else ' Target Update'
+    headline = f'{institution}{rating_part}'
+
+    lines = [f'{badge} <b>{html.escape(company_name)} | {html.escape(headline)}</b>']
+    pub_ts = target.get('original_published_at') or target.get('published_at')
+    if target.get('publication_time_status') == 'date_only_exact_time_unknown':
+        d_s = fmt_date_short(target.get('publication_date') or pub_ts)
+        if d_s:
+            lines.append(f'📅 {html.escape(d_s)}')
+    else:
+        pub_s = fmt_ist_compact(pub_ts)
+        if pub_s:
+            lines.append(f'📅 {html.escape(pub_s)}')
+
+    reasons = [r for r in (target.get('reasons') or []) if r and str(r).strip()]
+    if reasons:
+        lines.append('')
+        lines.append(html.escape(complete_sentences(reasons[0], 210)))
+
+    fact_lines = [f'🏦 Institution: <b>{html.escape(institution)}</b>']
+    if prev_rec and rev_rec and prev_rec.lower() != rev_rec.lower():
+        fact_lines.append(f'⭐ Rating: <b>{html.escape(prev_rec)} → {html.escape(rev_rec)}</b>')
+    elif rev_rec:
+        fact_lines.append(f'⭐ Rating: <b>{html.escape(rev_rec)}</b>')
+    if prev_t is not None and rev_t is not None:
+        fact_lines.append(f'🎯 Target: <b>{sym}{prev_t:,.0f} → {sym}{rev_t:,.0f}</b>')
+    elif rev_t is not None:
+        fact_lines.append(f'🎯 Target: <b>{sym}{rev_t:,.0f}</b>')
+    ref_px = target.get('reference_price')
+    if ref_px is not None:
+        ref_ts = fmt_ist_compact(target.get('reference_at'))
+        ts_s = f' ({ref_ts})' if ref_ts else ''
+        fact_lines.append(f'💹 Reference price: <b>{sym}{ref_px:,.2f}</b>{html.escape(ts_s)}')
+    upside = target.get('implied_upside_pct')
+    if upside is not None:
+        lbl = 'Implied upside' if upside >= 0 else 'Implied downside'
+        fact_lines.append(f'📐 {lbl}: <b>{upside:+.1f}%</b>')
+    if target.get('horizon_as_reported'):
+        fact_lines.append(f"⏳ Horizon: {html.escape(target['horizon_as_reported'])}")
+    if len(reasons) > 1:
+        fact_lines.append(f'📝 Reasoning: {html.escape(complete_sentences(reasons[1], 180))}')
+
+    lines.append('')
+    lines.extend(fact_lines)
+
+    link_pairs = []
+    src_url = target.get('original_report_url') or target.get('source_url')
+    if src_url:
+        link_pairs.append(('Source report', src_url))
+    if target.get('company_key'):
+        link_pairs.append(('Company analysis', dashboard_link(f"companies/{target['company_key']}")))
+    elif ticker:
+        link_pairs.append(('Company analysis', dashboard_link(f'companies/{ticker}')))
+    link_bar = _safe_links(link_pairs)
+    if link_bar:
+        lines.append('')
         lines.append(link_bar)
     return _enforce_telegram_limit('\n'.join(lines))
 
@@ -589,9 +907,9 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
 def render_special_notification(notification_type: str, *, title: str, subject: str, body: str,
                                 facts: list[str] | None = None, watch_next: str | None = None,
                                 dashboard_fragment: str = 'operations', source_url: str | None = None,
-                                scheduled_at: str | None = None,
+                                scheduled_at: str | None = None, published_at: str | None = None,
                                 now: datetime | None = None) -> str:
-    """Render specialized notification types cleanly (~60-100 words), computing scheduled countdowns dynamically."""
+    """Render specialized notification types cleanly with zero delivery-timestamp clutter."""
     if notification_type not in NOTIFICATION_TYPES:
         raise ValueError(f'Unknown notification type: {notification_type}')
     now = now or datetime.now(timezone.utc)
@@ -601,7 +919,7 @@ def render_special_notification(notification_type: str, *, title: str, subject: 
         if delta_s < 0:
             raise ValueError('Scheduled reminder timestamp is already in the past')
         hours = delta_s / 3600.0
-        countdown = f'{hours:.1f}h' if hours < 48 else f'{hours/24.0:.1f}d'
+        countdown = f'{hours:.1f}h' if hours < 48 else f'{hours / 24.0:.1f}d'
         title = f'{title} (in {countdown} · {fmt_ist_short(sched_dt.isoformat())})'
     icons = {
         'breaking_development': '🚨',
@@ -614,45 +932,54 @@ def render_special_notification(notification_type: str, *, title: str, subject: 
         'operational_failure': '🛠️',
     }
     icon = icons[notification_type]
-    lines = [
-        f'{icon} <b>{html.escape(subject.upper())} · {html.escape(title)}</b>',
-        html.escape(complete_sentences(body, 220)),
-    ]
-    if facts:
+    subj = short_company_name(subject) if notification_type == 'investigated_intelligence' else subject.upper()
+    lines = [f'{icon} <b>{html.escape(subj)} | {html.escape(title)}</b>']
+    pub_s = fmt_ist_compact(published_at)
+    if pub_s:
+        lines.append(f'📅 {html.escape(pub_s)}')
+    body_clean = _clean_prose(body)
+    if body_clean:
         lines.append('')
-        for f in facts[:3]:
-            lines.append(f'• {html.escape(complete_sentences(f, 140))}')
+        lines.append(html.escape(complete_sentences(body_clean, 210)))
+    if facts:
+        clean_facts = [_clean_prose(f) for f in facts[:3] if f and not _is_generic_risk(f)]
+        if clean_facts:
+            lines.append('')
+            for f in clean_facts:
+                lines.append(f'• {html.escape(complete_sentences(f, 150))}')
     if watch_next:
-        lines.append(f'👀 <b>Next:</b> {html.escape(complete_sentences(watch_next, 140))}')
-    lines.append('')
-    lines.append(f'<i>{html.escape(notification_type.replace("_", " ").capitalize())} · {html.escape(fmt_ist_short(now.isoformat()))}</i>')
-    pairs = [('Dashboard', dashboard_link(dashboard_fragment))]
+        lines.append(f'👀 {html.escape(complete_sentences(watch_next, 140))}')
+    pairs = []
     if source_url:
-        pairs.append(('Source', source_url))
+        pairs.append(('Official source', source_url))
+    pairs.append(('Dashboard', dashboard_link(dashboard_fragment)))
+    lines.append('')
     lines.append(_safe_links(pairs))
     return _enforce_telegram_limit('\n'.join(lines))
 
 
-def repair_company_header(payload,event=None):
+def repair_company_header(payload, event=None):
     """Resolve numeric BSE headers from verified issuer evidence, without guessing names."""
-    value=dict(payload)
-    event=event or {}
-    identities=[(payload.get('importance') or {}).get('issuer') or {},event.get('security_identity') or {}]
+    value = dict(payload)
+    event = event or {}
+    identities = [(payload.get('importance') or {}).get('issuer') or {}, event.get('security_identity') or {}]
     try:
         from .product import resolve_identity
-        resolved=resolve_identity(event) if event else None
-        if resolved:identities.insert(0,resolved)
-    except (ValueError,OSError):
+        resolved = resolve_identity(event) if event else None
+        if resolved:
+            identities.insert(0, resolved)
+    except (ValueError, OSError):
         pass
-    verified={'official_security_directory','official_bse_index_identity_without_directory_match','exact_research_universe'}
-    header=re.search(r'<b>(?:BSE[: ]*)?(\d{5,8})(?=\s*[\u00b7|])',value.get('text',''))
-    if not header:return value
+    verified = {'official_security_directory', 'official_bse_index_identity_without_directory_match', 'exact_research_universe'}
+    header = re.search(r'<b>(?:BSE[: ]*)?(\d{5,8})(?=\s*[\u00b7|])', value.get('text', ''))
+    if not header:
+        return value
     for issuer in identities:
-        name=issuer.get('name') or ''
+        name = issuer.get('name') or ''
         if issuer.get('status') not in verified or not name or name.isdecimal():
             continue
-        label=short_company_name(name,issuer.get('ticker'))
-        pattern=r'(<b>)(?:BSE[: ]*)?'+re.escape(header[1])+r'(?=\s*[\u00b7|])'
-        value['text']=re.sub(pattern,lambda m:m[1]+html.escape(label),value.get('text',''),count=1)
+        label = short_company_name(name, issuer.get('ticker'))
+        pattern = r'(<b>)(?:BSE[: ]*)?' + re.escape(header[1]) + r'(?=\s*[\u00b7|])'
+        value['text'] = re.sub(pattern, lambda m: m[1] + html.escape(label), value.get('text', ''), count=1)
         break
     return value

@@ -551,6 +551,8 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                 'person_name': fact.get('person_name'), 'person_role': fact.get('person_role'),
                 'action': action, 'mode': mode, 'shares': shares,
                 'value_inr': val_inr, 'tx_date': fact.get('transaction_date'),
+                'pre_holding_pct': fact.get('pre_holding_pct'),
+                'post_holding_pct': fact.get('post_holding_pct'),
                 'statutory_disclosure': True, 'allegation_of_unlawful_insider_trading': False,
                 'insider_history': hist,
             },
@@ -593,6 +595,17 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
             direction='potentially_positive' if action in ('acquisition', 'pledge_release') else 'potentially_negative' if action in ('disposal', 'pledge_invocation', 'pledge_creation') else 'uncertain',
             what_happened=fact.get('summary') or '',
             evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],
+            insider_details={
+                'person_name': fact.get('person_name'),
+                'person_role': fact.get('person_role') or ('Promoter' if promoter else 'Substantial Shareholder'),
+                'action': action, 'mode': mode, 'shares': fact.get('shares'),
+                'pct_change': pct,
+                'pre_holding_pct': fact.get('pre_holding_pct'),
+                'post_holding_pct': fact.get('post_holding_pct'),
+                'tx_date': fact.get('transaction_date'),
+                'statutory_disclosure': True, 'allegation_of_unlawful_insider_trading': False,
+                'insider_history': fact.get('insider_history') or {},
+            },
             risks=['Statutory SEBI SAST disclosure of a shareholding change; does not by itself establish operational performance.'],
         )
         if mode in ('inter_se', 'preferential_or_allotment'):

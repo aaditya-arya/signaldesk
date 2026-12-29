@@ -219,18 +219,9 @@ def investigate_one(service):
    institutional.investigate(service.research_path,event['id'],analysis)
    review=analysis.get('financial_review') or {}
    if analysis.get('financial_review_status')=='completed' and not review.get('unsupported_or_overstated_claims') and settings['telegram'] and settings['level2']:
-    from .telegram_formatter import render_special_notification
+    from .telegram_formatter import render_institutional_alert
     from .live_paper import enqueue_alert
-    reference=event.get('reference_price')
-    body=f"Institutional target: {event['currency']} {event['revised_target']:,.2f}."
-    if event.get('previous_target') is not None:body+=f" Previous target {event['previous_target']:,.2f}."
-    if reference is not None:body+=f" Reference {reference:,.2f}; implied change {event['implied_upside_pct']:+.1f}%."
-    facts=list(event.get('reasons') or [])[:1]
-    facts.append('Target attributed to the original institution; independent financial caveats remain source-bound.')
-    if not event.get('horizon_at'):facts.append('Target horizon not stated; achievement statistics withheld.')
-    text=render_special_notification('investigated_intelligence',title=event['institution']+' '+(event.get('revised_recommendation') or 'target update'),
-     subject=ticker,body=body,facts=facts,watch_next='Earnings, cash flow and valuation assumptions; compare institutional views.',
-     source_url=event['source_url'],dashboard_fragment='operations')
+    text=render_institutional_alert(event,analysis=analysis)
     news={'published_at':event['published_at'],'acquired_at':event['acquired_at'],
      'security_identity':{'company_key':event['company_key'],'ticker':ticker},'title':ticker+' institutional target'}
     with store.connect(service.path) as db:
@@ -239,7 +230,7 @@ def investigate_one(service):
     enqueue_alert(service.path,event['id'],2,text,source=event['source_url'],assessment_id=analysis['id'],
      importance_decision={'version':importance.VERSION,'decision':'deliver','preference':settings['alert_preference'],
       'reason':'Source-attributed institutional revision with completed financial review','event_type':'institutional_research',
-      'issuer':{'company_key':event['company_key']}})
+      'issuer':{'company_key':event['company_key'],'ticker':ticker,'name':event.get('company_name') or ticker}})
 
   else:moves.complete(service.path,event['id'],state='investigated',reason='financial_review_'+str(analysis.get('financial_review_status')),result=result)
   put(service.path,'independent_research_latest',result)

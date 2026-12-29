@@ -132,9 +132,14 @@ class EquityDiscoveryRedesignTests(unittest.TestCase):
             self.assertEqual(dec['decision'], 'deliver')
             self.assertEqual(dec['event_type'], 'insider_transaction')
             rendered = telegram_formatter.render_equity_alert(ev, dec, fact)
-            self.assertIn('Statutory SEBI PIT disclosure of a legal transaction', rendered)
-            self.assertIn('Repeated activity', rendered)
+            self.assertIn('Skyways Air Services | CFO Open-Market Purchase', rendered)
+            self.assertIn('📅 28 Dec · 6:29 PM IST', rendered)
+            self.assertIn('Himanshu Chhabra', rendered)
+            self.assertIn('Prior 90d activity', rendered)
             self.assertIn('₹5.59 lakh', rendered)
+            self.assertNotIn('Sent ', rendered)
+            self.assertNotIn('Potential impact', rendered)
+            self.assertNotIn('Key risk', rendered)
             db.close()
 
     def test_trading_window_closure_is_filtered_even_with_pit_and_results_words(self):
@@ -266,6 +271,64 @@ class EquityDiscoveryRedesignTests(unittest.TestCase):
         dec = importance.assess(ev, pack, fact, self.settings, financial_context={})
         self.assertEqual(dec['decision'], 'deliver')
         self.assertEqual(dec['event_type'], 'order_win')
+
+    def test_ketomotors_mps_proposed_sale_is_not_misread_as_25pct_sast_acquisition(self):
+        ident = {'ticker': 'KETOMOTORS', 'name': 'Keto Motors Ltd', 'company_key': 'INE392H01026', 'company_id': 'KETOMOTORS', 'status': 'official_security_directory'}
+        ev = {
+            'id': 'keto-bse', 'provider': 'bse', 'title': 'Keto Motors Ltd (537392)',
+            'description': 'Intimation regarding proposed sale of equity shares by Promoter for achieving Minimum Public Shareholding',
+            'url': 'https://www.bseindia.com/xml-data/corpfiling/AttachLive/6a31571e-3445-424f-9b09-fa24eb8b1e51.pdf',
+            'published_at': '2026-12-29T10:26:07+00:00', 'acquired_at': '2026-12-29T10:28:00+00:00',
+            'security_identity': ident,
+        }
+        pack = {
+            'source_id': 'src-keto',
+            'pages': [
+                {'page': 1, 'text': 'Sub: Intimation regarding proposed sale of equity shares by Promoter for achieving Minimum Public Shareholding (MPS) under SEBI Circular dated February 03, 2023. Promoter Trinity Infraventures Limited intends to sell up to 3,70,000 shares. Purpose of sale: Achieving Minimum Public Shareholding of 25%. Existing shareholding: 4,72,47,800 shares (67.08%). Proposed mode: open market through BSE.'},
+                {'page': 3, 'text': 'Accordingly, we confirm that we shall not purchase any equity shares on dates we sell up to 3,70,000 equity shares (representing approximately 0.53% of total paid-up equity share capital). Compliance with SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011.'},
+            ],
+        }
+        fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
+        # Must NEVER falsely classify as a 25% SAST open-market acquisition!
+        self.assertIsNone(fact)
+
+    def test_institutional_and_weather_presentation_omit_removed_clutter(self):
+        target = {
+            'company_key': 'INE669C01036', 'ticker': 'TECHM', 'company_name': 'Tech Mahindra Limited',
+            'institution': 'Motilal Oswal', 'published_at': '2026-12-29T04:00:00+00:00',
+            'previous_recommendation': 'Neutral', 'revised_recommendation': 'Buy',
+            'previous_target': 1520.0, 'revised_target': 1750.0, 'currency': 'INR',
+            'reference_price': 1480.0, 'reference_at': '2026-12-29T04:05:00+00:00',
+            'implied_upside_pct': 18.24,
+            'reasons': ['Margin recovery on telecom stabilization and BFSI deal ramp-up.'],
+            'source_url': 'https://economictimes.indiatimes.com/markets/stock-recos/test',
+        }
+        inst_msg = telegram_formatter.render_institutional_alert(target)
+        self.assertIn('<b>Tech Mahindra | Motilal Oswal Buy</b>', inst_msg)
+        self.assertIn('📅 29 Dec · 9:30 AM IST', inst_msg)
+        self.assertIn('₹1,520 → ₹1,750', inst_msg)
+        self.assertIn('+18.2%', inst_msg)
+        self.assertNotIn('Sent ', inst_msg)
+        self.assertNotIn('Potential impact', inst_msg)
+
+        weather_item = {
+            'asset': 'natural_gas', 'family': 'weather', 'key': 'weather:test',
+            'direction': 'potentially_positive', 'magnitude': 6.0,
+            'forecast_period': {'start': '2027-01-03', 'end': '2027-01-07', 'window': 'Days 6–10', 'metric': 'hdd'},
+            'seasonal_normal_dd': 131, 'storage_surplus_bcf': 227,
+            'per_model_provenance': {
+                'GFS': {'previous': 85.9, 'latest': 91.6, 'change': 5.7, 'change_pct': 6.7, 'anomaly_vs_normal': -39, 'model_initialized_at': '2026-12-28T12:00:00+00:00'},
+                'ECMWF': {'previous': 102.5, 'latest': 109.0, 'change': 6.5, 'change_pct': 6.4, 'anomaly_vs_normal': -22, 'model_initialized_at': '2026-12-28T00:00:00+00:00'},
+            },
+            'model_agreement': {'mixed_initialization_times': True},
+            'links': ['https://single-runs-api.open-meteo.com/v1/forecast?models=gfs_global'],
+        }
+        w_msg = telegram_formatter.render_commodity_alert(weather_item, mcx_quote={'symbol': 'NATURALGAS25JAN27FUT', 'last_price': 260.30, 'change_pct': -10.73, 'is_live': True})
+        self.assertIn('NATURAL GAS · Colder US forecast', w_msg)
+        self.assertIn('🇺🇸 <b>GFS</b>', w_msg)
+        self.assertIn('🇪🇺 <b>ECMWF</b>', w_msg)
+        self.assertNotIn('Sent ', w_msg)
+        self.assertNotIn('confidence under verification', w_msg)
 
 
 if __name__ == '__main__':

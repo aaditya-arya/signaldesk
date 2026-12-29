@@ -314,6 +314,9 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
                 if len(f_amts) == 1:
                     best_foreign = f_amts[0]
 
+    raw_doc = '\n'.join(p.get('text') or '' for p in (pack.get('pages') or []))
+    _row_stop = r'(?=\s*(?:\n\s*(?:[a-j]\)|\d{1,2}\.?\s+(?:significant|whether|nature|time|broad|name|date|if\s+delay))|\b[b-j]\)\s+(?:significant|whether|nature|time|broad|name)|\b[2-9]\.?\s+(?:significant|whether|nature|time|broad)|$))'
+
     counterparty = None
     cp_m = re.search(
         r'\bfrom\s+([A-Z][A-Za-z0-9&.,()\-\s]{3,85}?)(?:\s+(?:worth|for|valued|to\s+|in\s+|under|amounting|\.|,))',
@@ -321,8 +324,43 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
     )
     if cp_m:
         cand = cp_m.group(1).strip(' ,.-')
-        if not re.search(r'^(?:the\s+company|our\s+company|a\s+domestic|an\s+international)$', cand, re.I):
+        if not re.search(r'^(?:the\s+company|our\s+company|a\s+domestic|an\s+international|a\s+customer|an\s+existing)$', cand, re.I):
             counterparty = cand
+    if not counterparty:
+        annex_cp = re.search(
+            r'name\s+of\s+the\s+entity\s+awarding\s+the\s+order(?:\(s\)|s)?\s*/\s*contract(?:\(s\)|s)?\s*(?:/\s*letter\s+of\s+intent\s*\(loi\)\s*)?[:;\-–\t ]*\n?\s*(.{3,160}?)' + _row_stop,
+            raw_doc[:7000], re.I | re.S,
+        )
+        if annex_cp:
+            cand = plain(annex_cp.group(1)).strip(' :;.-')
+            if cand and len(cand) >= 4 and not re.search(r'confidential|cannot\s+(?:be\s+)?disclos|withheld|domestic\s+(?:customer|entity)|international\s+(?:customer|entity)|due\s+to\s+commercial|not\s+disclosed', cand, re.I):
+                counterparty = cand[:100].rsplit(' ', 1)[0] if len(cand) > 100 else cand
+
+    # Extract concise project scope & execution duration from SEBI Reg 30 Annexure A when verified
+    project = None
+    proj_m = re.search(
+        r'nature\s+of\s+order(?:\(s\)|s)?\s*/\s*contract(?:\(s\)|s)?\s*[:;\-–\t ]*\n?\s*(.{4,220}?)' + _row_stop,
+        raw_doc[:7000], re.I | re.S,
+    )
+    if proj_m:
+        cand = plain(proj_m.group(1)).strip(' :;.-')
+        cand = re.split(r'\s+[a-j]\)\s+(?:whether|time|broad|name)', cand, maxsplit=1, flags=re.I)[0].strip(' :;.-')
+        if cand and len(cand) >= 6 and not re.search(r'^(?:domestic|international|awarded|as\s+per|n\.?a\.?|nil|epc|supply|service|approx\.\s*\d+\s*to\s*\d+\s*months?)$', cand, re.I):
+            project = cand[:160].rsplit(' ', 1)[0].rstrip(' ,;:-') if len(cand) > 160 else cand
+    execution_duration = None
+    dur_m = re.search(
+        r'time\s+period\s+by\s+which\s+the\s+(?:project(?:\(s\)|s)?\s*/\s*)?order(?:\(s\)|s)?\s*/\s*contract(?:\(s\)|s)?\s+is\s+to\s+be\s+executed[:;?\s]*\n?\s*(.{3,120}?)' + _row_stop,
+        raw_doc[:7000], re.I | re.S,
+    )
+    if dur_m:
+        cand = plain(dur_m.group(1)).strip(' :;.-')
+        dm_inner = re.search(r'((?:approx(?:imately)?\.?\s*)?\d{1,3}(?:\s*(?:to|-|–)\s*\d{1,3})?\s*(?:months?|years?|days?|weeks?))', cand, re.I)
+        if dm_inner:
+            execution_duration = dm_inner.group(1).strip(' .')
+    if not execution_duration:
+        dm2 = re.search(r'\b(?:completion\s+period\s+of|executed\s+(?:within|over)|execution\s+period\s+of)\s+((?:approx\.?\s*)?\d{1,3}(?:\s*(?:to|-|–)\s*\d{1,3})?\s*(?:months?|years?|days?|weeks?))\b', full_text[:5000], re.I)
+        if dm2:
+            execution_duration = plain(dm2.group(1)).strip(' .')
 
     if best_amt:
         summary = f'The company disclosed a confirmed order worth INR {best_amt:,.2f} crore' + (f' from {counterparty}.' if counterparty else '.')
@@ -337,6 +375,8 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         'order_value_cr': best_amt,
         'foreign_order_amount': best_foreign,
         'counterparty': counterparty,
+        'project': project,
+        'execution_duration': execution_duration,
         'summary': summary,
         'annual_revenue_cr': None,
         'order_revenue_ratio_pct': None,
@@ -514,16 +554,16 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
                 shares = int(round(n))
                 break
 
-    # Transaction date
+    # Transaction date (supports "24th December, 2026", "December 28, 2026", "28.12.2026")
     tx_date = None
     dm = re.search(
-        r'(?:took\s+place\s+on|executed\s+on|acquired\s+on|purchased\s+on|sold\s+on|dated)\s+'
-        r'(\d{1,2}(?:st|nd|rd|th|"|\')?\s+[A-Za-z]{3,9},?\s+20\d{2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2})',
+        r'(?:took\s+place\s+on|executed\s+on|acquired\s+on|purchased\s+on|sold\s+on|equity\s+shares(?:\s+of\s+the\s+company)?\s+on)\s+'
+        r'(\d{1,2}(?:st|nd|rd|th|"|\')?\s+[A-Za-z]{3,9},?\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d{2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2})',
         combined, re.I,
     )
     if dm:
         raw_d = re.sub(r'(\d)(?:st|nd|rd|th|"|\')', r'\1', dm.group(1)).replace(',', '').strip()
-        for fmt in ('%d %B %Y', '%d %b %Y', '%d.%m.%Y', '%d-%m-%Y', '%d/%m/%Y'):
+        for fmt in ('%d %B %Y', '%d %b %Y', '%B %d %Y', '%b %d %Y', '%d.%m.%Y', '%d-%m-%Y', '%d/%m/%Y'):
             try:
                 tx_date = datetime.strptime(raw_d, fmt).date().isoformat()
                 break
@@ -532,6 +572,19 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
 
     # Transaction value (INR) — standard + rotated Form C support
     value_inr, _, _ = _extract_rotated_form_c_value(pack.get('pages') or [])
+
+    # Pre- and post-transaction holding percentages from Form B/C table (only when clearly paired)
+    pre_holding_pct = None
+    post_holding_pct = None
+    for pg in (pack.get('pages') or [])[1:]:
+        pg_txt = pg.get('text') or ''
+        if re.search(r'\b(?:form\s*[bc8]|continual\s+disclosure|securities\s+held\s+prior)\b', pg_txt, re.I):
+            # Look for a pair of holding percentages on the data line (e.g. "10.54 % 10.63 %")
+            pcts = [float(x) for x in re.findall(r'\b(\d{1,2}(?:\.\d{1,4})?)\s*%', pg_txt) if 0 < float(x) <= 99.99]
+            if len(pcts) >= 2 and abs(pcts[1] - pcts[0]) <= 25.0:
+                if (action == 'acquisition' and pcts[1] >= pcts[0]) or (action == 'disposal' and pcts[1] <= pcts[0]):
+                    pre_holding_pct, post_holding_pct = pcts[0], pcts[1]
+                    break
 
     # Best verbatim quote
     qm = re.search(r'.{0,60}(?:acquisition\s+of\s+[\d,]+\s+equity\s+shares|disposal\s+of\s+[\d,]+\s+equity\s+shares|regulation\s*7\s*\(\s*2\s*\)).{0,220}', full_text[:4500], re.I)
@@ -557,6 +610,8 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
         'transaction_value_inr': value_inr,
         'transaction_value_cr': round(value_inr / 1e7, 6) if value_inr else None,
         'transaction_date': tx_date,
+        'pre_holding_pct': pre_holding_pct,
+        'post_holding_pct': post_holding_pct,
         'statutory_disclosure': True,
         'allegation_of_unlawful_insider_trading': False,
         'summary': summary,
@@ -579,6 +634,20 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
         shares = _parse_indian_number(meta.get('noOfShareAcq') or meta.get('noOfShareSale'))
         pct = _parse_indian_number(meta.get('totAcqShare') or meta.get('totSaleShare'))
         post_pct = _parse_indian_number(meta.get('totAftShare'))
+        pre_pct = None
+        if post_pct is not None and pct is not None:
+            cand_pre = round(post_pct - pct, 2) if action == 'acquisition' else round(post_pct + pct, 2)
+            if 0 <= cand_pre <= 100:
+                pre_pct = cand_pre
+        tx_date = None
+        raw_acq_date = str(meta.get('acquirerDate') or '').strip()
+        if raw_acq_date:
+            m_d = re.search(r'(\d{1,2}-[A-Za-z]{3}-20\d{2})', raw_acq_date)
+            if m_d:
+                try:
+                    tx_date = datetime.strptime(m_d.group(1).title(), '%d-%b-%Y').date().isoformat()
+                except ValueError:
+                    pass
         person = meta.get('acquirerName')
         promoter = str(meta.get('promoterType') or '').upper() == 'Y'
         role = 'Promoter / Promoter Group' if promoter else 'Substantial Shareholder'
@@ -605,7 +674,9 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
             'transaction_mode': mode,
             'shares': int(shares) if shares else None,
             'pct_change': pct,
+            'pre_holding_pct': pre_pct,
             'post_holding_pct': post_pct,
+            'transaction_date': tx_date,
             'statutory_disclosure': True,
             'allegation_of_unlawful_insider_trading': False,
             'summary': summary,
@@ -617,39 +688,65 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
         }
 
     combined = f'{header} {full_text[:4500]}'
-    is_reg29 = bool(re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers|sebi\s*\(\s*sast\s*\)', combined, re.I))
+    # Never trigger SAST Reg 29 on proposed Minimum Public Shareholding (MPS) divestment notices
+    # that merely cite SEBI (SAST) in a compliance undertaking footer (e.g. KETOMOTORS 25% MPS bug!).
+    if re.search(r'proposed\s+sale\s+of\s+(?:equity\s+)?shares.{0,80}(?:minimum\s+public\s+shareholding|\bmps\b)|achieving\s+(?:compliance\s+with\s+(?:the\s+)?)?minimum\s+public\s+shareholding', header + ' ' + first_page[:1400], re.I):
+        if not re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|format\s+for\s+disclosures\s+under\s+regulation\s*29', header + ' ' + first_page[:1400], re.I):
+            return None
+    # Require an actual Regulation 29/31 disclosure (not mere compliance-boilerplate mention of SAST Regulations)
+    is_reg29 = bool(re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|format\s+for\s+disclosures?\s+under\s+regulation\s*29|disclosure\s+under.{0,60}sebi\s*\(\s*(?:substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers|sast)\s*\)', combined, re.I))
     is_reg31 = bool(re.search(r'reg(?:ulation)?\.?\s*31\s*\(\s*[12]\s*\)|creation\s+of\s+pledge|invocation\s+of\s+pledge|release\s+of\s+pledge', combined, re.I))
     if not (is_reg29 or is_reg31):
         return None
     if re.search(r'closure\s+of\s+trading\s+window', combined[:1200], re.I):
         return None
 
-    action = 'pledge' if is_reg31 else ('acquisition' if re.search(r'\b(?:acquisition|acquired|purchased|bought)\b', combined, re.I) else 'disposal' if re.search(r'\b(?:disposal|disposed|sale|sold)\b', combined, re.I) else 'unknown')
+    # Strip SEBI act title and negative undertakings ("shall not purchase") BEFORE determining direction!
+    dir_text = re.sub(r'sebi\s*\(\s*substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers\s*\)[^.]{0,40}', ' ', combined, flags=re.I)
+    dir_text = re.sub(r'(?:shall|will|undertakes?)\s+not\s+(?:purchase|acquire|buy)\b[^.\n]{0,80}', ' ', dir_text, flags=re.I)
     if is_reg31:
-        if re.search(r'\binvocat(?:ion|ed)\b', combined, re.I):
+        if re.search(r'\binvocat(?:ion|ed)\b', dir_text, re.I):
             action = 'pledge_invocation'
-        elif re.search(r'\breleas(?:e|ed)\b', combined, re.I) and not re.search(r'\bcreat(?:ion|ed)\b', combined, re.I):
+        elif re.search(r'\breleas(?:e|ed)\b', dir_text, re.I) and not re.search(r'\bcreat(?:ion|ed)\b', dir_text, re.I):
             action = 'pledge_release'
         else:
             action = 'pledge_creation'
+    else:
+        has_sale = bool(re.search(r'\b(?:disposal\s+of|disposed|proposed\s+sale|sale\s+of|sold)\b', dir_text, re.I))
+        has_acq = bool(re.search(r'\b(?:acquisition\s+of|acquired|purchased|bought)\b', dir_text, re.I))
+        if has_sale and not has_acq:
+            action = 'disposal'
+        elif has_acq and not has_sale:
+            action = 'acquisition'
+        elif has_sale and has_acq:
+            # Prefer whichever appears in the header/subject line
+            hdr_clean = re.sub(r'substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers', ' ', header, flags=re.I)
+            action = 'disposal' if re.search(r'\b(?:disposal|sale|sold|sell)\b', hdr_clean, re.I) else 'acquisition'
+        else:
+            action = 'unknown'
 
-    mode = 'open_market' if re.search(r'\b(?:open\s+market|on[- ]?market)\b', combined, re.I) else (
-        'inter_se' if re.search(r'\b(?:inter[- ]?se|gift|transmission)\b', combined, re.I) else (
-            'preferential_or_allotment' if re.search(r'\b(?:preferential|allotment|warrants?|rights\s+issue)\b', combined, re.I) else 'unspecified'
+    mode = 'open_market' if re.search(r'\b(?:open\s+market|on[- ]?market)\b', dir_text, re.I) else (
+        'inter_se' if re.search(r'\b(?:inter[- ]?se|gift|transmission)\b', dir_text, re.I) else (
+            'preferential_or_allotment' if re.search(r'\b(?:preferential|allotment|warrants?|rights\s+issue)\b', dir_text, re.I) else 'unspecified'
         )
     )
     promoter = bool(re.search(r'\bpromoter(?:s|\s+group)?\b', combined, re.I))
     shares = None
-    sm = re.search(r'(?:acquisition|acquired|purchase|disposal|sold|pledge(?:d)?)\s+(?:of\s+)?([\d,]+)\s+(?:\([^)]*\)\s+)?(?:equity\s+)?shares\b', combined, re.I)
+    sm = re.search(r'(?:acquisition|acquired|purchase|disposal|sale|sold|pledge(?:d)?)\s+(?:of\s+(?:up\s+to\s+)?)?([\d,]+)\s+(?:\([^)]*\)\s+)?(?:equity\s+)?shares\b', dir_text, re.I)
     if sm:
         n = _parse_indian_number(sm.group(1))
         if n:
             shares = int(round(n))
+    # Extract transacted % ONLY when tied to acquired/sold shares — NEVER match MPS (25%), statutory thresholds, or post/existing holding!
     pct = None
-    pm = re.search(r'(?:representing|aggregating\s+to|constituting|amounting\s+to|of)\s+(\d{1,2}(?:\.\d{1,4})?)\s*%\s*(?:of\s+(?:the\s+)?(?:total|paid[- ]?up|voting|equity))?', combined, re.I)
-    if pm:
+    for pm in re.finditer(r'(?:representing|aggregating\s+to|constituting|amounting\s+to|of)\s+(?:approx(?:imately)?\.?\s*)?(\d{1,2}(?:\.\d{1,4})?)\s*%', dir_text, re.I):
+        ctx_before = dir_text[max(0, pm.start() - 75):pm.start()].lower()
+        ctx_after = dir_text[pm.end():min(len(dir_text), pm.end() + 55)].lower()
+        if re.search(r'minimum\s+public\s+shareholding|\bmps\b|public\s+shareholding|existing\s+shareholding|post[- ]?(?:acquisition|disposal|transaction|holding)|after\s+the\s+(?:acquisition|sale)|prior\s+to|voting\s+rights|threshold|applicable\s+limits|entitling', ctx_before + ' ' + ctx_after):
+            continue
         pct = float(pm.group(1))
-    qm = re.search(r'.{0,60}(?:regulation\s*(?:29|31)\s*\(\s*[12]\s*\)|substantial\s+acquisition).{0,220}', full_text[:4500], re.I)
+        break
+    qm = re.search(r'.{0,60}(?:reg(?:ulation)?\.?\s*(?:29|31)\s*\(\s*[12]\s*\)|substantial\s+acquisition).{0,220}', full_text[:4500], re.I)
     quote = plain(qm.group(0))[:280] if qm else plain(combined[:280])
     cat = 'Promoter pledge disclosure' if is_reg31 else 'SAST shareholding disclosure'
     summary = f'Statutory SEBI {cat}: {action.replace("_", " ")}' + (f' of {shares:,} shares' if shares else '') + (f' ({pct:.2f}%)' if pct else '') + (f' via {mode.replace("_", " ")}' if mode != 'unspecified' else '') + '.'
@@ -716,12 +813,22 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
     # 3. Commercial production / plant commissioning (works even under generic Press Release!)
     comm_m = re.search(
         r'\b(?:commenc(?:ed|ement\s+of)\s+(?:the\s+)?commercial\s+production|commercial\s+production\s+(?:has\s+)?commenced|'
-        r'commission(?:ed|ing\s+of)\s+(?:a\s+|an\s+|its\s+|the\s+)?(?:new\s+)?(?:[\w.\s-]{0,35})?(?:plant|facility|unit|factory|manufacturing\s+line))\b',
+        r'commission(?:ed|ing\s+of)\s+(?:a\s+|an\s+|its\s+|the\s+)?(?:new\s+)?(?:[\w.\s-]{0,35})?(?:plant|facility|unit|factory|manufacturing\s+line)|'
+        r'facility\s+has\s+(?:now\s+)?been\s+commissioned)\b',
         body[:4500], re.I,
     )
     if comm_m and not re.search(r'\b(?:proposed|planned|expected\s+to\s+commence|will\s+commence|likely\s+to\s+commence)\b', body[max(0, comm_m.start() - 60):comm_m.end() + 80], re.I):
-        # Start quote cleanly at the match phrase so corporate address boilerplate never prefixes the summary
-        quote = _snippet(body, comm_m.start(), comm_m.end(), pad_before=0, pad_after=240)
+        # Start quote cleanly and strip raw XBRL field tags like "InitialDateOfIntimation [contextRef=MainI]: ..."
+        raw_q = _snippet(body, comm_m.start(), comm_m.end(), pad_before=90, pad_after=220)
+        clean_q = re.sub(r'\b[A-Z][A-Za-z0-9]{10,}\s*\[contextRef=[^\]]+\]\s*:?\s*[^\s]*', '', raw_q)
+        clean_q = re.sub(r'\[contextRef=[^\]]+\]', '', clean_q)
+        clean_q = ' '.join(clean_q.split()).strip(' .,:;-')
+        # Prefer the sentence actually stating commissioning / commencement
+        sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', clean_q) if len(s.strip()) >= 15]
+        hit_s = next((s for s in sents if re.search(r'has\s+(?:now\s+)?been\s+commissioned|commenced\s+(?:the\s+)?commercial\s+production|commercial\s+production\s+has\s+commenced', s, re.I)), None)
+        quote = hit_s or (sents[0] if sents else clean_q[:220])
+        if quote and not quote.endswith('.'):
+            quote += '.'
         return {
             'category': 'Commercial production disclosure',
             'company_name': event['title'],

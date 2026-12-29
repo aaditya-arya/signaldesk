@@ -158,8 +158,9 @@ class ImportanceTests(unittest.TestCase):
         self.assertEqual(r['decision'],'deliver');self.assertTrue(r['preliminary'])
         self.assertNotIn('order_revenue_ratio_pct',r)
         rendered=gate.render(self.event,r,live.factual_news(self.event,self.pack,self.settings))
-        self.assertIn('₹1,200 Cr order win',rendered)
+        self.assertIn('₹1,200 Cr Order Win',rendered)
         self.assertNotIn('Preliminary factual notice',rendered)
+        self.assertNotIn('Sent ',rendered)
         self.event['provider']='et_markets'
         self.assertEqual(self.assess()['decision'],'investigate')
 
