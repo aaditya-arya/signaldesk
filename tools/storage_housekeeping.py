@@ -316,7 +316,7 @@ def backup_small_databases(root: Path = ROOT, *, retain=7) -> dict:
         source = runtime / name
         if not source.is_file():
             continue
-        with tempfile.TemporaryDirectory(prefix='signaldesk-sqlite-backup-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='signaldesk-sqlite-backup-', dir=target) as tmp:
             copy = Path(tmp) / name
             with closing(sqlite3.connect(source.resolve().as_uri() + '?mode=ro', uri=True)) as original:
                 with closing(sqlite3.connect(copy)) as dest:

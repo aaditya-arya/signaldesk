@@ -66,7 +66,7 @@ def main():
             target.touch()
             continue
         if is_gz:
-            with tempfile.TemporaryDirectory(prefix='signaldesk-restore-') as tmp:
+            with tempfile.TemporaryDirectory(prefix='signaldesk-restore-', dir=target.parent) as tmp:
                 unpacked = Path(tmp) / 'source.sqlite3'
                 _decompress_verified(source, unpacked, expected_sha)
                 with closing(sqlite3.connect(unpacked.resolve().as_uri() + '?mode=ro', uri=True)) as original:

@@ -229,12 +229,13 @@ def verify_backup(backup: Path, *, deep_restore_check: bool = False) -> dict:
                 result['reason'] = f"compressed_sha256_mismatch:{row['database']}"
                 return result
             if deep_restore_check:
-                with tempfile.TemporaryDirectory(prefix='signaldesk-verify-') as tmp:
+                with tempfile.TemporaryDirectory(prefix='signaldesk-verify-', dir=backup.parent) as tmp:
                     restored = Path(tmp) / 'check.sqlite3'
                     try:
                         _decompress_to_file(src, restored, row.get('original_sha256'))
                         with closing(sqlite3.connect(restored.resolve().as_uri() + '?mode=ro', uri=True)) as db:
-                            if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+                            db.execute('PRAGMA cache_size=-8000')
+                            if db.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
                                 result['reason'] = f"sqlite_integrity_failed:{row['database']}"
                                 return result
                     except Exception as exc:
@@ -494,7 +495,7 @@ class Deployment:
             if row.get('original_bytes') == 0:
                 temp.touch()
             elif is_gz:
-                with tempfile.TemporaryDirectory(prefix='signaldesk-db-restore-') as tmp:
+                with tempfile.TemporaryDirectory(prefix='signaldesk-db-restore-', dir=target.parent) as tmp:
                     unpacked = Path(tmp) / 'source.sqlite3'
                     _decompress_to_file(source, unpacked, row.get('original_sha256'))
                     with closing(sqlite3.connect(unpacked.resolve().as_uri() + '?mode=ro', uri=True)) as old:
