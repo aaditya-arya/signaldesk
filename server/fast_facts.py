@@ -250,7 +250,13 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         re.I,
     )
     # Exclude legal/tax/regulatory "orders passed"
-    legal_order = re.compile(r'\b(?:court\s+order|tribunal\s+order|nclt\s+order|assessment\s+order|adjudication\s+order|gst\s+order|tax\s+order|order\s+passed\s+by|in\s+order\s+to|stay\s+order|penalty\s+order|demand\s+order)\b', re.I)
+    legal_order = re.compile(
+        r'\b(?:court\s+order|tribunal\s+order|nclt\s+order|assessment\s+order|adjudication\s+order|'
+        r'gst\s+order|tax\s+order|order\s+passed\s+by|in\s+order\s+to|stay\s+order|penalty\s+order|'
+        r'demand\s+order|cgst|igst|sgst|bgst|drc\s*-?\s*0?7|state\s+tax|commissioner\s+of\s+(?:state|central)\s+tax|'
+        r'direction\s+or\s+order|action\s*\(?s\)?\s+taken)\b',
+        re.I,
+    )
 
     best_match = None
     best_amt = None
@@ -341,7 +347,7 @@ def _extract_rotated_form_c_value(pages: list[dict]) -> tuple[float | None, int 
     value_inr = None
     shares = None
     post_shares = None
-    # First try normal (non-rotated) Form C patterns across pages 2..5
+    # First try normal (non-rotated) Form C / Form B patterns across pages
     for pg in pages:
         txt = pg.get('text') or ''
         # Look for explicit "Value of security" or "worth Rs./INR"
@@ -360,6 +366,19 @@ def _extract_rotated_form_c_value(pages: list[dict]) -> tuple[float | None, int 
                     v *= 1e5
                 if v >= 1000:
                     value_inr = round(v, 2)
+        # Handle Form B/C table column wrap where "Rs." and "53,90,100/-" appear on adjacent lines
+        if value_inr is None and re.search(r'\b(?:form\s*[bc8]|continual\s+disclosure|securities\s+acquired)\b', txt, re.I):
+            for pat in (
+                r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*/-',
+                r'(?:₹|INR|Rs\.?)[^\n]{0,60}\n[^\n]{0,60}?(?<![\d,])(\d{1,3}(?:,\d{2})*,\d{3}(?:\.\d+)?)\s*/-',
+                r'(?<![\d,])(\d{1,3}(?:,\d{2})*,\d{3}(?:\.\d+)?)\s*/-',
+            ):
+                m_tbl = re.search(pat, txt, re.I)
+                if m_tbl:
+                    v = _parse_indian_number(m_tbl.group(1))
+                    if v and 1000 <= v <= 1e11:
+                        value_inr = round(v, 2)
+                        break
     # Check upside-down Form C page (detect reversed Form C keywords like 'amg' / 'saieys' / 'uonismboe' / 'a8ueyoxg')
     if value_inr is None:
         for pg in pages[1:]:
@@ -403,16 +422,18 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
     if re.search(r'closure\s+of\s+trading\s+window|trading\s+window\s+(?:shall\s+remain|will\s+remain|is)\s+closed', header + ' ' + first_page[:1200], re.I):
         return None
 
-    # Person name (stop at newline, punctuation, or cover-letter salutations like "To," / "Date:")
+    # Person name (allow whitespace/newline after salutation; stop at punctuation or cover-letter keywords)
     person = None
     for pat in (
-        r'(?:received\s+from|submitted\s+by|disclosure\s+from)\s+(?:Mr\.?|Ms\.?|Mrs\.?|Shri|Smt\.?|Dr\.?)?\s*([A-Z][A-Za-z.]+(?:\s+[A-Z][A-Za-z.]+){0,4}?)(?=\s*(?:\n|,|\(|regarding|under|pursuant|dated|in\s+terms|\.|who\b|To\b|Date\b|Dear\b|$))',
-        r'\bI,\s+([A-Z][A-Za-z.]+(?:\s+[A-Z][A-Za-z.]+){0,4}?),\s+(?:hereby\s+submit|Promoter|Director|Whole|Chief|Managing|Designated)',
+        r'(?:received\s+from|submitted\s+by|disclosure\s+from|from)\s+(?:Mr\.?|Ms\.?|Mrs\.?|Shri|Smt\.?|Dr\.?)\s+([A-Z][A-Za-z.]+(?:[ \t]+[A-Z][A-Za-z.]+){0,4}?)(?=\s*(?:\n|,|\(|regarding|under|pursuant|dated|in\s+terms|\.|who\b|To\b|Date\b|Dear\b|Promoter\b|$))',
+        r'(?:received\s+from|submitted\s+by|disclosure\s+from)\s+([A-Z][A-Za-z.]+(?:[ \t]+[A-Z][A-Za-z.]+){0,4}?)(?=\s*(?:\n|,|\(|regarding|under|pursuant|dated|in\s+terms|\.|who\b|To\b|Date\b|Dear\b|$))',
+        r'\bName\s*:\s*([A-Z][A-Za-z.]+(?:[ \t]+[A-Z][A-Za-z.]+){0,4}?)(?=\s*(?:\n|,|Promoter\b|Director\b|Category\b|PAN\b|$))',
+        r'\bI,\s+([A-Z][A-Za-z.]+(?:[ \t]+[A-Z][A-Za-z.]+){0,4}?),\s+(?:hereby\s+submit|Promoter|Director|Whole|Chief|Managing|Designated)',
     ):
         m = re.search(pat, combined)
         if m:
             cand = ' '.join(m.group(1).split()).strip(' ,.-')
-            if len(cand) >= 3 and not re.search(r'\b(?:company|exchange|sebi|limited|regulation)\b', cand, re.I):
+            if len(cand) >= 3 and not re.search(r'\b(?:company|exchange|sebi|limited|regulation|below|mentioned)\b', cand, re.I):
                 person = cand
                 break
 
@@ -436,35 +457,41 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
             role = label
             break
 
-    # Action: acquisition/purchase vs disposal/sale vs pledge
+    # Action: acquisition/purchase vs disposal/sale vs pledge (strip Form B/C header "(Purchase/Sale/...)" first)
+    action_text = re.sub(r'\(\s*purchase\s*/\s*sale[^)]{0,120}\)', ' ', combined, flags=re.I)
+    action_text = re.sub(r'transaction\s*type[\s\S]{0,120}?specify\)', ' ', action_text, flags=re.I)
     action = 'unknown'
-    if re.search(r'\b(?:acquisition\s+of|acquired|bought|purchase\s+of|purchased|buy\b)\b', combined, re.I):
+    if re.search(r'\b(?:acquisition\s+of|acquired|bought|purchase\s+of|purchased|\bpurchase\b|\bbuy\b)', action_text, re.I):
         action = 'acquisition'
-    if re.search(r'\b(?:disposal\s+of|disposed|sold|sale\s+of)\b', combined, re.I) and action == 'unknown':
+    if re.search(r'\b(?:disposal\s+of|disposed|sold|sale\s+of)', action_text, re.I) and action == 'unknown':
         action = 'disposal'
-    elif re.search(r'\b(?:disposal\s+of|disposed\s+of|sold)\s+[\d,]+\s+(?:equity\s+)?shares\b', combined, re.I):
+    elif re.search(r'\b(?:disposal\s+of|disposed\s+of|sold)\s*[\d,]+\s+(?:equity\s+)?shares\b', action_text, re.I):
         action = 'disposal'
-    if re.search(r'\b(?:pledge\s+(?:created|creation|invoked|invocation|released|release)|creation\s+of\s+pledge)\b', combined, re.I) and action == 'unknown':
+    if re.search(r'\b(?:pledge\s+(?:created|creation|invoked|invocation|released|release)|creation\s+of\s+pledge)\b', action_text, re.I) and action == 'unknown':
         action = 'pledge'
 
-    # Mode: open market / on market vs off-market / ESOP / gift / inter-se
+    # Mode: strip standard Form B/C column-header boilerplate "(on market / public / ... / ESOPs, etc.)"
+    # so the form header never overrides the actual transaction mode (e.g. Gift vs Market).
+    mode_text = re.sub(r'\(\s*on\s+market\s*/[^)]{10,180}\)', ' ', combined, flags=re.I)
+    mode_text = re.sub(r'mode\s+of\s+acquisit\w*[\s\S]{0,160}?esops?,?\s*etc\.?\)?', ' ', mode_text, flags=re.I)
     mode = 'unspecified'
-    if re.search(r'\b(?:open\s+market|on[- ]?market|by\s+way\s+(?:of\s+)?on\s+market|market\s+purchase|market\s+sale)\b', combined, re.I):
-        mode = 'open_market'
-    elif re.search(r'\b(?:esop|esos|employee\s+stock\s+option|exercise\s+of\s+options)\b', combined, re.I):
-        mode = 'esop'
-    elif re.search(r'\b(?:gift|transmission|inheritance)\b', combined, re.I):
+    if re.search(r'\b(?:by\s+way\s+of\s+gift|gift|transmission|inheritance)\b', mode_text, re.I):
         mode = 'gift_or_transmission'
-    elif re.search(r'\b(?:inter[- ]?se\s+transfer|off[- ]?market)\b', combined, re.I):
+    elif re.search(r'\b(?:esop|esos|employee\s+stock\s+option|exercise\s+of\s+options)\b', mode_text, re.I):
+        mode = 'esop'
+    elif re.search(r'\b(?:inter[- ]?se\s+transfer|off[- ]?market)\b', mode_text, re.I):
         mode = 'off_market'
-    elif re.search(r'\b(?:preferential\s+allotment|rights\s+issue|conversion\s+of\s+warrants)\b', combined, re.I):
+    elif re.search(r'\b(?:preferential\s+allotment|rights\s+issue|conversion\s+of\s+warrants)\b', mode_text, re.I):
         mode = 'allotment'
+    elif re.search(r'\b(?:open\s+market|on[- ]?market|by\s+way\s+(?:of\s+)?on\s+market|market\s+purchase|market\s+sale|\bmarket\s+(?:nse|bse)\b)\b', mode_text, re.I):
+        mode = 'open_market'
 
-    # Share count
+    # Share count (allow OCR-merged "of30,000" and Form B/C table column "Equity 30,000 Rs.")
     shares = None
     for spat in (
-        r'(?:acquisition|purchase|acquired|bought|disposal|sale|sold|disposed)\s+(?:of\s+)?([\d,]+)\s+(?:\([^)]*\)\s+)?(?:equity\s+)?shares\b',
+        r'(?:acquisition|purchase|acquired|bought|disposal|sale|sold|disposed)\s+(?:of\s*)?([\d,]+)\s+(?:\([^)]*\)\s+)?(?:equity\s+)?shares\b',
         r'\b([\d,]+)\s+(?:\([^)]*\)\s+)?equity\s+shares\s+(?:of\s+the\s+company|of\s+face\s+value|representing)\b',
+        r'\bequity\s+([\d,]+)\s+(?:Rs\.?|INR|₹|Purchase|Sale)\b',
     ):
         sm = re.search(spat, combined, re.I)
         if sm:
@@ -529,15 +556,7 @@ def _extract_insider_pit_fact(event: dict, pack: dict, header: str, first_page: 
 
 def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str) -> dict | None:
     """Extract SEBI SAST Regulation 29(1)/(2) shareholding and Regulation 31(1)/(2) pledge disclosures."""
-    combined = f'{header} {full_text[:4500]}'
-    is_reg29 = bool(re.search(r'regulation\s*29\s*\(\s*[12]\s*\)|substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers', combined, re.I))
-    is_reg31 = bool(re.search(r'regulation\s*31\s*\(\s*[12]\s*\)|creation\s+of\s+pledge|invocation\s+of\s+pledge|release\s+of\s+pledge', combined, re.I))
-    if not (is_reg29 or is_reg31):
-        return None
-    if re.search(r'closure\s+of\s+trading\s+window', combined[:1200], re.I):
-        return None
-
-    # Handle structured nse_sast event metadata directly if present
+    # Handle structured nse_sast event metadata directly BEFORE prose regexes (NSE uses "Reg29(2)")
     meta = event.get('sast_meta') or {}
     if meta:
         action = 'acquisition' if str(meta.get('acqSaleType', '')).lower().startswith('acq') else 'disposal'
@@ -582,6 +601,14 @@ def _extract_sast_fact(event: dict, pack: dict, header: str, first_page: str, fu
             'verification': 'official NSE SAST structured feed; deterministic extraction; statutory disclosure',
             'market_reaction_probability': None,
         }
+
+    combined = f'{header} {full_text[:4500]}'
+    is_reg29 = bool(re.search(r'reg(?:ulation)?\.?\s*29\s*\(\s*[12]\s*\)|substantial\s+acquisition\s+of\s+shares\s+and\s+takeovers|sebi\s*\(\s*sast\s*\)', combined, re.I))
+    is_reg31 = bool(re.search(r'reg(?:ulation)?\.?\s*31\s*\(\s*[12]\s*\)|creation\s+of\s+pledge|invocation\s+of\s+pledge|release\s+of\s+pledge', combined, re.I))
+    if not (is_reg29 or is_reg31):
+        return None
+    if re.search(r'closure\s+of\s+trading\s+window', combined[:1200], re.I):
+        return None
 
     action = 'pledge' if is_reg31 else ('acquisition' if re.search(r'\b(?:acquisition|acquired|purchased|bought)\b', combined, re.I) else 'disposal' if re.search(r'\b(?:disposal|disposed|sale|sold)\b', combined, re.I) else 'unknown')
     if is_reg31:

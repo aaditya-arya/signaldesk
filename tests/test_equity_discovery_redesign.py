@@ -157,6 +157,93 @@ class EquityDiscoveryRedesignTests(unittest.TestCase):
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]['title'], 'SPML Infra Limited')
 
+    def test_nse_sast_structured_reg29_open_market_promoter_acquisition_delivers(self):
+        ident = {'ticker': 'TRUALT', 'name': 'TruAlt Bioenergy Limited', 'company_key': 'INE0MWH01014', 'company_id': 'TRUALT', 'status': 'official_security_directory'}
+        ev = {
+            'id': 'trualt-sast', 'provider': 'nse_sast', 'title': 'TruAlt Bioenergy Limited',
+            'description': 'Disclosure under Reg29(2) of SEBI (SAST) Regulations: Nirani Holdings Private Limited (Acquisition, Open Market) 1767520 shares (2.06%, post-holding 72.61%).',
+            'url': 'https://nsearchives.nseindia.in/corporate/Dis10_12292026091229_55197.zip#sast=183892',
+            'published_at': '2026-12-29T03:42:00+00:00', 'acquired_at': '2026-12-29T09:44:37+00:00',
+            'security_identity': ident,
+            'sast_meta': {
+                'acqSaleType': 'Acquisition', 'acquisitionMode': 'Open Market',
+                'acquirerName': 'Nirani Holdings Private Limited', 'noOfShareAcq': '1767520',
+                'totAcqShare': '2.06', 'totAftShare': '72.61', 'promoterType': 'Y', 'regType': 'Reg29(2)',
+            },
+        }
+        pack = {'source_id': 'src-trualt', 'pages': [{'page': 1, 'text': ev['description']}]}
+        fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['category'], 'SAST shareholding disclosure')
+        self.assertEqual(fact['transaction_mode'], 'open_market')
+        self.assertAlmostEqual(fact['pct_change'], 2.06)
+        dec = importance.assess(ev, pack, fact, self.settings, financial_context={})
+        self.assertEqual(dec['decision'], 'deliver')
+        self.assertEqual(dec['event_type'], 'sast_shareholding')
+
+    def test_sebi_pit_form_b_ocr_merged_shares_and_wrapped_value_delivers(self):
+        ident = {'ticker': 'TIERAMET', 'name': 'Tieramet Limited', 'company_key': 'INE255801018', 'company_id': 'TIERAMET', 'status': 'official_security_directory'}
+        ev = {
+            'id': 'tieramet-bse', 'provider': 'bse', 'title': 'Tieramet Ltd (544968)',
+            'description': 'Pursuant to regulation 7(2)(b) of SEBI PIT Regulations, disclosure in Form B from Shri Devendra Surana, promoter',
+            'url': 'https://www.bseindia.com/xml-data/corpfiling/AttachLive/b7215aa3-8495-4433-b8ce-0b1e70b4ea33.pdf',
+            'published_at': '2026-12-29T09:51:52+00:00', 'acquired_at': '2026-12-29T09:53:20+00:00',
+            'security_identity': ident,
+        }
+        pack = {
+            'source_id': 'src-tieramet',
+            'pages': [
+                {'page': 1, 'text': 'Subject: Disclosure under Regulation 7(2)(b) of SEBI (Prohibition of Insider Trading) Regulations, 2015\nPursuant to Regulation 7(2)(b) please find enclosed disclosure in Form B received by the Company on December 29, 2026 from Shri\nDevendra Surana, Promoter of the Company, in respect of purchase of30,000 equity shares of the Company on December 28, 2026.'},
+                {'page': 2, 'text': 'FORM B\n[Regulation 7 (2) read with Regulation 6(2) - Continual Disclosure]\nName: Devendra Surana Promoter Equity 35,32,347 Equity 30,000 Rs. Purchase Equity 35,62,347\nshares 53,90,100/- shares\nMode of acquisition / disposal (on market / public / rights / preferential offer / off market / Inter-se transfer, ESOPs, etc.)\n28.12.2026 28.12.2026 29.12.2026 Market NSE'},
+                {'page': 3, 'text': 'DEVENDRA SURANA\nMANAGING DIRECTOR'},
+            ],
+        }
+        fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['person_name'], 'Devendra Surana')
+        self.assertEqual(fact['shares'], 30000)
+        self.assertEqual(fact['transaction_value_inr'], 5390100.0)
+        self.assertEqual(fact['transaction_mode'], 'open_market')
+        dec = importance.assess(ev, pack, fact, self.settings, financial_context={})
+        self.assertEqual(dec['decision'], 'deliver')
+        self.assertEqual(dec['event_type'], 'insider_transaction')
+
+    def test_sebi_pit_form_c_gift_with_on_market_column_header_is_not_open_market(self):
+        ident = {'ticker': 'MINDSPACE', 'name': 'Mindspace Business Parks REIT', 'company_key': 'INE0CCU25019', 'company_id': 'MINDSPACE', 'status': 'official_security_directory'}
+        ev = {
+            'id': 'mindspace-nse', 'provider': 'nse', 'title': 'Mindspace Business Parks REIT',
+            'description': 'Disclosure under Regulation 7(2) of SEBI (Prohibition of Insider Trading) Regulations, 2015',
+            'url': 'https://nsearchives.nseindia.in/corporate/MINDSPACE.pdf',
+            'published_at': '2026-12-29T09:43:52+00:00', 'acquired_at': '2026-12-29T09:44:20+00:00',
+            'security_identity': ident,
+        }
+        pack = {
+            'source_id': 'src-mindspace',
+            'pages': [
+                {'page': 1, 'text': 'Disclosure under Regulation 7(2) in connection with transaction in units by way of gift.'},
+                {'page': 2, 'text': 'FORM C\nMode of acquisition disposal (on market / public / rights / preferential offer / off market / Inter-se transfer, ESOPs, etc.)\nUnits 2,75,69,674 NA Gift'},
+            ],
+        }
+        fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['transaction_mode'], 'gift_or_transmission')
+        dec = importance.assess(ev, pack, fact, self.settings, financial_context={})
+        self.assertEqual(dec['decision'], 'digest')
+
+    def test_gst_tax_demand_order_is_not_classified_as_confirmed_business_order(self):
+        ev = {
+            'id': 'nilkamal-nse', 'provider': 'nse', 'title': 'Nilkamal Limited',
+            'description': 'Action(s) taken or orders passed (sub-para 20)',
+            'url': 'https://nsearchives.nseindia.in/corporate/NILKAMAL.pdf',
+            'published_at': '2026-12-29T09:48:10+00:00', 'acquired_at': '2026-12-29T09:48:40+00:00',
+        }
+        pack = {
+            'source_id': 'src-nilkamal',
+            'pages': [{'page': 1, 'text': 'The Company has received an order in Form GST DRC - 07 under section 73(9) of the State Goods and Service Tax Act, 2017 and IGST Act, 2017 wherein a demand of Rs. 50 crore has been raised.'}],
+        }
+        fact = fast_facts.extract_fast_fact(ev, pack, self.settings)
+        self.assertIsNone(fact)
+
 
 if __name__ == '__main__':
     unittest.main()
