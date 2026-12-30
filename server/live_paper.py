@@ -2332,9 +2332,14 @@ class LivePaper:
     def maintain(self):
         if operation.snapshot(self.path)['intent']['mode'] != 'RUNNING':return
         from tools.observe_prospective import run
-        # Seed existing flagged cases without overwriting their frozen versions.
+        # Seed existing flagged cases without overwriting their frozen versions (SQL-filtered, bounded).
         with store.connect(self.path,readonly=True) as db:
-            flagged=[dict(r) for r in db.execute("SELECT event_id,payload FROM live_jobs WHERE stage='deep' AND state='completed'")]
+            flagged=[dict(r) for r in db.execute("""SELECT j.event_id, j.payload FROM live_jobs j
+                WHERE j.stage='deep' AND j.state='completed'
+                  AND (json_extract(j.payload,'$.assessment.analysis.financial_review_status')='pending_provider_or_validation'
+                       OR json_array_length(json_extract(j.payload,'$.assessment.analysis.financial_review.unsupported_or_overstated_claims'))>0)
+                  AND NOT EXISTS (SELECT 1 FROM live_jobs r WHERE r.event_id=j.event_id AND r.stage='resolution')
+                LIMIT 50""")]
         for row in flagged:
             assessment=json.loads(row['payload']).get('assessment');analysis=(assessment or {}).get('analysis') or {}
             if analysis.get('financial_review_status')=='pending_provider_or_validation' or (analysis.get('financial_review') or {}).get('unsupported_or_overstated_claims'):
@@ -2391,6 +2396,7 @@ class LivePaper:
                 put(self.path,'paper_journal_settle',{**pj_res,'next_check_epoch':time.time()+300})
             except Exception as exc:
                 put(self.path,'paper_journal_settle',{'error':type(exc).__name__,'next_check_epoch':time.time()+300})
+        import gc; gc.collect()
 
     def storage_housekeeping(self):
         if operation.snapshot(self.path,DEFAULTS)['intent']['mode']!='RUNNING':return

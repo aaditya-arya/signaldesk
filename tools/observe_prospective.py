@@ -30,20 +30,32 @@ def intraday_outcome(task,series,now,*,symbols=None):
         'corporate_actions_verified':False,'independently_verified_label':False,'market_direction_prediction':None}
 
 
-def read_intraday(path):
-    series={};originals={}
+def read_intraday(path, *, symbols=None):
+    series={};last_sid=None;last_digest=None;last_raw=None
+    sym_set=set(symbols) if symbols is not None else None
     with store.connect(path,readonly=True) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_intraday_prices'").fetchone():return series
-        for item in db.execute('SELECT symbol,timestamp,payload FROM research_intraday_prices'):
+        if sym_set is not None:
+            if not sym_set:return series
+            ph=','.join('?' for _ in sym_set)
+            cursor=db.execute(
+                f"SELECT symbol,timestamp,payload FROM research_intraday_prices WHERE symbol IN ({ph}) ORDER BY json_extract(payload,'$.source_id')",
+                tuple(sorted(sym_set)),
+            )
+        else:
+            cursor=db.execute("SELECT symbol,timestamp,payload FROM research_intraday_prices ORDER BY json_extract(payload,'$.source_id')")
+        for item in cursor:
             row=json.loads(item['payload']);sid=row['source_id']
-            if sid not in originals:
+            if sid!=last_sid:
                 original=bi.read_source(path,sid)
-                originals[sid]=(original['sha256'],{r[0]:r for r in json.loads(original['content'])['rows']})
-            digest,raw=originals[sid];bar=row['bar']
-            if digest!=row['source_sha256'] or raw.get(bar['timestamp'])!=[bar[k] for k in ('timestamp','open','high','low','close','volume')]:
+                last_sid=sid;last_digest=original['sha256']
+                last_raw={r[0]:r for r in json.loads(original['content'])['rows']}
+            bar=row['bar']
+            if last_digest!=row['source_sha256'] or last_raw.get(bar['timestamp'])!=[bar[k] for k in ('timestamp','open','high','low','close','volume')]:
                 raise ValueError('Intraday bars do not match retained source evidence')
             variants=series.setdefault(item['symbol'],{}).setdefault(utc(bar['timestamp']).isoformat(),[])
             if not any(r['bar']==bar for r in variants):variants.append(row)
+    last_raw=None
     return series
 
 
@@ -90,19 +102,28 @@ def outcome(task,series,now,intraday=None,*,symbols=None):
 
 
 def run(path=None,*,limit=None,stop_event=None):
-    path=path or bi.DB;series=price_series(path);intraday=read_intraday(path);now=datetime.now(timezone.utc);results=[]
+    path=path or bi.DB;now=datetime.now(timezone.utc);results=[]
     symbols=company_symbols()
     query="""SELECT * FROM research_prospective_outcomes WHERE state NOT LIKE 'observed%'
         ORDER BY COALESCE(json_extract(payload,'$.last_observation_check_at'),'') ASC,id"""
     with store.connect(path,readonly=True) as db:
         rows=[dict(r) for r in db.execute(query+(' LIMIT ?' if limit is not None else ''),(limit,) if limit is not None else ())]
         pending=db.execute("SELECT COUNT(*) FROM research_prospective_outcomes WHERE state NOT LIKE 'observed%'").fetchone()[0]
-    for row in rows:
+    tasks=[(row['id'],json.loads(row['payload'])) for row in rows]
+    needed_symbols={'Nifty 50'}|{symbols[t['company_id']] for _,t in tasks if t.get('company_id') in symbols}
+    if tasks and needed_symbols!={'Nifty 50'}:
+        need_daily=any(t.get('horizon')!='30_minutes' and t.get('company_id') in symbols for _,t in tasks)
+        need_intraday=any(t.get('horizon')=='30_minutes' and t.get('company_id') in symbols for _,t in tasks)
+        series=price_series(path,symbols=needed_symbols) if need_daily else {}
+        intraday=read_intraday(path,symbols=needed_symbols) if need_intraday else {}
+    else:
+        series={};intraday={}
+    for row_id,task in tasks:
         if stop_event and stop_event.is_set():break
-        task=json.loads(row['payload']);result=outcome(task,series,now,intraday,symbols=symbols)
+        result=outcome(task,series,now,intraday,symbols=symbols)
         with store.connect(path) as db:db.execute('UPDATE research_prospective_outcomes SET state=?,payload=? WHERE id=?',
-            (result['status'],store.encode({**task,'last_observation_check_at':store.stamp(),'observation':result}),row['id']))
-        results.append({'task_id':row['id'],**result})
+            (result['status'],store.encode({**task,'last_observation_check_at':store.stamp(),'observation':result}),row_id))
+        results.append({'task_id':row_id,**result})
     value={'checked_at':store.stamp(),'pending_before_batch':pending,'acquisition':'explicit_retained_price_reuse_no_fresh_broker_request','results':results}
     out=bi.ROOT/'research/results/prospective/outcomes.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(value,indent=2),encoding='utf-8')
     print(json.dumps({'tasks_checked':len(results),'observed':sum(r['status'].startswith('observed') for r in results)}))

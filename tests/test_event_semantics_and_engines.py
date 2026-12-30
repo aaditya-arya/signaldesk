@@ -672,6 +672,49 @@ class OpenEndedEnginesAndStorageTests(unittest.TestCase):
         ordered = rs.order('classification', ['gemma-4-26b-a4b-it', 'gemini-3.1-flash-lite'], 'focused')
         self.assertEqual(ordered[0], 'gemini-3.1-flash-lite')
 
+    def test_bounded_read_intraday_and_sql_router_snapshot(self):
+        from server.model_router import RouterState
+        from tools import observe_prospective as op
+        epc = self.root / 'epc_mem.sqlite3'
+        bi.initialize(epc)
+        with store.connect(epc) as db:
+            db.execute('CREATE TABLE IF NOT EXISTS research_intraday_prices(batch TEXT, symbol TEXT, timestamp TEXT, payload TEXT, PRIMARY KEY(batch,symbol,timestamp))')
+        rows_a = [['2026-12-29T09:15:00+05:30', 100, 102, 99, 101, 1000]]
+        rows_b = [['2026-12-29T09:15:00+05:30', 200, 205, 198, 204, 2000]]
+        sha_a = store.source(epc, 'src-sym-a', 'intraday', 'https://example.test/a', json.dumps({'rows': rows_a}).encode(), {}, 'application/json')
+        sha_b = store.source(epc, 'src-sym-b', 'intraday', 'https://example.test/b', json.dumps({'rows': rows_b}).encode(), {}, 'application/json')
+        with store.connect(epc) as db:
+            for sym, sid, sha, r in (('SYM_A', 'src-sym-a', sha_a, rows_a[0]), ('SYM_B', 'src-sym-b', sha_b, rows_b[0])):
+                bar = dict(zip(('timestamp', 'open', 'high', 'low', 'close', 'volume'), r))
+                db.execute('INSERT INTO research_intraday_prices VALUES(?,?,?,?)',
+                           ('b1', sym, r[0], json.dumps({'source_id': sid, 'source_sha256': sha, 'bar': bar})))
+        filtered = op.read_intraday(epc, symbols={'SYM_A'})
+        self.assertIn('SYM_A', filtered)
+        self.assertNotIn('SYM_B', filtered)
+
+        # Verify SQL-aggregated RouterState.snapshot() matches exact stats without decoding full JSONs in Python
+        rs = RouterState(self.root / 'router_snap')
+        now = time.time()
+        with rs.connect() as db:
+            db.execute('INSERT INTO calls VALUES(?,?,?,?,?)', ('s1', 'gemini-3.1-flash-lite', now, 100, json.dumps({
+                'id': 's1', 'model': 'gemini-3.1-flash-lite', 'status': 'validated_suppressed', 'latency_seconds': 2.5,
+                'usage': {'promptTokenCount': 120, 'candidatesTokenCount': 40},
+                'fallback_reason': [{'model': 'gemma-4-26b-a4b-it', 'reason': 'transient_service'}],
+            })))
+            db.execute('INSERT INTO calls VALUES(?,?,?,?,?)', ('s2', 'gemma-4-26b-a4b-it', now, 50, json.dumps({
+                'id': 's2', 'model': 'gemma-4-26b-a4b-it', 'status': 'http_error', 'latency_seconds': 1.0,
+                'usage': {'promptTokenCount': 30, 'candidatesTokenCount': 0},
+                'fallback_reason': [{'model': 'x', 'reason': 'task_not_qualified'}],
+            })))
+        snap = rs.snapshot()
+        self.assertEqual(snap['local_attempts'], 2)
+        self.assertEqual(snap['fallback_attempts'], 1)
+        self.assertEqual(snap['actual_input_tokens'], 150)
+        self.assertEqual(snap['actual_output_tokens'], 40)
+        self.assertEqual(snap['observed_model_statistics']['gemini-3.1-flash-lite']['transport_and_schema_successes'], 1)
+        self.assertEqual(snap['observed_model_statistics']['gemini-3.1-flash-lite']['input_tokens'], 120)
+        self.assertEqual(snap['observed_model_statistics']['gemma-4-26b-a4b-it']['transport_and_schema_successes'], 0)
+
 
 if __name__ == '__main__':
     unittest.main()

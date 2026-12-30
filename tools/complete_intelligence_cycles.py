@@ -225,14 +225,25 @@ def resume_study(client):
         except Exception as exc:print(json.dumps({'event':event_id,'status':'blocked','reason':str(exc)[:900]}),flush=True)
 
 
-def price_series(path):
+def price_series(path, *, symbols=None):
     series={}
     originals={}
+    sym_set=set(symbols) if symbols is not None else None
     with store.connect(path,readonly=True) as db:
-        for item in db.execute('SELECT payload,batch FROM research_prices ORDER BY batch'):
+        if sym_set is not None:
+            if not sym_set:return series
+            ph=','.join('?' for _ in sym_set)
+            query=f"SELECT payload,batch FROM research_prices WHERE json_extract(payload,'$.symbol') IN ({ph}) ORDER BY json_extract(payload,'$.source_id'), batch"
+            cursor=db.execute(query,tuple(sorted(sym_set)))
+        else:
+            cursor=db.execute("SELECT payload,batch FROM research_prices ORDER BY json_extract(payload,'$.source_id'), batch")
+        for item in cursor:
             row=json.loads(item[0]);row['batch']=item[1]
+            if sym_set is not None and row.get('symbol') not in sym_set:continue
             sid=row['source_id']
             if sid not in originals:
+                if len(originals)>=4:
+                    originals.pop(next(iter(originals)))
                 original=bi.read_source(path,sid)
                 body=json.loads(original['content'])
                 originals[sid]=(original['sha256'],{r[0]:r for r in body['rows']})
@@ -243,6 +254,7 @@ def price_series(path):
                 raise ValueError('Normalized price bar does not match its retained original source')
             variants=series.setdefault(row['symbol'],{}).setdefault(row['day'],[])
             variants.append(row)
+    originals.clear()
     return series
 
 

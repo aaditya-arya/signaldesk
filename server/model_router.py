@@ -464,28 +464,50 @@ class RouterState:
 
     def snapshot(self):
         with self.connect() as db:
-            tasks = [dict(r) for r in db.execute('SELECT id,state,due,lease,reason,updated FROM tasks ORDER BY updated DESC')]
-            calls = [json.loads(r[0]) for r in db.execute('SELECT result FROM calls WHERE result IS NOT NULL')]
+            tasks = [dict(r) for r in db.execute('SELECT id,state,due,lease,reason,updated FROM tasks ORDER BY updated DESC LIMIT 500')]
+            call_rows = [dict(r) for r in db.execute("""SELECT model,
+                json_extract(result,'$.status') AS status,
+                json_extract(result,'$.latency_seconds') AS latency_seconds,
+                COALESCE(json_extract(result,'$.usage.promptTokenCount'), 0) AS in_tok,
+                COALESCE(json_extract(result,'$.usage.candidatesTokenCount'), 0) AS out_tok,
+                json_extract(result,'$.fallback_reason') AS fallback_reason
+                FROM calls WHERE result IS NOT NULL""")]
             health = [dict(r) for r in db.execute('SELECT * FROM health')]
             reserved=db.execute('SELECT COUNT(*) FROM calls').fetchone()[0]
         per_model={}
+        by_model={}
+        fallback_attempts=0
+        total_in=0
+        total_out=0
+        for r in call_rows:
+            by_model.setdefault(r['model'],[]).append(r)
+            total_in+=int(r['in_tok'] or 0)
+            total_out+=int(r['out_tok'] or 0)
+            fb=r['fallback_reason']
+            if fb:
+                try:
+                    fb_list=json.loads(fb) if isinstance(fb,str) else fb
+                except ValueError:
+                    fb_list=[]
+                if any(isinstance(s,dict) and s.get('reason')!='task_not_qualified' for s in (fb_list or [])):
+                    fallback_attempts+=1
         for model in self.registry['models']:
-            records=[r for r in calls if r['model']==model]
-            latencies=[r['latency_seconds'] for r in records if r.get('latency_seconds') is not None]
-            successes=sum(r.get('status') in VALID_CALL_STATUSES for r in records)
+            records=by_model.get(model,[])
+            latencies=[float(r['latency_seconds']) for r in records if r['latency_seconds'] is not None]
+            successes=sum(r['status'] in VALID_CALL_STATUSES for r in records)
             per_model[model]={'retained_attempts':len(records),'transport_and_schema_successes':successes,
                               'reliability_rate':round(successes/len(records),4) if records else None,
                               'mean_observed_latency_seconds':sum(latencies)/len(latencies) if latencies else None,
-                              'input_tokens':sum(r.get('usage',{}).get('promptTokenCount',0) for r in records)}
+                              'input_tokens':sum(int(r['in_tok'] or 0) for r in records)}
         quota_path = self.directory / 'quota-state.json'
         quota_state = json.loads(quota_path.read_text(encoding='utf-8')) if quota_path.exists() else {}
         now = time.time()
         return {'registry':self.registry, 'tasks':tasks, 'health':health,
                 'active_health_blocks':[h for h in health if h['until'] > now],
                 'quota_state':quota_state, 'observed_model_statistics':per_model,
-                'local_attempts':len(calls),'reserved_requests_without_response_record':reserved-len(calls),
-                'fallback_attempts':sum(any(s['reason']!='task_not_qualified' for s in (r.get('fallback_reason') or [])) for r in calls),
-                'actual_input_tokens':sum(r.get('usage',{}).get('promptTokenCount',0) for r in calls),
-                'actual_output_tokens':sum(r.get('usage',{}).get('candidatesTokenCount',0) for r in calls),
+                'local_attempts':len(call_rows),'reserved_requests_without_response_record':reserved-len(call_rows),
+                'fallback_attempts':fallback_attempts,
+                'actual_input_tokens':total_in,
+                'actual_output_tokens':total_out,
                 'quota_note':'Local accounting only; other applications may consume the same project quotas.',
                 'recovery':'Bounded resume command only; no background process is started.'}
