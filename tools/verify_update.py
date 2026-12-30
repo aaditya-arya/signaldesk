@@ -11,7 +11,8 @@ SAFE_FILES={'requirements.txt','requirements-cloud.txt','requirements-aws-arm64.
             'deploy/linux/signaldesk-storage-housekeeping.timer',
             'research/universe.json','research/model-registry.json',
             'research/experimental-protocol.json','research/business-intelligence-study.json',
-            'research/runtime-control-reference.json'}
+            'research/runtime-control-reference.json',
+            'research/verified_entity_aliases.json'}
 def allowed(name):
     suffix=PurePosixPath(name).suffix
     return (name in SAFE_FILES or

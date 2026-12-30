@@ -29,7 +29,7 @@ MANAGED_DIRS = ('server', 'tools', 'deploy/linux', 'dist')
 REQUIREMENTS = ('requirements.txt', 'requirements-cloud.txt', 'requirements-aws-arm64.txt')
 REFERENCES = ('research/universe.json', 'research/model-registry.json',
               'research/experimental-protocol.json', 'research/business-intelligence-study.json',
-              'research/runtime-control-reference.json')
+              'research/runtime-control-reference.json', 'research/verified_entity_aliases.json')
 SAFE_SINGLE = set(REQUIREMENTS) | set(REFERENCES) | {
     'deploy/linux/signaldesk.service',
     'deploy/linux/signaldesk-storage-housekeeping.service',
