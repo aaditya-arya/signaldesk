@@ -1927,6 +1927,7 @@ class LivePaper:
                    json_extract(q.payload,'$.importance') IS NULL OR
                    (?=0 AND volume_selected(q._news_payload)=1))
                 ORDER BY q.position_risk DESC,
+                  (json_extract(q.payload,'$.focus_notice') IS NULL) DESC,
                   (json_extract(q.payload,'$.commodity_notice.alert_category')='breaking_material'
                    OR json_extract(q.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled','breaking')
                    OR json_extract(q.payload,'$.commodity_notice.key') LIKE 'inventory:%'
@@ -1938,7 +1939,7 @@ class LivePaper:
                     WHEN 'evolving_fundamental' THEN 1
                     WHEN 'upcoming_catalyst' THEN 2
                 ELSE 3 END,
-                  q.level=0 DESC,q.created_at LIMIT 30""",(time.time(), 0 if operating_focus.equities_enabled() else 1, 1 if comm_primary else 0)).fetchall()
+                  q.level=0 DESC,q.created_at LIMIT 200""",(time.time(), 0 if operating_focus.equities_enabled() else 1, 1 if comm_primary else 0)).fetchall()
             candidates=[r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])]
             if not candidates:return
             from zoneinfo import ZoneInfo
@@ -2044,6 +2045,9 @@ class LivePaper:
                     reserved=min(4,ch_limit//5) if (tracked and not focus_not) else 0
                     capacity=ch_limit-(0 if cand['position_risk'] else reserved)
                     if ch_sent>=capacity:
+                        if focus_not:
+                            db.execute("UPDATE live_alerts SET state='held_focus_daily_limit' WHERE id=?",(cand['id'],))
+                            continue
                         state={'as_of':store.stamp(),'alert_id':cand['id'],'channel':ch,'sent_today':ch_sent,
                                'daily_limit':ch_limit,'position_slots_reserved':reserved,
                                'reason':'daily_limit_reached' if ch_sent>=ch_limit else 'capacity_reserved_for_active_position_risk'}

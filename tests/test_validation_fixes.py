@@ -299,6 +299,35 @@ class ValidationFixesTests(unittest.TestCase):
         self.assertTrue((gdir / 'quota-state.json').exists())
         self.assertTrue((self.root / 'junk' / 'manifest.jsonl').exists())
 
+    def test_capped_focus_alerts_never_starve_newer_equity_news_alerts(self):
+        now = datetime.now(timezone.utc)
+        live.controls(self.live_path, {'daily_alert_limit': 20, 'equity_daily_alert_limit': 15, 'focus_watch_daily_limit': 2, 'level1': True, 'telegram': True})
+        earlier = (now - timedelta(minutes=10)).isoformat()
+        with store.connect(self.live_path) as db:
+            # Fill focus daily cap (2/2 sent)
+            for i in range(2):
+                aid = f'f-sent-{i}'
+                pay = store.encode({'focus_notice': {'company_key': f'INE00000000{i}', 'as_of': earlier}, 'importance': {'version': importance.VERSION, 'decision': 'deliver', 'preference': 'highly_selective', 'event_type': 'focus_stock_move'}})
+                db.execute('INSERT INTO live_alerts VALUES(?,?,?,?,?,?,?,?)', (aid, f'fe-{i}', 1, 'sent', 0, 1, earlier, pay))
+                db.execute('INSERT INTO live_delivery_log(alert_id,at,status,payload) VALUES(?,?,?,?)', (aid, earlier, 'sent', '{}'))
+            # Enqueue 35 older pending focus alerts (would completely fill old LIMIT 30!)
+            for i in range(35):
+                ts = (now - timedelta(minutes=9, seconds=50 - i)).isoformat()
+                pay = store.encode({'focus_notice': {'company_key': f'INE100000{i:03d}', 'as_of': ts}, 'importance': {'version': importance.VERSION, 'decision': 'deliver', 'preference': 'highly_selective', 'event_type': 'focus_stock_move'}, 'text': f'Focus move {i}'})
+                db.execute('INSERT INTO live_alerts VALUES(?,?,?,?,?,?,?,?)', (f'f-pend-{i}', f'fp-{i}', 1, 'pending', 0, 0, ts, pay))
+            # Enqueue 1 NEWER real equity news alert after all 35 focus alerts
+            cols = [r[1] for r in db.execute('PRAGMA table_info(live_news)').fetchall()]
+            row_map = {'id': 'ev-eq-real', 'provider': 'nse', 'url': 'https://nsearchives.nseindia.in/real.pdf', 'title': 'Ceigall India', 'published_at': now.isoformat(), 'acquired_at': now.isoformat(), 'status': 'official_news_ready', 'payload': store.encode({'id': 'ev-eq-real', 'security_identity': {'company_key': 'INE000CEIGAL', 'ticker': 'CEIGALL'}})}
+            db.execute(f"INSERT INTO live_news ({','.join(cols)}) VALUES ({','.join('?' for _ in cols)})", [row_map[c] for c in cols])
+        imp_eq = {'version': importance.VERSION, 'decision': 'deliver', 'preference': 'highly_selective', 'event_type': 'order_win', 'financial_materiality': 'moderate', 'direction': 'potentially_positive'}
+        live.enqueue_alert(self.live_path, 'ev-eq-real', 1, '<b>Ceigall | Order Win</b>', importance_decision=imp_eq)
+        with patch('server.operating_focus.equities_enabled', return_value=True), \
+             patch('server.volume_shockers.enabled', return_value=False), \
+             patch('server.live_paper.telegram_send', return_value={'status': 'sent', 'message_id': 777}) as send:
+            self.service.deliver()
+            send.assert_called_once()
+            self.assertIn('Ceigall | Order Win', send.call_args[0][0])
+
 
 if __name__ == '__main__':
     unittest.main()
