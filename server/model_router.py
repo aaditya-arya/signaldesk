@@ -256,13 +256,13 @@ class RouterState:
         now = time.time()
         cfg = self.registry['models'].get(model, {})
         remote = cfg.get('remote_model') or (model.split(':', 1)[1] if model.startswith((SECONDARY_PREFIX, PREMIUM_PREFIX)) else model)
-        siblings = [
+        siblings = list(dict.fromkeys([model] + [
             name for name, mcfg in self.registry['models'].items()
-            if name == model or (
+            if (
                 mcfg.get('provider', 'gemini') == cfg.get('provider', 'gemini')
                 and (mcfg.get('remote_model') or (name.split(':', 1)[1] if name.startswith((SECONDARY_PREFIX, PREMIUM_PREFIX)) else name)) == remote
             )
-        ]
+        ]))
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             previous = db.execute('SELECT streak,last_failure FROM service_failures WHERE model=?',(model,)).fetchone()
@@ -345,6 +345,16 @@ class RouterState:
                 r['model']: int(r['streak'] or 0)
                 for r in db.execute('SELECT model, streak FROM service_failures WHERE last_failure>=?',(now-1800,))
             }
+            live_rows=db.execute(
+                "SELECT model, json_extract(result,'$.status') AS st FROM calls WHERE at>=? AND result IS NOT NULL",
+                (now-21600,),
+            ).fetchall()
+        live_stats={}
+        for lr in live_rows:
+            s=live_stats.setdefault(lr['model'],[0,0])
+            s[1]+=1
+            if lr['st'] in VALID_CALL_STATUSES:
+                s[0]+=1
         def base_index(model):
             raw=model.split(':',1)[1] if model.startswith((SECONDARY_PREFIX,PREMIUM_PREFIX)) else model
             try:return chain.index(raw)
@@ -352,14 +362,18 @@ class RouterState:
         def rank(model):
             c=self.registry['models'][model];a=available[model]
             quality=c.get('observed_smoke_successes',0)/max(1,c.get('observed_smoke_attempted_cases',0))
+            ok_cnt,tot_cnt=live_stats.get(model,(0,0))
+            live_rel=(ok_cnt/tot_cnt) if tot_cnt>=4 else None
+            live_unhealthy=(live_rel is not None and live_rel<0.55)
+            live_tier=0 if (live_rel is not None and live_rel>=0.70) else (1 if live_rel is None else 2)
             unsupported=role not in c.get('qualified_tasks',[])
             too_complex=complexity=='complex' and c.get('reasoning_complexity')=='focused' and role in ('economic_reasoning','financial_analysis')
             not_ready=a['not_before_epoch']>now+1
-            degraded_streak=active_streaks.get(model,0)>=2
+            degraded_streak=active_streaks.get(model,0)>=2 or live_unhealthy
             remaining_fraction=a['estimated_local_remaining_requests']/a['local_daily_limit'] if a['local_daily_limit'] else 1
             slot=credential_slot(c)
             is_groq=1 if slot=='groq' else 0
-            return (unsupported or too_complex,not_ready,is_groq,degraded_streak,-quality,-round(remaining_fraction,6),SLOT_ORDER[slot],base_index(model),chain.index(model))
+            return (unsupported or too_complex,not_ready,is_groq,degraded_streak,live_tier,-round(live_rel if live_rel is not None else quality,3),-round(remaining_fraction,6),SLOT_ORDER[slot],base_index(model),chain.index(model))
         return sorted(chain,key=rank)
 
     def reserve(self, model, call_id, input_upper_bound, priority='research'):

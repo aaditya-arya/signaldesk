@@ -152,6 +152,12 @@ def research_one(path, row, *, allow_llm=True):
                     entry.update(status='analysis_blocked',error=str(exc)[:240],failure_kind=failure.get('kind'),failure=failure)
                 entry['requests']=len(client.attempts)
                 entry['models']=[{'model':a.get('model'),'status':a.get('status'),'role':a.get('role')} for a in client.attempts]
+                try:
+                    from .model_router import RouterState
+                    outcome_st='validated_useful' if entry.get('status')=='reviewed' and (entry.get('importance') or {}).get('decision')=='deliver' else 'validated_suppressed'
+                    RouterState(bi.ROOT/'runtime/inference/gemini').finalize_attempts(client.attempts,outcome_st,event_id=key,useful=outcome_st=='validated_useful')
+                except Exception:
+                    pass
             entry['coverage']={k:v for k,v in pack.items() if k not in ('pages',)}
             entry['source_excerpts']=[]
             for page in pack.get('pages',[]):

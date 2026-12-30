@@ -596,7 +596,8 @@ class RouterTests(unittest.TestCase):
             {'type':'object'},evidence)
         with self.assertRaises(EvidenceFailure):
             validate_output({'source_id':'s1','page':1,'quote':'Invented revenue figure'},{'type':'object'},evidence)
-        self.assertEqual(screening.relevance({'title':'XYZ Ltd','description':'Disclosure under Regulation 29(2) of SEBI SAST'}),'filtered_administrative')
+        self.assertEqual(screening.relevance({'title':'XYZ Ltd','description':'Disclosure under Regulation 29(2) of SEBI SAST'}),'investigate')
+        self.assertEqual(screening.relevance({'title':'XYZ Ltd','description':'Closure of Trading Window'}),'filtered_administrative')
         self.assertEqual(screening.relevance({'title':'ABC NBFC','description':'Confirmation of Redemption/Payment of Interest and Principal'}),'filtered_administrative')
         self.assertEqual(screening.relevance({'title':'SBI Mutual Fund - SBI Sensex ETF','description':'NAV as on 15.12.2026'}),'filtered_administrative')
         self.assertEqual(screening.relevance({'title':'ABC NBFC','description':'Default and delay in payment of interest on NCD'}),'investigate')

@@ -53,11 +53,23 @@ def equity_assessment(
     if _existing_source_usable(path, candidate_source_id, frozen):
         source_id = candidate_source_id
     else:
-        source_id = memory.add_source(path, {
-            'url': url, 'sha256': sha, 'published_at': published,
-            'acquired_at': acquired, 'provider': event.get('provider'),
-            'payload_basis': payload_basis,
-        })
+        with memory.connect(path) as db:
+            ex = db.execute('SELECT id FROM memory_sources WHERE id=?', (candidate_source_id,)).fetchone()
+        if ex:
+            # Existing immutable source has a later acquired_at than this older freeze;
+            # keep both immutable without rewriting history.
+            alt_id = memory.fingerprint([url, sha, acquired])
+            source_id = alt_id if _existing_source_usable(path, alt_id, frozen) else memory.add_source(path, {
+                'id': alt_id, 'url': url, 'sha256': sha, 'published_at': published,
+                'acquired_at': acquired, 'provider': event.get('provider'),
+                'payload_basis': payload_basis,
+            })
+        else:
+            source_id = memory.add_source(path, {
+                'url': url, 'sha256': sha, 'published_at': published,
+                'acquired_at': acquired, 'provider': event.get('provider'),
+                'payload_basis': payload_basis,
+            })
     memory.add_event(path, {
         'id': event_id, 'subject_kind': 'company', 'subject_id': company_id,
         'catalyst': catalyst, 'published_at': published, 'acquired_at': acquired,
@@ -192,7 +204,7 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
             """SELECT id, event_id, completed_at, payload
                FROM research_prospective_assessments
                WHERE json_extract(payload, '$.analysis') IS NOT NULL
-               ORDER BY completed_at DESC
+               ORDER BY completed_at ASC
                LIMIT ?""",
             (limit,),
         ).fetchall()
@@ -203,7 +215,7 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
                WHERE state != 'pending_future_market_data'
                  AND (json_extract(payload, '$.observation') IS NOT NULL
                       OR json_extract(payload, '$.observed_outcome') IS NOT NULL)
-               LIMIT 2000"""
+               LIMIT 5000"""
         ).fetchall() if has_out else []
         # Also load ALL assessments referenced by observed outcomes (even if outside LIMIT or without $.analysis)
         out_aids = sorted({str(r['assessment_id']) for r in out_rows})
@@ -257,7 +269,7 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
     skip_reasons: dict[str, int] = {}
     outcome_ass_kinds: dict[str, int] = {}
     out_aid_set = set(out_aids)
-    for row in list(ass_rows) + list(extra_ass_rows):
+    for row in sorted(list(ass_rows) + list(extra_ass_rows), key=lambda r: str(r['completed_at'] or '')):
         raw_id = str(row['id'])
         aid = 'equity:' + raw_id
         if aid in known_ass:
@@ -309,9 +321,11 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
             ek = f'{type(exc).__name__}:{str(exc)[:60]}'
             skip_reasons[ek] = skip_reasons.get(ek, 0) + 1
 
+    outcome_skip_reasons: dict[str, int] = {}
     for row in out_rows:
         aid = 'equity:' + str(row['assessment_id'])
         if aid not in known_ass:
+            outcome_skip_reasons['parent_assessment_not_synced'] = outcome_skip_reasons.get('parent_assessment_not_synced', 0) + 1
             continue
         try:
             op = json.loads(row['payload'] or '{}')
@@ -329,6 +343,7 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
             observed_at = obs.get('exit_time') or obs.get('target_at') or op.get('last_observation_check_at')
             measured_at = op.get('last_observation_check_at') or observed_at
             if ret is None or not observed_at or not measured_at:
+                outcome_skip_reasons['missing_return_or_timestamp'] = outcome_skip_reasons.get('missing_return_or_timestamp', 0) + 1
                 continue
             memory.add_outcome(path, aid, horizon, {
                 'observed_at': observed_at,
@@ -343,7 +358,9 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
             })
             known_out.add((aid, horizon))
             synced_out += 1
-        except Exception:
+        except Exception as exc:
+            ok = f'{type(exc).__name__}:{str(exc)[:60]}'
+            outcome_skip_reasons[ok] = outcome_skip_reasons.get(ok, 0) + 1
             continue
 
     return {
@@ -351,6 +368,7 @@ def sync_equity(path: Path, research_path: Path, *, limit: int = 300) -> dict:
         'outcomes_synced': synced_out,
         'skipped': skipped,
         'skip_reasons': skip_reasons,
+        'outcome_skip_reasons': outcome_skip_reasons,
         'outcome_assessment_kinds_synced': outcome_ass_kinds,
         'verified_training_labels_added': 0,
     }

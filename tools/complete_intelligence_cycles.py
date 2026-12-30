@@ -399,7 +399,8 @@ def comparable_memory(analysis,memory,series,*,path=None):
         for label,pattern in {'losses_or_cash_burn':r'loss.making|unprofitable|cash burn|operating loss',
                 'cost_savings':r'cost sav|cost reduc|fixed costs', 'working_capital':r'working capital|cash conversion',
                 'operating_exposure':r'production|capacity|utilization|operating footprint', 'contract_execution':r'execution period|months|milestone',
-                'interest_cost':r'interest expense|borrowing cost|maturity', 'conditional_terms':r'conditional|subject to|pending approval'}.items():
+                'interest_cost':r'interest expense|borrowing cost|maturity', 'conditional_terms':r'conditional|subject to|pending approval',
+                'trade_measure':r'anti.?dumping|safeguard\s+duty|import\s+duty|tariff|customs\s+duty'}.items():
             dimensions[label]=bool(re.search(pattern,subj_text,re.I) and re.search(pattern,text,re.I))
         basis=(analysis.get('financial_context') or {}).get('order_revenue_ratio_pct')
         ratio=(row.get('financial_features') or {}).get('order_revenue_ratio_pct')

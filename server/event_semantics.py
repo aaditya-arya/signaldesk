@@ -277,8 +277,10 @@ def _extract_novelty_stage(header: str, first_page: str) -> dict:
 
 def _extract_tribunal_context(header: str, first_page: str, full_text: str) -> dict:
     """Strictly distinguish actual IBC/insolvency proceedings from general NCLT litigation."""
-    cover = f'{header}\n{first_page[:3000]}'
-    body = f'{cover}\n{full_text[:5000]}'
+    def _strip_sidebars(txt: str) -> str:
+        return re.sub(r'(?:related\s+stor(?:y|ies)|also\s+read|read\s+more)\s*:[^\n.]*', ' ', txt or '', flags=re.I)
+    cover = _strip_sidebars(f'{header}\n{first_page[:3000]}')
+    body = _strip_sidebars(f'{cover}\n{full_text[:5000]}')
     venue = None
     if re.search(r'\bnclt\b|national\s+company\s+law\s+tribunal', body, re.I):
         venue = 'nclt'
@@ -522,9 +524,9 @@ def _extract_pledge_semantics(header: str, first_page: str, full_text: str) -> d
             flags=re.I,
         )
         lm2_re = re.compile(
-            r'([A-Z][A-Za-z&.,]{1,}(?:[ \t]+[A-Z][A-Za-z&.,]{1,}){0,5}[ \t]+(?:Bank|Capital|Finance|Finserve|Financial[ \t]+Services|Trusteeship|Trust|NBFC|Credit|Housing[ \t]+Finance)(?:[ \t]+(?:Limited|Ltd\.?))?)'
+            r'([A-Z][A-Za-z&.,]{1,}(?:\s+[A-Z][A-Za-z&.,]{1,}){0,5}\s+(?:Bank|Capital|Finance|Finserve|Financial\s+Services|Trusteeship|Trust|NBFC|Credit|Housing\s+Finance)(?:\s+(?:Limited|Ltd\.?))?)'
         )
-        for lm2 in lm2_re.finditer(lender_scope):
+        for lm2 in lm2_re.finditer(plain(lender_scope)):
             cand_l = plain(lm2.group(1)).strip(' ,.')
             if len(cand_l) >= 5 and not _BAD_LENDER.search(cand_l):
                 lender = cand_l

@@ -66,8 +66,10 @@ def retrieve_comparable_events(
                FROM memory_assessments a
                JOIN memory_events e ON e.id = a.event_id
                WHERE a.frozen_at < ? AND e.published_at < ?
+                 AND COALESCE(json_extract(a.payload, '$.decision'), '') NOT LIKE 'filtered%'
+                 AND COALESCE(json_extract(a.payload, '$.assessment_kind'), '') != 'screening_filtered_without_document'
                ORDER BY a.frozen_at DESC
-               LIMIT 600''',
+               LIMIT 1500''',
             (decision_at, decision_at),
         ).fetchall()
 

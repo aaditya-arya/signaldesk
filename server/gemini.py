@@ -341,7 +341,10 @@ class Gemini:
             record['status'] = 'generated_pending_application_validation'
         except urllib.error.HTTPError as exc:
             # Retain useful diagnostics, redact the credential even if echoed.
-            raw = redact(exc.read(30000).decode('utf-8', errors='replace'))
+            try:
+                raw = redact(exc.read(30000).decode('utf-8', errors='replace'))
+            except (ValueError, OSError):
+                raw = ''
             record.update(status='http_error', http_status=exc.code,
                 sanitized_response=raw, retry_after=exc.headers.get('Retry-After'))
             try:

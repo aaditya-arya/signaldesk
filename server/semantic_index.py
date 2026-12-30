@@ -48,8 +48,10 @@ def _load_embedder():
         tok.enable_truncation(max_length=256)
         tok.enable_padding(length=None)
         opts = ort.SessionOptions()
-        opts.intra_op_num_threads = 2
+        opts.intra_op_num_threads = 1
         opts.inter_op_num_threads = 1
+        opts.enable_cpu_mem_arena = False
+        opts.enable_mem_pattern = False
         sess = ort.InferenceSession(str(model_file), sess_options=opts, providers=["CPUExecutionProvider"])
         in_names = [i.name for i in sess.get_inputs()]
         _EMBEDDER.update(loaded=True, tok=tok, sess=sess, inputs=in_names)

@@ -553,6 +553,125 @@ class OpenEndedEnginesAndStorageTests(unittest.TestCase):
         snap = rs.snapshot()
         self.assertEqual(snap['observed_model_statistics']['gemini-3.1-flash-lite']['transport_and_schema_successes'], 1)
 
+    def test_gayatri_newline_wrapped_lender_extraction(self):
+        gayatri_p1 = (
+            "Sub: Disclosure under Regulation 31(1) and 31(2) of SEBI (SAST) Regulations, 2011\n"
+            "Release of pledge of 7900000 equity shares of Gayatri Sugars Limited.\n"
+        )
+        gayatri_p2 = (
+            "T. Indira Reddy 3793508 5.11 3650000 4.91 Release 21.12.2026 Others Debt Cleared "
+            "3650000 4.91 Kotak Mahindra\nBank Limited 0 0\n"
+            "TOTAL 34877281 46.94 7900000 10.63 NA NA NA NA 7900000 10.63 0 0"
+        )
+        ev = _event('gayatri-nl', 'Gayatri Sugars Ltd (532183)', 'GAYATRI',
+                    'https://www.bseindia.com/gayatri-nl.pdf', 'bse')
+        pk = _pack('src-gayatri-nl', [gayatri_p1, gayatri_p2], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['lender_name'], 'Kotak Mahindra Bank Limited')
+
+    def test_entity_resolution_seven_categories_and_identity_tiers(self):
+        from server import entity_resolution as er, product
+        market_db = self.root / 'market.sqlite3'
+        product.initialize(market_db)
+        rows = [
+            ('BSE:500285', 'BSE', 'SPICEJET', 'INE285B01017', 'SPICEJET LTD.', None, 'B', 'not_in_latest_snapshot'),
+            ('NSE:NEWGEN:EQ', 'NSE', 'NEWGEN', 'INE619B01017', 'Newgen Software Technologies Limited', '1', 'EQ', 'current'),
+            ('NSE:MCX:EQ', 'NSE', 'MCX', 'INE745G01035', 'Multi Commodity Exchange of India Limited', '2', 'EQ', 'current'),
+            ('NSE:RATHIST:EQ', 'NSE', 'RATHIST', 'INE194D01017', 'Rathi Steel And Power Limited', '3', 'EQ', 'current'),
+            ('NSE:THELEELA:EQ', 'NSE', 'THELEELA', 'INE0V1101014', 'Leela Palaces Hotels & Resorts Limited', '4', 'EQ', 'current'),
+            ('NSE:BEL:EQ', 'NSE', 'BEL', 'INE263A01024', 'Bharat Electronics Limited', '5', 'EQ', 'current'),
+            ('NSE:OLAELEC:EQ', 'NSE', 'OLAELEC', 'INE0LXG01040', 'Ola Electric Mobility Limited', '6', 'EQ', 'current'),
+        ]
+        with store.connect(market_db) as conn:
+            for sid, ex, tk, isin, nm, tok, ser, st in rows:
+                payload = {'id': sid, 'exchange': ex, 'ticker': tk, 'isin': isin, 'name': nm, 'token': tok,
+                           'series': ser, 'status': st, 'source_url': 'https://example.test/dir.csv', 'source_sha256': 's'}
+                conn.execute('INSERT INTO securities VALUES(?,?,?,?,?,?,?,?,?)',
+                             (sid, ex, tk, isin, nm, tok, ser, st, json.dumps(payload)))
+
+        # 1. SpiceJet resolves even when absent from single-day UDiFF snapshot
+        sp = product.resolve_identity({'provider': 'news', 'title': 'SpiceJet'}, path=market_db)
+        self.assertIsNotNone(sp)
+        self.assertEqual(sp['isin'], 'INE285B01017')
+        self.assertIn('listing_snapshot_note', sp)
+        # 2. Unambiguous word-prefix match (Newgen Software) & parenthetical ticker (BEL)
+        self.assertEqual(product.resolve_identity({'provider': 'news', 'title': 'Newgen Software'}, path=market_db)['ticker'], 'NEWGEN')
+        self.assertEqual(product.resolve_identity({'provider': 'news', 'title': 'Bharat Electronics (BEL)'}, path=market_db)['ticker'], 'BEL')
+        # 3. Verified aliases: MCX, Rathi Steel, The Leela Palaces, Hotels and Resorts, Ola Cell Technologies (subsidiary)
+        self.assertEqual(product.resolve_identity({'provider': 'news', 'title': 'MCX'}, path=market_db)['ticker'], 'MCX')
+        self.assertEqual(product.resolve_identity({'provider': 'news', 'title': 'Rathi Steel'}, path=market_db)['ticker'], 'RATHIST')
+        self.assertEqual(product.resolve_identity({'provider': 'news', 'title': 'The Leela Palaces, Hotels and Resorts'}, path=market_db)['ticker'], 'THELEELA')
+        ola = product.resolve_identity({'provider': 'news', 'title': 'Ola Cell Technologies'}, path=market_db)
+        self.assertEqual(ola['ticker'], 'OLAELEC')
+        self.assertEqual(ola['via_subsidiary'], 'Ola Cell Technologies')
+
+        # 4. 7-category classification — no fake tickers for commentators/international/macro/unlisted
+        self.assertEqual(er.classify_entity('SpiceJet', market_path=market_db)['category'], 'listed_indian_company')
+        ng_cls = er.classify_entity('Newgen Software', market_path=market_db)
+        self.assertIn(ng_cls['category'], ('listed_indian_company', 'listed_company_alias'))
+        self.assertEqual(ng_cls['resolved_ticker'], 'NEWGEN')
+        self.assertEqual(er.classify_entity('Ola Cell Technologies', market_path=market_db)['category'], 'listed_subsidiary_or_division')
+        self.assertEqual(er.classify_entity('Enrich Money', article_text='Ponmudi R, CEO of Enrich Money said gold may rise.', market_path=market_db)['category'], 'quoted_commentator_or_irrelevant')
+        self.assertEqual(er.classify_entity('Prysmian', market_path=market_db)['category'], 'international_company')
+        self.assertEqual(er.classify_entity('Gold market', market_path=market_db)['category'], 'industry_or_macro_event')
+        self.assertEqual(er.classify_entity('Daalchini', market_path=market_db)['category'], 'unlisted_indian_company')
+
+    def test_deterministic_company_profile_extraction_and_exposure_weights(self):
+        epc = self.root / 'epc_ck.sqlite3'
+        bi.initialize(epc)
+        t_pub = (NOW - timedelta(days=2)).isoformat()
+        text = (
+            "The company relies on copper and aluminium as key raw materials for its manufacturing operations. "
+            "Export sales account for 42% of revenue across Europe and North America. "
+            "Its wholly-owned subsidiary is Alpha Grid Systems Private Limited. "
+            "Operations are subject to BIS quality control order and PLI scheme compliance."
+        )
+        pk = _pack('src-ck-1', [text], 'https://nsearchives.nseindia.in/corporate/ck_pr.pdf')
+        pk['public_at'] = t_pub
+        store.source(epc, 'src-ck-1', 'investor_presentation', pk['source_url'], b'pdf', {'public_at': t_pub}, 'application/pdf')
+        res = company_knowledge.extract_deterministic_profile_claims(epc, 'TSTCOMP', pk)
+        self.assertGreaterEqual(res['saved'], 4)
+        with store.connect(epc, readonly=True) as db:
+            rows = db.execute('SELECT payload FROM research_generated_claims WHERE company=?', ('TSTCOMP',)).fetchall()
+        rels = {json.loads(r[0])['relationship'] for r in rows}
+        self.assertIn('consumes', rels)
+        self.assertIn('sells_in', rels)
+        self.assertIn('owns_subsidiary', rels)
+        self.assertIn('subject_to', rels)
+        # Re-running must be idempotent
+        res2 = company_knowledge.extract_deterministic_profile_claims(epc, 'TSTCOMP', pk)
+        self.assertEqual(res2['saved'], 0)
+        with store.connect(epc, readonly=True) as db:
+            cnt2 = db.execute('SELECT COUNT(*) FROM research_generated_claims WHERE company=?', ('TSTCOMP',)).fetchone()[0]
+        self.assertEqual(cnt2, len(rows))
+        # Exposure discovery finds TSTCOMP by raw material & exports with zero hardcoded rules!
+        hits = company_knowledge.find_exposed_companies(
+            epc, raw_materials=['copper'], geographies=['Europe', 'North America'], cutoff=NOW.isoformat(),
+        )
+        self.assertTrue(hits)
+        self.assertEqual(hits[0]['company_id'], 'TSTCOMP')
+        self.assertIn('raw_materials_and_commodities', hits[0]['exposure_dimensions'])
+        self.assertIn('geographic_exposure', hits[0]['exposure_dimensions'])
+
+    def test_router_live_reliability_order_and_unknown_model_defer(self):
+        from server.model_router import RouterState
+        rs = RouterState(self.root / 'router_rel')
+        # Unknown model name must not crash defer_service
+        deadline = rs.defer_service('gemini-2.5-flash')
+        self.assertGreater(deadline, time.time())
+        now = time.time()
+        with rs.connect() as db:
+            # Make gemma-4-26b-a4b-it unhealthy (4/5 errors) and gemini-3.1-flash-lite healthy (5/5)
+            for i in range(5):
+                st_g = 'http_error' if i < 4 else 'validated_suppressed'
+                db.execute('INSERT INTO calls VALUES(?,?,?,?,?)',
+                           (f'g-{i}', 'gemma-4-26b-a4b-it', now - 60, 100, json.dumps({'id': f'g-{i}', 'status': st_g})))
+                db.execute('INSERT INTO calls VALUES(?,?,?,?,?)',
+                           (f'l-{i}', 'gemini-3.1-flash-lite', now - 60, 100, json.dumps({'id': f'l-{i}', 'status': 'validated_suppressed'})))
+        ordered = rs.order('classification', ['gemma-4-26b-a4b-it', 'gemini-3.1-flash-lite'], 'focused')
+        self.assertEqual(ordered[0], 'gemini-3.1-flash-lite')
+
 
 if __name__ == '__main__':
     unittest.main()

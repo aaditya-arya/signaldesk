@@ -18,7 +18,8 @@ from tools import complete_intelligence_cycles as cycles
 class ModelRuntimeTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-        env=patch.dict('os.environ',{'GEMINI_API_KEY':'private-fixture-key'});env.start();self.addCleanup(env.stop)
+        loader=patch('server.gemini.load_environment',lambda *_a,**_k:None);loader.start();self.addCleanup(loader.stop)
+        env=patch.dict('os.environ',{'GEMINI_API_KEY':'private-fixture-key'},clear=True);env.start();self.addCleanup(env.stop)
         self.schema={'type':'object','properties':{'value':{'const':'undetermined'}},'required':['value']}
 
     def client(self,**kwargs):

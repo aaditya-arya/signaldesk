@@ -580,6 +580,14 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         if prior_date and prior_stage:
             result['risks'].insert(0, f"Stage progression: prior {prior_stage.replace('_', ' ')} was disclosed on {prior_date}; LoA confirmation removes award uncertainty rather than adding brand-new backlog.")
         result['direction'] = 'potentially_positive' if result['event_type'] == 'order_win' else 'potentially_negative'
+        # Guard: "Further to our earlier announcement" without an explicit L1->LoA stage progression has unresolved incremental value!
+        if not analysis and re.search(r'\bfurther\s+to\s+our\s+earlier\s+announcement\b|\bin\s+continuation\s+to\s+our\s+earlier\b', cover, re.I) and not (prior_date and prior_stage):
+            result.update(novelty='incremental_change_unresolved', unknowns=['Incremental order value versus earlier announcement remains unresolved.'])
+            return decide('investigate', 'References earlier announcement without established incremental change or L1-to-LoA progression.', result['event_type'])
+        # Guard: Unattributed consortium order without disclosed share % or explicit LoA
+        if not analysis and jv_share_undisclosed and not re.search(r'\bletter\s+of\s+(?:award|acceptance)|\bloa\b', cover, re.I):
+            result.update(novelty='gross_consortium_share_undisclosed', unknowns=['Attributable company share of the gross consortium/JV order is undisclosed.'])
+            return decide('investigate', 'Gross JV/consortium contract lacks attributable company share or formal LoA confirmation.', result['event_type'])
         # Immediate factual delivery WITHOUT waiting for Gemini or remote financial-context fetch!
         milestone = re.search(r'\b(?:largest(?:[ -]ever)?\s+(?:single\s+)?(?:order|contract)|first\s+(?:ever\s+)?(?:order|contract)\s+in\b)', text, re.I)
         if not analysis and milestone and event['provider'] in ('nse','bse'):

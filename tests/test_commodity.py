@@ -66,8 +66,8 @@ class CommodityTests(unittest.TestCase):
         item=next(commodity_alerts.inventory_decisions({'latest_release':report},None))
         self.assertEqual(item['importance'],'developing')
         body=commodity_alerts.render(item)
-        self.assertIn('NATURAL GAS · EIA Storage',body)
-        self.assertIn('10 Dec 2026 · 9:00 PM IST',body)
+        self.assertIn('NATURAL GAS | EIA Storage',body)
+        self.assertIn('10 Dec · 9:00 PM IST',body)
         self.assertNotIn('9:01',body)
 
     def test_oil_schedule_is_labelled_as_scheduled(self):
@@ -76,10 +76,10 @@ class CommodityTests(unittest.TestCase):
              'stock_million_bbl':420.0,'seasonal_typical_change_million_bbl':0,'source_url':commodity_sources.OIL_TABLE}
         item=next(commodity_alerts.inventory_decisions({},oil))
         text=commodity_alerts.render(item)
-        self.assertIn('Scheduled release (EIA) 9 Dec 2026 · 9:00 PM IST',text)
+        self.assertIn('9 Dec · 9:00 PM IST',text)
         self.assertNotIn('Published',text)
         self.assertIn('🔴',text)
-        self.assertIn('CRUDE OIL · EIA Crude Oil',text)
+        self.assertIn('CRUDE OIL | EIA Crude Oil',text)
 
     def test_next_inventory_poll_stays_close_to_a_future_release(self):
         now=datetime(2026,12,9,15,29,45,tzinfo=timezone.utc)

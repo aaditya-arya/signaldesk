@@ -39,7 +39,7 @@ class ContinuousCommodityTests(unittest.TestCase):
         event['interpretation']=news.interpret('freeport',event,'')
         item=next(alerts.news_decisions([event]))
         self.assertEqual(item['importance'],'watch')
-        self.assertIn('2026-12-14',alerts.render(item))
+        self.assertIn('14 Dec 2026',alerts.render(item))
         self.assertNotIn('2026-12-15',alerts.render(item))
 
     def test_new_grid_is_never_compared_to_old_weighting(self):

@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "description": "Auditable, source-backed subsidiary, division, REIT/InvIT manager, and brand aliases for Indian listed securities. Every entry maps strictly to an exchange-listed parent ticker with explicit relationship type and basis.",
+  "aliases": [
+    {
+      "alias": "Ola Cell Technologies Private Limited",
+      "parent_ticker": "OLAELEC",
+      "relation": "subsidiary",
+      "basis": "Wholly-owned battery cell manufacturing subsidiary of Ola Electric Mobility Limited (PLI ACC disclosure)"
+    },
+    {
+      "alias": "Ola Cell Technologies",
+      "parent_ticker": "OLAELEC",
+      "relation": "subsidiary",
+      "basis": "Wholly-owned battery cell manufacturing subsidiary of Ola Electric Mobility Limited"
+    },
+    {
+      "alias": "PG Technoplast Private Limited",
+      "parent_ticker": "PGEL",
+      "relation": "subsidiary",
+      "basis": "Wholly-owned subsidiary of PG Electroplast Limited (NSE corporate filing)"
+    },
+    {
+      "alias": "Godrej Seeds & Genetics Limited",
+      "parent_ticker": "GODREJAGRO",
+      "relation": "subsidiary",
+      "basis": "Seed business subsidiary under Godrej Agrovet Limited group"
+    },
+    {
+      "alias": "Seven Nine Brews Private Limited",
+      "parent_ticker": "SDBL",
+      "relation": "subsidiary",
+      "basis": "Subsidiary/acquisition entity disclosed in Som Distilleries & Breweries Ltd BSE filing (507514)"
+    },
+    {
+      "alias": "Oriental Foundry Private Limited",
+      "parent_ticker": "531859",
+      "relation": "subsidiary",
+      "basis": "Wholly-owned subsidiary of Oriental Rail Infrastructure Limited (BSE 531859)"
+    },
+    {
+      "alias": "SBICAP Securities Limited",
+      "parent_ticker": "SBIN",
+      "relation": "subsidiary",
+      "basis": "Wholly-owned broking subsidiary of State Bank of India (BSE debt filing 732687)"
+    },
+    {
+      "alias": "Vedanta Aluminium Metal",
+      "parent_ticker": "VEDL",
+      "relation": "division",
+      "basis": "Aluminium business unit/segment of Vedanta Limited"
+    },
+    {
+      "alias": "Vedanta Aluminium",
+      "parent_ticker": "VEDL",
+      "relation": "division",
+      "basis": "Aluminium business unit/segment of Vedanta Limited"
+    },
+    {
+      "alias": "Vikram Cement",
+      "parent_ticker": "ULTRACEMCO",
+      "relation": "unit",
+      "basis": "Cement manufacturing unit of UltraTech Cement Limited (Neemuch, MP)"
+    },
+    {
+      "alias": "K Raheja Corp Investment Managers Private Limited",
+      "parent_ticker": "MINDSPACE",
+      "relation": "reit_manager",
+      "basis": "Investment manager to Mindspace Business Parks REIT (BSE 543217)"
+    },
+    {
+      "alias": "K Raheja Corp Investment Managers LLP",
+      "parent_ticker": "MINDSPACE",
+      "relation": "reit_manager",
+      "basis": "Investment manager to Mindspace Business Parks REIT (BSE 543217)"
+    },
+    {
+      "alias": "IRB Infrastructure Private Limited",
+      "parent_ticker": "IRBINVIT",
+      "relation": "invit_manager",
+      "basis": "Investment manager to IRB InvIT Fund (BSE 540526)"
+    },
+    {
+      "alias": "Jio Allianz General Insurance",
+      "parent_ticker": "JIOFIN",
+      "relation": "joint_venture",
+      "basis": "General insurance joint venture of Jio Financial Services Limited and Allianz Europe"
+    },
+    {
+      "alias": "GIL and its subsidiaries",
+      "parent_ticker": "GESHIP",
+      "relation": "group_reference",
+      "basis": "Greatship India Limited, wholly-owned subsidiary of The Great Eastern Shipping Company Ltd (BSE 500620)"
+    },
+    {
+      "alias": "Greatship (India) Limited",
+      "parent_ticker": "GESHIP",
+      "relation": "subsidiary",
+      "basis": "Wholly-owned subsidiary of The Great Eastern Shipping Company Ltd"
+    },
+    {
+      "alias": "Rathi Steel & Power Ltd",
+      "parent_ticker": "RATHIST",
+      "relation": "official_name_alias",
+      "basis": "BSE scrip 504903 official listed name"
+    },
+    {
+      "alias": "Rathi Steel and Power Limited",
+      "parent_ticker": "RATHIST",
+      "relation": "official_name_alias",
+      "basis": "BSE scrip 504903 expanded ampersand name"
+    },
+    {
+      "alias": "Mindspace REIT",
+      "parent_ticker": "MINDSPACE",
+      "relation": "brand_alias",
+      "basis": "Common short name for Mindspace Business Parks REIT (BSE 543217)"
+    },
+    {
+      "alias": "The Leela Palaces, Hotels and Resorts",
+      "parent_ticker": "THELEELA",
+      "relation": "brand_alias",
+      "basis": "Listed brand name for Leela Palaces Hotels & Resorts Limited"
+    },
+    {
+      "alias": "MCX",
+      "parent_ticker": "MCX",
+      "relation": "official_ticker",
+      "basis": "Multi Commodity Exchange of India Limited"
+    },
+    {
+      "alias": "Allied Blenders",
+      "parent_ticker": "ABDL",
+      "relation": "brand_alias",
+      "basis": "Short name for Allied Blenders and Distillers Limited"
+    },
+    {
+      "alias": "SpiceJet",
+      "parent_ticker": "SPICEJET",
+      "relation": "official_ticker",
+      "basis": "SpiceJet Limited (BSE 500285, INE285B01017)"
+    },
+    {
+      "alias": "Newgen Software",
+      "parent_ticker": "NEWGEN",
+      "relation": "brand_alias",
+      "basis": "Short name for Newgen Software Technologies Limited"
+    },
+    {
+      "alias": "Jio Financial Services",
+      "parent_ticker": "JIOFIN",
+      "relation": "brand_alias",
+      "basis": "Jio Financial Services Limited"
+    },
+    {
+      "alias": "Zomato",
+      "parent_ticker": "ETERNAL",
+      "relation": "official_rename_alias",
+      "basis": "Renamed to Eternal Limited (INE758T01015)"
+    }
+  ]
+}

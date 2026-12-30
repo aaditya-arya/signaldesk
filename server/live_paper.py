@@ -1852,6 +1852,7 @@ class LivePaper:
         finish(self.path,job,'completed',assessment['decision'],payload={'assessment':assessment,'investigation_metrics':measurement})
         if analysis.get('financial_review_status')=='pending_provider_or_validation' or review.get('unsupported_or_overstated_claims'):
             queue(self.path,event['id'],'resolution',payload={'parent_assessment':assessment})
+        import gc; gc.collect()
 
     def resolve_flagged(self, *, fresh_only=False):
         """One correction per original assessment; fresh jobs have priority."""
@@ -1907,7 +1908,7 @@ class LivePaper:
         with store.connect(self.path) as db:
             db.create_function('volume_selected', 1, volume_shockers.selection_predicate(delivery=True))
             db.execute('BEGIN IMMEDIATE')
-            rows=db.execute("""SELECT a.*, CASE
+            rows=db.execute("""SELECT * FROM (SELECT a.*, CASE
                   WHEN COALESCE(json_extract(a.payload,'$.importance.financial_materiality'),'undetermined') NOT IN ('low','negligible') AND
                      ((p.status='long' AND json_extract(a.payload,'$.importance.direction')='potentially_negative')
                    OR (p.status='short' AND json_extract(a.payload,'$.importance.direction')='potentially_positive')) THEN 1
@@ -1915,27 +1916,29 @@ class LivePaper:
                               JOIN monitor_positions held ON held.company_key=cp.value
                               WHERE (held.status='long' AND json_extract(a.payload,'$.importance.direction')='potentially_negative')
                                  OR (held.status='short' AND json_extract(a.payload,'$.importance.direction')='potentially_positive')) THEN 1
-                  ELSE 0 END AS position_risk
+                  ELSE 0 END AS position_risk,
+                  n.payload AS _news_payload
                 FROM live_alerts a LEFT JOIN live_news n ON n.id=a.event_id
                 LEFT JOIN monitor_positions p ON p.company_key=json_extract(n.payload,'$.security_identity.company_key')
-                WHERE a.state IN ('pending','retry') AND a.due<=? AND
-                  (a.level=0 OR json_extract(a.payload,'$.commodity_notice.asset') IS NOT NULL OR
-                   json_extract(a.payload,'$.focus_notice') IS NOT NULL OR
-                   json_extract(a.payload,'$.importance') IS NULL OR
-                   (?=0 AND volume_selected(n.payload)=1))
-                ORDER BY position_risk DESC,
-                  (json_extract(a.payload,'$.commodity_notice.alert_category')='breaking_material'
-                   OR json_extract(a.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled','breaking')
-                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'inventory:%'
-                   OR json_extract(a.payload,'$.commodity_notice.key') LIKE 'storage:%') DESC,
-                  CASE WHEN ? THEN (json_extract(a.payload,'$.commodity_notice') IS NOT NULL)
-                       ELSE (json_extract(a.payload,'$.commodity_notice') IS NULL) END DESC,
-                  CASE json_extract(a.payload,'$.commodity_notice.alert_category')
+                WHERE a.state IN ('pending','retry') AND a.due<=?) q
+                WHERE (q.level=0 OR q.position_risk=1 OR
+                   json_extract(q.payload,'$.commodity_notice.asset') IS NOT NULL OR
+                   json_extract(q.payload,'$.focus_notice') IS NOT NULL OR
+                   json_extract(q.payload,'$.importance') IS NULL OR
+                   (?=0 AND volume_selected(q._news_payload)=1))
+                ORDER BY q.position_risk DESC,
+                  (json_extract(q.payload,'$.commodity_notice.alert_category')='breaking_material'
+                   OR json_extract(q.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled','breaking')
+                   OR json_extract(q.payload,'$.commodity_notice.key') LIKE 'inventory:%'
+                   OR json_extract(q.payload,'$.commodity_notice.key') LIKE 'storage:%') DESC,
+                  CASE WHEN ? THEN (json_extract(q.payload,'$.commodity_notice') IS NOT NULL)
+                       ELSE (json_extract(q.payload,'$.commodity_notice') IS NULL) END DESC,
+                  CASE json_extract(q.payload,'$.commodity_notice.alert_category')
                     WHEN 'breaking_material' THEN 0
                     WHEN 'evolving_fundamental' THEN 1
                     WHEN 'upcoming_catalyst' THEN 2
                 ELSE 3 END,
-                  a.level=0 DESC,a.created_at LIMIT 30""",(time.time(), 0 if operating_focus.equities_enabled() else 1, 1 if comm_primary else 0)).fetchall()
+                  q.level=0 DESC,q.created_at LIMIT 30""",(time.time(), 0 if operating_focus.equities_enabled() else 1, 1 if comm_primary else 0)).fetchall()
             candidates=[r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])]
             if not candidates:return
             from zoneinfo import ZoneInfo

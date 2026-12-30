@@ -11,7 +11,8 @@ FILES=('requirements-aws-arm64.txt','requirements-cloud.txt','requirements.txt',
        'deploy/linux/signaldesk-storage-housekeeping.timer',
        'research/universe.json','research/model-registry.json',
        'research/experimental-protocol.json','research/business-intelligence-study.json',
-       'research/runtime-control-reference.json')
+       'research/runtime-control-reference.json',
+       'research/verified_entity_aliases.json')
 FOLDERS=(('server','*.py'),('tools','*.py'),('deploy/linux','*.py'),
          ('deploy/linux','*.sh'),('dist','*'))
 

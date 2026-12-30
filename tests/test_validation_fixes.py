@@ -156,7 +156,8 @@ class ValidationFixesTests(unittest.TestCase):
                    'financial_materiality': 'moderate', 'direction': 'potentially_negative',
                    'event_type': 'operational_restriction', 'issuer': {'company_key': 'INE002A01018'}}
         live.enqueue_alert(self.live_path, 'ev-mod', 2, '<b>Adverse update</b>', importance_decision=imp_mod)
-        with patch('server.live_paper.telegram_send', return_value={'status': 'sent', 'message_id': 999}) as send:
+        with patch('server.operating_focus.equities_enabled', return_value=True), \
+             patch('server.live_paper.telegram_send', return_value={'status': 'sent', 'message_id': 999}) as send:
             self.service.deliver()
             send.assert_called_once()
 

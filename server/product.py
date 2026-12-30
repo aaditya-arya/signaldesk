@@ -97,13 +97,27 @@ def validate_source(kind,raw):
 
 
 def normalize(name):
-    return re.sub('[^a-z0-9]','',name.casefold().replace('limited','').replace('ltd',''))
+    s=str(name or '').replace('&',' and ').casefold()
+    s=re.sub(r'^the\s+','',s.strip())
+    s=re.sub(r'\s*-\s*\$\s*$','',s)
+    s=re.sub(r'\b(?:private\s+limited|pvt\.?\s*ltd\.?|limited|ltd\.?|corporation|corp\.?)\b','',s)
+    return re.sub('[^a-z0-9]','',s)
 
 
 def _relax(name):
-    s=re.sub(r'\(\s*india\s*\)','',name,flags=re.I)
-    s=re.sub(r'\b(?:india|limited|ltd)\b','',s,flags=re.I)
+    s=str(name or '').replace('&',' and ')
+    s=re.sub(r'\(\s*india\s*\)','',s,flags=re.I)
+    s=re.sub(r'^the\s+','',s.strip(),flags=re.I)
+    s=re.sub(r'\s*-\s*\$\s*$','',s)
+    s=re.sub(r'\b(?:india|private|pvt\.?|limited|ltd\.?|corporation|corp\.?)\b','',s,flags=re.I)
     return re.sub('[^a-z0-9]','',s.casefold())
+
+
+def _name_words(name):
+    s=str(name or '').replace('&',' and ').casefold()
+    s=re.sub(r'^the\s+','',s.strip())
+    s=re.sub(r'\b(?:private|pvt|limited|ltd|india|indian|the|of|and|for|co|corp|corporation|holdings|inc|llp|plc)\b',' ',s)
+    return [w for w in re.findall(r'[a-z0-9]{2,}',s) if not w.isdigit()]
 
 
 def build_aliases(*,path=DB):
@@ -200,13 +214,14 @@ def _load_identity_index(path):
         return cached
     with store.connect(p, readonly=True) as db:
         rows = [json.loads(r[0]) for r in db.execute(
-            "SELECT payload FROM securities WHERE status='current' ORDER BY exchange='NSE' DESC,exchange,ticker"
+            "SELECT payload FROM securities WHERE status IN ('current','not_in_latest_snapshot') ORDER BY status='current' DESC, exchange='NSE' DESC, exchange, ticker"
         )]
         has_aliases = bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='security_aliases'").fetchone())
         alias_rows = {r['alias_norm']: dict(r) for r in db.execute('SELECT * FROM security_aliases')} if has_aliases else {}
-    by_isin, by_ticker, by_bse_id, by_norm, by_relax, bse_long = {}, {}, {}, {}, {}, []
+    by_isin, by_ticker, by_bse_id, by_norm, by_relax, by_word, bse_long = {}, {}, {}, {}, {}, {}, []
     for r in rows:
-        by_isin.setdefault(r['isin'], []).append(r)
+        isin = r['isin']
+        by_isin.setdefault(isin, []).append(r)
         by_ticker.setdefault(r['ticker'].upper(), []).append(r)
         by_bse_id.setdefault(r['id'], []).append(r)
         nk = normalize(r['name'])
@@ -215,11 +230,26 @@ def _load_identity_index(path):
         rk = _relax(r['name'])
         if len(rk) >= 4:
             by_relax.setdefault(rk, []).append(r)
+        words = _name_words(r['name'])
+        if words:
+            by_word.setdefault(words[0], []).append((words, r))
         if r['exchange'] == 'BSE' and len(r['name']) >= 28 and len(nk) >= 8:
             bse_long.append((nk, r))
+    # Load optional auditable verified aliases (subsidiaries, divisions, brand aliases, REIT/InvIT managers)
+    verified_aliases = {}
+    alias_file = ROOT / 'research/verified_entity_aliases.json'
+    if alias_file.is_file():
+        try:
+            for item in (json.loads(alias_file.read_text(encoding='utf-8')).get('aliases') or []):
+                ak = normalize(item.get('alias') or '')
+                if ak and item.get('parent_ticker'):
+                    verified_aliases[ak] = item
+        except (OSError, ValueError):
+            pass
     idx = {
         'sig': sig, 'by_isin': by_isin, 'by_ticker': by_ticker, 'by_bse_id': by_bse_id,
-        'by_norm': by_norm, 'by_relax': by_relax, 'bse_long': bse_long, 'alias_rows': alias_rows,
+        'by_norm': by_norm, 'by_relax': by_relax, 'by_word': by_word, 'bse_long': bse_long,
+        'alias_rows': alias_rows, 'verified_aliases': verified_aliases,
     }
     _IDENTITY_CACHE[key] = idx
     return idx
@@ -232,21 +262,27 @@ def resolve_identity(event,*,path=DB):
     # downloaded BSE trading directory may be unavailable, but an exact
     # normalized name can still resolve to a sourced NSE/ISIN identity.
     suffix = None
+    code = (event.get('ticker') or '').strip().upper()
     if event.get('provider') == 'bse':
         suffix=re.search(r'\s*\((\d{6})\)\s*$',title)
-        if suffix and str(event.get('ticker') or '') == suffix[1]:
+        if suffix and code and code != suffix[1]:
+            return None
+        if suffix and code == suffix[1]:
             title=title[:suffix.start()].strip()
     direct=re.sub(r'^Reserve Bank of India imposes monetary penalty on\s+','',title,flags=re.I).strip()
     direct_head=re.split(r'\s+(?:-|—|\||:)\s+',direct,maxsplit=1)[0].strip()
     idx=_load_identity_index(path)
     def pick(cands,extra=None):
         if not cands:return None
-        isins={r['isin'] for r in cands}
+        current=[r for r in cands if r.get('status','current')=='current'] or cands
+        isins={r['isin'] for r in current}
         if len(isins)!=1:return None
-        r=next((x for x in cands if x['exchange']=='NSE'),cands[0])
+        r=next((x for x in current if x['exchange']=='NSE'),current[0])
         out={'name':r['name'],'ticker':r['ticker'],'company_key':r['isin'],'isin':r['isin'],
              'exchange':r['exchange'],'instrument_token':r['token'],'status':'official_security_directory',
              'source_url':r['source_url'],'source_sha256':r['source_sha256']}
+        if r.get('status')=='not_in_latest_snapshot':
+            out['listing_snapshot_note']='Retained official exchange ISIN absent from latest single-day UDiFF snapshot'
         if extra:out.update(extra)
         return out
     # 1. Explicit ISIN
@@ -270,7 +306,15 @@ def resolve_identity(event,*,path=DB):
     if tag:
         hit=pick(idx['by_ticker'].get(tag[1]))
         if hit:return hit
-    # 4. Exact normalized company name (NSE + BSE)
+    # 3b. Parenthetical exact ticker e.g. "Bharat Electronics (BEL)" — verified with name word overlap!
+    ptag=re.search(r'^([^()]{3,80})\(([A-Z][A-Z0-9&-]{1,15})\)\s*$',direct)
+    if ptag:
+        lead_words=set(_name_words(ptag[1]))
+        cands=idx['by_ticker'].get(ptag[2]) or []
+        hit=pick(cands,{'match_basis':'parenthetical_exact_ticker'})
+        if hit and lead_words and (lead_words & set(_name_words(hit['name']))):
+            return hit
+    # 4. Exact normalized company name (NSE + BSE, ampersand-safe, leading-"The"-safe)
     for candidate in (direct,direct_head):
         key=normalize(candidate)
         if not key:continue
@@ -285,6 +329,15 @@ def resolve_identity(event,*,path=DB):
         if len(nkey)>=8:
             hit=pick([r for nk,r in idx['bse_long'] if nkey.startswith(nk)])
             if hit:return hit
+    # 5b. Unambiguous single-ISIN ordered word-prefix match (requires >=2 significant words)
+    qwords=_name_words(direct_head)
+    if len(qwords)>=2:
+        matched=[]
+        for cwords,r in idx['by_word'].get(qwords[0],()):
+            if len(cwords)>=len(qwords) and cwords[:len(qwords)]==qwords:
+                matched.append(r)
+        hit=pick(matched,{'match_basis':'unambiguous_official_name_prefix'})
+        if hit:return hit
     # 6. Official sourced historical rename / symbol-change alias
     alias_rows=idx['alias_rows']
     for k in (direct.casefold(),normalize(direct),normalize(direct_head)):
@@ -294,6 +347,20 @@ def resolve_identity(event,*,path=DB):
                 'matched_via_alias':a['alias_raw'],'alias_basis':a['basis'],
                 'alias_effective_date':a['effective_date'],
                 'rename_or_demerger_note':'Matched sourced historical rename/symbol change; verify pre/post-effective-date entity continuity.'})
+            if hit:return hit
+    # 6b. Verified sourced brand/subsidiary/manager alias map
+    valiases=idx['verified_aliases']
+    for k in (normalize(direct),normalize(direct_head)):
+        if k in valiases:
+            va=valiases[k]
+            pt=str(va['parent_ticker']).strip().upper()
+            cands=(idx['by_ticker'].get(pt) or [])+(idx['by_bse_id'].get(f'BSE:{pt}') or [])
+            extra={'matched_via_alias':va['alias'],'alias_basis':va.get('basis'),
+                   'match_basis':'verified_entity_alias',
+                   'alias_relation':va.get('relation')}
+            if va.get('relation') in ('subsidiary','division','unit','reit_manager','invit_manager','joint_venture','group_reference'):
+                extra['via_subsidiary']=va['alias']
+            hit=pick(cands,extra)
             if hit:return hit
     # The BSE corporate index itself supplies a name and scrip code even when
     # the separately downloaded security directory is unavailable. Keep this

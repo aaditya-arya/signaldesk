@@ -770,6 +770,14 @@ def acquire_company_knowledge(path, ticker, *, cutoff=None, client=None, llm_cli
             store.source(path, psid, 'official_nse_company_profile_doc', att, pbytes,
                 {'company': ticker, 'public_at': pub.isoformat(), 'evidence_tier': 'B'}, pctype or 'application/pdf')
             docs_acquired += 1
+            try:
+                from . import company_knowledge
+                dsrc = bi.read_source(path, psid)
+                dpack = bi.source_pack(dsrc, pub.isoformat(), max_pages=10, max_chars=24000)
+                det = company_knowledge.extract_deterministic_profile_claims(path, ticker, dpack, max_new=10)
+                extracted += int(det.get('saved') or 0)
+            except Exception:
+                pass
             if llm_client is not None and getattr(llm_client, 'calls', 0) < getattr(llm_client, 'max_calls', 0):
                 try:
                     src = bi.read_source(path, psid)
@@ -777,7 +785,7 @@ def acquire_company_knowledge(path, ticker, *, cutoff=None, client=None, llm_cli
                         focus='products segments subsidiaries geographies customers raw materials competitors capacity revenue')
                     prof = bi.extract_profile(llm_client, path, ticker, [pack],
                         research_focus='Extract only business segments, products manufactured, subsidiaries, geographies served, key customers/suppliers and raw material inputs. Preserve exact units and short quotes.')
-                    extracted = len(prof.get('claims', []))
+                    extracted += len(prof.get('claims', []))
                 except Exception:
                     pass
     except Exception:

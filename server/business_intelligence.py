@@ -588,9 +588,9 @@ Active research theses are frozen prior assessments, not new evidence. Reassess 
 exactly once as new_information, confirmation, strengthening, weakening, contradiction, invalidation,
 already_known or insufficient_evidence. Cite evidence for a change, identify what remains missing, and
 never overwrite the original assessment. Do not reference a thesis that was not supplied.
-In `mechanism`, explain the economic or financial impact channel (revenue scale relative to annual revenue,
-margin/cash-flow effect, order-book visibility, or competitive/cost shift) — NEVER merely restate or paraphrase
-the news event itself.
+In `mechanism`, explain the company-specific economic or financial impact channel (revenue scale relative to annual revenue,
+margin/cash-flow effect, hedging/pass-through, order-book visibility, or competitive/cost shift) — NEVER merely restate or paraphrase
+the news event itself, and NEVER write generic textbook commentary (such as "if upstream vs downstream" or "higher volatility may increase or decrease trading volumes") without evidence tying the channel to the specific listed company.
 Separate fundamental business direction from short-term share-price moves: strong YoY revenue/profit
 expansion is potentially_positive fundamentally even if an article mentions a stock price drop; a
 cost-plus pass-through price cut is not automatically potentially_negative without margin compression.

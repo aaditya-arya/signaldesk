@@ -68,6 +68,8 @@ def connect(path, *, readonly=False):
         db = sqlite3.connect(path, timeout=20)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
+    db.execute("PRAGMA cache_size=-4000")
+    db.execute("PRAGMA temp_store=FILE")
     try:
         with db:
             yield db
