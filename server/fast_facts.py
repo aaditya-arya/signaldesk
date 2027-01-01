@@ -111,16 +111,16 @@ def _parse_indian_number(raw: str) -> float | None:
 
 
 def _extract_order_amounts_cr(passage: str) -> list[float]:
-    """Extract explicit INR crore/lakh amounts from a passage (excluding face value / capital / turnover)."""
+    """Extract explicit INR crore/lakh amounts from a passage (excluding face value / capital / turnover / ARR)."""
     out = []
-    # Explicit INR / Rs. / ₹ amounts
+    # Explicit INR / Rs. / ₹ amounts (also tolerates OCR 'lNR' / '1NR' for 'INR')
     for m in re.finditer(
-        r'(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*[-–]?\s*(crores?|cr\.?|lakhs?|lacs?|million|mn|billion|bn)?\b',
+        r'(?:₹|[Il1]NR|Rs\.?)\s*([\d,]+(?:\.\d+)?)\s*[-–]?\s*(crores?|cr\.?|lakhs?|lacs?|million|mn|billion|bn)?\b',
         passage, re.I,
     ):
-        before = passage[max(0, m.start() - 55):m.start()].lower()
+        before = passage[max(0, m.start() - 65):m.start()].lower()
         after = passage[m.end():min(len(passage), m.end() + 45)].lower()
-        if re.search(r'face\s+value|paid[- ]?up|authorized\s+capital|share\s+capital|turnover|annual\s+revenue|order\s+book\s+(?:stands|of)|aggregat(?:ing|e)\s+to', before):
+        if re.search(r'face\s+value|paid[- ]?up|authorized\s+capital|share\s+capital|turnover|annual\s+revenue(?:\s+run[- ]?rate)?|\barr\b|run[- ]?rate|order\s+book\s+(?:stands|of)|aggregat(?:ing|e)\s+to', before):
             continue
         val = _parse_indian_number(m.group(1))
         if val is None:
@@ -146,9 +146,12 @@ def _extract_order_amounts_cr(passage: str) -> list[float]:
     if not out:
         for m in re.finditer(
             r'\b(?:worth|valued\s+at|amounting\s+to|order\s+of|contract\s+of|consideration\s+of|size\s+of)\s+'
-            r'(?:approx\.?\s*|approximately\s*|about\s*|around\s*)?(?:₹|INR|Rs\.?|X)?\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr\.?|lakhs?|lacs?)\b',
+            r'(?:approx\.?\s*|approximately\s*|about\s*|around\s*)?(?:₹|[Il1]NR|Rs\.?|X)?\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr\.?|lakhs?|lacs?)\b',
             passage, re.I,
         ):
+            before = passage[max(0, m.start() - 65):m.start()].lower()
+            if re.search(r'turnover|annual\s+revenue(?:\s+run[- ]?rate)?|\barr\b|run[- ]?rate', before):
+                continue
             val = _parse_indian_number(m.group(1))
             if val is None:
                 continue
@@ -183,6 +186,40 @@ def _snippet(text: str, start: int, end: int, pad_before: int = 80, pad_after: i
     lo = max(0, start - pad_before)
     hi = min(len(text), end + pad_after)
     return text[lo:hi].strip()
+
+
+def _clean_sentence_snippet(text: str, start: int, end: int, *, max_len: int = 240) -> str:
+    """Extract the clean complete sentence containing text[start:end] without mid-word slices or address headers."""
+    if not text:
+        return ''
+    # Find sentence start before `start` (scan up to 280 chars back for . ! ? or newline/Sub:)
+    search_lo = max(0, start - 280)
+    prefix = text[search_lo:start]
+    # Look for last sentence terminator or Sub:/Dear Sir header boundary
+    bound = 0
+    for bm in re.finditer(r'(?:[.!?]\s+|\n+|\b(?:Sub(?:ject)?\.?\s*:\s*|Dear\s+Sir\s*/?\s*Madam[,:\s]+))', prefix, re.I):
+        bound = bm.end()
+    sent_start = search_lo + bound
+    # Find sentence end after `end`
+    tail = text[end:min(len(text), end + 320)]
+    end_m = re.search(r'[.!?](?=\s|$)', tail)
+    sent_end = end + (end_m.end() if end_m else len(tail))
+    cand = plain(text[sent_start:sent_end]).strip(' ,;:-•*')
+    # Strip leading orphan closing quotes/parens/regulation fragments like 'Company”), ' or 'nts), Regulations, 2015 - '
+    cand = re.sub(r'^[^A-Za-z0-9]*(?:Company\s*[\'”"’)]+[,:\s-]*|[a-z]{1,6}\s*[)"’]+[,:\s-]*)', '', cand)
+    cand = re.sub(r'^(?:Sub(?:ject)?\.?\s*:\s*|Dear\s+Sir\s*/?\s*Madam[,:\s]+|Intimation\s+under\s+Regulation\s+30[^-–:]{0,100}[-–:]\s*)', '', cand, flags=re.I)
+    cand = re.sub(r'^(?:Pursuant\s+to|In\s+terms\s+of)\s+Regulation\s+30[^,]{0,140},\s*(?:this\s+is\s+to\s+inform\s+(?:you\s+)?that\s+|we\s+(?:hereby\s+|wish\s+to\s+)?inform\s+(?:you\s+)?that\s+)?', '', cand, flags=re.I)
+    cand = cand.strip(' ,;:-')
+    # Reject pure exchange address lines (e.g., "Kurla Complex, Bandra (E) Mumbai 400 051.")
+    if re.search(r'(?:bandra[\s-]+kurla\s+complex|kurla\s+complex.*mumbai|dalal\s+street.*mumbai|p\.?\s*j\.?\s*towers)', cand, re.I) and len(cand) < 120:
+        return ''
+    if cand and cand[0].islower() and not re.match(r'^(?:e-?commerce|iOS|iPhone)', cand):
+        cand = cand[0].upper() + cand[1:]
+    if len(cand) > max_len:
+        cand = cand[:max_len].rsplit(' ', 1)[0].rstrip(' ,;:-') + '.'
+    elif cand and not cand.endswith('.'):
+        cand += '.'
+    return cand
 
 
 def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, full_text: str, *, frame: dict | None = None) -> dict | None:
@@ -224,15 +261,27 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
             'market_reaction_probability': None,
         }
 
+    # 0b. NEVER classify judicial/tax/regulatory tribunal orders (ITAT, GST, High Court, etc.) as commercial order wins!
+    if (frame.get('tribunal_context') or {}).get('is_tax_or_regulatory_order'):
+        return None
+    # 0c. NEVER hijack a Financial Results Press Release for a bullet point inside earnings commentary
+    # (e.g. non-binding EV nomination mentioned inside Q2/H1 financial results PR — Milestone Gears)!
+    cover_short = f'{header} {first_page[:1400]}'
+    if re.search(
+        r'\b(?:press\s+release\s+(?:for|on|regarding|with\s+respect\s+to)\s+(?:the\s+)?(?:un[- ]?audited|audited|standalone|consolidated)?\s*(?:standalone\s+|consolidated\s+)?financial\s+results|'
+        r'(?:un[- ]?audited|audited)\s+(?:standalone\s+|consolidated\s+)?financial\s+results\s+for\s+(?:the\s+)?(?:quarter|half\s+year|nine\s+months|year)\s+ended)\b',
+        cover_short, re.I,
+    ):
+        return None
     # Exclude aggregate-order-book-only updates without a fresh single award
     if (re.search(r'\bas\s+on\s+date.{0,60}confirmed\s+orders?\s+aggregating\s+to\b', first_page[:1500], re.I)
             and not re.search(r'\b(?:has\s+(?:secured|received|bagged|been\s+awarded)\s+(?:a\s+|an\s+)?(?:new\s+)?(?:order|contract|loa|letter\s+of\s+award|work\s+order|purchase\s+order))\b', first_page[:1500], re.I)):
         return None
-    # Exclude non-confirmed bids/MOUs/LOIs/negations/execution milestones
+    # Exclude non-confirmed bids/MOUs/LOIs/nominations/negations/execution milestones
     scope_text = f'{header} {full_text[:6000]}'
     if re.search(r'\b(?:not|never)\s+(?:received|secured|awarded|won)|no\s+(?:new\s+)?orders?\b', scope_text, re.I):
         return None
-    if re.search(r'\b(?:lowest\s+bidder|emerged\s+as\s+l\s*-?\s*1|declared\s+l\s*-?\s*1|memorandum\s+of\s+understanding|\bmou\b|letter\s+of\s+intent|\bloi\b|non[- ]binding)\b', scope_text[:2800], re.I):
+    if re.search(r'\b(?:lowest\s+bidder|emerged\s+as\s+(?:the\s+)?l\s*-?\s*1\b|declared\s+(?:as\s+)?(?:the\s+)?l\s*-?\s*1\b|memorandum\s+of\s+understanding|\bmou\b|letter\s+of\s+intent|\bloi\b|non[- ]binding|forecast\s+volumes?|ev\s+nomination|nomination\s+(?:letter|award))\b', scope_text[:3200], re.I):
         if not re.search(r'\b(?:letter\s+of\s+award|letter\s+of\s+acceptance|\bloa\b|formal\s+order|purchase\s+order|work\s+order|export\s+order|secured\s+(?:a\s+|an\s+)?(?:major\s+|new\s+)?(?:power|defence|epc|infrastructure|supply)?\s*order)\b', scope_text[:2800], re.I):
             return None
 
@@ -292,9 +341,10 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         r'\b(?:court\s+order|tribunal\s+order|nclt\s+order|nclat\s+order|assessment\s+order|adjudication\s+order|'
         r'gst\s+order|tax\s+order|order\s+passed\s+by|has\s+passed\s+(?:its\s+|an\s+)?order|passed\s+(?:an\s+)?order|'
         r'in\s+order\s+to|stay\s+order|penalty\s+order|interim\s+order|final\s+order|order\s+dated|'
-        r'demand\s+order|cgst|igst|sgst|bgst|drc\s*-?\s*0?7|state\s+tax|commissioner\s+of\s+(?:state|central)\s+tax|'
-        r'hon[\'’]?ble\s+(?:nclt|nclat|high\s+court|supreme\s+court|tribunal|sat|sebi)|adjudicating\s+authority|'
-        r'comp(?:any)?\.?\s*pet(?:ition)?|company\s+appeal|\bpetitioner\b|\brespondent\b|'
+        r'demand\s+order|cgst|igst|sgst|bgst|drc\s*-?\s*0?7|state\s+tax|commissioner\s+of\s+(?:state|central|income)\s+tax|'
+        r'income\s+tax\s+(?:appellate\s+tribunal|authorities|department|proceedings?|demand)|appellate\s+tribunal|\bitat\b|\bcestat\b|\bcit\s*\(\s*a\s*\)|assessment\s+year|'
+        r'hon[\'’]?ble\s+(?:nclt|nclat|high\s+court|supreme\s+court|tribunal|sat|sebi|income\s+tax)|adjudicating\s+(?:authority|officer)|'
+        r'comp(?:any)?\.?\s*pet(?:ition)?|company\s+appeal|appeal\s+filed\s+by|\bpetitioner\b|\brespondent\b|'
         r'direction\s+or\s+order|action\s*\(?s\)?\s+taken)\b',
         re.I,
     )
@@ -303,6 +353,7 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
     best_amt = None
     best_foreign = None
     best_quote = None
+    order_components = None
     for m in win_pat.finditer(full_text[:8000]):
         ctx = _snippet(full_text, m.start(), m.end(), 60, 260)
         if legal_order.search(ctx):
@@ -313,12 +364,20 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         f_amts = _extract_foreign_amounts(ctx)
         if amts or f_amts:
             best_match = m
-            # Multiple distinct INR amounts in the exact same order passage without an explicit total is ambiguous
+            # Multiple distinct INR amounts in the exact same order passage:
+            # Check for explicit combined dual orders ("export order ... INR X and domestic order ... Rs. Y")
             if len(amts) == 1:
                 best_amt = amts[0]
+            elif len(amts) == 2 and re.search(r'\b(?:export\s+orders?[\s\S]{0,100}?\band\b[\s\S]{0,60}?domestic\s+orders?|domestic\s+orders?[\s\S]{0,100}?\band\b[\s\S]{0,60}?export\s+orders?)\b', ctx, re.I):
+                best_amt = round(amts[0] + amts[1], 2)
+                order_components = list(amts)
             elif len(amts) > 1:
                 hdr_amts = _extract_order_amounts_cr(header)
-                best_amt = hdr_amts[0] if len(hdr_amts) == 1 and hdr_amts[0] in amts else None
+                if len(hdr_amts) == 2 and re.search(r'\b(?:export\s+orders?[\s\S]{0,100}?\band\b[\s\S]{0,60}?domestic\s+orders?)\b', header, re.I):
+                    best_amt = round(hdr_amts[0] + hdr_amts[1], 2)
+                    order_components = list(hdr_amts)
+                else:
+                    best_amt = hdr_amts[0] if len(hdr_amts) == 1 and hdr_amts[0] in amts else None
             best_foreign = f_amts[0] if len(f_amts) == 1 else None
             best_quote = ctx
             break
@@ -349,24 +408,37 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
                 best_amt = amts[0]
             elif amts:
                 hdr_amts = _extract_order_amounts_cr(header)
-                best_amt = hdr_amts[0] if len(hdr_amts) == 1 else None
+                if len(hdr_amts) == 2 and re.search(r'\b(?:export\s+orders?[\s\S]{0,100}?\band\b[\s\S]{0,60}?domestic\s+orders?)\b', header, re.I):
+                    best_amt = round(hdr_amts[0] + hdr_amts[1], 2)
+                    order_components = list(hdr_amts)
+                else:
+                    best_amt = hdr_amts[0] if len(hdr_amts) == 1 else None
             if best_amt is None:
                 f_amts = _extract_foreign_amounts(header + ' ' + first_page[:2500]) or _extract_foreign_amounts(full_text[:6000])
                 if len(f_amts) == 1:
                     best_foreign = f_amts[0]
 
+    # Detect annual/recurring tariff or annuity revenue (e.g. "Transmission Charges - Rs. 969.51 Million per year")
+    is_annual_recurring = bool(re.search(
+        r'(?:₹|[Il1]NR|Rs\.?)\s*[\d,]+(?:\.\d+)?\s*(?:crores?|cr\.?|lakhs?|million|mn)?\s*(?:per\s+year|per\s+annum|p\.?a\.?|/\s*(?:year|yr)|annually)\b',
+        full_text[:6500], re.I,
+    ))
+
     raw_doc = '\n'.join(p.get('text') or '' for p in (pack.get('pages') or []))
     _row_stop = r'(?=\s*(?:\n\s*(?:[a-j]\)|\d{1,2}\.?\s+(?:significant|whether|nature|time|broad|name|date|if\s+delay))|\b[b-j]\)\s+(?:significant|whether|nature|time|broad|name)|\b[2-9]\.?\s+(?:significant|whether|nature|time|broad)|$))'
 
     counterparty = None
-    cp_m = re.search(
-        r'\bfrom\s+([A-Z][A-Za-z0-9&.,()\-\s]{3,85}?)(?:\s+(?:worth|for|valued|to\s+|in\s+|under|amounting|\.|,))',
-        best_quote or '',
-    )
-    if cp_m:
-        cand = cp_m.group(1).strip(' ,.-')
-        if not re.search(r'^(?:the\s+company|our\s+company|a\s+domestic|an\s+international|a\s+customer|an\s+existing)$', cand, re.I):
-            counterparty = cand
+    for cp_src in (best_quote or '', f'{header} {first_page[:2000]}'):
+        cp_m = re.search(
+            r'\b(?:(?:purchase\s+order|work\s+order|supply\s+order|export\s+order|letter\s+of\s+award|letter\s+of\s+acceptance|order|contract)\s+)?from\s+'
+            r'([A-Z][A-Za-z0-9&.,()\-\s]{3,95}?)(?:\s+(?:worth|for|valued|to\s+|in\s+|under|amounting|taking\s+the|\.|,))',
+            cp_src,
+        )
+        if cp_m:
+            cand = cp_m.group(1).strip(' ,.-')
+            if not re.search(r'^(?:the\s+company|our\s+company|a\s+domestic|an\s+international|a\s+customer|an\s+existing|north\s+america|europe|india|usa|overseas|operations|customers?)$', cand, re.I):
+                counterparty = cand
+                break
     if not counterparty:
         annex_cp = re.search(
             r'name\s+of\s+the\s+entity\s+awarding\s+the\s+order(?:\(s\)|s)?\s*/\s*contract(?:\(s\)|s)?\s*(?:/\s*letter\s+of\s+intent\s*\(loi\)\s*)?[:;\-–\t ]*\n?\s*(.{3,160}?)' + _row_stop,
@@ -386,9 +458,11 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         raw_doc[:7000], re.I | re.S,
     )
     if proj_m:
-        cand = plain(proj_m.group(1)).strip(' :;.-')
-        cand = re.split(r'\s+[a-j]\)\s+(?:whether|time|broad|name)', cand, maxsplit=1, flags=re.I)[0].strip(' :;.-')
-        if cand and len(cand) >= 6 and not re.search(r'^(?:domestic|international|awarded|as\s+per|n\.?a\.?|nil|epc|supply|service|approx\.\s*\d+\s*to\s*\d+\s*months?)$', cand, re.I):
+        cand = plain(proj_m.group(1)).strip(' :;.-*')
+        cand = re.split(r'\s+(?:[a-j]\)\s+(?:whether|time|broad|name)|time\s+period\s+by|broad\s+commercial|whether\s+order)', cand, maxsplit=1, flags=re.I)[0].strip(' :;.-*')
+        if (cand and len(cand) >= 8
+                and not re.search(r'^(?:domestic|international|awarded|as\s+per|n\.?a\.?|nil|epc|supply|service|purchase\s+order|work\s+order|supply\s+order|approx\.\s*\d+\s*to\s*\d+\s*months?)$', cand, re.I)
+                and not re.search(r'\b(?:time\s+period\s+by|broad\s+consideration|significant\s+terms)\b', cand, re.I)):
             project = cand[:160].rsplit(' ', 1)[0].rstrip(' ,;:-') if len(cand) > 160 else cand
     execution_duration = None
     dur_m = re.search(
@@ -408,11 +482,13 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
     attribution = frame.get('entity_attribution') or {}
     novelty = frame.get('novelty_stage') or {}
     is_jv = bool(attribution.get('jv_or_consortium'))
+    per_yr = '/year' if is_annual_recurring else ''
     if best_amt:
         scope_prefix = 'gross JV/consortium contract' if (is_jv and not attribution.get('attributable_share_pct')) else 'confirmed order'
-        summary = f'The company disclosed a {scope_prefix} worth INR {best_amt:,.2f} crore' + (f' from {counterparty}.' if counterparty else '.')
+        comp_s = f" ({' + '.join(f'INR {c:,.2f} Cr' for c in order_components)})" if order_components else ''
+        summary = f'The company disclosed a {scope_prefix} worth INR {best_amt:,.2f} crore{per_yr}{comp_s}' + (f' from {counterparty}.' if counterparty else '.')
     elif best_foreign:
-        summary = f"The company disclosed a confirmed order worth {best_foreign['raw']}" + (f' from {counterparty}.' if counterparty else '.')
+        summary = f"The company disclosed a confirmed order worth {best_foreign['raw']}{per_yr}" + (f' from {counterparty}.' if counterparty else '.')
     else:
         summary = 'The company disclosed a confirmed order.'
 
@@ -420,6 +496,8 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         'category': 'Confirmed order disclosure',
         'company_name': event['title'],
         'order_value_cr': best_amt,
+        'order_components': order_components,
+        'is_annual_recurring': is_annual_recurring,
         'foreign_order_amount': best_foreign,
         'counterparty': counterparty,
         'project': project,
@@ -428,7 +506,6 @@ def _extract_order_fact(event: dict, pack: dict, header: str, first_page: str, f
         'entity_attribution': attribution,
         'novelty_stage': novelty,
         'event_frame': frame,
-        'summary': summary,
         'summary': summary,
         'annual_revenue_cr': None,
         'order_revenue_ratio_pct': None,
@@ -897,9 +974,14 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
     cover = f'{header} {first_page[:2400]}'
     tribunal = frame.get('tribunal_context') or {}
 
-    # 1. Insolvency admission / payment default (STRICTLY requires real IBC/CIRP/default — never bare NCLT!)
-    if tribunal.get('is_insolvency_ibc') and re.search(r'\b(?:admitted.{0,45}(?:cirp|corporate\s+insolvency)|commencement\s+of\s+cirp|default(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:principal|interest|loan|debt)|unable\s+to\s+pay\s+(?:its\s+)?debts?)\b', cover, re.I):
-        if not re.search(r'\b(?:no\s+default|not\s+in\s+default|dismissed|withdrawn|stayed|settled|list\s+of\s+creditors|committee\s+of\s+creditors)\b', cover, re.I):
+    # 1. Insolvency admission / payment default (STRICTLY requires real IBC/CIRP/default — never bare NCLT,
+    #    never NCD allotment boilerplate, never recurring multi-year moratorium tranche notices!)
+    if (tribunal.get('is_insolvency_ibc')
+            and not tribunal.get('is_security_allotment')
+            and not tribunal.get('is_tax_or_regulatory_order')
+            and not tribunal.get('is_ongoing_moratorium_default')
+            and re.search(r'\b(?:admitted.{0,45}(?:cirp|corporate\s+insolvency)|commencement\s+of\s+cirp|default(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:principal|interest|loan|debt)|unable\s+to\s+pay\s+(?:its\s+)?debts?)\b', cover, re.I)):
+        if not re.search(r'\b(?:no\s+default|not\s+in\s+default|dismissed|withdrawn|stayed|settled|list\s+of\s+creditors|committee\s+of\s+creditors|not\s+applicable|in\s+case\s+of\s+default)\b', cover, re.I):
             m = re.search(r'.{0,60}(?:admitted|cirp|insolvency|default).{0,200}', body, re.I)
             return {
                 'category': 'Insolvency or default disclosure',
@@ -955,9 +1037,16 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
             }
 
     # 3. Commercial production / plant, unit, division, or capacity commissioning (PDF/PR + XBRL, ZERO raw XML!)
+    # Exclude routine single retail bank branch / ATM / office / store openings!
     xbrl = frame.get('xbrl_fields') or {}
     cap = frame.get('capacity_change')
     xbrl_comm = xbrl.get('DetailsOfCommencement')
+    is_routine_branch_open = bool(re.search(
+        r'\b(?:opening\s+of\s+(?:a\s+|its\s+)?new\s+(?:branch|atm|office|store|outlet|showroom|sales\s+office|service\s+cent(?:re|er))|'
+        r'new\s+branch\s+(?:opened|commenced|inaugurated)|shifting\s+of\s+branch)\b',
+        f"{header} {xbrl.get('RemarksForWebsiteDissemination', '')} {xbrl_comm or ''} {first_page[:1400]}",
+        re.I,
+    ))
     comm_m = re.search(
         r'\b(?:commenc(?:ed|ement\s+of)\s+(?:the\s+)?commercial\s+production|commercial\s+production\s+(?:has\s+)?commenced|'
         r'commences?\s+commissioning\s+of|commissioning\s+of\s+[\d.,]+\s*(?:gwh|gw|mwh|mw|mtpa|tpa|klpd)|'
@@ -965,7 +1054,7 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
         r'(?:facility|division|unit|plant|lines?)\s+(?:has|have)\s+(?:now\s+)?been\s+commissioned)\b',
         body[:5500], re.I,
     )
-    if (comm_m or xbrl_comm or (cap and cap.get('added'))) and not re.search(
+    if (not is_routine_branch_open) and (comm_m or xbrl_comm or (cap and cap.get('added'))) and not re.search(
         r'\b(?:proposed\s+commissioning|planned\s+commissioning|expected\s+to\s+commence|will\s+commence|likely\s+to\s+commence)\b',
         body[max(0, (comm_m.start() if comm_m else 0) - 40):(comm_m.end() if comm_m else 200) + 60], re.I
     ):
@@ -987,13 +1076,10 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
             quote = sem.strip_xbrl_tags(xbrl_comm)
             summary = quote if quote.endswith('.') else quote + '.'
         else:
-            raw_q = _snippet(body, comm_m.start(), comm_m.end(), pad_before=90, pad_after=220)
-            clean_q = sem.strip_xbrl_tags(raw_q)
-            sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', clean_q) if len(s.strip()) >= 15]
-            hit_s = next((s for s in sents if re.search(r'has\s+(?:now\s+)?been\s+commissioned|commenced\s+(?:the\s+)?commercial\s+production|commissioning\s+of', s, re.I)), None)
-            quote = hit_s or (sents[0] if sents else clean_q[:220])
-            if quote and not quote.endswith('.'):
-                quote += '.'
+            clean_s = _clean_sentence_snippet(body, comm_m.start(), comm_m.end(), max_len=240)
+            quote = sem.strip_xbrl_tags(clean_s) if clean_s else ''
+            if not quote:
+                quote = 'The company disclosed commencement of commercial production or facility commissioning.'
             summary = quote
         return {
             'category': 'Commercial production disclosure',
@@ -1015,16 +1101,63 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
         body[:5000], re.I,
     )
     if acq_m and not re.search(r'\b(?:incorporation\s+of.{0,60}wholly[- ]owned\s+subsidiar|step[- ]down\s+subsidiar|inter[- ]?se\s+transfer|hearing\s+notice|proposed\s+to\s+explore|non[- ]binding)\b', cover, re.I):
-        quote = _snippet(body, acq_m.start(), acq_m.end())
-        amts = _extract_order_amounts_cr(quote) or _extract_order_amounts_cr(body[:3500])
-        deal_cr = amts[0] if amts else None
+        quote = _clean_sentence_snippet(body, acq_m.start(), acq_m.end(), max_len=260) or _snippet(body, acq_m.start(), acq_m.end())
+        # Prefer explicit XBRL consideration or prose consideration (never target ARR/turnover!)
+        deal_cr = None
+        for xk in ('CostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired', 'AmountOfCashConsiderationForAcquisitionEvent'):
+            xv = _parse_indian_number(xbrl.get(xk) or '')
+            if xv and xv >= 1e5:
+                deal_cr = round(xv / 1e7, 2)
+                break
+        if deal_cr is None:
+            amts = _extract_order_amounts_cr(quote) or _extract_order_amounts_cr(body[:3500])
+            deal_cr = amts[0] if amts else None
         f_amts = _extract_foreign_amounts(quote) or _extract_foreign_amounts(body[:3500])
+        target_name = xbrl.get('NameOfTheTargetEntity')
+        if not target_name:
+            tm = re.search(r'\bacquisition\s+of\s+(?:additional\s+)?(?:\d{1,3}(?:\.\d+)?\s*%\s+(?:equity\s+|paid[- ]?up\s+)?(?:stake|share\s+capital|shares?)\s+(?:in|of)\s+|(?:100\s*%\s+)?(?:equity\s+)?(?:stake\s+in\s+)?)([A-Z][A-Za-z0-9&.,\s]{2,75}?(?:Private\s+Limited|Limited|Ltd\.?|LLP|Inc\.?))', f'{header} {body[:2400]}')
+            if tm:
+                target_name = plain(tm.group(1)).strip(' ,.')
+        stake_pct = None
+        existing_pct = None
+        if xbrl.get('PercentageOfAdditionalSharesAcquiredIfExistingHoldingPersists'):
+            pv = _parse_indian_number(xbrl['PercentageOfAdditionalSharesAcquiredIfExistingHoldingPersists'])
+            if pv is not None:
+                stake_pct = round(pv * 100.0, 2) if 0 < pv <= 1.0 else round(pv, 2)
+        if xbrl.get('ExistingPercentageOfShareholdingHeldByAcquirer'):
+            ev_p = _parse_indian_number(xbrl['ExistingPercentageOfShareholdingHeldByAcquirer'])
+            if ev_p is not None:
+                existing_pct = round(ev_p * 100.0, 2) if 0 < ev_p <= 1.0 else round(ev_p, 2)
+        if stake_pct is None:
+            sm = re.search(r'\bacquisition\s+of\s+(?:additional\s+)?(\d{1,3}(?:\.\d+)?)\s*%\s+(?:equity\s+|paid[- ]?up\s+)?(?:stake|share\s+capital|shares?)', f'{header} {body[:2400]}', re.I)
+            if sm:
+                stake_pct = float(sm.group(1))
+        if existing_pct is None:
+            em = re.search(r'(?:previously\s+acquired|existing\s+(?:stake|holding)\s+of)\s*(?:approx\.?\s*|~)?(\d{1,3}(?:\.\d+)?)\s*%', body[:2400], re.I)
+            if em:
+                existing_pct = float(em.group(1))
+        post_pct = round(existing_pct + stake_pct, 2) if (existing_pct is not None and stake_pct is not None and existing_pct + stake_pct <= 100.0) else None
+        if target_name and stake_pct is not None:
+            add_s = 'an additional ' if existing_pct is not None else ''
+            move_s = f' ({existing_pct:g}% → {post_pct:g}%)' if post_pct is not None else ''
+            val_s = f' for INR {deal_cr:,.2f} crore' if deal_cr else ''
+            acq_summary = f'Approved acquiring {add_s}{stake_pct:g}% stake in {target_name}{move_s}{val_s}.'
+        elif target_name:
+            val_s = f' for INR {deal_cr:,.2f} crore' if deal_cr else ''
+            acq_summary = f'Disclosed definitive acquisition of {target_name}{val_s}.'
+        else:
+            acq_summary = 'The company disclosed a definitive acquisition or restructuring transaction' + (f' valued at INR {deal_cr:,.2f} crore.' if deal_cr else '.')
         return {
             'category': 'Acquisition disclosure',
             'company_name': event['title'],
             'deal_value_cr': deal_cr,
+            'target_name': target_name,
+            'stake_pct': stake_pct,
+            'existing_stake_pct': existing_pct,
+            'post_stake_pct': post_pct,
             'foreign_deal_amount': f_amts[0] if f_amts else None,
-            'summary': 'The company disclosed a definitive acquisition or restructuring transaction' + (f' valued at INR {deal_cr:,.2f} crore.' if deal_cr else '.'),
+            'event_frame': frame,
+            'summary': acq_summary,
             'source_id': pack['source_id'], 'source_url': event['url'],
             'source_quote': quote,
             'verification': 'official source acquired; deterministic document extraction',
@@ -1032,19 +1165,68 @@ def _extract_other_material_fact(event: dict, pack: dict, header: str, first_pag
         }
 
     # 5. Material governance exit (CEO, MD, CFO, Statutory Auditor resignation) or fraud
-    gov_m = re.search(
-        r'\b(?:resignation\s+of|resigned\s+as|stepped\s+down\s+as|cessation\s+of)\b.{0,90}\b(?:chief\s+executive\s+officer|\bceo\b|managing\s+director|\bmd\b|chief\s+financial\s+officer|\bcfo\b|statutory\s+auditor)\b|'
-        r'\b(?:chief\s+executive\s+officer|\bceo\b|managing\s+director|chief\s+financial\s+officer|\bcfo\b|statutory\s+auditor)\b.{0,80}\b(?:has\s+resigned|tendered\s+(?:his|her|their)\s+resignation|resignation)\b|'
-        r'\b(?:fraud|embezzlement|accounting\s+irregularit\w+|forensic\s+audit)\b',
-        cover, re.I,
+    #    Strip signatory footer blocks ("Thanking you ... Managing Director") BEFORE matching,
+    #    never bridge across sentence boundaries, and exclude routine Company Secretary / Advisor exits!
+    gov_scope = re.split(
+        r'\b(?:thanking\s+you|yours\s+(?:faithfully|sincerely|truly)|for\s+[A-Z][A-Za-z0-9&.,\s]{2,60}?(?:limited|ltd\.?)\s*\n)',
+        cover,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    # Normalize honorific dots ("Mr. ", "Ms. ", "Dr. ") so they never look like sentence endings
+    gov_scan = re.sub(r'\b(Mr|Ms|Mrs|Dr|Shri|Smt|CA|CS)\.\s+', r'\1 ', gov_scope)
+    # Also exclude if the actual resignation body explicitly says Company Secretary / Compliance Officer / Strategic Advisor
+    is_routine_cs_or_advisor_exit = bool(
+        re.search(
+            r'\b(?:resigned\s+(?:from\s+the\s+(?:post|position)\s+of|as)|tendered\s+(?:his|her|their)\s+resignation\s+(?:from\s+the\s+(?:post|position)\s+of|as)|resignation\s+of\s+(?:cs\s+|mr\s+|ms\s+|mrs\s+)?[A-Za-z\s]{0,40}?\b(?:as|from\s+the\s+(?:post|position)\s+of)\s+)?'
+            r'(?:company\s+secretary(?:\s*(?:&|and)\s*compliance\s+officer)?|compliance\s+officer|strategic\s+advisor|internal\s+auditor|secretarial\s+auditor)\b',
+            gov_scan,
+            re.I,
+        )
+        and not re.search(
+            r'\b(?:resigned\s+(?:from\s+the\s+(?:post|position)\s+of|as)|tendered\s+(?:his|her|their)\s+resignation\s+(?:from\s+the\s+(?:post|position)\s+of|as))\s+(?:the\s+)?(?:chief\s+executive\s+officer|\bceo\b|managing\s+director|chief\s+financial\s+officer|\bcfo\b|statutory\s+auditor)\b',
+            gov_scan,
+            re.I,
+        )
     )
-    if gov_m and not re.search(r'\b(?:independent\s+director|non[- ]executive\s+director|no\s+fraud|not\s+applicable)\b', cover[max(0, gov_m.start() - 50):gov_m.end() + 90], re.I):
+    gov_m = None if is_routine_cs_or_advisor_exit else re.search(
+        r'\b(?:resignation\s+of|resigned\s+(?:as|from\s+the\s+(?:post|position)\s+of)|stepped\s+down\s+as|cessation\s+of)\b[^.!?\n]{0,85}\b(?:chief\s+executive\s+officer|\bceo\b|managing\s+director|\bmd\b|chief\s+financial\s+officer|\bcfo\b|statutory\s+auditor)\b|'
+        r'\b(?:chief\s+executive\s+officer|\bceo\b|managing\s+director|chief\s+financial\s+officer|\bcfo\b|statutory\s+auditor)\b[^.!?\n]{0,75}\b(?:has\s+resigned|tendered\s+(?:his|her|their)\s+resignation|resignation)\b|'
+        r'\b(?:fraud|embezzlement|accounting\s+irregularit\w+|forensic\s+audit)\b',
+        gov_scan, re.I,
+    )
+    if gov_m and not re.search(r'\b(?:independent\s+director|non[- ]executive\s+director|company\s+secretary|strategic\s+advisor|no\s+fraud|not\s+applicable)\b', gov_scan[max(0, gov_m.start() - 40):gov_m.end() + 70], re.I):
+        # Extract clean person & role for crisp summary (never emit NSE office address or mid-word slice!)
+        clean_gov_quote = _clean_sentence_snippet(gov_scan, gov_m.start(), gov_m.end(), max_len=240)
+        g_person = None
+        gp_m = re.search(r'\b(?:Mr|Ms|Mrs|Dr|CA)\s+([A-Z][A-Za-z.]+(?:\s+[A-Z][A-Za-z.]+){0,3})', clean_gov_quote or gov_m.group(0))
+        if gp_m:
+            g_person = gp_m.group(1).strip(' ,.')
+        g_role = None
+        for r_lbl, r_pat in (
+            ('Chief Executive Officer (CEO)', r'\b(?:chief\s+executive\s+officer|ceo)\b'),
+            ('Managing Director', r'\b(?:managing\s+director|md)\b'),
+            ('Chief Financial Officer (CFO)', r'\b(?:chief\s+financial\s+officer|cfo)\b'),
+            ('Statutory Auditor', r'\bstatutory\s+auditor\b'),
+        ):
+            if re.search(r_pat, gov_m.group(0), re.I):
+                g_role = r_lbl
+                break
+        if g_person and g_role:
+            gov_summary = f'{g_person} resigned as {g_role}.'
+        elif clean_gov_quote:
+            gov_summary = clean_gov_quote
+        else:
+            gov_summary = 'The company disclosed a key leadership/auditor exit or material governance event.'
         return {
             'category': 'Governance or auditor disclosure',
             'company_name': event['title'],
-            'summary': 'The company disclosed a key leadership/auditor exit or material governance event.',
+            'person_name': g_person,
+            'person_role': g_role,
+            'event_frame': frame,
+            'summary': gov_summary,
             'source_id': pack['source_id'], 'source_url': event['url'],
-            'source_quote': _snippet(cover, gov_m.start(), gov_m.end()),
+            'source_quote': clean_gov_quote or plain(gov_m.group(0))[:260],
             'verification': 'official source acquired; deterministic document extraction',
             'market_reaction_probability': None,
         }
@@ -1133,13 +1315,15 @@ def extract_fast_fact(event: dict, pack: dict, settings: dict) -> dict | None:
     if sast:
         return sast
 
-    # 2b. Tribunal / NCLT / NCLAT proceedings MUST be handled BEFORE commercial order matching
-    # so "has passed its order" on a tribunal dispute never misclassifies as a commercial order win!
+    # 2b. Tribunal / NCLT / NCLAT / Tax-Tribunal proceedings MUST be handled BEFORE commercial order matching
+    # so "has passed its order" / "receipt of Order from ITAT" never misclassifies as a commercial order win!
     tribunal_ctx = frame.get('tribunal_context') or {}
-    if tribunal_ctx.get('venue') in ('nclt', 'nclat'):
+    if tribunal_ctx.get('venue') in ('nclt', 'nclat') or tribunal_ctx.get('is_tax_or_regulatory_order'):
         tribunal_fact = _extract_other_material_fact(event, pack, header, first_page, full_text, frame=frame)
         if tribunal_fact:
             return tribunal_fact
+        if tribunal_ctx.get('is_tax_or_regulatory_order'):
+            return None
 
     # 3. Confirmed orders / contracts / LOAs / cancellations / TOT concession outflows (from FULL document body!)
     order = _extract_order_fact(event, pack, header, first_page, full_text, frame=frame)
@@ -1150,5 +1334,10 @@ def extract_fast_fact(event: dict, pack: dict, settings: dict) -> dict | None:
     other = _extract_other_material_fact(event, pack, header, first_page, full_text, frame=frame)
     if other:
         return other
+
+    from .filing_evidence import extract
+    evidence = extract(pack)
+    if evidence:
+        return evidence
 
     return None

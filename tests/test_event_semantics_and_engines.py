@@ -716,5 +716,246 @@ class OpenEndedEnginesAndStorageTests(unittest.TestCase):
         self.assertEqual(snap['observed_model_statistics']['gemma-4-26b-a4b-it']['transport_and_schema_successes'], 0)
 
 
+class Last50TelegramAuditRegressionTests(unittest.TestCase):
+    """Exact production regression cases from the Dec 30–31 50-alert Telegram audit."""
+
+    def test_ncd_allotment_default_boilerplate_never_triggers_insolvency(self):
+        # Case 1: Tata Capital NCD Allotment XBRL ("or default in payment of interest / principal: In case of default...")
+        tata_xbrl = (
+            "NameOfTheCompany [contextRef=MainI]: Tata Capital Limited\n"
+            "TypeOfEvent [contextRef=MainI]: Allotment of Securities\n"
+            "TypeOfSecuritiesAllottedForAllotmentOfSecurities [contextRef=MainD]: Non-Convertibles\n"
+            "Delay in payment of interest / principal amount for a period of more than three months from the due date "
+            "or default in payment of interest / principal: In case of default (including delay) in payment of Interest "
+            "and/or principal redemption on the due dates, additional interest of 2% p.a. over the coupon rate will be payable by the Company for the defaulting period."
+        )
+        ev_t = _event('tata-ncd', 'Tata Capital Limited', 'TATACAP',
+                      'https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_2797.xml', 'nse')
+        pk_t = _pack('src-tata-ncd', [tata_xbrl], ev_t['url'])
+        fact_t = fast_facts.extract_fast_fact(ev_t, pk_t, SETTINGS)
+        self.assertTrue(fact_t is None or fact_t.get('category') == 'review')
+        dec_t = importance.assess(ev_t, pk_t, fact_t, SETTINGS)
+        self.assertNotEqual(dec_t['event_type'], 'insolvency_or_debt_event')
+        self.assertNotEqual(dec_t['decision'], 'deliver')
+
+        # Case 2: HDB Financial Services NCD Allotment PDF ("or default in payment of interest / principal Not Applicable")
+        hdb_p1 = (
+            "Sub.: Intimation under Regulation 30 - Allotment of Secured Redeemable Non-Convertible Debentures ('NCDs') on Private Placement basis\n"
+            "9 Delay in payment of interest / principal amount for a period of more than three months from the due date "
+            "or default in payment of interest / principal Not Applicable\n"
+            "10 Details of any letter or comments regarding payment / non-payment of interest, principal on due dates: Nil"
+        )
+        ev_h = _event('hdbfs-ncd', 'HDB Financial Services Limited', 'HDBFS',
+                      'https://nsearchives.nseindia.in/corporate/HDBF_Allotment_of_NCDs.pdf', 'nse')
+        pk_h = _pack('src-hdbfs-ncd', [hdb_p1], ev_h['url'])
+        self.assertIsNone(fast_facts.extract_fast_fact(ev_h, pk_h, SETTINGS))
+        dec_h = importance.assess(ev_h, pk_h, None, SETTINGS)
+        self.assertNotEqual(dec_h['event_type'], 'insolvency_or_debt_event')
+        self.assertNotEqual(dec_h['decision'], 'deliver')
+
+    def test_itat_tax_tribunal_order_never_classified_as_commercial_order_win(self):
+        p1 = (
+            "Sub: Intimation of receipt of Order from the Income Tax Appellate Tribunal, Hyderabad Benches under Regulation 30.\n"
+            "The Company has received the Order dated 24th December 2026 passed by the Hon'ble Income Tax Appellate Tribunal, "
+            "Hyderabad Benches, in connection with the Income Tax proceedings for the Assessment Year 2023-24. "
+            "The Income Tax Authorities had earlier raised a demand of Rs.69,58,75,410/- primarily on account of disallowance of Agricultural Income exemption. "
+            "The Hon'ble Income Tax Appellate Tribunal has Dismissed the appeal filed by the Income Tax Department."
+        )
+        ev = _event('kscl-itat', 'Kaveri Seed Company Ltd (532899)', 'KSCL',
+                    'https://www.bseindia.com/kscl-itat.pdf', 'bse')
+        pk = _pack('src-kscl-itat', [p1], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNone(fact)
+        dec = importance.assess(ev, pk, fact, SETTINGS)
+        self.assertNotEqual(dec['event_type'], 'order_win')
+        self.assertNotEqual(dec['decision'], 'deliver')
+
+    def test_financial_results_pr_with_ev_nomination_not_hijacked_as_order_win(self):
+        p1 = (
+            "SUB: Press Release for Standalone Financial Results of the Company for the quarter and half year ended 30th September 2026.\n"
+            "Please find enclosed Press Release with respect to the Un-audited Financial Results of the Company."
+        )
+        p2 = (
+            "Highlights for Q2 and H1 FY27:\n"
+            "Revenue from Operations stood at INR 229.8 crore (+32.5% YoY). PAT stood at INR 14.0 crore (+104.4% YoY).\n"
+            "Company received an EV award of INR 360 crore (estimated lifetime value based on forecast volumes)."
+        )
+        ev = _event('milestone-pr', 'Milestone Gears Ltd (545056)', 'MILEGEARS',
+                    'https://www.bseindia.com/milestone-pr.pdf', 'bse')
+        pk = _pack('src-milestone-pr', [p1, p2], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['category'], 'Financial results disclosure')
+
+    def test_ceigall_l1_bidder_excluded_and_annual_recurring_tariff_labeled_per_year(self):
+        p1 = (
+            "Subject: Intimation pursuant to Regulation 30.\n"
+            "Ceigall Infra Projects Private Limited has emerged as the L1 bidder in the Project Transmission Service Provider "
+            "for Common Transmission System Augmentation on Build, Own, Operate and Transfer (BOOT) basis."
+        )
+        p2 = "Broad consideration or size of the order(s)/contract(s): Transmission Charges - Rs. 969.51 Million per year"
+        ev = _event('ceigall-l1', 'Ceigall India Ltd (544223)', 'CEIGALL', 'https://www.bseindia.com/ceigall.pdf', 'bse')
+        pk = _pack('src-ceigall-l1', [p1, p2], ev['url'])
+        # L1 bidder without formal LoA must NOT become a Confirmed order disclosure!
+        self.assertIsNone(fast_facts.extract_fast_fact(ev, pk, SETTINGS))
+
+        # When formal Letter of Award IS received for an annual tariff contract, label /yr clearly!
+        p1_loa = p1.replace('emerged as the L1 bidder', 'received Letter of Award (LoA) from Central Transmission Utility of India Limited (CTUIL)')
+        pk_loa = _pack('src-ceigall-loa', [p1_loa, p2], ev['url'])
+        fact_loa = fast_facts.extract_fast_fact(ev, pk_loa, SETTINGS)
+        self.assertIsNotNone(fact_loa)
+        self.assertTrue(fact_loa['is_annual_recurring'])
+        self.assertAlmostEqual(fact_loa['order_value_cr'], 96.95, places=2)
+        dec = importance.assess(ev, pk_loa, fact_loa, SETTINGS)
+        html_out = tf.render_equity_alert(ev, dec, fact_loa)
+        self.assertIn('/yr', html_out)
+        self.assertIn('Annual Tariff Contract', html_out)
+
+    def test_surya_roshni_ocr_lnr_and_combined_export_domestic_orders(self):
+        p1 = (
+            "SUB: RECEIVED EXPORT ORDER FROM NORTH AMERICA AMOUNTED TO US$ 10.35 MILLION (lNR 96.96 CRORES) "
+            "AND DOMESTIC ORDER AMOUNTED TO RS.54.85 CRORES (INCLUDING GST)\n"
+            "The Company has obtained export orders amounted to US$ 10.35 million (Rs. 96.96 crores) and domestic order amounted Rs.54.85 crores."
+        )
+        ev = _event('surya-dual', 'Surya Roshni Ltd (500336)', 'SURYAROSNI', 'https://www.bseindia.com/surya.pdf', 'bse')
+        pk = _pack('src-surya-dual', [p1], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNotNone(fact)
+        self.assertAlmostEqual(fact['order_value_cr'], 151.81, places=2)
+        self.assertEqual(fact['order_components'], [96.96, 54.85])
+        dec = importance.assess(ev, pk, fact, SETTINGS)
+        html_out = tf.render_equity_alert(ev, dec, fact)
+        self.assertIn('₹151.81 Cr', html_out)
+        self.assertIn('₹96.96 Cr + ₹54.85 Cr', html_out)
+
+    def test_innomet_extracts_customer_and_rejects_garbled_project_header(self):
+        p1 = (
+            "Sub: Intimation of Receipt of Significant Purchase Order from Advanced Weapons and Equipment India Limited (AWEIL), "
+            "a Central Public Sector Undertaking under Department of Defence Production.\n"
+            "Innomet Advanced Materials Limited has received a significant Purchase Order from Advanced Weapons and Equipment India Limited (AWEIL) worth INR 28.84 Crore."
+        )
+        p2 = (
+            "Nature of order(s)/contract(s): * Purchase Order\n"
+            "Time period by which the order(s)/contract(s) is to be executed: 12 months\n"
+            "Broad commercial consideration or size of the order(s)/contract(s): Rs. 28.84 Crore"
+        )
+        ev = _event('innomet-po', 'Innomet Advanced Materials Limited', 'INNOMET', 'https://nsearchives.nseindia.in/innomet.pdf', 'nse')
+        pk = _pack('src-innomet-po', [p1, p2], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNotNone(fact)
+        self.assertIn('Advanced Weapons', fact['counterparty'] or '')
+        self.assertIsNone(fact['project'])  # Never emit '* Purchase Order Time period by'
+
+    def test_routine_cs_resignation_never_bridges_to_md_signatory_and_clean_cfo_summary(self):
+        # Megh Mayur / Transoceanic: CS Payal Jain resigns, letter signed by Managing Director
+        p_cs = (
+            "Name of the Company: MEGH MAYUR INFRA LIMITED\n"
+            "Subject: Intimation of Resignation of Company Secretary and Compliance Officer\n"
+            "CS Payal Jain has tendered her resignation from the post of Company Secretary & Compliance Officer.\n"
+            "Please refer annexure 1 as required under regulation 30 of LODR for resignation of Company Secretary.\n"
+            "Thanking you.\nManaging Director\nDIN: 01765634"
+        )
+        ev_cs = _event('megh-cs', 'Transoceanic Properties Ltd (509003)', 'MEGHMAYUR', 'https://www.bseindia.com/megh.pdf', 'bse')
+        pk_cs = _pack('src-megh-cs', [p_cs], ev_cs['url'])
+        self.assertIsNone(fast_facts.extract_fast_fact(ev_cs, pk_cs, SETTINGS))
+
+        # Precot: typo in subject says CFO, body explicitly says resigned from position of Company Secretary
+        p_precot = (
+            "The Manager - Listing Department, National Stock Exchange of India Ltd, Bandra - Kurla Complex, Bandra (E) Mumbai 400 051.\n"
+            "Sub: Intimation under Regulation 30 - Resignation of Chief Financial Officer (Key Managerial Personnel) of the Company\n"
+            "Dear Sir/ Madam, We hereby inform you that Mr. Achuth Menon M (ACS: A63980) has resigned from the position of Company Secretary (Key Managerial Personnel) of the Company."
+        )
+        ev_pr = _event('precot-cs', 'Precot Limited', 'PRECOT', 'https://nsearchives.nseindia.in/precot.pdf', 'nse')
+        pk_pr = _pack('src-precot-cs', [p_precot], ev_pr['url'])
+        self.assertIsNone(fast_facts.extract_fast_fact(ev_pr, pk_pr, SETTINGS))
+
+        # Genuine CFO exit (VRL Logistics): crisp person + role summary, NO mid-word slice, NO generic boilerplate!
+        p_cfo = (
+            "National Stock Exchange, Bandra - Kurla Complex, Mumbai 400 051.\n"
+            "Sub: Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements), Regulations, 2015 - "
+            "Resignation of Mr. Sunil Nalavadi as Chief Financial Officer of the Company w.e.f. 31st December 2026."
+        )
+        ev_cfo = _event('vrl-cfo', 'VRL Logistics Ltd (539118)', 'VRLLOG', 'https://www.bseindia.com/vrl.pdf', 'bse')
+        pk_cfo = _pack('src-vrl-cfo', [p_cfo], ev_cfo['url'])
+        fact_cfo = fast_facts.extract_fast_fact(ev_cfo, pk_cfo, SETTINGS)
+        self.assertIsNotNone(fact_cfo)
+        self.assertEqual(fact_cfo['summary'], 'Sunil Nalavadi resigned as Chief Financial Officer (CFO).')
+        dec_cfo = importance.assess(ev_cfo, pk_cfo, fact_cfo, SETTINGS)
+        html_cfo = tf.render_equity_alert(ev_cfo, dec_cfo, fact_cfo)
+        self.assertIn('Sunil Nalavadi resigned as Chief Financial Officer (CFO).', html_cfo)
+        self.assertNotIn('Kurla Complex', html_cfo)
+        self.assertNotIn('Transition plan, stated resignation reason', html_cfo)
+
+    def test_ongoing_moratorium_ncd_default_suppressed_to_digest(self):
+        p1 = (
+            "Re.: Intimation pursuant to Regulation 51(2) and 57 of LODR - Default in Payment of Interest & Part Principal due on Non-Convertible Debentures (NCDs)\n"
+            "The Company is unable to service its obligations in respect of Non-Convertible Debentures."
+        )
+        p2 = (
+            "As part of the Interim Distribution process, the Company has made payments. "
+            "Reason for non-payment: Pursuant to the Order passed by the Hon'ble National Company Law Appellate Tribunal (NCLAT) "
+            "on October 15, 2018 (\"Moratorium Order\"), the Company has been prohibited from making payments to all its creditors."
+        )
+        ev = _event('ilfs-mor', 'IL&FS Transportation Networks Limited', 'IL&FSTRANS', 'https://nsearchives.nseindia.in/ilfs.pdf', 'nse')
+        pk = _pack('src-ilfs-mor', [p1, p2], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNone(fact)
+        dec = importance.assess(ev, pk, fact, SETTINGS)
+        self.assertEqual(dec['event_type'], 'ongoing_moratorium_default')
+        self.assertEqual(dec['decision'], 'digest')
+
+    def test_single_bank_branch_opening_excluded_from_commercial_production(self):
+        xbrl = (
+            "NameOfTheCompany [contextRef=MainI]: THE SOUTH INDIAN BANK LIMITED\n"
+            "RemarksForWebsiteDissemination [contextRef=MainI]: Opening of New Branch - Intimation under Regulation 30\n"
+            "DetailsOfCommencement [contextRef=MainI]: Opening of new branch K R Puram at 110, Y N Hotel, Kumbara Street"
+        )
+        ev = _event('sib-br', 'The South Indian Bank Limited', 'SOUTHBANK', 'https://nsearchives.nseindia.in/sib.xml', 'nse')
+        pk = _pack('src-sib-br', [xbrl], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertNotEqual((fact or {}).get('category'), 'Commercial production disclosure')
+
+    def test_honasa_acquisition_extracts_target_stake_and_strips_generic_boilerplate(self):
+        p1 = (
+            "NameOfTheCompany [contextRef=OneI]: Honasa Consumer Limited\n"
+            "NameOfTheTargetEntity [contextRef=OneI]: Couch Commerce Private Limited\n"
+            "CostOfAcquisitionOrThePriceAtWhichTheSharesAreAcquired [contextRef=OneD; unitRef=INR; decimals=-7]: 850000000\n"
+            "ExistingPercentageOfShareholdingHeldByAcquirer [contextRef=OneI; unitRef=pure; decimals=INF]: 0.25\n"
+            "PercentageOfAdditionalSharesAcquiredIfExistingHoldingPersists [contextRef=OneI; unitRef=pure; decimals=INF]: 0.26\n"
+            "The Board approved the acquisition of additional 26% equity stake in Couch Commerce Private Limited."
+        )
+        ev = _event('honasa-acq', 'Honasa Consumer Ltd (544014)', 'HONASA', 'https://www.bseindia.com/honasa.pdf', 'bse')
+        pk = _pack('src-honasa-acq', [p1], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact['target_name'], 'Couch Commerce Private Limited')
+        self.assertEqual(fact['deal_value_cr'], 85.0)
+        self.assertEqual(fact['stake_pct'], 26.0)
+        self.assertEqual(fact['post_stake_pct'], 51.0)
+        dec = importance.assess(ev, pk, fact, SETTINGS)
+        html_out = tf.render_equity_alert(ev, dec, fact)
+        self.assertIn('Couch Commerce Private Limited', html_out)
+        self.assertIn('25% → 51%', html_out)
+        self.assertNotIn('Integration execution, valuation multiple', html_out)
+
+    def test_unimech_clean_sentence_and_truncated_bse_name_and_entity_resolution_fixes(self):
+        p1 = (
+            "Unimech Aerospace and Manufacturing Limited (“Company”), an integrated precision engineering and "
+            "manufacturing solutions provider, has commissioned its advanced Special Process Cell at its existing manufacturing facility in Bengaluru."
+        )
+        ev = _event('unimech-comm', 'Unimech Aerospace and Manufacturing Limited', 'UNIMECH', 'https://nsearchives.nseindia.in/unimech.pdf', 'nse')
+        pk = _pack('src-unimech-comm', [p1], ev['url'])
+        fact = fast_facts.extract_fast_fact(ev, pk, SETTINGS)
+        self.assertIsNotNone(fact)
+        self.assertFalse(fact['summary'].startswith('Company”)'))
+        self.assertIn('Unimech Aerospace', fact['summary'])
+        # Truncated BSE 30-char suffixes stripped cleanly
+        self.assertEqual(tf.short_company_name('Organic Recycling Systems Limi (543997)'), 'Organic Recycling Systems')
+        self.assertEqual(tf.short_company_name('Astron Paper & Board Mill Limi (540824)'), 'Astron Paper & Board Mill')
+        # Entity resolution: Hindustan Construction Company Limited not misclassified as commentator
+        from server import entity_resolution as er
+        self.assertIsNone(er._QUOTED_COMMENTATOR_RE.search('Hindustan Construction Company Limited'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1104,6 +1104,14 @@ def smartapi_diagnostics():
     return _ttl_cache("smartapi_diagnostics", 45.0, _build)
 
 
+@app.get('/api/operations/home')
+def home_status():
+    from .mobile_status import status
+    service = getattr(app.state,'live_paper',None)
+    return _ttl_cache('home_status',15.0,lambda:status(
+        ROOT,service.path if service else ROOT/'runtime/live-paper.sqlite3'))
+
+
 @app.get('/api/operations/intelligence-summary')
 def intelligence_operations_summary():
     """Read-only, count-based investigation visibility for the private dashboard."""

@@ -447,7 +447,7 @@ def telegram_send(text, parse_mode=None, *, channel='equities'):
         req=Request('https://api.telegram.org/bot'+token+'/sendMessage',data=urlencode(fields).encode())
         with urlopen(req,timeout=20) as response:value=json.load(response)
         if value.get('ok'):return {'status':'sent','message_id':value['result']['message_id'],'channel':channel,
-                                   'telegram_sent_epoch':value['result'].get('date')}
+                                   'topic_id':thread_id,'telegram_sent_epoch':value['result'].get('date')}
         return {'status':'permanent_failure','http_status':value.get('error_code'),'channel':channel}
     except HTTPError as exc:
         retry=60
@@ -549,6 +549,9 @@ class LivePaper:
             # Prior owner is gone; release its unfinished research leases, never
             # resend a Telegram message whose delivery may have completed.
             db.execute("UPDATE live_jobs SET state='pending',lease=0 WHERE state='running'")
+            db.execute("""INSERT INTO live_delivery_log(alert_id,at,status,payload)
+                SELECT id,?,'delivery_unknown','{"reason":"Interrupted send. Receipt unknown. Automatic replay disabled."}'
+                FROM live_alerts WHERE state='sending'""",(store.stamp(),))
             db.execute("UPDATE live_alerts SET state='delivery_unknown' WHERE state='sending'")
         if operating_focus.equities_enabled():
             from . import product
@@ -1608,7 +1611,7 @@ class LivePaper:
                 r'warning letter|joint venture|\bmou\b|transcript|earnings call|buyback|delisting|crore|'
                 r'press release|media release|regulation\s*7\s*\(\s*2\s*\)|form\s*c|regulation\s*29|regulation\s*31|updates',
                 f"{event.get('title','')} {event.get('description','')}", re.I))
-            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8,enable_ocr=ocr_worthy,max_ocr_pages=1)
+            pack=bi.source_pack(bi.read_source(self.research_path,sid),event['published_at'],max_chars=16000,max_pages=8,enable_ocr=ocr_worthy,max_ocr_pages=2 if re.search(r"(?i)acquisition|insider|sast|pledge|encumbrance",(event.get('title') or '')+' '+(event.get('description') or '')) else 1)
             settings=controls(self.path)
             from . import institutional_research
             if institutional_research.is_lead(event):
@@ -1634,8 +1637,13 @@ class LivePaper:
             financial=importance.context(self.research_path,issuer['company_id'],event.get('published_at'),
                 issuer_identity=issuer,market_path=product.DB)
             decision=importance.assess(event,pack,fact,settings,financial_context=financial)
+            if decision.get('filing') and decision['filing'].get('summary'):
+                # Table-level current changes outrank boilerplate in the covering letter.
+                doc_noise=None
             if doc_noise or (document_relevance.startswith('filtered_') and not fact):
                 decision.update(decision='suppress',reason='Document-level administrative/technical triage: '+(doc_noise or document_relevance))
+            if decision.get('filing'):
+                event['filing_version']=decision['filing']['version']
             event.update(document_source_id=sid,source_sha256=store.fingerprint(content),fast_fact=fact,importance=decision)
             # Combine duplicate exchange announcements into ONE canonical underlying event while retaining
             # every exchange source and ALWAYS preserving the earliest known public timestamp.
@@ -1650,7 +1658,7 @@ class LivePaper:
                 decision.update(decision='suppress',reason='Duplicate exchange announcement for an already-delivered canonical event; source retained.',duplicate_of=canon['delivered_alert_id'],canonical_id=canon['canonical_id'])
                 event['importance']=decision
             if not canon['already_delivered'] and not doc_noise and not (document_relevance.startswith('filtered_') and not fact):
-                catalyst=monitoring.observe(self.path,event,pack)
+                catalyst=None if decision.get('filing') else monitoring.observe(self.path,event,pack)
                 if catalyst:
                     event['catalyst']={k:catalyst[k] for k in ('id','stage','status','reference','advanced','evidence')}
             try:event['corrected_preview_html']=importance.render(event,decision,fact)
@@ -1903,12 +1911,12 @@ class LivePaper:
         event_payload={}
         position_status=None
         from . import market_schedule
-        comm_primary = market_schedule.worker_pacing()['commodity_delivery_first']
+        # Leave the channel choice to the oldest eligible peer after risk priority.
         # Current shortlist is checked again at delivery, not only when enqueued.
         with store.connect(self.path) as db:
             db.create_function('volume_selected', 1, volume_shockers.selection_predicate(delivery=True))
             db.execute('BEGIN IMMEDIATE')
-            rows=db.execute("""SELECT * FROM (SELECT a.*, CASE
+            rows=db.execute("""SELECT q.id,q.level,q.event_id,q.attempts,q.created_at,q.payload,q.position_risk FROM (SELECT a.*, CASE
                   WHEN COALESCE(json_extract(a.payload,'$.importance.financial_materiality'),'undetermined') NOT IN ('low','negligible') AND
                      ((p.status='long' AND json_extract(a.payload,'$.importance.direction')='potentially_negative')
                    OR (p.status='short' AND json_extract(a.payload,'$.importance.direction')='potentially_positive')) THEN 1
@@ -1925,35 +1933,21 @@ class LivePaper:
                    json_extract(q.payload,'$.commodity_notice.asset') IS NOT NULL OR
                    json_extract(q.payload,'$.focus_notice') IS NOT NULL OR
                    json_extract(q.payload,'$.importance') IS NULL OR
-                   (?=0 AND volume_selected(q._news_payload)=1))
+                   (?=0 AND (json_extract(q.payload,'$.importance.evidence[0].source_id') IS NOT NULL OR volume_selected(q._news_payload)=1)))
                 ORDER BY q.position_risk DESC,
-                  (json_extract(q.payload,'$.focus_notice') IS NULL) DESC,
-                  (json_extract(q.payload,'$.commodity_notice.alert_category')='breaking_material'
-                   OR json_extract(q.payload,'$.commodity_notice.urgency') IN ('time_sensitive','scheduled','breaking')
-                   OR json_extract(q.payload,'$.commodity_notice.key') LIKE 'inventory:%'
-                   OR json_extract(q.payload,'$.commodity_notice.key') LIKE 'storage:%') DESC,
-                  CASE WHEN ? THEN (json_extract(q.payload,'$.commodity_notice') IS NOT NULL)
-                       ELSE (json_extract(q.payload,'$.commodity_notice') IS NULL) END DESC,
-                  CASE json_extract(q.payload,'$.commodity_notice.alert_category')
-                    WHEN 'breaking_material' THEN 0
-                    WHEN 'evolving_fundamental' THEN 1
-                    WHEN 'upcoming_catalyst' THEN 2
-                ELSE 3 END,
-                  q.level=0 DESC,q.created_at LIMIT 200""",(time.time(), 0 if operating_focus.equities_enabled() else 1, 1 if comm_primary else 0)).fetchall()
-            candidates=[r for r in rows if (not held or r['id'] in self.authorized_delivery_ids) and (r['level']==0 or settings['level'+str(r['level'])])]
-            if not candidates:return
+                  q.created_at,q.id""",(time.time(), 0 if operating_focus.equities_enabled() else 1))
+            candidates=(r for r in rows if (not held or r['id'] in self.authorized_delivery_ids)
+                        and (r['level']==0 or settings.get('level'+str(r['level']))))
             from zoneinfo import ZoneInfo
             now_utc=datetime.now(timezone.utc)
             now_ist=now_utc.astimezone(ZoneInfo('Asia/Kolkata'))
             day_start=now_ist.replace(hour=0,minute=0,second=0,microsecond=0).astimezone(timezone.utc).isoformat()
-            eq_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'') NOT IN ('market_reaction','focus_stock_move') AND json_extract(a.payload,'$.commodity_notice') IS NULL AND l.at>=?""",(day_start,)).fetchone()[0]
-            focus_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.focus_notice') IS NOT NULL AND l.at>=?""",(day_start,)).fetchone()[0]
-            comm_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'')<>'market_reaction' AND json_extract(a.payload,'$.commodity_notice') IS NOT NULL AND l.at>=?""",(day_start,)).fetchone()[0]
-            comm_tech_sent_today=db.execute("""SELECT COUNT(*) FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
-                WHERE l.status='sent' AND a.level>0 AND json_extract(a.payload,'$.commodity_notice.is_technical')=1 AND l.at>=?""",(day_start,)).fetchone()[0]
+            from .delivery_budget import usage
+            counts=usage(db,now_utc)
+            eq_sent_today=counts['equities']
+            comm_sent_today=counts['commodities']
+            comm_tech_sent_today=counts['technical']
+            focus_sent_today=counts['focus']
             last_by_channel={
                 'equities':db.execute("""SELECT l.at, json_extract(a.payload,'$.focus_notice.company_key') AS last_asset FROM live_delivery_log l JOIN live_alerts a ON l.alert_id=a.id
                     WHERE l.status='sent' AND a.level>0 AND COALESCE(json_extract(a.payload,'$.importance.event_type'),'')<>'market_reaction' AND json_extract(a.payload,'$.commodity_notice') IS NULL ORDER BY l.id DESC LIMIT 1""").fetchone(),
@@ -1978,6 +1972,14 @@ class LivePaper:
                 eq_dw=cpay.get('equity_driftwatch') or {}
                 focus_not=cpay.get('focus_notice') or {}
                 ch='system' if cand['level']==0 else ('commodities' if comm_not else 'equities')
+                if db.execute("SELECT 1 FROM live_alerts WHERE state='sending' AND id<>? AND (level=0 OR ?='system' OR COALESCE(json_type(payload,'$.commodity_notice')='object',0)=?) LIMIT 1",
+                              (cand['id'],ch,int(ch=='commodities'))).fetchone():
+                    continue
+                if db.execute("SELECT 1 FROM live_delivery_log WHERE alert_id=? AND status IN ('sent','delivery_unknown')",(cand['id'],)).fetchone():
+                    db.execute("UPDATE live_alerts SET state='held_prior_receipt' WHERE id=?",(cand['id'],))
+                    continue
+                event_payload={}
+                position_status=None
                 if cap_not:
                     router=RouterState(ROOT/'runtime/inference/gemini')
                     blocked=model_capacity.blocked_routes(router,router.availability())
@@ -2002,11 +2004,40 @@ class LivePaper:
                         if not cur_p or (cnot['kind']=='commodity_risk' and not cand['position_risk']):
                             db.execute("UPDATE live_alerts SET state='held_monitoring_review' WHERE id=?",(cand['id'],));continue
                 if cand['level']:
+                    canonical=cpay.get('canonical_id')
+                    if canonical and db.execute("""SELECT 1 FROM live_alerts WHERE id<>? AND level=?
+                         AND json_extract(payload,'$.canonical_id')=? AND state IN ('sending','delivery_unknown','sent') LIMIT 1""",
+                         (cand['id'],cand['level'],canonical)).fetchone():
+                        db.execute("UPDATE live_alerts SET state='held_duplicate_canonical' WHERE id=?",(cand['id'],))
+                        continue
                     gate=cpay.get('importance') or {}
-                    if gate.get('version')!=importance.VERSION or gate.get('decision')!='deliver' or gate.get('preference')!=settings['alert_preference']:
+                    compatible = gate.get('version')==importance.VERSION or (
+                        (comm_not or cnot) and gate.get('version')=='economic-importance-v5')
+                    if not compatible or gate.get('decision')!='deliver' or gate.get('preference')!=settings['alert_preference']:
                         db.execute("UPDATE live_alerts SET state='held_importance_review' WHERE id=?",(cand['id'],));continue
                     event=db.execute('SELECT published_at,payload FROM live_news WHERE id=?',(cand['event_id'],)).fetchone()
                     published=comm_not.get('as_of') or eq_dw.get('as_of') or focus_not.get('as_of') or (event[0] if event else None)
+                    if event and canonical and not comm_not and gate.get('filing'):
+                        update=json.loads(event['payload'])
+                        sources=[dict(x) for x in db.execute(
+                            'SELECT provider,published_at,url,source_sha256 FROM canonical_event_sources '
+                            'WHERE canonical_id=? AND published_at IS NOT NULL AND source_sha256=?',
+                            (canonical,gate['filing'].get('source_sha256')))]
+                        update['canonical_sources']=sources
+                        if sources:
+                            try:
+                                published=min([utc(published)]+[utc(src['published_at']) for src in sources
+                                    if src['provider'] in ('nse','bse','nse_sast')]).isoformat()
+                            except (ValueError,TypeError,AttributeError):
+                                db.execute("UPDATE live_alerts SET state='held_timestamp_review' WHERE id=?",(cand['id'],))
+                                continue
+                        cpay['text']=importance.render(update,gate,update.get('fast_fact'))
+                    if published:
+                        try:
+                            if utc(published)>now_utc+timedelta(seconds=15):raise ValueError()
+                        except (TypeError,ValueError,AttributeError):
+                            db.execute("UPDATE live_alerts SET state='held_timestamp_review' WHERE id=?",(cand['id'],))
+                            continue
                     obs_date=comm_not.get('observation_date')
                     max_hours=min(settings['max_alert_age_hours'],18) if comm_not else settings['max_alert_age_hours']
                     date_only_fresh=False
@@ -2069,9 +2100,11 @@ class LivePaper:
                         position_status=pos[0] if pos else None
                 selected=cand;selected_payload=cpay;selected_notice=cnot;selected_channel=ch
                 break
+            rows.close()
             if not selected:return
             row=selected;payload=selected_payload;notice=selected_notice
-            db.execute("UPDATE live_alerts SET state='sending',attempts=attempts+1 WHERE id=?",(row['id'],))
+            if db.execute("UPDATE live_alerts SET state='sending',attempts=attempts+1 WHERE id=? AND state IN ('pending','retry')",(row['id'],)).rowcount!=1:return
+            if db.execute('SELECT state FROM live_alerts WHERE id=?',(row['id'],)).fetchone()[0]!='sending':return
         from .independent_intelligence import refresh_weather_payload
         refreshed=refresh_weather_payload(payload,now=now_utc)
         if refreshed is None:
@@ -2084,7 +2117,8 @@ class LivePaper:
         from .telegram_formatter import repair_company_header
         payload=repair_company_header(payload,event_payload)
         with store.connect(self.path) as db:
-            db.execute('UPDATE live_alerts SET payload=? WHERE id=?',(store.encode(payload),row['id']))
+            db.execute('UPDATE live_alerts SET payload=? WHERE id=? AND state=\'sending\'',(store.encode(payload),row['id']))
+            if db.execute('SELECT state FROM live_alerts WHERE id=?',(row['id'],)).fetchone()[0]!='sending':return
         text=payload['text']
         if position_status and not notice and self.private_telegram():
             gate=payload.get('importance') or {}
@@ -2093,10 +2127,13 @@ class LivePaper:
             decorated=f'<b>{tag}</b>\n'+text
             if len(decorated.encode('utf-16-le'))//2<=3900:text=decorated
         dest_chat, dest_thread = telegram_destination(selected_channel)
-        if dest_chat != os.getenv('TELEGRAM_CHAT_ID') or dest_thread is not None:
-            result=telegram_send(text,parse_mode=payload.get('parse_mode'),channel=selected_channel)
-        else:
-            result=telegram_send(text,parse_mode=payload.get('parse_mode'))
+        try:
+            if dest_chat != os.getenv('TELEGRAM_CHAT_ID') or dest_thread is not None:
+                result=telegram_send(text,parse_mode=payload.get('parse_mode'),channel=selected_channel)
+            else:
+                result=telegram_send(text,parse_mode=payload.get('parse_mode'))
+        except (TimeoutError, OSError, ValueError, KeyError):
+            result={'status':'delivery_unknown','reason':'Transport interrupted. Receipt requires reconciliation.'}
         result['channel']=selected_channel
         if result['status']=='sent' and row['level'] and notice.get('kind')!='reminder':
             sent=datetime.now(timezone.utc)
@@ -2122,7 +2159,8 @@ class LivePaper:
         if status=='retry' and attempts>=5:status='retry_exhausted'
         if status!='retry':self.authorized_delivery_ids.discard(row['id'])
         with store.connect(self.path) as db:
-            db.execute('UPDATE live_alerts SET state=?,due=? WHERE id=?',(status,time.time()+result.get('retry_after',300),row['id']))
+            db.execute('BEGIN IMMEDIATE')
+            if not db.execute("UPDATE live_alerts SET state=?,due=? WHERE id=? AND state='sending' AND attempts=?",(status,time.time()+result.get('retry_after',300),row['id'],attempts)).rowcount:return
             sent_at=(datetime.fromtimestamp(result['telegram_sent_epoch'],timezone.utc).isoformat()
                      if result.get('telegram_sent_epoch') else store.stamp())
             if status=='sent':

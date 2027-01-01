@@ -105,14 +105,15 @@ def observe(path,quote,*,asset='equity',now=None):
   volume_by_session={}
   for r in rows:
    local=utc(r['at']).astimezone(IST)
-   if r['session']!=q['session'] and r['volume'] is not None and abs(local.hour*60+local.minute-(at.astimezone(IST).hour*60+at.astimezone(IST).minute))<=3:
+   if r['session']!=q['session'] and r['volume'] is not None and (local.hour,local.minute)==(at.astimezone(IST).hour,at.astimezone(IST).minute):
     volume_by_session[r['session']]=r['volume']
   vols=list(volume_by_session.values())
   ratio=q['volume']/median(vols) if len(vols)>=20 and median(vols)>0 and q['volume'] is not None else None
   if ratio is None:missing.append('20 comparable historical volume sessions unavailable')
   material=[r for r in changes if r['material']]
   if ratio is not None and ratio>=3:material.append({'horizon':'volume','relative_volume':ratio,'material':True})
-  payload={**q,'trigger':'market','changes':changes,'relative_volume':ratio,'missing_evidence':missing,
+  payload={**q,'trigger':'market','changes':changes,'relative_volume':ratio,'volume_evidence':{'numerator':q['volume'],'denominator':median(vols) if len(vols)>=20 else None,
+    'session_count':len(vols),'basis':'same minute cumulative median','sessions':volume_by_session,'window_end':q['at']},'missing_evidence':missing,
    'cause_status':'unknown_pending_investigation','causal_claim':None}
   db.execute('INSERT INTO intelligence_market_samples VALUES(?,?,?,?,?,?)',
    (key,q['at'],q['session'],q['price'],q['volume'],store.encode(q)))

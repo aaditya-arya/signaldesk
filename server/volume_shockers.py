@@ -95,7 +95,7 @@ def rally_observation(price, previous, high, ratio):
             'faded':peak>=3 and ratio is not None and ratio>=2 and giveback>=.5}
 
 def candle_groups(rows, *, cutoff=None):
-    groups=defaultdict(dict);bad=0
+    groups=defaultdict(dict);bad=0;duplicates=set()
     for row in rows:
         try:
             ts=datetime.fromisoformat(row[0])
@@ -107,7 +107,21 @@ def candle_groups(rows, *, cutoff=None):
             if len(vals)!=5 or not all(math.isfinite(v) for v in vals):raise ValueError('Nonfinite OHLCV')
             o,h,l,c,v=vals
             if min(o,h,l,c)<=0 or v<0 or h<max(o,c) or l>min(o,c):raise ValueError('Invalid OHLCV')
-            if (9,15)<=(ts.hour,ts.minute)<(15,30):groups[ts.date()][ts.strftime('%H:%M')]=[ts.isoformat(),o,h,l,c,v]
+            if (9,15)<=(ts.hour,ts.minute)<(15,30):
+                if ts.minute%5 or ts.second or ts.microsecond:
+                    raise ValueError('Off-grid exchange interval')
+                label=ts.strftime('%H:%M')
+                sample=[ts.isoformat(),o,h,l,c,v]
+                key=(ts.date(),label)
+                if key in duplicates:
+                    continue
+                previous=groups[ts.date()].get(label)
+                if previous is not None and previous!=sample:
+                    duplicates.add(key)
+                    groups[ts.date()].pop(label)
+                    bad+=1
+                    continue
+                groups[ts.date()][label]=sample
         except (ValueError,TypeError,IndexError):bad+=1
     return groups,bad
 

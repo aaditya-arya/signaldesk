@@ -15,7 +15,7 @@ from . import business_intelligence as bi, event_semantics as sem, research_stor
 from .notification_time import filing_publication_line
 from .public_research import utc
 
-VERSION = 'economic-importance-v5'
+VERSION = 'economic-importance-v6'
 # Saved preference names remain compatible. None defines a financial ratio cutoff.
 PREFERENCES = {'highly_selective': None, 'balanced': None, 'broad_research': None}
 
@@ -266,6 +266,47 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                     break
         return result
 
+    from . import filing_evidence
+    verified = filing_evidence.extract(pack)
+    if verified and not (fact and fact.get('event_frame')):
+        kind = verified['category']
+        result.update(filing=verified, what_happened=verified['summary'],
+                      unknowns=[verified['missing']] if verified['missing'] else [],
+                      novelty='filing_update', direction='uncertain')
+        if kind=='review':
+            return decide('investigate',verified['missing'],kind)
+        result['evidence']=[{'source_id':verified['source_id'],'page':verified['page'],
+                            'sha256':verified['source_sha256'],'field':'filing','quote':verified.get('excerpt','')}]
+        if kind in ('creditor_meeting','director_cessation','property_dispute'):
+            return decide('digest','Procedural or governance change in an existing matter.',kind)
+        if (not verified['source_id'] or not verified.get('source_sha256') or not issuer.get('name')
+                or issuer['name'].isdecimal() or event.get('provider') not in ('bse','nse','nse_sast')):
+            return decide('investigate','Source or company name requires verification.',kind)
+        if kind == 'acquisition_schedule':
+            return decide('investigate','Reconcile dated transactions with previous disclosures.',kind)
+        result['next_test'] = verified['missing'] or 'Check for an amendment or a subsequent implementing disclosure.'
+        result['counterevidence'] = []
+        if kind == 'capacity_addition':
+            result['why_it_matters']='The incremental capacity raises the production ceiling. Sales depend on utilisation.'
+            result['next_test']='Check output and utilisation in the next operating report.'
+            result['unknowns'].append('Plant utilisation and realised selling prices.')
+        if kind == 'promoter_pledge':
+            result['next_test']='Reconcile outstanding encumbrances with the next dated holding table.'
+            if any('existing' in r['reason'].casefold() and 'additional' in r['reason'].casefold()
+                   for r in verified['rows']):
+                result['counterevidence'].append('The filing attributes the pledge to an existing margin shortfall.')
+        if kind == 'merger_proceeding':
+            result['next_test']='Check the effective date and new share allotment against the scheme.'
+            result['unknowns'].append('Post-merger dilution and combined earnings.')
+        if kind == 'letter_of_acceptance' and verified.get('prior_l1'):
+            result['next_test']='Check execution milestones and payment terms against the earlier bid.'
+        if kind == 'letter_of_intent':
+            result['why_it_matters']='The scope remains conditional on formal terms.'
+            result['next_test']='Check the signed contract for any change in scope or consideration.'
+        if kind == 'joint_award':
+            result['next_test']='Verify the listed partner’s attributable share before assessing materiality.'
+        return decide('deliver','Reconciled filing disclosure.',kind,significance='moderate')
+
     # Cover letter and feed describe THIS publication. Old results/acquisitions
     # appended as annexures must not be treated as new developments today.
     cover = header+' '+first
@@ -387,15 +428,28 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
                           'tribunal_litigation_update', significance='low', urgency='digest')
         return decide('investigate', f'Non-insolvency {_trib["venue"].upper()} dispute; verify financial exposure and procedural stage.',
                       'tribunal_litigation_update')
-    if _trib.get('is_insolvency_ibc') and not re.search(r'wholly[\s-]+owned subsidiar', classification_text, re.I):
+    # Ongoing multi-year moratorium NCD tranche default intimations (e.g., Reg 51(2)/57 citing 2018 NCLAT Moratorium)
+    # are recurring administrative updates, NOT new insolvency admissions!
+    if _trib.get('is_ongoing_moratorium_default'):
+        result.update(direction='potentially_negative', event_type='ongoing_moratorium_default',
+            novelty='recurring_moratorium_default', tribunal_context=_trib,
+            financial_materiality='low', local_factual_complete=True,
+            what_happened='Recurring NCD payment default notice under an existing NCLAT/IBC moratorium order.',
+            why_it_matters='Routine tranche-level default filing for an issuer already under multi-year moratorium; not a new insolvency event.')
+        return decide('digest', 'Recurring NCD default intimation under existing multi-year moratorium order.',
+                      'ongoing_moratorium_default', significance='low', urgency='digest')
+    if (_trib.get('is_insolvency_ibc')
+            and not _trib.get('is_security_allotment')
+            and not _trib.get('is_tax_or_regulatory_order')
+            and not re.search(r'wholly[\s-]+owned subsidiar', classification_text, re.I)):
         result.update(direction='potentially_negative', event_type='insolvency_or_debt_event', novelty='solvency_proceeding_update',
             tribunal_context=_trib,
             what_happened='The official filing discloses insolvency (IBC/CIRP) or debt-payment default proceedings.',
             why_it_matters='Insolvency proceedings affect solvency, creditor claims, and equity continuity.')
         if not analysis:
             if (event['provider'] in ('nse','bse') and issuer.get('ticker')
-                    and re.search(r'\b(?:admitted|commencement of cirp|corporate insolvency resolution process|default(?:ed)? in (?:re)?payment|unable to pay)\b', cover, re.I)
-                    and not re.search(r'\b(?:no default|not in default|dismissed|withdrawn|stayed|settled)\b', cover, re.I)):
+                    and re.search(r'\b(?:admitted.{0,40}(?:cirp|insolvency)|commencement of cirp|corporate insolvency resolution process|default(?:ed)? in (?:re)?payment of (?:principal|interest|loan|debt)|unable to pay (?:its )?debts?)\b', cover, re.I)
+                    and not re.search(r'\b(?:no default|not in default|dismissed|withdrawn|stayed|settled|not applicable|in case of default|additional interest)\b', cover, re.I)):
                 result.update(preliminary=True, local_factual_complete=True, financial_materiality='high',
                     why_it_matters='Confirmed insolvency admission or payment default directly affects solvency and equity value.',
                     risks=['Resolution plan terms, stay orders and creditor recovery outcomes remain uncertain.'])
@@ -783,7 +837,7 @@ def assess(event, pack, fact, settings, *, financial_context=None, analysis=None
         result.update(
             preliminary=True, local_factual_complete=True, direction='potentially_negative',
             novelty='material_governance_event', financial_materiality='high',
-            what_happened=fact.get('source_quote') or fact.get('summary') or '',
+            what_happened=fact.get('summary') or fact.get('source_quote') or '',
             why_it_matters='Key executive/auditor exit or governance/fraud disclosure is a material corporate risk signal.',
             risks=['Transition plan, stated resignation reason and financial impact require detailed inspection.'],
             evidence=[{'source_id': pack['source_id'], 'quote': fact['source_quote']}],

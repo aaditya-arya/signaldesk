@@ -1,0 +1,35 @@
+.desk-home {
+  --ink: #132d35;
+  margin: 12px auto 84px;
+  width: min(100%, 680px);
+  padding: 20px;
+  background: #f9faf6;
+  color: var(--ink);
+  border-radius: 18px;
+  font: 14px/1.5 system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}
+.desk-home :is(header,.desk-line,strong) {display:flex;align-items:center;gap:8px}
+.desk-home :is(header,.desk-line) {justify-content:space-between}
+.desk-home :is(h2,h3,b,strong,p,summary,code) {color:var(--ink);margin:0;letter-spacing:normal}
+.desk-home h2 {font-size:22px}
+.desk-home h3 {margin-top:18px;font-size:17px}
+.desk-home header button {display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e3eeea;color:var(--ink)}
+.desk-home .desk-warning {padding:12px 14px;background:#fff0d6;border-left:3px solid #bf6e15;margin-top:10px;border-radius:6px}
+.desk-home .desk-warning strong {color:#823f0e}
+.desk-home p {margin:5px 0}
+.desk-home small {color:#53666c;font-size:12px}
+.desk-grid {display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dce7e3;border:1px solid #dce7e3;border-radius:12px;overflow:hidden;margin-top:16px}
+.desk-grid div {padding:12px;background:white;color:#526168;font-size:12px}
+.desk-grid b {display:block;font-size:16px;margin-top:4px}
+.desk-home :is(.desk-line,summary,article) {padding:10px 0;border-bottom:1px solid #dce7e3}
+.desk-home summary {cursor:pointer;font-weight:600}
+.desk-home a {display:inline-flex;align-items:center;gap:4px;padding:10px 0;color:#11685c;font-weight:600}
+.desk-home article {margin:10px 0}
+.desk-home code {font-size:12px}
+
+.desk-home details summary { color:#183842 !important; background:transparent; }
+.desk-home details { background:transparent; color:#183842; }
+@media(max-width:720px) {
+  .s3d-nav:has([href="#home"][aria-current="page"]) {justify-content:flex-start}
+}

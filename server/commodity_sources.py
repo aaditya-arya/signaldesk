@@ -585,8 +585,16 @@ def fetch_oil_api_v2(*, previous_context=None):
     prev_period, (prior_val, _, _) = crude_pts[-2]
     curr_period, (curr_val, _, _) = crude_pts[-1]
     week = date.fromisoformat(curr_period)
-    release_day = week + timedelta(days=5)
-    sched_dt = commodity.official_time(release_day.strftime('%B %d, %Y'), '10:30 a.m.')
+    if week-date.fromisoformat(prev_period)!=timedelta(days=7):
+        raise ValueError('Missing preceding EIA reporting week')
+    for period in (curr_period, prev_period):
+        if by_series['WCESTUS1'][period][2].strip().lower() not in ('mbbl','thousand barrels'):
+            raise ValueError('Unverified EIA inventory units')
+    with urlopen(Request(OIL_SCHEDULE), timeout=15) as response:
+        overrides=oil_calendar(response.read(500_000))
+    release=oil_release(week, overrides)
+    sched_dt=datetime.fromisoformat(release['scheduled_at'])
+    release_day=sched_dt.date()
     names = {
         'WCSSTUS1': 'spr', 'WGTSTUS1': 'gasoline', 'WDISTUS1': 'distillates',
         'WCRFPUS2': 'production', 'WPULEUS3': 'refinery_utilization',
@@ -598,7 +606,9 @@ def fetch_oil_api_v2(*, previous_context=None):
         if not pts:
             continue
         p_curr, (v_curr, desc, units) = pts[-1]
-        v_prev = pts[-2][1][0] if len(pts) >= 2 else None
+        if p_curr != curr_period:
+            continue
+        v_prev = by_series[code].get(prev_period, (None,))[0]
         entry = {
             'name': desc, 'value': v_curr, 'unit': units,
             'previous': v_prev, 'change': round(v_curr - v_prev, 3) if v_prev is not None else None,
@@ -606,11 +616,11 @@ def fetch_oil_api_v2(*, previous_context=None):
         details[code] = entry
         balance[field_key] = entry
     public_url = 'https://api.eia.gov/v2/petroleum/sum/sndw/data/'
-    next_event = oil_release(week + timedelta(days=7), {})
+    next_event = oil_release(week + timedelta(days=7), overrides)
     return {
         'week_ending': week.isoformat(),
         'scheduled_at': sched_dt.isoformat(),
-        'release_time_basis': 'eia_api_v2_standard_schedule',
+        'release_time_basis': release['basis'],
         'release_date': release_day.isoformat(),
         'source_url': public_url,
         'source_sha256': store.fingerprint(raw),

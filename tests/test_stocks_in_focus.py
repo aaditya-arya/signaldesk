@@ -209,66 +209,27 @@ class StocksInFocusTests(unittest.TestCase):
         with store.connect(self.live_path) as db:
             sif.register_from_alert(db, ev, self._gate(), market_path=self.market_path)
 
-        # Tick 1: 09:42 IST — stock up +2.6% from open, LOW/normal volume (NO volume surge!)
-        # Must STILL trigger one-liner Telegram alert with ZERO mention of volume!
-        client_no_vol = _FakeSmartAPI(
-            quotes_list=[{
-                'exchange': 'NSE', 'symbolToken': '11915', 'tradingSymbol': 'SPMLINFRA-EQ',
-                'open': 242.10, 'ltp': 248.40, 'high': 249.0, 'low': 241.5, 'close': 240.0,
-                'tradeVolume': 8000,
-            }],
-            candle_vols={'11915': [120000.0] * 15},  # avg=120k -> expected ~14.4k -> ratio 0.56x (no surge)
-        )
-        res1 = sif.watch_tick(self.live_path, market_path=self.market_path, client=client_no_vol, now=_ist(2026, 12, 29, 9, 42))
-        self.assertEqual(res1['alerts_enqueued'], 1)
-        self.assertEqual(res1['quoted'], 1)
+        client = _FakeSmartAPI([{
+            'exchange': 'NSE', 'symbolToken': '11915', 'tradingSymbol': 'SPMLINFRA-EQ',
+            'open': 242.105, 'ltp': 248.407, 'close': 240.0, 'tradeVolume': 8000,
+        }])
+        def tick(minute):
+            return sif.watch_tick(self.live_path, market_path=self.market_path, client=client,
+                                  now=_ist(2026, 12, 29, 9, minute))
+        self.assertEqual(tick(41)['quoted'], 0)
+        client.quotes_list[0]['exchFeedTime'] = '29-Dec-2026 09:42:00'
+        self.assertEqual(tick(42)['internal_triggers'], 1)
+        self.assertEqual(tick(42)['alerts_enqueued'], 0)
+        self.assertEqual(tick(45)['quoted'], 0)
+        with store.connect(self.live_path) as db:
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM live_alerts').fetchone()[0], 0)
+            quote = json.loads(db.execute('SELECT payload FROM focus_stocks').fetchone()[0])['quote']
+            self.assertEqual(quote['ltp'], 248.407)
+            self.assertIsNone(quote['volume_ratio'])
+            self.assertTrue(quote['observation_id'])
 
-        with closing(sqlite3.connect(self.live_path)) as db:
-            db.row_factory = sqlite3.Row
-            alerts = db.execute("SELECT id, state, payload FROM live_alerts ORDER BY created_at").fetchall()
-        self.assertEqual(len(alerts), 1)
-        self.assertEqual(alerts[0]['state'], 'pending')
-        p1 = json.loads(alerts[0]['payload'])
-        self.assertIn('SPML Infra', p1['text'])
-        self.assertIn('9:42 AM IST', p1['text'])
-        self.assertIn('2.6%', p1['text'])
-        self.assertIn('from open', p1['text'])
-        self.assertNotIn('volume', p1['text'].lower())  # CRITICAL: zero mention of volume when no surge!
-
-        # Tick 2: 09:45 IST — oscillates at +2.3% (still between 2% and 3%) -> NO duplicate alert!
-        client_osc = _FakeSmartAPI(
-            quotes_list=[{
-                'exchange': 'NSE', 'symbolToken': '11915', 'tradingSymbol': 'SPMLINFRA-EQ',
-                'open': 242.10, 'ltp': 247.70, 'high': 249.0, 'low': 241.5, 'close': 240.0,
-                'tradeVolume': 9000,
-            }],
-        )
-        res2 = sif.watch_tick(self.live_path, market_path=self.market_path, client=client_osc, now=_ist(2026, 12, 29, 9, 45))
-        self.assertEqual(res2['alerts_enqueued'], 0)
-
-        # Tick 3: 10:15 IST — climbs to +3.4% WITH genuine volume surge (85,000 vs expected ~19,200 = 4.4x)
-        client_surge = _FakeSmartAPI(
-            quotes_list=[{
-                'exchange': 'NSE', 'symbolToken': '11915', 'tradingSymbol': 'SPMLINFRA-EQ',
-                'open': 242.10, 'ltp': 250.35, 'high': 251.0, 'low': 241.5, 'close': 240.0,
-                'tradeVolume': 85000,
-            }],
-        )
-        res3 = sif.watch_tick(self.live_path, market_path=self.market_path, client=client_surge, now=_ist(2026, 12, 29, 10, 15))
-        self.assertEqual(res3['alerts_enqueued'], 1)
-
-        with closing(sqlite3.connect(self.live_path)) as db:
-            db.row_factory = sqlite3.Row
-            alerts = db.execute("SELECT id, state, payload FROM live_alerts ORDER BY rowid").fetchall()
-        self.assertEqual(len(alerts), 2)
-        p2 = json.loads(alerts[1]['payload'])
-        self.assertIn('3.4%', p2['text'])
-        self.assertIn('Volume surge', p2['text'])
-        self.assertIn('×)', p2['text'])
-
-    def test_opposite_direction_and_weekly_focus_delivery_passes_age_check(self):
+    def test_opposite_direction_and_weekly_focus_stays_internal(self):
         # Stock whose original news was 3 days ago (Mon Dec 28) -> on Thu Dec 31 it is in Weekly Focus.
-        # Original news is > 24h old, yet its intraday move MUST pass LivePaper.deliver()!
         ev = {
             'id': 'ev-weekly-1',
             'published_at': _ist(2026, 12, 28, 8, 10).isoformat(),
@@ -285,38 +246,15 @@ class StocksInFocusTests(unittest.TestCase):
             quotes_list=[{
                 'exchange': 'NSE', 'symbolToken': '11915', 'tradingSymbol': 'SPMLINFRA-EQ',
                 'open': 250.0, 'ltp': 244.0, 'high': 250.5, 'low': 243.5, 'close': 249.0,
-                'tradeVolume': 6000,
+                'tradeVolume': 6000, 'exchFeedTime':'31-Dec-2026 10:00:00',
             }],
             candle_vols={'11915': [100000.0] * 10},
         )
         res = sif.watch_tick(self.live_path, market_path=self.market_path, client=client_down, now=_ist(2026, 12, 31, 10, 0))
-        self.assertEqual(res['alerts_enqueued'], 1)
+        self.assertEqual(res['alerts_enqueued'], 0)
         self.assertEqual(res['tracked_weekly'], 1)
 
-        # Now run LivePaper.deliver() with mocked telegram_send and verify delivery succeeds (not held_age_review!)
-        sent_messages = []
-
-        def _fake_send(text, parse_mode=None, *, channel='equities'):
-            sent_messages.append((text, parse_mode, channel))
-            return {'status': 'sent', 'message_id': 999, 'channel': channel}
-
-        svc = live_paper.LivePaper(path=self.live_path, research_path=self.root / 'research.sqlite3')
-        with patch.object(live_paper, 'telegram_send', side_effect=_fake_send):
-            # Make focus_notice as_of match current UTC time so deliver()'s now_utc freshness check sees it as live
-            with store.connect(self.live_path) as db:
-                row = db.execute("SELECT id, payload FROM live_alerts WHERE state='pending'").fetchone()
-                pay = json.loads(row['payload'])
-                pay['focus_notice']['as_of'] = datetime.now(timezone.utc).isoformat()
-                db.execute('UPDATE live_alerts SET payload=? WHERE id=?', (store.encode(pay), row['id']))
-            svc.deliver()
-
-        self.assertEqual(len(sent_messages), 1)
-        msg_text, parse_mode, _ = sent_messages[0]
-        self.assertEqual(parse_mode, 'HTML')
-        self.assertIn('📉', msg_text)
-        self.assertIn('down <b>2.4%</b> from open', msg_text)
-        self.assertIn('Weekly Focus', msg_text)
-        self.assertNotIn('volume', msg_text.lower())
+        self.assertEqual(res['internal_triggers'], 1)
 
     def test_market_closed_is_zero_cost_noop(self):
         ev = {

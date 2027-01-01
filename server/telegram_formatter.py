@@ -78,6 +78,11 @@ _GENERIC_RISK_PATTERNS = (
     re.compile(r'statutory\s+sebi\s+(?:pit|sast)\s+disclosure\s+of\s+a\s+(?:legal\s+transaction|shareholding\s+change)', re.I),
     re.compile(r'capacity\s+utilization\s+ramp[- ]up,\s+margins\s+and\s+demand\s+realization\s+remain\s+to\s+be\s+seen', re.I),
     re.compile(r'resolution\s+plan\s+terms,\s+stay\s+orders\s+and\s+creditor\s+recovery\s+outcomes\s+remain\s+uncertain', re.I),
+    re.compile(r'transition\s+plan,\s+stated\s+resignation\s+reason\s+and\s+financial\s+impact\s+require\s+detailed\s+inspection', re.I),
+    re.compile(r'integration\s+execution,\s+valuation\s+multiple,\s+funding\s+structure\s+and\s+target\s+profitability\s+remain\s+to\s+be\s+evaluated', re.I),
+    re.compile(r'exact\s+revenue\s+exposure,\s+remediation\s+timeline\s+and\s+appeal\s+status\s+require\s+follow[- ]up\s+review', re.I),
+    re.compile(r'offer\s+price,\s+acceptance\s+ratio\s+and\s+regulatory/shareholder\s+approvals\s+remain\s+key\s+variables', re.I),
+    re.compile(r'one[- ]off\s+items,\s+margins,\s+cash\s+flows\s+and\s+forward\s+guidance\s+require\s+full\s+statement\s+inspection', re.I),
     re.compile(r'financial\s+significance\s+relative\s+to\s+cash\s+balance\s+and\s+annual\s+revenue\s+requires\s+verified', re.I),
     re.compile(r'savings,\s+exit\s+costs\s+and\s+lost\s+revenue\s+have\s+not\s+yet\s+been\s+quantified', re.I),
     re.compile(r'not\s+a\s+(?:market|price)\s+prediction', re.I),
@@ -178,9 +183,9 @@ def short_company_name(name: str, ticker: str | None = None) -> str:
     raw = str(name or '')
     # Strip trailing BSE scrip code "(537392)"
     raw = re.sub(r'\s*\(\d{5,7}\)\s*$', '', raw).strip()
-    cleaned = re.sub(r'\b(?:private\s+limited|corporation\s+limited|india\s+limited|limited|limite|ltd\.?|lt\.?)\b', '', raw, flags=re.I)
-    # Strip truncated single-letter BSE registry suffix like "INTERARCH BUILDING SOLUTIONS L"
-    cleaned = re.sub(r'\s+L$', '', cleaned, flags=re.I)
+    cleaned = re.sub(r'\b(?:private\s+limited|corporation\s+limited|india\s+limited|limited|limite|limit|limi|ltd\.?|lt\.?)\b', '', raw, flags=re.I)
+    # Strip truncated single-letter/partial BSE 30-char registry suffix like "INTERARCH BUILDING SOLUTIONS L" or "Systems Lim"
+    cleaned = re.sub(r'\s+(?:Lim|Li|L)$', '', cleaned, flags=re.I)
     cleaned = ' '.join(cleaned.split()).strip(' -·,.')
     if not cleaned:
         return ticker or raw or 'Company'
@@ -560,10 +565,13 @@ def _equity_headline(ev_type: str, assessment: dict, fact: dict | None, loans: l
         suffix = 'Order Win' if ev_type == 'order_win' else 'Order Cancelled'
         if assessment.get('jv_share_undisclosed') and ev_type == 'order_win':
             suffix = 'JV Order LoA'
+        per_yr = '/yr' if (fact or {}).get('is_annual_recurring') else ''
+        if per_yr and ev_type == 'order_win':
+            suffix = 'Annual Tariff Contract'
         if order:
-            return f'{fmt_cr_amount(order)} {suffix}'
+            return f'{fmt_cr_amount(order)}{per_yr} {suffix}'
         if foreign_amt and foreign_amt.get('raw'):
-            return f"{foreign_amt['raw']} {suffix}"
+            return f"{foreign_amt['raw']}{per_yr} {suffix}"
         return suffix
 
     if ev_type == 'acquisition_disclosure':
@@ -609,6 +617,15 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
       5. Additional context only when genuinely informative (specific risks / contradictions).
       6. Official source and company analysis links at bottom.
     """
+    filing = assessment.get('filing')
+    if filing:
+        from html import escape as escape_text
+        from .notification_time import filing_publication_line
+        name = (assessment.get('issuer') or {}).get('name') or event.get('title') or ''
+        source = filing.get('source_url') or event.get('url') or ''
+        link = _safe_links([('Exchange filing', source)]) if source.startswith('https://') else ''
+        return '\n'.join(filter(None, [f'<b>{escape_text(name)}</b>', escape_text(filing['summary']),
+            escape_text(filing['missing']), filing_publication_line(event), link]))
     issuer = assessment.get('issuer') or {}
     ticker = issuer.get('ticker') or ''
     raw_name = issuer.get('name') or event.get('title') or ticker or 'Company'
@@ -851,8 +868,11 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
         if proj and (not summary or proj.lower() not in summary.lower()):
             fact_lines.append(f'🏗️ Project: {html.escape(complete_sentences(proj, 120).rstrip("."))}')
         if order:
-            val_lbl = 'Gross JV contract' if is_jv_undisc else 'Order value'
-            fact_lines.append(f'💰 {val_lbl}: <b>{html.escape(fmt_cr_amount(order))}</b>')
+            per_yr = '/yr' if (fact or {}).get('is_annual_recurring') else ''
+            val_lbl = 'Gross JV contract' if is_jv_undisc else ('Annual tariff' if per_yr else 'Order value')
+            comps = (fact or {}).get('order_components') or []
+            comp_s = f" ({' + '.join(fmt_cr_amount(c) for c in comps)})" if len(comps) >= 2 else ''
+            fact_lines.append(f'💰 {val_lbl}: <b>{html.escape(fmt_cr_amount(order))}{per_yr}</b>{html.escape(comp_s)}')
         elif foreign_amt and foreign_amt.get('raw'):
             fact_lines.append(f"💰 Order value: <b>{html.escape(foreign_amt['raw'])}</b>")
         ratio = assessment.get('order_revenue_ratio_pct')
@@ -884,6 +904,17 @@ def render_equity_alert(event: dict, assessment: dict, fact: dict | None = None,
                 fact_lines.append(f"💰 <b>{html.escape(borrower)}</b>: <b>{html.escape(bits[0])}</b>" + (f" ({html.escape(' · '.join(bits[1:]))})" if len(bits) > 1 else ''))
 
     else:
+        target_name = (fact or {}).get('target_name')
+        stake_pct = (fact or {}).get('stake_pct')
+        existing_pct = (fact or {}).get('existing_stake_pct')
+        post_pct = (fact or {}).get('post_stake_pct')
+        if target_name:
+            fact_lines.append(f'🏢 Target: <b>{html.escape(target_name)}</b>')
+        if stake_pct is not None:
+            if existing_pct is not None and post_pct is not None:
+                fact_lines.append(f'📊 Stake: <b>+{stake_pct:g}%</b> ({existing_pct:g}% → {post_pct:g}%)')
+            else:
+                fact_lines.append(f'📊 Stake: <b>{stake_pct:g}%</b>')
         deal_cr = (fact or {}).get('deal_value_cr')
         if deal_cr:
             fact_lines.append(f'💰 Transaction value: <b>{html.escape(fmt_cr_amount(deal_cr))}</b>')

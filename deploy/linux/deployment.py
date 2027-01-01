@@ -624,27 +624,21 @@ class Deployment:
         pruned = []
         freed_bytes = 0
 
-        # Never delete ANY backup unless at least 1 verified healthy rollback backup is retained
-        if len(retained_pairs) >= 1:
+        # An archive under an owner hold must also survive subsequent automatic updates.
+        protected = {'update-20261230T065247Z-33b17555'}
+        superseded_pairs = [(d,info) for d,info in superseded_pairs if d.name not in protected]
+        unhealthy_or_obsolete = [(d,info) for d,info in unhealthy_or_obsolete if d.name not in protected]
+        # Rotation requires proof that both remaining recovery points restore.
+        if len(retained_pairs) >= 2 and deep_verify_retained:
             for entry, info in superseded_pairs:
+                if not verify_backup(entry, deep_restore_check=True)['valid']:
+                    continue
                 sz = info['total_bytes']
                 shutil.rmtree(entry)
                 freed_bytes += sz
                 pruned.append({'name': entry.name, 'bytes': sz, 'reason': 'superseded_beyond_retention'})
-            now_epoch = time.time()
-            for entry, info in unhealthy_or_obsolete:
-                # Only remove stale failed/rolled_back/recovered leftovers older than 24h (never active in-flight)
-                try:
-                    rec = json.loads((entry / 'deployment.json').read_text(encoding='utf-8')) if (entry / 'deployment.json').is_file() else {}
-                except (OSError, ValueError):
-                    rec = {}
-                phase = rec.get('phase')
-                age_s = now_epoch - entry.stat().st_mtime
-                if phase in ('failed', 'rolled_back', 'recovered') and age_s >= 86400:
-                    sz = info['total_bytes']
-                    shutil.rmtree(entry)
-                    freed_bytes += sz
-                    pruned.append({'name': entry.name, 'bytes': sz, 'reason': f'stale_{phase}_backup'})
+            # Retain incomplete journals for recovery review. Age alone is not evidence
+            # of a completed archive or of a recoverable backup.
 
         # Clean obsolete /tmp/signaldesk-update*.zip & /tmp/signaldesk-deployment-*.py older than 24h
         tmp_cleaned = []
@@ -654,7 +648,12 @@ class Deployment:
         except OSError:
             pass
         tmp_dir = Path('/tmp')
-        if os.name == 'posix' and tmp_dir.is_dir():
+        completed = set()
+        for entry, _ in retained_pairs:
+            journal=json.loads((entry/'deployment.json').read_text(encoding='utf-8'))
+            if journal.get('phase')=='healthy' and journal.get('archive_sha256'):
+                completed.add(journal['archive_sha256'])
+        if os.name == 'posix' and tmp_dir.is_dir() and deep_verify_retained and len(retained_pairs)>=2:
             cutoff = time.time() - 86400
             for pattern in ('signaldesk-update*.zip', 'signaldesk-deployment-*.py'):
                 for cand in sorted(tmp_dir.glob(pattern)):
@@ -664,7 +663,7 @@ class Deployment:
                         continue
                     try:
                         st = cand.stat()
-                        if st.st_mtime < cutoff:
+                        if st.st_mtime < cutoff and cand.suffix=='.zip' and _sha256_file(cand) in completed:
                             cand.unlink()
                             freed_bytes += st.st_size
                             tmp_cleaned.append({'path': str(cand), 'bytes': st.st_size})
@@ -900,7 +899,7 @@ class Deployment:
         # Peak space needed during apply (we back up & compress one DB at a time, then delete temp .sqlite3)
         peak_needed = est_compressed_backup + largest_db + venv_bytes + unpacked + 250 * 1024 * 1024
         # Steady-state post-deploy free space after pruning the oldest of (retain_backups + 1) backups
-        will_reclaim_post_deploy = retained[-1]['bytes'] if len(retained) >= self.retain_backups else 0
+        will_reclaim_post_deploy = 0  # No contingent reclamation in the headroom guarantee.
         free = shutil.disk_usage(self.backups).free
         projected_post_free = free - (est_compressed_backup + venv_bytes) + will_reclaim_post_deploy
 
@@ -959,7 +958,7 @@ class Deployment:
             self._journal(backup, phase='healthy')
             shutil.rmtree(stage)
             # Post-deploy retention enforcement: keep latest `retain_backups` verified healthy backups + pre-unified-*
-            post_maintain = self.maintain(keep=self.retain_backups, deep_verify=False)
+            post_maintain = self.maintain(keep=self.retain_backups, deep_verify=True)
             post_free = shutil.disk_usage(self.backups).free
             return {'status': 'healthy' if was_active else 'updated_service_stopped',
                     'backup': str(backup), 'files': len(manifest['files']),

@@ -12,6 +12,7 @@ import { ThemeToggle } from './ThemeToggle'
 import { ProjectGuide } from './ProjectGuide'
 import { ResearchDashboard } from './Research'
 import { MarketWorkspace } from './MarketWorkspace'
+import { HomeStatus } from './HomeStatus'
 import { OperationsView } from './OperationsView'
 import { useSnapshot } from './CoreViews'
 import { installGlobalFluidClicks } from './motion'
@@ -25,6 +26,7 @@ import './fluid.css'
 import './orbit.css'
 
 const PRIMARY = [
+  { route: 'home', label: 'Home', icon: Activity },
   { route: 'commodities', label: 'Commodities', icon: Flame },
   { route: 'live', label: 'Equities', icon: Activity },
   { route: 'news', label: 'News', icon: Radio },
@@ -47,7 +49,8 @@ const LEGACY_WORKSPACE_ROUTES = new Set(['imported', 'outcomes', 'simulator'])
 
 function getRoute() {
   const raw = window.location.hash.slice(1).split('?')[0]
-  if (!raw || raw === 'overview' || raw === 'market' || raw === 'volume-shockers') return 'commodities'
+  if (!raw) return 'home'
+  if (raw === 'overview' || raw === 'market' || raw === 'volume-shockers') return 'commodities'
   const mapped = ({ screener: 'news', calendar: 'news', events: 'news' })[raw] || raw
   return ALL_ROUTES.has(mapped) ? mapped : 'commodities'
 }
@@ -155,6 +158,7 @@ function App() {
   // Measure active primary tab for morphing sliding pill indicator
   const syncSlider = useCallback(() => {
     const navEl = navRef.current
+    if (active==='home' && navEl) navEl.scrollLeft=0
     const activeEl = linkRefs.current[active]
     if (!navEl || !activeEl) {
       setSlider(s => (s.visible ? { ...s, visible: false } : s))
@@ -332,6 +336,7 @@ function App() {
               ? <section className="s3d-card s3d-empty"><h2>{active} collection is disabled</h2><p>Operating mode: {runtime?.operating_focus}. Open Operations for the saved intent and worker state.</p></section>
               : <MarketWorkspace route={active} runtime={runtime} refreshTick={refreshTick} />
           )}
+          {active === 'home' && <HomeStatus />}
           {active === 'operations' && <OperationsView runtime={runtime} refreshTick={refreshTick} />}
           {active === 'engine' && <EngineDashboard />}
           {active === 'project' && <ProjectGuide />}

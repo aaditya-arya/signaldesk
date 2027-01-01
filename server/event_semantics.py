@@ -276,34 +276,92 @@ def _extract_novelty_stage(header: str, first_page: str) -> dict:
 
 
 def _extract_tribunal_context(header: str, first_page: str, full_text: str) -> dict:
-    """Strictly distinguish actual IBC/insolvency proceedings from general NCLT litigation."""
+    """Strictly distinguish actual IBC/insolvency proceedings from general NCLT litigation,
+    tax/regulatory tribunal orders, NCD allotment boilerplate, and ongoing multi-year moratoriums."""
     def _strip_sidebars(txt: str) -> str:
         return re.sub(r'(?:related\s+stor(?:y|ies)|also\s+read|read\s+more)\s*:[^\n.]*', ' ', txt or '', flags=re.I)
+
+    def _strip_allotment_default_boilerplate(txt: str) -> str:
+        # SEBI NCD / Debenture Allotment Annexure always includes a mandatory template question:
+        # "Delay in payment of interest / principal ... or default in payment of interest / principal:
+        #  Not Applicable / Nil / In case of default ... additional interest of 2% p.a."
+        # Strip this boilerplate BEFORE scanning for actual payment defaults!
+        s = re.sub(
+            r'delay\s+in\s+payment\s+of\s+interest\s*/\s*principal[\s\S]{0,180}?'
+            r'default\s+in\s+payment\s+of\s+interest\s*/\s*principal[\s\S]{0,280}?'
+            r'(?:not\s+applicable|\bnil\b|\bn\.?a\.?\b|none|in\s+case\s+of\s+default[\s\S]{0,220}?(?:additional\s+interest|coupon\s+rate|defaulting\s+period|payable)|(?=\b1[0-9]\s+details\s+of|\n\s*1[0-9]\.))',
+            ' ',
+            txt or '',
+            flags=re.I,
+        )
+        s = re.sub(r'\bin\s+case\s+of\s+default\b[^.\n]{0,200}', ' ', s, flags=re.I)
+        s = re.sub(r'\bevent\s+of\s+default\b[^.\n]{0,160}', ' ', s, flags=re.I)
+        s = re.sub(r'\bdefault(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:interest|principal)(?:\s*/\s*(?:principal|interest))?\s*[:\-]?\s*(?:not\s+applicable|\bnil\b|\bn\.?a\.?\b|none)\b', ' ', s, flags=re.I)
+        return s
+
     cover = _strip_sidebars(f'{header}\n{first_page[:3000]}')
     body = _strip_sidebars(f'{cover}\n{full_text[:5000]}')
+    body_for_ibc = _strip_allotment_default_boilerplate(body)
+    cover_for_ibc = _strip_allotment_default_boilerplate(cover)
+
+    is_security_allotment = bool(re.search(
+        r'\ballotment\s+of\s+(?:secured|unsecured|redeemable|non[- ]?convertible\s+debentures|\bncds?\b|securities|equity\s+shares|warrants|commercial\s+paper)\b|'
+        r'TypeOfEvent[^:\n]*:\s*Allotment\s+of\s+Securities|'
+        r'ALTERATION_OF_CAPITAL_AND_FUND_RAISING',
+        cover, re.I,
+    ))
+
+    is_tax_or_regulatory_order = bool(re.search(
+        r'\b(?:income\s+tax\s+appellate\s+tribunal|\bitat\b|commissioner\s+of\s+income\s+tax|\bcit\s*\(\s*a\s*\)|'
+        r'income\s+tax\s+(?:authorities|department|proceedings?|demand|order)|assessment\s+year\s+20\d{2}|'
+        r'gst\s+(?:appellate|authority|department|demand|order)|customs,?\s+excise\s+and\s+service\s+tax|\bcestat\b|'
+        r'adjudicating\s+(?:officer|authority)|appellate\s+authority\s+under|securities\s+appellate\s+tribunal|\bsat\b)\b|'
+        r'\breceipt\s+of\s+(?:an?\s+)?order\s+from\s+(?:the\s+)?(?:hon[\'’]?ble\s+)?(?:income\s+tax|gst|customs|excise|tax|deputy|assistant|joint|additional|commissioner|tribunal|court|sebi|rbi)\b',
+        cover, re.I,
+    ))
+
     venue = None
     if re.search(r'\bnclt\b|national\s+company\s+law\s+tribunal', body, re.I):
         venue = 'nclt'
     elif re.search(r'\bnclat\b|national\s+company\s+law\s+appellate\s+tribunal', body, re.I):
         venue = 'nclat'
+    elif re.search(r'\b(?:income\s+tax\s+appellate\s+tribunal|\bitat\b|\bcestat\b|\bsat\b)\b', body, re.I):
+        venue = 'tax_or_regulatory_tribunal'
     elif re.search(r'\b(?:high\s+court|supreme\s+court|district\s+court|arbitral\s+tribunal)\b', body, re.I):
         venue = 'court'
 
-    # True insolvency / debt-default indicators ONLY (never bare NCLT/NCLAT!)
-    ibc_markers = bool(re.search(
-        r'\b(?:insolvency\s+and\s+bankruptcy\s+code|\bibc\b|corporate\s+insolvency\s+resolution\s+process|\bcirp\b|'
-        r'interim\s+resolution\s+professional|resolution\s+professional|liquidation\s+(?:order|proceedings?|process)|'
-        r'winding\s+up\s+(?:petition|order)|section\s+(?:7|9|10)\s+of\s+(?:the\s+)?(?:ibc|insolvency)|'
-        r'default(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:principal|interest|loan|debt|dues)|unable\s+to\s+pay\s+(?:its\s+)?debts?)\b',
-        body, re.I,
+    # True insolvency / debt-default indicators ONLY (never bare NCLT/NCLAT, never NCD allotment boilerplate!)
+    strict_cirp_markers = bool(re.search(
+        r'\b(?:admitted\s+(?:into|to|under)\s+(?:cirp|corporate\s+insolvency)|commencement\s+of\s+cirp|'
+        r'corporate\s+insolvency\s+resolution\s+process|interim\s+resolution\s+professional|'
+        r'liquidation\s+(?:order|proceedings?|process)|winding\s+up\s+(?:petition|order)|'
+        r'section\s+(?:7|9|10)\s+of\s+(?:the\s+)?(?:ibc|insolvency))\b',
+        body_for_ibc, re.I,
     ))
+    ibc_markers = bool(strict_cirp_markers or (not is_security_allotment and re.search(
+        r'\b(?:insolvency\s+and\s+bankruptcy\s+code|\bibc\b|\bcirp\b|resolution\s+professional|'
+        r'default(?:ed)?\s+in\s+(?:re)?payment\s+of\s+(?:principal|interest|loan|debt|dues)|'
+        r'unable\s+to\s+(?:pay|service)\s+(?:its\s+)?(?:debts?|obligations?))\b',
+        body_for_ibc, re.I,
+    )))
+
+    # Ongoing multi-year moratorium recurring NCD tranche default (e.g., Reg 51(2)/57 notice citing prior NCLAT Moratorium Order)
+    is_ongoing_moratorium_default = bool(
+        re.search(r'\bmoratorium\s+order\b|prohibited\s+from\s+making\s+payments\s+to\s+all\s+its\s+creditors|interim\s+distribution\s+process', body, re.I)
+        and re.search(r'regulation\s+51\s*\(\s*2\s*\)|regulation\s+57|non[- ]?convertible\s+debentures|\bncds?\b', body, re.I)
+    )
+
     legal_basis = None
-    if re.search(r'section\s*397\s*/?\s*398', body, re.I):
+    if is_tax_or_regulatory_order:
+        legal_basis = 'Tax / regulatory tribunal order'
+    elif re.search(r'section\s*397\s*/?\s*398', body, re.I):
         legal_basis = 'Companies Act 1956 Sec 397/398 (oppression/mismanagement)'
     elif re.search(r'section\s*241\s*/?\s*242', body, re.I):
         legal_basis = 'Companies Act 2013 Sec 241/242 (oppression/mismanagement)'
     elif re.search(r'amalgamat|scheme\s+of\s+arrangement|demerger', cover, re.I):
         legal_basis = 'Corporate restructuring / scheme'
+    elif is_ongoing_moratorium_default:
+        legal_basis = 'Ongoing moratorium NCD default intimation'
     elif ibc_markers:
         legal_basis = 'IBC / insolvency or debt default'
     elif re.search(r'\bproperty|execution\s+petition|clarification\s+application|ex[- ]director\b', body, re.I):
@@ -329,7 +387,10 @@ def _extract_tribunal_context(header: str, first_page: str, full_text: str) -> d
 
     return {
         'venue': venue,
-        'is_insolvency_ibc': bool(ibc_markers and not (legal_basis and 'oppression' in legal_basis.lower())),
+        'is_insolvency_ibc': bool(ibc_markers and not is_tax_or_regulatory_order and not (legal_basis and 'oppression' in legal_basis.lower())),
+        'is_security_allotment': is_security_allotment,
+        'is_tax_or_regulatory_order': is_tax_or_regulatory_order,
+        'is_ongoing_moratorium_default': is_ongoing_moratorium_default,
         'legal_basis': legal_basis,
         'claim_amount_inr': round(claim_inr, 2) if claim_inr else None,
         'notice_received': not bool(re.search(r'no\s+notice(?:/order)?\s+received|has\s+not\s+recei(?:pt|ved)\s+(?:any\s+|formal\s+)?(?:notice|order|copy)', body, re.I)),
@@ -509,8 +570,8 @@ def _extract_pledge_semantics(header: str, first_page: str, full_text: str) -> d
         if pm2:
             promoter_name = plain(pm2.group(1)).strip(' ,.')
 
-    # Lender from cover ("in favour of M/s. TATA Capital Limited") or table (exclude Reg 31 headers like "Promoter Holding")
-    _BAD_LENDER = re.compile(r'\b(?:promoter|holding|shareholding|target\s+company|encumbrance|company\s+secretary|regulation|disclosure|event|details|pledge|date|post\s+event|pre\s+event|name\s+of\s+the)\b', re.I)
+    # Lender from cover ("in favour of M/s. TATA Capital Limited") or table (exclude Reg 31 headers like "Promoter Holding" or "Share Capital")
+    _BAD_LENDER = re.compile(r'\b(?:promoter|holding|shareholding|share\s+capital|voting\s+capital|total\s+share|equity\s+share|target\s+company|encumbrance|company\s+secretary|regulation|disclosure|event|details|pledge|date|post\s+event|pre\s+event|name\s+of\s+the)\b', re.I)
     lm = re.search(r'in\s+favour\s+of\s+(?:M/s\.?\s*)?([A-Z][A-Za-z0-9&.\s]{2,55}?)(?=\s+on\s+\d|\s*,|\s*\.|\s*\n|$)', cover_clean, re.I)
     if lm:
         cand_l = plain(lm.group(1)).strip(' ,.')
@@ -518,7 +579,7 @@ def _extract_pledge_semantics(header: str, first_page: str, full_text: str) -> d
             lender = cand_l
     if not lender:
         lender_scope = re.sub(
-            r'\b(?:promoter\s+holding(?:\s*\(\d+\))?|post\s+event\s+holding(?:\s+of)?|pre[- ]?event\s+holding|name\s+of\s+the\s+lender|target\s+company|encumbered\s+shares|shareholding\s+pattern)\b',
+            r'\b(?:promoter\s+holding(?:\s*\(\d+\))?|post\s+event\s+holding(?:\s+of)?|pre[- ]?event\s+holding|name\s+of\s+the\s+lender|target\s+company|encumbered\s+shares|shareholding\s+pattern|total\s+share\s+capital|share\s+capital|voting\s+capital)\b',
             ' ',
             page2_clean,
             flags=re.I,

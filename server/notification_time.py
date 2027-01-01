@@ -32,6 +32,25 @@ def filing_publication_line(event):
     else:
         label = 'Published'
     published = event.get('original_published_at') or event.get('published_at')
+    if event.get('canonical_sources'):
+        verified=[]
+        if provider in ('nse','bse','nse_sast') and published:
+            try:
+                verified.append((utc(published),provider))
+            except (ValueError,TypeError):
+                pass
+        for source in event['canonical_sources']:
+            if source.get('timestamp_conflicts') or source.get('timestamp_verification_status') in ('unresolved','date_only'):
+                continue
+            if source.get('source_sha256') and event.get('source_sha256') and source['source_sha256']!=event['source_sha256']:
+                continue
+            if source.get('provider') not in ('nse','bse','nse_sast') or not source.get('published_at'):continue
+            try:verified.append((utc(source['published_at']),source['provider']))
+            except (ValueError,TypeError):continue
+        if verified:
+            published,provider=min(verified)
+            label=f'Published ({provider.upper()} feed)'
+            published=published.isoformat()
     if (basis == 'official_date_only_conservative_bound' or event.get('timestamp_conflicts')
             or event.get('timestamp_verification_status') in ('date_only','unresolved','conflicting_publication_assertions')):
         published = None

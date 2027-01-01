@@ -8,9 +8,8 @@ Automatically tracks equities with recent material news disclosures:
   it rolls automatically into Weekly Focus for 5 NSE trading sessions so follow-through
   moves on subsequent days are not missed.
 - Intraday Watch Engine: Monitors all stocks in both sections during NSE trading hours
-  (09:16–15:29 IST). Sends crisp one-liner Telegram alerts on moves from opening price
-  (including +1% / +2% / +3% aligned moves even without volume surge, and both directions).
-  Mentions volume surge ONLY when an actual time-adjusted volume surge is observed.
+  (09:16–15:29 IST). Retains price and comparable closed-bar volume evidence for
+  dashboard review and silent research. Milestones never authorize delivery.
 """
 from __future__ import annotations
 
@@ -49,6 +48,11 @@ EXCLUDED_EVENT_TYPES = {
     'unusual_market_movement',
     'volume_shock',
     'synthetic_test',
+    'ongoing_moratorium_default',
+    'proposed_promoter_sale_mps',
+    'tribunal_litigation_update',
+    'insolvency_or_debt_event',
+    'review',
 }
 
 
@@ -186,6 +190,10 @@ def build_catalyst_headline(event: dict, fact: dict | None = None, assessment: d
     """Produce a concise, human-readable catalyst label for Focus cards and Telegram one-liners."""
     fact = fact or event.get('fast_fact') or {}
     assessment = assessment or event.get('importance') or {}
+    if fact.get('version') and fact.get('summary'):
+        return fact['summary']
+    if assessment.get('filing'):
+        return assessment['filing']['summary'] or 'Filing requires review'
     etype = (assessment.get('event_type') or '').strip().lower()
     cat = (fact.get('category') or '').strip()
 
@@ -598,7 +606,20 @@ def list_focus_stocks(live_path: Path | str, *, now: datetime | None = None) -> 
                    ORDER BY focus_session DESC, catalyst_published_at DESC""",
                 (active_iso,),
             ).fetchall()
+            # A read never rewrites historical snapshots. Project each current label from
+            # the same assessment as delivery, including reviews of weekly catalysts.
+            versions = {r[0]:json.loads(r[1]) for r in db.execute(
+                "SELECT id,json_extract(payload,'$.importance') FROM live_news "
+                "WHERE id IN (SELECT catalyst_event_id FROM focus_stocks WHERE weekly_until>=?) "
+                "AND json_type(payload,'$.importance')='object'", (active_iso,))}
             for r in rows:
+                gate = versions.get(r['catalyst_event_id']) or {}
+                if gate and gate.get('version') != importance.VERSION:
+                    r = dict(r, catalyst_headline='Filing requires revalidation',
+                             catalyst_category='review', catalyst_direction='uncertain')
+                elif gate.get('filing'):
+                    r = dict(r, catalyst_headline=gate['filing']['summary'] or gate['reason'],
+                             catalyst_category=gate['event_type'], catalyst_direction='uncertain')
                 if (r['focus_session'] or '') >= active_iso:
                     focus_items.append(_row_to_item(r, 'focus', active_day, fired_map))
                 else:
@@ -730,43 +751,37 @@ def format_focus_move_alert(
     return ' · '.join(parts)
 
 
-def _fetch_avg_daily_volume(client, exchange: str, token: str, now_dt: datetime) -> float | None:
-    """Compute median daily traded volume over the last ~20 completed NSE sessions."""
-    try:
-        end = (now_dt.astimezone(IST) - timedelta(days=1)).replace(hour=15, minute=30, second=0, microsecond=0)
-        start = end - timedelta(days=38)
-        rows = client.candles(exchange, token, 'ONE_DAY', start, end)
-        vols = []
-        for r in rows or []:
-            if len(r) >= 6:
-                v = float(r[5])
-                if math.isfinite(v) and v > 0:
-                    vols.append(v)
-        if len(vols) >= 5:
-            return float(statistics.median(vols[-20:]))
-    except Exception:
-        pass
-    return None
+def _exchange_stamp(raw, now):
+    value = str(raw or '').strip()
+    for pattern in ('%d-%b-%Y %H:%M:%S','%d-%m-%Y %H:%M:%S'):
+        try:
+            stamp = datetime.strptime(value, pattern).replace(tzinfo=IST)
+            break
+        except ValueError:
+            continue
+    else:
+        try:
+            stamp = datetime.fromisoformat(value)
+        except ValueError:
+            return None
+    if not stamp.tzinfo or not -5 <= (now-stamp).total_seconds() <= 90:
+        return None
+    local = stamp.astimezone(IST)
+    if local.date()!=now.astimezone(IST).date() or not (9,15)<=(local.hour,local.minute)<(15,30):
+        return None
+    return local
 
 
-def _compute_volume_ratio(
-    trade_volume: float | int | None,
-    avg_daily_volume: float | None,
-    now_dt: datetime,
-) -> tuple[float | None, bool]:
-    if not trade_volume or not avg_daily_volume or avg_daily_volume < MIN_BASELINE_VOLUME:
-        return None, False
-    local = now_dt.astimezone(IST)
-    session_open = local.replace(hour=9, minute=15, second=0, microsecond=0)
-    elapsed_min = max(15.0, min(375.0, (local - session_open).total_seconds() / 60.0))
-    # Opening-weight floor avoids false volume spikes in the first 15-30 minutes.
-    elapsed_fraction = max(0.12, elapsed_min / 375.0)
-    expected = avg_daily_volume * elapsed_fraction
-    if expected <= 0:
-        return None, False
-    ratio = float(trade_volume) / expected
-    surge = bool(ratio >= VOLUME_SURGE_RATIO and float(trade_volume) >= MIN_SURGE_SHARES)
-    return round(ratio, 2), surge
+def same_window_volume(client, exchange, token, feed):
+    """Require complete aligned sessions. Never extrapolate from a full-day average."""
+    from .volume_shockers import analyse_intraday
+    start=(feed-timedelta(days=18)).replace(hour=9,minute=15,second=0,microsecond=0)
+    bars=client.candles(exchange, token, 'FIVE_MINUTE', start, feed)
+    result=analyse_intraday(bars,feed.date(),cutoff=feed)
+    return {k:result.get(k) for k in ('baseline_sessions','baseline_dates','volume_basis',
+        'volume','baseline_volume','relative_volume','gap','expected_bars')} | {
+        'cutoff':feed.replace(minute=feed.minute//5*5,second=0,microsecond=0).isoformat(),
+        'exchange':exchange,'token':token,'interval':'5m'}
 
 
 def _safe_float(value) -> float | None:
@@ -787,7 +802,7 @@ def watch_tick(
     now: datetime | None = None,
     force_market_open: bool = False,
 ) -> dict:
-    """Poll live quotes for all stocks in Stocks in Focus + Weekly and enqueue one-liner alerts."""
+    """Poll live quotes for all stocks in Stocks in Focus + Weekly and retain internal investigations."""
     now_dt = now or datetime.now(timezone.utc)
     local_ist = now_dt.astimezone(IST)
     session_iso = local_ist.date().isoformat()
@@ -910,38 +925,50 @@ def watch_tick(
         if not ltp or ltp <= 0 or not open_px or open_px <= 0:
             continue
 
+        feed=_exchange_stamp(raw_q.get('exchFeedTime'),now_dt)
+        if not feed or not math.isfinite(ltp+open_px):
+            status_out['unverified_quotes']=status_out.get('unverified_quotes',0)+1
+            continue
         quoted_count += 1
-        chg_open = round(((ltp - open_px) / open_px) * 100.0, 2)
-        chg_close = round(((ltp - prev_close) / prev_close) * 100.0, 2) if (prev_close and prev_close > 0) else None
-
+        chg_open=(ltp/open_px-1)*100
+        chg_close=(ltp/prev_close-1)*100 if prev_close and prev_close>0 else None
         with store.connect(live_path) as db:
-            row = db.execute('SELECT payload FROM focus_stocks WHERE company_key=?', (st['company_key'],)).fetchone()
-            payload = json.loads(row['payload'] or '{}') if row else {}
-
-        vb = payload.get('volume_baseline') or {}
-        avg_vol = vb.get('avg_daily_volume') if vb.get('session_date') == session_iso else None
-        if avg_vol is None and vb.get('session_date') != session_iso and baselines_fetched < 3 and hasattr(client, 'candles'):
-            avg_vol = _fetch_avg_daily_volume(client, exch, tok, now_dt)
-            baselines_fetched += 1
-            payload['volume_baseline'] = {
-                'session_date': session_iso,
-                'avg_daily_volume': avg_vol,
-                'fetched_at': now_dt.isoformat(),
-            }
-
-        vol_ratio, vol_surge = _compute_volume_ratio(volume, avg_vol, now_dt)
+            row=db.execute('SELECT payload FROM focus_stocks WHERE company_key=?',(st['company_key'],)).fetchone()
+            payload=json.loads(row['payload'] or '{}') if row else {}
+        obs_id=store.fingerprint([exch,tok,feed.isoformat()])
+        prior=payload.get('quote') or {}
+        if prior.get('feed_time') and utc(prior['feed_time'])>=feed:
+            continue
+        cutoff=feed.replace(minute=feed.minute//5*5,second=0,microsecond=0).isoformat()
+        proof=payload.get('aligned_volume') or {}
+        if (proof.get('cutoff'),proof.get('exchange'),proof.get('token'))!=(cutoff,exch,tok):
+            proof={'gap':'Comparable closed bars unavailable'}
+            if baselines_fetched<3 and hasattr(client,'candles'):
+                baselines_fetched+=1
+                try:
+                    proof=same_window_volume(client,exch,tok,feed)
+                except (RuntimeError,ValueError,TypeError,OSError) as error:
+                    proof={'gap':type(error).__name__}
+                payload['aligned_volume']=proof
+        vol_ratio=proof.get('relative_volume')
+        vol_surge=bool(vol_ratio and vol_ratio>=VOLUME_SURGE_RATIO and proof['volume']>=MIN_SURGE_SHARES)
+        from . import market_investigations
+        market_investigations.observe(Path(live_path),{'exchange':exch,'ticker':st.get('ticker') or tok,
+            'company_key':st['company_key'],'ltp':ltp,'previous_close':prev_close,'open':open_px,
+            'volume':volume,'quoted_at':feed.isoformat(),'source':'Angel One SmartAPI FULL'},now=now_dt)
         quote_snap = {
             'session_date': session_iso,
             'quoted_at': now_dt.isoformat(),
-            'open': round(open_px, 2),
-            'ltp': round(ltp, 2),
+            'open': open_px, 'exchange':exch,'instrument_token':tok,'feed_time':feed.isoformat(),
+            'observation_id':obs_id,'volume_evidence':proof,
+            'ltp': ltp,
             'prev_close': round(prev_close, 2) if prev_close else None,
             'high': round(high_px, 2) if high_px else None,
             'low': round(low_px, 2) if low_px else None,
             'change_from_open_pct': chg_open,
             'change_from_close_pct': chg_close,
             'volume': int(volume) if volume is not None else None,
-            'avg_daily_volume': int(avg_vol) if avg_vol else None,
+            'baseline_volume':proof.get('baseline_volume'),
             'volume_ratio': vol_ratio,
             'volume_surge': vol_surge,
         }
@@ -962,46 +989,9 @@ def watch_tick(
         if not trigger:
             continue
 
-        text = format_focus_move_alert(st, quote_snap, now=now_dt, bucket=st.get('bucket', 'focus'))
-        dedupe = f"focus:{st['company_key']}:{session_iso}:{trigger['direction']}:{trigger['trigger_milestone']}"
-        gate = {
-            'version': importance.VERSION,
-            'decision': 'deliver',
-            'preference': settings['alert_preference'],
-            'event_type': 'focus_stock_move',
-            'direction': 'potentially_positive' if trigger['direction'] == 'up' else 'potentially_negative',
-            'issuer': {
-                'company_key': st['company_key'],
-                'ticker': st.get('ticker'),
-                'name': st.get('company_name'),
-            },
-            'reason': f"Stocks in Focus intraday move ({trigger['reason']})",
-        }
-        focus_notice = {
-            'company_key': st['company_key'],
-            'ticker': st.get('ticker'),
-            'company_name': st.get('company_name'),
-            'bucket': st.get('bucket', 'focus'),
-            'as_of': now_dt.isoformat(),
-            'session_date': session_iso,
-            'direction': trigger['direction'],
-            'milestone': trigger['trigger_milestone'],
-            'change_from_open_pct': chg_open,
-            'ltp': quote_snap['ltp'],
-            'open': quote_snap['open'],
-            'volume_surge': vol_surge,
-            'volume_ratio': vol_ratio,
-        }
-        alert_id = live_paper.enqueue_alert(
-            live_path,
-            st.get('catalyst_event_id') or f"focus:{st['company_key']}",
-            1,
-            text,
-            source=st.get('source_url'),
-            dedupe_key=dedupe,
-            importance_decision=gate,
-            focus_notice=focus_notice,
-        )
+        alert_id='internal:'+obs_id
+        focus_notice={**quote_snap,'ticker':st.get('ticker'),'company_key':st['company_key'],
+                      'external_delivery':False,'trigger':trigger,'bucket':st.get('bucket')}
         with store.connect(live_path) as db:
             for mk in trigger['mark_milestones']:
                 db.execute(
@@ -1018,7 +1008,7 @@ def watch_tick(
                         store.encode(focus_notice),
                     ),
                 )
-        enqueued_count += 1
+        status_out['internal_triggers']=status_out.get('internal_triggers',0)+1
 
     status_out['quoted'] = quoted_count
     status_out['alerts_enqueued'] = enqueued_count

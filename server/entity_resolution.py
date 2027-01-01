@@ -45,7 +45,7 @@ _MACRO_OR_INSTITUTION_RE = re.compile(
 _QUOTED_COMMENTATOR_RE = re.compile(
     r'\b(?:'
     r'treasury\s+advisors?|trusteeship|wealth\s+advisors?|research\s+advisors?|'
-    r'investment\s+advisors?|&?\s*company\b|chartered\s+accountants?|'
+    r'investment\s+advisors?|&\s*company\b|chartered\s+accountants?|'
     r'enrich\s+money|finrex|kcm\s+trade|pace\s+360|blackrock\s+amc|asset\s+management|'
     r'jm\s+financial\s+services|geojit\s+investments?|motilal\s+oswal\s+wealth|'
     r'ratings?\s+limited|\bcrisil\b|\bicra\b|\bcare\s+ratings\b'
