@@ -437,8 +437,9 @@ class Deployment:
         return sorted(rows)
 
     def _backup_databases(self, backup: Path, *, compress: bool = True) -> None:
-        """Create consistent SQLite backups, immediately compressing each file losslessly to minimize peak disk."""
+        """Create consistent SQLite backups, streaming directly to gzip when stopped with no uncheckpointed WAL."""
         manifest = []
+        service_stopped = not self.controller.active()
         for source in self._databases():
             relative = source.relative_to(self.root)
             target = backup / 'databases' / relative
@@ -447,6 +448,25 @@ class Deployment:
                 target.touch()  # An empty migrated placeholder is not a SQLite database.
                 manifest.append({'database': relative.as_posix(), 'stored_path': relative.as_posix(),
                                  'compressed': False, 'bytes': 0, 'original_bytes': 0})
+                continue
+            wal = source.with_name(source.name + '-wal')
+            has_wal = wal.is_file() and wal.stat().st_size > 0
+            if compress and service_stopped and not has_wal:
+                # Zero-temp-copy lossless backup for stopped DBs with empty/absent WAL (saves ~4.7 GiB peak on epc.sqlite3)
+                with closing(sqlite3.connect(source.resolve().as_uri() + '?mode=ro', uri=True)) as ro_db:
+                    if ro_db.execute('PRAGMA quick_check').fetchone()[0] != 'ok':
+                        raise RuntimeError('SQLite source failed integrity check before backup')
+                gz_target = target.with_name(target.name + '.gz')
+                comp = _compress_file_lossless(source, gz_target)
+                manifest.append({
+                    'database': relative.as_posix(),
+                    'stored_path': relative.as_posix() + '.gz',
+                    'compressed': True,
+                    'bytes': comp['bytes'],
+                    'original_bytes': comp['original_bytes'],
+                    'original_sha256': comp['original_sha256'],
+                    'compressed_sha256': comp['compressed_sha256'],
+                })
                 continue
             with closing(sqlite3.connect(source.resolve().as_uri() + '?mode=ro', uri=True)) as old:
                 with closing(sqlite3.connect(target)) as new:
@@ -883,9 +903,15 @@ class Deployment:
                                (self.root / name).read_bytes() != src.read(name)
                                for name in ('requirements.txt', 'requirements-cloud.txt')) or not self._dependencies_healthy()
 
-        db_sizes = [tree_bytes(p) for p in self._databases()]
+        dbs = self._databases()
+        db_sizes = [tree_bytes(p) for p in dbs]
         db_bytes = sum(db_sizes)
-        largest_db = max(db_sizes, default=0)
+        # Only DBs with non-empty WAL need a temp uncompressed sqlite3.backup copy; empty-WAL DBs stream directly to .gz
+        largest_wal_db = max(
+            (tree_bytes(p) for p in dbs
+             if p.with_name(p.name + '-wal').is_file() and p.with_name(p.name + '-wal').stat().st_size > 0),
+            default=0,
+        )
         code_bytes = sum(tree_bytes(self.root / d) for d in MANAGED_DIRS)
         venv_bytes = tree_bytes(self.root / '.venv') if deps_changed else 0
 
@@ -896,8 +922,8 @@ class Deployment:
         else:
             est_compressed_backup = int(db_bytes * 0.85) + code_bytes
 
-        # Peak space needed during apply (we back up & compress one DB at a time, then delete temp .sqlite3)
-        peak_needed = est_compressed_backup + largest_db + venv_bytes + unpacked + 250 * 1024 * 1024
+        # Peak space needed during apply (empty-WAL DBs stream directly to .gz; WAL DBs back up one at a time)
+        peak_needed = est_compressed_backup + largest_wal_db + venv_bytes + unpacked + 250 * 1024 * 1024
         # Steady-state post-deploy free space after pruning the oldest of (retain_backups + 1) backups
         will_reclaim_post_deploy = 0  # No contingent reclamation in the headroom guarantee.
         free = shutil.disk_usage(self.backups).free
